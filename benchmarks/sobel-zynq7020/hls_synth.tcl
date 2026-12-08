@@ -1,0 +1,6 @@
+read_verilog hls_project/solution1/syn/verilog/sobel.v
+synth_design -top sobel -part xc7z020clg400-1 -mode out_of_context
+create_clock -name ap_clk -period 10 [get_ports ap_clk]
+report_utilization -file hls_utilization.rpt
+report_timing_summary -file hls_timing.rpt
+exit
