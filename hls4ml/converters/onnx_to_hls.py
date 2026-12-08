@@ -192,6 +192,11 @@ def parse_onnx_model(onnx_model):
     all_inputs = [x.name for x in onnx_model.graph.input]
     all_initializers = [x.name for x in onnx_model.graph.initializer]
     input_layers = [x for x in all_inputs if x not in all_initializers]
+    input_name_map = {}
+    for name, kind in [(name, "InputLayer") for name in all_inputs if name not in all_initializers] + [(name, "Constant") for name in all_initializers]:
+        mapped = {"name": replace_char_inconsitency(name), "class_name": kind}
+        sanitize_layer_name(mapped)
+        input_name_map[name] = mapped["name"]
     constant_layers = all_initializers  # no need to copy it even though we change it
     output_layers = get_out_layer_name(onnx_model.graph)
 
@@ -252,7 +257,7 @@ def parse_onnx_model(onnx_model):
             inputs_map[output_name] = input_name
             continue
 
-        input_names = [inputs_map.get(x, x) for x in node.input]
+        input_names = [input_name_map.get(inputs_map.get(x, x), inputs_map.get(x, x)) for x in node.input]
 
         # Process the layer
         layer = layer_handlers[node.op_type](node, input_names, input_shapes, onnx_model.graph)
