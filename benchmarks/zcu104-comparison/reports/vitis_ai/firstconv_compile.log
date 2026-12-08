@@ -1,0 +1,13 @@
+[sudo] password for user: [UNILOG][INFO] Compile mode: dpu
+[UNILOG][INFO] Debug mode: null
+[UNILOG][INFO] Target architecture: DPUCZDX8G_ISA1_B4096
+[UNILOG][INFO] Graph name: FirstConv, with op num: 9
+[UNILOG][INFO] Begin to compile...
+[UNILOG][INFO] Total device subgraph number 3, DPU subgraph number 1
+[UNILOG][INFO] Compile done.
+[UNILOG][INFO] The meta json is saved to "/work/rf/vitis_ai/firstconv/compiled/meta.json"
+[UNILOG][INFO] The compiled xmodel is saved to "/work/rf/vitis_ai/firstconv/compiled/firstconv.xmodel"
+[UNILOG][INFO] The compiled xmodel's md5sum is a938baa5bdb3ab24b1d86519636b7ece, and has been saved to "/work/rf/vitis_ai/firstconv/compiled/md5sum.txt"
+**************************************************
+* VITIS_AI Compilation - Xilinx Inc.
+**************************************************

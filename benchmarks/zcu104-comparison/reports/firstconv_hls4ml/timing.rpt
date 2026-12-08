@@ -1,0 +1,337 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+--------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version      : Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
+| Date              : Tue Dec  8 19:24:43 2026
+| Host              : user-A300AM4-TI5 running 64-bit Ubuntu 22.04.5 LTS
+| Command           : report_timing_summary -file timing.rpt
+| Design            : firstconv
+| Device            : xczu7ev-ffvc1156
+| Speed File        : -2  PRODUCTION 1.30 05-15-2022
+| Design State      : Synthesized
+| Temperature Grade : E
+--------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (36)
+6. checking no_output_delay (1029)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (36)
+-------------------------------
+ There are 36 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (1029)
+----------------------------------
+ There are 1029 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      6.436        0.000                      0                27584        0.031        0.000                      0                27584        4.458        0.000                       0                 13141  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock   Waveform(ns)       Period(ns)      Frequency(MHz)
+-----   ------------       ----------      --------------
+ap_clk  {0.000 5.000}      10.000          100.000         
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+ap_clk              6.436        0.000                      0                27584        0.031        0.000                      0                27584        4.458        0.000                       0                 13141  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group    From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    ----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  ap_clk
+  To Clock:  ap_clk
+
+Setup :            0  Failing Endpoints,  Worst Slack        6.436ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.031ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        4.458ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             6.436ns  (required time - arrival time)
+  Source:                 layer16_out_U/U_firstconv_fifo_w128_d128_A_ram/mem_reg_0/CLKARDCLK
+                            (rising edge-triggered cell RAMB36E2 clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/or_ln41_2_reg_3621_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            10.000ns  (ap_clk rise@10.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        3.499ns  (logic 2.496ns (71.335%)  route 1.003ns (28.665%))
+  Logic Levels:           9  (DSP_A_B_DATA=1 DSP_ALU=1 DSP_M_DATA=1 DSP_MULTIPLIER=1 DSP_OUTPUT=1 DSP_PREADD_DATA=1 LUT2=1 LUT5=1 LUT6=1)
+  Clock Path Skew:        -0.055ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    0.021ns = ( 10.021 - 10.000 ) 
+    Source Clock Delay      (SCD):    0.076ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=13140, unset)        0.076     0.076    layer16_out_U/U_firstconv_fifo_w128_d128_A_ram/ap_clk
+                         RAMB36E2                                     r  layer16_out_U/U_firstconv_fifo_w128_d128_A_ram/mem_reg_0/CLKARDCLK
+  -------------------------------------------------------------------    -------------------
+                         RAMB36E2 (Prop_RAMB36E2_CLKARDCLK_DOUTADOUT[15])
+                                                      0.836     0.912 f  layer16_out_U/U_firstconv_fifo_w128_d128_A_ram/mem_reg_0/DOUTADOUT[15]
+                         net (fo=15, unplaced)        0.355     1.267    normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/tmp_product/A[17]
+                         DSP_A_B_DATA (Prop_DSP_A_B_DATA_A[17]_A2_DATA[17])
+                                                      0.192     1.459 r  normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/tmp_product/DSP_A_B_DATA_INST/A2_DATA[17]
+                         net (fo=1, unplaced)         0.000     1.459    normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/tmp_product/DSP_A_B_DATA.A2_DATA<17>
+                         DSP_PREADD_DATA (Prop_DSP_PREADD_DATA_A2_DATA[17]_A2A1[17])
+                                                      0.076     1.535 r  normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/tmp_product/DSP_PREADD_DATA_INST/A2A1[17]
+                         net (fo=1, unplaced)         0.000     1.535    normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/tmp_product/DSP_PREADD_DATA.A2A1<17>
+                         DSP_MULTIPLIER (Prop_DSP_MULTIPLIER_A2A1[17]_U[20])
+                                                      0.505     2.040 f  normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/tmp_product/DSP_MULTIPLIER_INST/U[20]
+                         net (fo=1, unplaced)         0.000     2.040    normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/tmp_product/DSP_MULTIPLIER.U<20>
+                         DSP_M_DATA (Prop_DSP_M_DATA_U[20]_U_DATA[20])
+                                                      0.047     2.087 r  normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/tmp_product/DSP_M_DATA_INST/U_DATA[20]
+                         net (fo=1, unplaced)         0.000     2.087    normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/tmp_product/DSP_M_DATA.U_DATA<20>
+                         DSP_ALU (Prop_DSP_ALU_U_DATA[20]_ALU_OUT[20])
+                                                      0.585     2.672 r  normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/tmp_product/DSP_ALU_INST/ALU_OUT[20]
+                         net (fo=1, unplaced)         0.000     2.672    normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/tmp_product/DSP_ALU.ALU_OUT<20>
+                         DSP_OUTPUT (Prop_DSP_OUTPUT_ALU_OUT[20]_P[20])
+                                                      0.109     2.781 f  normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/tmp_product/DSP_OUTPUT_INST/P[20]
+                         net (fo=6, unplaced)         0.228     3.009    normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/mul_ln73_fu_396_p2[20]
+                         LUT2 (Prop_LUT2_I1_O)        0.070     3.079 f  normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/and_ln41_1_reg_3615[0]_i_2/O
+                         net (fo=2, unplaced)         0.186     3.265    normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/and_ln41_1_reg_3615[0]_i_2_n_3
+                         LUT6 (Prop_LUT6_I1_O)        0.038     3.303 r  normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/or_ln41_2_reg_3621[0]_i_2/O
+                         net (fo=1, unplaced)         0.186     3.489    normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/or_ln41_2_reg_3621[0]_i_2_n_3
+                         LUT5 (Prop_LUT5_I3_O)        0.038     3.527 r  normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/mul_16s_14ns_30_1_1_U49/or_ln41_2_reg_3621[0]_i_1/O
+                         net (fo=1, unplaced)         0.048     3.575    normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/or_ln41_2_fu_2149_p2
+                         FDRE                                         r  normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/or_ln41_2_reg_3621_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)    10.000    10.000 r  
+                                                      0.000    10.000 r  ap_clk (IN)
+                         net (fo=13140, unset)        0.021    10.021    normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/ap_clk
+                         FDRE                                         r  normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/or_ln41_2_reg_3621_reg[0]/C
+                         clock pessimism              0.000    10.021    
+                         clock uncertainty           -0.035     9.986    
+                         FDRE (Setup_FDRE_C_D)        0.025    10.011    normalize_array_ap_fixed_8u_array_ap_ufixed_4_4_4_0_0_8u_config22_U0/or_ln41_2_reg_3621_reg[0]
+  -------------------------------------------------------------------
+                         required time                         10.011    
+                         arrival time                          -3.575    
+  -------------------------------------------------------------------
+                         slack                                  6.436    
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.031ns  (arrival time - required time)
+  Source:                 layer26_out_U/waddr_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Destination:            layer26_out_U/U_firstconv_fifo_w8_d130_A_ram/mem_reg_0_63_0_6/RAMA/WADR2
+                            (rising edge-triggered cell RAMD64E clocked by ap_clk  {rise@0.000ns fall@5.000ns period=10.000ns})
+  Path Group:             ap_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (ap_clk rise@0.000ns - ap_clk rise@0.000ns)
+  Data Path Delay:        0.119ns  (logic 0.038ns (31.933%)  route 0.081ns (68.067%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.026ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.039ns
+    Source Clock Delay      (SCD):    0.013ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=13140, unset)        0.013     0.013    layer26_out_U/ap_clk
+                         FDRE                                         r  layer26_out_U/waddr_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+                         FDRE (Prop_FDRE_C_Q)         0.038     0.051 r  layer26_out_U/waddr_reg[2]/Q
+                         net (fo=43, unplaced)        0.081     0.132    layer26_out_U/U_firstconv_fifo_w8_d130_A_ram/mem_reg_0_63_0_6/ADDRH2
+                         RAMD64E                                      r  layer26_out_U/U_firstconv_fifo_w8_d130_A_ram/mem_reg_0_63_0_6/RAMA/WADR2
+  -------------------------------------------------------------------    -------------------
+
+                         (clock ap_clk rise edge)     0.000     0.000 r  
+                                                      0.000     0.000 r  ap_clk (IN)
+                         net (fo=13140, unset)        0.039     0.039    layer26_out_U/U_firstconv_fifo_w8_d130_A_ram/mem_reg_0_63_0_6/WCLK
+                         RAMD64E                                      r  layer26_out_U/U_firstconv_fifo_w8_d130_A_ram/mem_reg_0_63_0_6/RAMA/CLK
+                         clock pessimism              0.000     0.039    
+                         RAMD64E (Hold_RAMD64E_CLK_WADR2)
+                                                      0.062     0.101    layer26_out_U/U_firstconv_fifo_w8_d130_A_ram/mem_reg_0_63_0_6/RAMA
+  -------------------------------------------------------------------
+                         required time                         -0.101    
+                         arrival time                           0.132    
+  -------------------------------------------------------------------
+                         slack                                  0.031    
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         ap_clk
+Waveform(ns):       { 0.000 5.000 }
+Period(ns):         10.000
+Sources:            { ap_clk }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location  Pin
+Min Period        n/a     RAMB36E2/CLKARDCLK  n/a            1.569         10.000      8.431                layer16_out_U/U_firstconv_fifo_w128_d128_A_ram/mem_reg_0/CLKARDCLK
+Low Pulse Width   Slow    RAMB36E2/CLKARDCLK  n/a            0.542         5.000       4.458                layer16_out_U/U_firstconv_fifo_w128_d128_A_ram/mem_reg_0/CLKARDCLK
+High Pulse Width  Slow    RAMB36E2/CLKARDCLK  n/a            0.542         5.000       4.458                layer16_out_U/U_firstconv_fifo_w128_d128_A_ram/mem_reg_0/CLKARDCLK
+
+
+

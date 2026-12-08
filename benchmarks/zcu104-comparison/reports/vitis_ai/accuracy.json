@@ -1,0 +1,8 @@
+{
+  "scope": "Vitis AI CPU fake-quant only, not DPU execution",
+  "model": "same float first convolution, Vitis 8-bit quantization, not same as 4-bit QONNX",
+  "samples": 220,
+  "max_abs_error": 0.005234956741333008,
+  "mean_abs_error": 0.0007213798446834765,
+  "quant_and_export_seconds": 0.8854886680055643
+}
