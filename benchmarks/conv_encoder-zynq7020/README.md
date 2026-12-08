@@ -1,0 +1,7 @@
+# Convolutional-code state transition, Zynq-7020
+
+A tiny rate-1/2 K=7 convolutional encoder step, generator polynomials 171 and 133 octal: 6-bit state plus one input bit to next state and two parity outputs. Bit ordering and no output inversion are explicitly defined in the source; this is not a full CCSDS-compliant telemetry transmitter, does not handle framing, termination, synchronization, or signal modulation, and does not claim compatibility with a commercial IP. For the satellite link context see [bellcomtec's transmitter catalog](https://www.bellcomtec.de/ip-cores).
+
+Device xc7z020clg400-1, Vitis HLS and Vivado 2024.2, 10ns target, out-of-context synthesized. All 128 state/input combinations pass HLS C simulation, Verilog C/RTL co-simulation and independently written RTL XSim. HLS: 13 LUT, 6 FF, 0 DSP/BRAM, co-sim 6-cycle latency and 7-cycle interval. Manual RTL: 2 LUT, 9 FF, 0 DSP/BRAM, one registered cycle and one-cycle start interval. Interfaces and hardware scheduling differ, so this is a comparison of these implementations, not intrinsic language efficiency. I/O timing constraints, place and route, AXI, and full-system results are absent. Agent coding time was not recorded.
+
+Reproduce with `vitis_hls -f run.tcl`, `vivado -mode batch -source hls_synth.tcl`, and `vivado -mode batch -source synth.tcl`; manual RTL test: `xvlog --sv tb.sv conv_encoder_rtl.sv`, `xelab tb -s tb_sim`, `xsim tb_sim -runall`.
