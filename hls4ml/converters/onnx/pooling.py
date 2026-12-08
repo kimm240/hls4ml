@@ -102,3 +102,27 @@ def parse_global_pooling_layer(node, input_names, input_shapes, graph):
         layer['in_width'] = input_shapes[0][3]
 
     return layer
+
+@onnx_handler('ReduceMean')
+def parse_reduce_mean_layer(node, input_names, input_shapes, graph):
+    """Lower a spatial 1D mean of a channels-last tensor to global average pooling."""
+    shape = input_shapes[0]
+    axes = get_onnx_attribute(node, 'axes')
+    if len(input_names) != 1 or len(shape) != 3 or axes is None:
+        raise NotImplementedError('ReduceMean currently supports a static 1D channels-last spatial axis only')
+    if any(axis < -len(shape) or axis >= len(shape) for axis in axes):
+        raise ValueError('ReduceMean axis is out of range')
+    normalized_axes = [axis % len(shape) for axis in axes]
+    if normalized_axes != [1]:
+        raise NotImplementedError('ReduceMean currently supports the channels-last spatial axis only')
+    keepdims = bool(get_onnx_attribute(node, 'keepdims', 1))
+    return {
+        'name': node.name,
+        'inputs': input_names,
+        'outputs': list(node.output),
+        'class_name': 'GlobalAveragePooling1D',
+        'data_format': 'channels_last',
+        'n_in': shape[1],
+        'n_filt': shape[2],
+        'keepdims': keepdims,
+    }
