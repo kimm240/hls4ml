@@ -1,6 +1,6 @@
 # RF ResNet: FINN and Vitis AI DPU on ZCU104
 
-Date: 2026-12-09. Status: **incomplete comparison**. Full RF model failed FINN conversion; hardware resources for that full model were not obtained. No FINN-vs-DPU total resource ratio or performance claim is justified.
+Date: 2026-12-09. Initial attempt failed; the later 8-bit model-specific lowering succeeded. See the completed follow-up sections below. The DPU uses CPU fallback, and its latency has not been measured.
 
 ## Workload
 - Existing `rf/small_rf_resnet.onnx`; SHA256 `adb89c26467e1909d609dd0385c51b2634572a16574f1f23d69e0c7079ac924c`. Input: 2 x 128 RF samples. Head convolution, two residual blocks, mean pooling, 11-way FC.
@@ -42,7 +42,7 @@ A model-specific integer lowering script `build_rf_integer8.py` was added; this 
 - FINN streamlining preserves every output value for all 220 held-out inputs. An independently constructed PyTorch integer computation matched 10 samples exactly.
 - FINN auto FIFO sizing successfully ran its XSim sizing simulation. FIFO depths reach 2310 entries; using depth two everywhere is not a validated configuration.
 - Stitched RTL simulated 3 held-out inputs; all 11 integer outputs matched the QONNX integer reference exactly. A single-frame simulation reported 36,131 cycles, including the simulator's transaction accounting; 10 ns clock translates to 361.31 microseconds as a nominal calculation, subject to physical timing closure. This excludes host quantization and transfer.
-- Auto-FIFO Vivado OOC synthesis / placement / routing is still underway at the time of this update. Do not treat the value as an end-to-end benchmark or assert implementation success before examining its final logs and reports.
+- Auto-FIFO Vivado OOC synthesis and routing completed; results and scope are documented below.
 
 Artifacts: `rf/finn/rf_integer8_full.onnx`, `rf/finn/rf_integer8_accuracy.json`, `rf/finn/check_integer8_streamline_all.log`, `rf/finn/check_rf_rtl3.log`, `rf/finn/check_rf_rtl_cycles.log`, and `rf/finn/fast_rf_synth.log` under `/home/user/ai-toolchain-benchmark-20261208`. The generated model and weights remain on the workstation.
 
