@@ -1,0 +1,14 @@
+{
+  "status": "quantized_xmodel_exported",
+  "model": "cm93/resnet18-eurosat",
+  "calibration": "100 class-balanced validation samples",
+  "evaluation": "200 class-balanced disjoint test samples",
+  "execution": "Vitis AI CPU fake quantization, not FPGA inference",
+  "fakequant_correct": 176,
+  "fp32_correct": 190,
+  "total": 200,
+  "top1_agreement": 0.85,
+  "max_abs_logit_error": 6.540036201477051,
+  "mean_abs_logit_error": 0.7077014446258545,
+  "elapsed_seconds": 62.32095912099976
+}

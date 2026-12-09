@@ -1,0 +1,30 @@
+{
+  "status": "checked",
+  "scope": "three EuroSAT held-out examples; exported QONNX versus Brevitas fake quant outputs",
+  "samples": [
+    {
+      "subset_index": 0,
+      "max_abs_error": 0.013959407806396484,
+      "top1_equal": true,
+      "ref_top1": 4,
+      "qonnx_top1": 4
+    },
+    {
+      "subset_index": 79,
+      "max_abs_error": 0.013646721839904785,
+      "top1_equal": true,
+      "ref_top1": 2,
+      "qonnx_top1": 2
+    },
+    {
+      "subset_index": 159,
+      "max_abs_error": 0.0248105525970459,
+      "top1_equal": true,
+      "ref_top1": 4,
+      "qonnx_top1": 4
+    }
+  ],
+  "max_abs_error": 0.0248105525970459,
+  "all_top1_equal": true,
+  "elapsed_seconds": 3.9620973669989326
+}

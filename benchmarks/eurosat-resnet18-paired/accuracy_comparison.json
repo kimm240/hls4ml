@@ -1,0 +1,208 @@
+{
+  "scope": "class-balanced 200 example held-out subset; CPU fake quant; no FPGA execution",
+  "samples": 200,
+  "calibration": "100 disjoint validation images",
+  "results": [
+    {
+      "method": "FP32 ONNX CPU",
+      "correct": 190,
+      "total": 200,
+      "accuracy": 0.95,
+      "wilson_95_ci": [
+        0.9104218518612239,
+        0.972617354399236
+      ],
+      "agree_with_fp32": 1.0,
+      "per_class": [
+        {
+          "name": "Forest",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "River",
+          "correct": 19,
+          "total": 20
+        },
+        {
+          "name": "Highway",
+          "correct": 19,
+          "total": 20
+        },
+        {
+          "name": "AnnualCrop",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "SeaLake",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "HerbaceousVegetation",
+          "correct": 19,
+          "total": 20
+        },
+        {
+          "name": "Industrial",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "Residential",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "PermanentCrop",
+          "correct": 17,
+          "total": 20
+        },
+        {
+          "name": "Pasture",
+          "correct": 16,
+          "total": 20
+        }
+      ]
+    },
+    {
+      "method": "Brevitas 8-bit fake quant",
+      "correct": 155,
+      "total": 200,
+      "accuracy": 0.775,
+      "wilson_95_ci": [
+        0.7122587676433947,
+        0.8273763028491088
+      ],
+      "agree_with_fp32": 0.785,
+      "per_class": [
+        {
+          "name": "Forest",
+          "correct": 1,
+          "total": 20
+        },
+        {
+          "name": "River",
+          "correct": 17,
+          "total": 20
+        },
+        {
+          "name": "Highway",
+          "correct": 18,
+          "total": 20
+        },
+        {
+          "name": "AnnualCrop",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "SeaLake",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "HerbaceousVegetation",
+          "correct": 10,
+          "total": 20
+        },
+        {
+          "name": "Industrial",
+          "correct": 18,
+          "total": 20
+        },
+        {
+          "name": "Residential",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "PermanentCrop",
+          "correct": 15,
+          "total": 20
+        },
+        {
+          "name": "Pasture",
+          "correct": 16,
+          "total": 20
+        }
+      ]
+    },
+    {
+      "method": "Vitis AI fake quant",
+      "correct": 176,
+      "total": 200,
+      "accuracy": 0.88,
+      "wilson_95_ci": [
+        0.8276574790170326,
+        0.9180200729362449
+      ],
+      "agree_with_fp32": 0.85,
+      "per_class": [
+        {
+          "name": "Forest",
+          "correct": 13,
+          "total": 20
+        },
+        {
+          "name": "River",
+          "correct": 19,
+          "total": 20
+        },
+        {
+          "name": "Highway",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "AnnualCrop",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "SeaLake",
+          "correct": 19,
+          "total": 20
+        },
+        {
+          "name": "HerbaceousVegetation",
+          "correct": 16,
+          "total": 20
+        },
+        {
+          "name": "Industrial",
+          "correct": 11,
+          "total": 20
+        },
+        {
+          "name": "Residential",
+          "correct": 19,
+          "total": 20
+        },
+        {
+          "name": "PermanentCrop",
+          "correct": 19,
+          "total": 20
+        },
+        {
+          "name": "Pasture",
+          "correct": 20,
+          "total": 20
+        }
+      ]
+    }
+  ],
+  "cpu_measurement": {
+    "status": "complete",
+    "runtime": "onnxruntime CPU",
+    "threads": 2,
+    "examples": 200,
+    "correct": 190,
+    "accuracy": 0.95,
+    "mean_inference_ms": 19.486663220031915,
+    "median_inference_ms": 17.928318000485888,
+    "p95_inference_ms": 25.271554199935053,
+    "scope": "model inference only; per-example wall time; excludes image preprocessing"
+  }
+}

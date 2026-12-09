@@ -1,0 +1,58 @@
+{
+  "workload": "models/eurosat_resnet18",
+  "subgraphs": 3,
+  "devices": {
+    "USER": 1,
+    "DPU": 1,
+    "CPU": 1
+  },
+  "ops_by_device": {
+    "USER": {
+      "data-fix": 1
+    },
+    "DPU": {
+      "const-fix": 42,
+      "conv2d-fix": 21,
+      "eltwise-fix": 8,
+      "pool-fix": 2,
+      "reshape-fix": 1,
+      "download": 1,
+      "upload": 1
+    },
+    "CPU": {
+      "fix2float": 1
+    }
+  },
+  "partitions": [
+    {
+      "name": "subgraph_ResNet__input_0",
+      "device": "USER",
+      "ops": 1,
+      "op_types": {
+        "data-fix": 1
+      }
+    },
+    {
+      "name": "subgraph_ResNet__ResNet_AdaptiveAvgPool2d_avgpool__4042_fix",
+      "device": "DPU",
+      "ops": 76,
+      "op_types": {
+        "const-fix": 42,
+        "conv2d-fix": 21,
+        "eltwise-fix": 8,
+        "pool-fix": 2,
+        "reshape-fix": 1,
+        "download": 1,
+        "upload": 1
+      }
+    },
+    {
+      "name": "subgraph_ResNet__ResNet_Linear_fc__ret_fix_",
+      "device": "CPU",
+      "ops": 1,
+      "op_types": {
+        "fix2float": 1
+      }
+    }
+  ]
+}
