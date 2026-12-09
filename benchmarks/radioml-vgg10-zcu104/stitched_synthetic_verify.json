@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "scope": "one synthetic RF-shaped input; output class only; not dataset accuracy",
+  "artifacts": [
+    "/home/user/ai-toolchain-benchmark-20261208/radioml_vgg10/finn_4d_rtlsim/verification_output/verify_stitched_synthetic_class_0_SUCCESS.npy"
+  ],
+  "elapsed_seconds": 489.87755169900265
+}

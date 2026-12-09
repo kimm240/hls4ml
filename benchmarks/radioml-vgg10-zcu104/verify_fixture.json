@@ -1,0 +1,18 @@
+{
+  "input": "seed 240 uniform integer [-8,7]; synthetic not real RadioML RF sample",
+  "input_shape": [
+    1,
+    2,
+    1024,
+    1
+  ],
+  "output_shape": [
+    1,
+    1
+  ],
+  "output": [
+    0
+  ],
+  "source": "preprocessed QONNX model",
+  "elapsed_seconds": 2.7534083540012944
+}
