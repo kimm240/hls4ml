@@ -1,0 +1,137 @@
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.2 (64-bit)
+  **** SW Build 5238294 on Nov  8 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Wed Dec  9 15:04:14 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /tools/Xilinx/Vitis/2024.2/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] For user 'user' on host 'user-A300AM4-TI5' (Linux_x86_64 version 6.8.0-149-generic) on Wed Dec 09 15:04:32 KST 2026
+INFO: [HLS 200-10] On os Ubuntu 22.04.5 LTS
+INFO: [HLS 200-10] In directory '/home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv'
+WARNING: [HLS 200-2053] The vitis_hls executable is deprecated. Consider using vitis-run --mode hls --tcl
+Sourcing Tcl script 'run_hls.tcl'
+INFO: [HLS 200-1510] Running: open_project firstconv_hls_project 
+INFO: [HLS 200-10] Creating and opening project '/home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project'.
+INFO: [HLS 200-1510] Running: set_top euro_firstconv 
+INFO: [HLS 200-1510] Running: add_files firstconv.cpp 
+INFO: [HLS 200-10] Adding design file 'firstconv.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb firstconv_tb.cpp 
+INFO: [HLS 200-10] Adding test bench file 'firstconv_tb.cpp' to the project
+INFO: [HLS 200-1510] Running: add_files -tb input.bin 
+INFO: [HLS 200-10] Adding test bench file 'input.bin' to the project
+INFO: [HLS 200-1510] Running: add_files -tb weight.bin 
+INFO: [HLS 200-10] Adding test bench file 'weight.bin' to the project
+INFO: [HLS 200-1510] Running: add_files -tb expected.bin 
+INFO: [HLS 200-10] Adding test bench file 'expected.bin' to the project
+INFO: [HLS 200-1510] Running: open_solution solution1 -flow_target vivado 
+INFO: [HLS 200-10] Creating and opening solution '/home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1'.
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: set_part xczu7ev-ffvc1156-2-e 
+INFO: [HLS 200-1611] Setting target device to 'xczu7ev-ffvc1156-2-e'
+INFO: [HLS 200-1510] Running: create_clock -period 10 -name default 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1510] Running: csim_design 
+INFO: [SIM 211-2] *************** CSIM start ***************
+INFO: [SIM 211-4] CSIM will launch CLANG as the compiler.
+INFO: [HLS 200-2036] Building debug C Simulation binaries
+   Compiling ../../../../firstconv_tb.cpp in debug mode
+   Compiling ../../../../firstconv.cpp in debug mode
+   Generating csim.exe
+PASS: 802816 exact int32 output values
+INFO: [SIM 211-1] CSim done with 0 errors.
+INFO: [SIM 211-3] *************** CSIM finish ***************
+INFO: [HLS 200-2161] Finished Command csim_design Elapsed time: 00:00:04; Allocated memory: 0.000 MB.
+DIRECT_CSIM_PASS elapsed_seconds=5
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0.16 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.36 seconds; current allocated memory: 649.031 MB.
+INFO: [HLS 200-10] Analyzing design file 'firstconv.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 0.57 seconds. CPU system time: 0.66 seconds. Elapsed time: 1.45 seconds; current allocated memory: 651.113 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 108 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 89 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 87 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 79 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 79 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 82 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 82 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 82 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 82 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 87 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 86 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 83 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 83 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 83 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 90 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 106 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/direct_firstconv/firstconv_hls_project/solution1/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_17_6> at firstconv.cpp:17:42 
+INFO: [HLS 214-115] Multiple burst writes of length 802816 and bit width 32 in loop 'VITIS_LOOP_11_1'(firstconv.cpp:11:19) has been inferred on bundle 'gmem_out'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (firstconv.cpp:11:19)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 4.11 seconds. CPU system time: 0.83 seconds. Elapsed time: 11.48 seconds; current allocated memory: 660.910 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 660.910 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 661.031 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 661.031 MB.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.06 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 682.449 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_16_5'(firstconv.cpp:16:38) and 'VITIS_LOOP_17_6'(firstconv.cpp:17:42) in function 'euro_firstconv' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_15_4'(firstconv.cpp:15:34) and 'VITIS_LOOP_16_5'(firstconv.cpp:16:38) in function 'euro_firstconv' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_13_3'(firstconv.cpp:13:30) and 'VITIS_LOOP_15_4'(firstconv.cpp:15:34) in function 'euro_firstconv' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_12_2'(firstconv.cpp:12:26) and 'VITIS_LOOP_13_3'(firstconv.cpp:13:30) in function 'euro_firstconv' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_11_1'(firstconv.cpp:11:19) and 'VITIS_LOOP_12_2'(firstconv.cpp:12:26) in function 'euro_firstconv' into perfectly nested loops.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_16_5' (firstconv.cpp:16:38) in function 'euro_firstconv'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_15_4' (firstconv.cpp:15:34) in function 'euro_firstconv'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_13_3' (firstconv.cpp:13:30) in function 'euro_firstconv'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_12_2' (firstconv.cpp:12:26) in function 'euro_firstconv'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_11_1' (firstconv.cpp:11:19) in function 'euro_firstconv'.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.09 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.2 seconds; current allocated memory: 682.449 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'euro_firstconv' ...
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'euro_firstconv' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=sum) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_11_1_VITIS_LOOP_12_2_VITIS_LOOP_13_3_VITIS_LOOP_15_4_VITIS_LOOP_16_5_VITIS_LOOP_17_6'.
+INFO: [HLS 200-876] Unable to schedule the whole 8 cycles bus request operation ('gmem_in_load_req', firstconv.cpp:23) on port 'gmem_in' (firstconv.cpp:23) within the first cycle (II = 1). Simulation mismatch may occur if the input data is modified before this operation completes.
+Resolution: For help on HLS 200-876 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-876.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 20, loop 'VITIS_LOOP_11_1_VITIS_LOOP_12_2_VITIS_LOOP_13_3_VITIS_LOOP_15_4_VITIS_LOOP_16_5_VITIS_LOOP_17_6'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.3 seconds. CPU system time: 0.05 seconds. Elapsed time: 0.71 seconds; current allocated memory: 682.449 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.12 seconds; current allocated memory: 682.449 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'euro_firstconv' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'euro_firstconv/gmem_in' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'euro_firstconv/gmem_weight' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'euro_firstconv/gmem_out' to 'm_axi'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'euro_firstconv/input_r' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'euro_firstconv/weight' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'euro_firstconv/output_r' to 's_axilite & ap_none'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'euro_firstconv' to 's_axilite & ap_ctrl_hs'.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'euro_firstconv' pipeline 'VITIS_LOOP_11_1_VITIS_LOOP_12_2_VITIS_LOOP_13_3_VITIS_LOOP_15_4_VITIS_LOOP_16_5_VITIS_LOOP_17_6' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Bundling port 'input_r', 'weight', 'output_r' and 'return' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_32s_32_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'euro_firstconv'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.16 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.24 seconds; current allocated memory: 682.449 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.6 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.86 seconds; current allocated memory: 682.449 MB.
+INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 1.53 seconds. CPU system time: 0.05 seconds. Elapsed time: 2.22 seconds; current allocated memory: 689.312 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for euro_firstconv.
+INFO: [VLOG 209-307] Generating Verilog RTL for euro_firstconv.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 136.99 MHz
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:00:17; Allocated memory: 40.590 MB.
+DIRECT_CSYNTH_PASS elapsed_seconds=18
+INFO: [HLS 200-112] Total CPU user time: 26.08 seconds. Total CPU system time: 3.5 seconds. Total elapsed time: 46.15 seconds; peak allocated memory: 689.312 MB.
+real 49.15
+user 27.62
+sys 3.78

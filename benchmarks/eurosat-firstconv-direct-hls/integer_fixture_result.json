@@ -1,0 +1,14 @@
+{
+  "status": "prepared",
+  "input_scale": 0.04585942625999451,
+  "weight_scale_shape": [
+    64,
+    1,
+    1,
+    1
+  ],
+  "scaled_vs_float_max_abs_error": 3.4332275390625e-05,
+  "numeric": "signed int8 inputs and weights; int32 exact accumulation; per-output-channel dequantization outside IP",
+  "rows": 1,
+  "model_scope": "first convolution only"
+}

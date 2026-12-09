@@ -1,0 +1,27 @@
+{
+  "status": "extracted",
+  "scope": "first convolution only, not complete model",
+  "source": "EuroSAT ResNet18 Brevitas per-channel QONNX, held-out input 0",
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "weight_shape": [
+    64,
+    3,
+    7,
+    7
+  ],
+  "output_shape": [
+    1,
+    64,
+    112,
+    112
+  ],
+  "float_conv_max_abs_error": 4.1961669921875e-05,
+  "stride": 2,
+  "padding": 3,
+  "elapsed_seconds": 7.91773712199938
+}
