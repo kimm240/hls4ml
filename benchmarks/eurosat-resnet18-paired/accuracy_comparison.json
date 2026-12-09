@@ -8,7 +8,7 @@
       "correct": 190,
       "total": 200,
       "accuracy": 0.95,
-      "wilson_95_ci": [
+      "approx_binomial_wilson_reference": [
         0.9104218518612239,
         0.972617354399236
       ],
@@ -71,7 +71,7 @@
       "correct": 155,
       "total": 200,
       "accuracy": 0.775,
-      "wilson_95_ci": [
+      "approx_binomial_wilson_reference": [
         0.7122587676433947,
         0.8273763028491088
       ],
@@ -134,7 +134,7 @@
       "correct": 176,
       "total": 200,
       "accuracy": 0.88,
-      "wilson_95_ci": [
+      "approx_binomial_wilson_reference": [
         0.8276574790170326,
         0.9180200729362449
       ],
@@ -188,6 +188,69 @@
         {
           "name": "Pasture",
           "correct": 20,
+          "total": 20
+        }
+      ]
+    },
+    {
+      "method": "Brevitas 8-bit per-channel fake quant",
+      "correct": 190,
+      "total": 200,
+      "accuracy": 0.95,
+      "approx_binomial_wilson_reference": [
+        0.9104218518612239,
+        0.972617354399236
+      ],
+      "agree_with_fp32": 0.95,
+      "per_class": [
+        {
+          "name": "Forest",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "River",
+          "correct": 19,
+          "total": 20
+        },
+        {
+          "name": "Highway",
+          "correct": 19,
+          "total": 20
+        },
+        {
+          "name": "AnnualCrop",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "SeaLake",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "HerbaceousVegetation",
+          "correct": 16,
+          "total": 20
+        },
+        {
+          "name": "Industrial",
+          "correct": 18,
+          "total": 20
+        },
+        {
+          "name": "Residential",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "PermanentCrop",
+          "correct": 20,
+          "total": 20
+        },
+        {
+          "name": "Pasture",
+          "correct": 18,
           "total": 20
         }
       ]
