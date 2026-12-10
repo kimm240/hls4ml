@@ -1,0 +1,7 @@
+{
+  "status": "rejected",
+  "scope": "exploratory Vitis AI quantizer calibration and CPU fake-quant evaluation; not DPU execution",
+  "calib_statistic_method": "median",
+  "samples": 220,
+  "reason": "Vitis AI 3.5 DPU INT quantization only supports modal activation statistic; tool exited during configuration"
+}
