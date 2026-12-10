@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "scope": "ScaleHLS-generated small FC automatically privatized compiler output; C, HLS synthesis and RTL cosimulation",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "clock_ns": 10,
+  "exit_code": 0,
+  "wall_seconds": 122.24984125999981,
+  "csynth_report_present": true,
+  "cosim_report_present": true,
+  "native_test_passed": true,
+  "cosim_report": "Report time       : Thu Dec 10 12:23:30 PM KST 2026.\nSolution          : solution1.\nSimulation tool   : xsim.\n\n+----------+----------+-----------------------------------------------+-----------------------------------------------+----------------------+\n|          |          |             Latency(Clock Cycles)             |              Interval(Clock Cycles)           | Total Execution Time |\n+   RTL    +  Status  +-----------------------------------------------+-----------------------------------------------+    (Clock Cycles)    +\n|          |          |      min      |      avg      |      max      |      min      |      avg      |      max      |                      |\n+----------+----------+-----------------------------------------------+-----------------------------------------------+----------------------+\n|      VHDL|        NA|             NA|             NA|             NA|             NA|             NA|             NA|                    NA|\n|   Verilog|      Pass|             22|             22|             23|             22|             22|             23|                  2299|\n+----------+----------+-----------------------------------------------+-----------------------------------------------+----------------------+\n"
+}
