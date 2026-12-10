@@ -1,0 +1,24 @@
+diff --git a/lib/Transforms/Directive/QoREstimation.cpp b/lib/Transforms/Directive/QoREstimation.cpp
+index 4ec6c34..a23cb6b 100644
+--- a/lib/Transforms/Directive/QoREstimation.cpp
++++ b/lib/Transforms/Directive/QoREstimation.cpp
+@@ -682,8 +682,17 @@ TimingAttr ScaleHLSEstimator::estimateBlock(Block &block, int64_t begin) {
+             continue;
+           }
+ 
+-          // Now both of the depOp and the current operation must be memory
+-          // load/store operation.
++          // Generic memref accesses can use runtime indices and do not implement
++          // the affine interfaces required by MemRefAccess. Conservatively
++          // serialize such accesses rather than assuming independence or
++          // constructing MemRefAccess and aborting.
++          if (!isa<AffineReadOpInterface, AffineWriteOpInterface>(op) ||
++              !isa<AffineReadOpInterface, AffineWriteOpInterface>(depOp)) {
++            opBegin = max(opBegin, depOpEnd);
++            continue;
++          }
++
++          // Both operations now implement an affine memory access interface.
+           auto opMuxSize = getMaxMuxSize(op);
+           auto depOpMuxSize = getMaxMuxSize(depOp);
+ 
