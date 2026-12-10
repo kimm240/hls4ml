@@ -9,3 +9,7 @@ The one-output FC shape remains a DSE segmentation fault in both baseline and ea
 ## Nested small-FC RTL result
 
 Vitis HLS 2024.2 C simulation, synthesis and XSim Verilog co-simulation passed 100 deterministic inputs and 1,100 checked outputs for the generated nested-FC kernel. Target `xczu7ev-ffvc1156-2-e`, requested 10 ns period; XSim reported 22–23 cycles per transaction. HLS estimated 2,934 LUT, 1,999 FF, 45 DSP, and zero BRAM18, excluding external memories and interconnect. The combined flow took 102.18 seconds on the shared host. This result covers the small nested example only; no post-route timing, board runtime or full RF model correctness has been established. Whole original RF optimization and subsequent generated-output validation remain pending.
+
+## Verifier retry
+
+The first attempt to verify full-model generated C++ stopped before compilation: a previous edit accidentally placed the failure-status check immediately after writing the initial `compiling` state. Thus that attempt produced no model output and establishes neither a pass nor a numerical mismatch. The check was moved to the end of the shared verifier, its location checked, and a new full compilation and 220+32 input comparison were started. Check the local `rf/scalehls_integer8_private_v2_lower_20261210/rf_patched_native_result.json` and `native_queue.json` for their current actual states. The failed pre-fix status was retained separately. This orchestration issue did not launch FPGA synthesis.
