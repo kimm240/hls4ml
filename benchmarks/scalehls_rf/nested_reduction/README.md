@@ -1,0 +1,7 @@
+# Experimental nested parallel reduction handling
+
+This is an experimental combined patch against ScaleHLS baseline b69f334. It extends the separately tested private-reduction prototype to permit sequential affine loops between one enclosing static zero-based, unit-step parallel loop and a reduction. It also includes the separate non-affine QoR conservative scheduling patch, required by the RF model's threshold accesses. More than one enclosing parallel loop or unsupported bounds are rejected; this is deliberately limited and is not a general proof of correctness.
+
+An independent small nested-FC input was lowered and translated, and generated native C++ matched 1,100 deterministic values. Original and loop-interchanged small FC controls also passed their native tests; a nonzero starting index was rejected. With 16 source-read-only globals manually marked constant, preprocessing and reduction materialization completed for the original RF model. The full RF DSE and generated-output comparisons were started, not completed at the time of this note. These preliminary checks do not demonstrate whole-model correctness, RTL correctness or hardware timing. A separate small nested-FC Vitis HLS RTL co-simulation is running.
+
+The one-output FC shape remains a DSE segmentation fault in both baseline and earlier private prototype. Inputs, user datasets and toolchain are local prerequisites. Scripts embed benchmark paths and process IDs. The patch is stored in the user's hls4ml fork because a ScaleHLS fork was unavailable; no upstream PR was opened.
