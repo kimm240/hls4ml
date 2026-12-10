@@ -1,0 +1,9 @@
+# ScaleHLS whole RF graph probe
+
+Scripts retain the explicit local workspace paths used for the experiment. The model weights and reference inputs are external prerequisites.
+
+## ScaleHLS whole RF graph attempt
+
+The same RF integer graph was adapted from the validated direct HLS implementation to standard C++ integer interfaces by removing Vitis-specific interface directives. Its native C++ outputs match 2,420/2,420 QONNX-derived values on the same 220 input vectors. Polygeist cgeist generated MLIR (frontend exit 0), but the ScaleHLS DSE pipeline aborted while turning a non-constant-marked `memref.global` into a constant buffer. The original arrays are static const in C++; their emitted MLIR global initializers were dense but lacked the constant marker. As an experiment, marking the 16 source-constant globals constant in an isolated MLIR copy avoids that assertion, but the optimizer then aborts in the QoR estimator because the threshold binary search uses non-affine memory loads. These are observed failures; neither frontend success nor source-level equality validates MLIR semantics.
+
+A separate implementation replaces binary search with 255 sequential threshold comparisons. This changes the architecture and is not a timing-equivalent implementation. Its native C++ also matches 2,420/2,420 outputs; Polygeist generates MLIR, and after the same explicitly recorded constant-marker adjustment the ScaleHLS DSE process was started. Check `rf/scalehls_integer8_linear_constants_20261210/lower_result.json` and `opt.log` for current status. No generated ScaleHLS full-model HLS or RTL correctness is claimed until output verification and synthesis. Reproduction scripts and failure logs: `rf/run_scalehls_rf_probe.py`, `rf/scalehls_mark_constants.py`, `rf/prepare_scalehls_rf_linear.py`, and the adjacent experiment directories.
