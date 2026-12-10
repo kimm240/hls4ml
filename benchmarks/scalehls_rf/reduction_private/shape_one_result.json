@@ -1,0 +1,11 @@
+{
+  "status": "failed",
+  "scope": "small integer FC shapes and 20 deterministic test cases per shape; generated C++ not RTL",
+  "cases": [
+    {
+      "outputs": 1,
+      "status": "failed",
+      "error": "RuntimeError('step 1 exit -11')"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "scope": "small integer FC shapes and 20 deterministic test cases per shape; generated C++ not RTL",
+  "cases": [
+    {
+      "outputs": 2,
+      "status": "passed",
+      "checked": 40
+    },
+    {
+      "outputs": 3,
+      "status": "passed",
+      "checked": 60
+    },
+    {
+      "outputs": 11,
+      "status": "passed",
+      "checked": 220
+    },
+    {
+      "outputs": 17,
+      "status": "passed",
+      "checked": 340
+    }
+  ]
+}

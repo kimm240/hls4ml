@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "ninja_pid": 272214,
+  "original_exit": 0,
+  "original_diagnostic": "",
+  "original_native_exit": 0,
+  "interchanged_exit": 0,
+  "interchanged_diagnostic": "",
+  "interchanged_native_exit": 0,
+  "nonzero_exit": 1,
+  "nonzero_diagnostic": "/home/user/ai-toolchain-benchmark-20261208/engines/scalehls-reduction-private/nonzero_input.mlir:5:12: error: unsupported parallel reduction bounds or nesting\n      %1 = affine.for %arg5 = 0 to 16 iter_args(%arg6 = %0) -> (i32) {\n           ^\n/home/user/ai-toolchain-benchmark-20261208/engines/scalehls-reduction-private/nonzero_input.mlir:5:12: note: see current operation: \n%1 = \"affine.for\"(%0) ({\n^bb0(%arg5: index, %arg6: i32):\n  %2 = \"affine.load\"(%arg0, %arg5) {map = affine_map<(d0) -> (d0)>}"
+}

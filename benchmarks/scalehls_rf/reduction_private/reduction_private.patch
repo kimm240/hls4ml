@@ -1,0 +1,82 @@
+diff --git a/lib/Transforms/Loop/MaterializeReduction.cpp b/lib/Transforms/Loop/MaterializeReduction.cpp
+index 1173ee8..46c1b7d 100644
+--- a/lib/Transforms/Loop/MaterializeReduction.cpp
++++ b/lib/Transforms/Loop/MaterializeReduction.cpp
+@@ -32,25 +32,35 @@ struct MaterializeReductionPattern : public OpRewritePattern<AffineForOp> {
+ 
+       // Create a buffer for the iteration value before the loop and set the
+       // initial state.
+-      auto memrefType = MemRefType::get({1}, iterOperand.getType());
+-      auto map = rewriter.getConstantAffineMap(0);
++      // When the directly enclosing parallel loop is later unrolled, each
++      // iteration must retain its own reduction state after buffer hoisting.
++      // The pass precheck limits this case to static [0, N) step-one loops.
++      auto outer = loop->getParentOfType<AffineForOp>();
++      bool privatize = outer && outer->hasAttr("parallel");
++      int64_t slots = privatize ? outer.getConstantUpperBound() : 1;
++      auto memrefType = MemRefType::get({slots}, iterOperand.getType());
++      auto map = privatize ? rewriter.getMultiDimIdentityMap(1)
++                           : rewriter.getConstantAffineMap(0);
++      SmallVector<Value, 1> indices;
++      if (privatize)
++        indices.push_back(outer.getInductionVar());
+       rewriter.setInsertionPoint(loop);
+       auto buf = rewriter.create<BufferOp>(loc, memrefType);
+-      rewriter.create<AffineStoreOp>(loc, iterOperand, buf, map, ValueRange());
++      rewriter.create<AffineStoreOp>(loc, iterOperand, buf, map, indices);
+ 
+       // Load the iteration value from the buffer at the begining of loop and
+       // replace all uses.
+       rewriter.setInsertionPointToStart(loop.getBody());
+-      auto partial = rewriter.create<AffineLoadOp>(loc, buf, map, ValueRange());
++      auto partial = rewriter.create<AffineLoadOp>(loc, buf, map, indices);
+       iterArg.replaceAllUsesWith(partial);
+ 
+       // Update the state of the buffer at the end of loop.
+       rewriter.setInsertionPoint(yield);
+-      rewriter.create<AffineStoreOp>(loc, yieldOperand, buf, map, ValueRange());
++      rewriter.create<AffineStoreOp>(loc, yieldOperand, buf, map, indices);
+ 
+       // Load from the buffer after the loop and replace all uses.
+       rewriter.setInsertionPointAfter(loop);
+-      auto result = rewriter.create<AffineLoadOp>(loc, buf, map, ValueRange());
++      auto result = rewriter.create<AffineLoadOp>(loc, buf, map, indices);
+       yieldResult.replaceAllUsesWith(result);
+     }
+ 
+@@ -77,6 +87,35 @@ struct MaterializeReduction
+     : public MaterializeReductionBase<MaterializeReduction> {
+   void runOnOperation() override {
+     auto func = getOperation();
++    // Until indexing is generalized, reject unsupported nested parallel shapes
++    // instead of silently allowing the reduction state to alias across lanes.
++    if (func.walk([&](AffineForOp loop) {
++          if (!loop.getNumIterOperands())
++            return WalkResult::advance();
++          AffineForOp parallel;
++          for (auto parent = loop->getParentOfType<AffineForOp>(); parent;
++               parent = parent->getParentOfType<AffineForOp>()) {
++            if (parent->hasAttr("parallel")) {
++              if (parallel) {
++                loop.emitError("multiple enclosing parallel loops require generalized private reduction buffers");
++                return WalkResult::interrupt();
++              }
++              parallel = parent;
++            }
++          }
++          if (parallel && (loop->getParentOp() != parallel.getOperation() ||
++                           !parallel.hasConstantBounds() ||
++                           parallel.getConstantLowerBound() != 0 ||
++                           parallel.getConstantUpperBound() <= 0 ||
++                           parallel.getStep() != 1)) {
++            loop.emitError("unsupported parallel reduction bounds or nesting");
++            return WalkResult::interrupt();
++          }
++          return WalkResult::advance();
++        }).wasInterrupted()) {
++      signalPassFailure();
++      return;
++    }
+     mlir::RewritePatternSet patterns(func.getContext());
+     patterns.add<MaterializeReductionPattern>(func.getContext());
+     (void)applyPatternsAndFoldGreedily(func, std::move(patterns));
