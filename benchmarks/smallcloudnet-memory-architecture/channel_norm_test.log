@@ -1,0 +1,4 @@
+channels=4 spatial=7 mismatches=0
+channels=64 spatial=1024 mismatches=0
+channels=128 spatial=256 mismatches=0
+channels=256 spatial=64 mismatches=0

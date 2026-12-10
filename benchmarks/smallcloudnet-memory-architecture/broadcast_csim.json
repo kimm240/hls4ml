@@ -1,0 +1,8 @@
+{
+  "scope": "one synthetic image, serial convolution, channel-constant compaction, and memory interfaces; C simulation only",
+  "status": "completed",
+  "cpu_pixel_agreement": 1.0,
+  "cpu_max_abs": 0.28349792663574225,
+  "previous_csim_max_abs": 0.0,
+  "previous_csim_exact": true
+}
