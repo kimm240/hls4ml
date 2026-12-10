@@ -21,10 +21,10 @@ template <unsigned N, unsigned M, unsigned R> struct Conf {
 template<unsigned N, unsigned M, unsigned R> bool run() {
     for(int trial=0; trial<20; ++trial) {
         int data[N], weights[N*M], bias[M], output[M];
-        for(unsigned i=0;i<N;++i) data[i]=((trial*11+i*7)%19)-9;
+        for(unsigned i=0;i<N;++i) data[i]=static_cast<int>((trial*11+i*7)%19)-9;
         for(unsigned o=0;o<M;++o) {
             bias[o]=static_cast<int>(o)-3;
-            for(unsigned i=0;i<N;++i) weights[o*N+i]=((trial*5+o*7+i*3)%17)-8;
+            for(unsigned i=0;i<N;++i) weights[o*N+i]=static_cast<int>((trial*5+o*7+i*3)%17)-8;
         }
         nnet::conv_2d_resource_cl<int,int,Conf<N,M,R>>(data,output,weights,bias);
         for(unsigned o=0;o<M;++o) {
