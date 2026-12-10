@@ -27,3 +27,9 @@ All 128 images and labels were evaluated using the same YOLOv5 validation pipeli
 | All 57 approximated | 0.4990 | 0.3499 | 0.3856 | 0.2212 |
 
 These are FP32 CPU metrics with no retraining, not DPU results. They cannot be directly combined with the single-zero-input quantized compilation's partition counts to assert a deployed accuracy/performance outcome. The full precision metrics, archive hash, weight hash and settings are in `coco128-summary.json`; dataset images and labels are not committed. `coco128_approx_eval.py` records the reproducible evaluation procedure.
+
+## 32-image calibration and 96-image evaluation
+
+For a separate square-input setup, 32 images were used for calibration and 96 disjoint images for evaluation, all from COCO128 train2017. FP32 CPU mAP50–95 on the 96 was 0.3620, 0.3524, 0.2817 and 0.2336 for original, last16, last32 and all57 respectively. All four fake-quantized decoded-output models scored 0.0 mAP50–95; they must not be considered deployable as-is. The four graphs compiled for the same DPU target using their 32-image calibration and retained DPU/CPU partition counts 60/64, 45/48, 30/32 and 5/7 respectively. Compiler results do not prove functional DPU execution.
+
+A separate original-model raw-head plus CPU-decode experiment restored CPU fake-quant mAP50–95 to 0.3127 on exactly the same 96 filenames. It is documented on `bench/yolo-raw-head-cpu-decode`; that recovery should not be assumed for the approximations until their own raw-head evaluations finish. `coco128-fakequant-summary.json` and `coco128-calibrated-partitions.json` contain the paired metrics and compiled partition details. The split is disjoint between calibration and evaluation but remains part of the pretrained model's training domain, not independent held-out validation.
