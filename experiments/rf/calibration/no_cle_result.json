@@ -1,0 +1,20 @@
+{
+  "status": "fake_quant_completed",
+  "scope": "exploratory Vitis AI quantizer transform options, fake-quant CPU, not DPU execution",
+  "variant": "no_cle",
+  "include_cle": false,
+  "include_bias_corr": true,
+  "calibration_samples": 1100,
+  "test_samples": 220,
+  "calibration_seconds": 9.360181817999546,
+  "correct": 48,
+  "fp32_correct": 63,
+  "agree_fp32": 118,
+  "max_abs_logit_error": 20.5520076751709,
+  "mean_abs_logit_error": 1.1600428819656372,
+  "fake_quant_seconds": 9.791435170000113,
+  "xmodel_export": "completed",
+  "xmodel_paths": [
+    "/work/rf/vitis_ai/tune_transform_no_cle_20261210/quant/SmallRFResNet_int.xmodel"
+  ]
+}
