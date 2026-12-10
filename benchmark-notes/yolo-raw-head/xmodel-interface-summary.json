@@ -1,0 +1,408 @@
+{
+  "status": "completed",
+  "scope": "XIR tensor metadata inspection only; no runner or device inference",
+  "variants": {
+    "original": {
+      "sha256": "b2deeb5680cadc392e23c36e6cab0d4d938f8175727f10e02440e5635a6005e6",
+      "root_inputs": [],
+      "root_outputs": [
+        {
+          "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_287_fix",
+          "dims": [
+            1,
+            3,
+            40,
+            40,
+            85
+          ],
+          "data_type": "float32"
+        },
+        {
+          "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_279_fix",
+          "dims": [
+            1,
+            3,
+            80,
+            80,
+            85
+          ],
+          "data_type": "float32"
+        },
+        {
+          "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_295_fix",
+          "dims": [
+            1,
+            3,
+            20,
+            20,
+            85
+          ],
+          "data_type": "float32"
+        }
+      ],
+      "user_partitions": [
+        {
+          "name": "subgraph_DetectionModel__input_0",
+          "device": "USER",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "DetectionModel__input_0_fix",
+              "dims": [
+                1,
+                640,
+                640,
+                3
+              ],
+              "data_type": "xint8",
+              "fix_point": 6,
+              "bit_width": 8,
+              "round_mode": "DPU_ROUND"
+            }
+          ]
+        }
+      ]
+    },
+    "last16": {
+      "sha256": "b7f318975b40e36ec6651fc3d5e09dbab61d5381e041b0496c8d044ac118fab9",
+      "root_inputs": [],
+      "root_outputs": [
+        {
+          "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_359_fix",
+          "dims": [
+            1,
+            3,
+            20,
+            20,
+            85
+          ],
+          "data_type": "float32"
+        },
+        {
+          "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_343_fix",
+          "dims": [
+            1,
+            3,
+            80,
+            80,
+            85
+          ],
+          "data_type": "float32"
+        },
+        {
+          "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_351_fix",
+          "dims": [
+            1,
+            3,
+            40,
+            40,
+            85
+          ],
+          "data_type": "float32"
+        }
+      ],
+      "user_partitions": [
+        {
+          "name": "subgraph_DetectionModel__input_0",
+          "device": "USER",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "DetectionModel__input_0_fix",
+              "dims": [
+                1,
+                640,
+                640,
+                3
+              ],
+              "data_type": "xint8",
+              "fix_point": 6,
+              "bit_width": 8,
+              "round_mode": "DPU_ROUND"
+            }
+          ]
+        }
+      ]
+    },
+    "last32": {
+      "sha256": "17954bac94f4c615a450eb85b229ece92824ae68d232f91d6ad38f0d5403fd41",
+      "root_inputs": [],
+      "root_outputs": [
+        {
+          "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_415_fix",
+          "dims": [
+            1,
+            3,
+            40,
+            40,
+            85
+          ],
+          "data_type": "float32"
+        },
+        {
+          "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_407_fix",
+          "dims": [
+            1,
+            3,
+            80,
+            80,
+            85
+          ],
+          "data_type": "float32"
+        },
+        {
+          "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_423_fix",
+          "dims": [
+            1,
+            3,
+            20,
+            20,
+            85
+          ],
+          "data_type": "float32"
+        }
+      ],
+      "user_partitions": [
+        {
+          "name": "subgraph_DetectionModel__input_0",
+          "device": "USER",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "DetectionModel__input_0_fix",
+              "dims": [
+                1,
+                640,
+                640,
+                3
+              ],
+              "data_type": "xint8",
+              "fix_point": 6,
+              "bit_width": 8,
+              "round_mode": "DPU_ROUND"
+            }
+          ]
+        }
+      ]
+    },
+    "all57": {
+      "sha256": "841011d4ce10478b9170b2abac4397949728881ef42bc678b93e1a554fe7b21d",
+      "root_inputs": [],
+      "root_outputs": [
+        {
+          "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_507_fix",
+          "dims": [
+            1,
+            3,
+            80,
+            80,
+            85
+          ],
+          "data_type": "float32"
+        },
+        {
+          "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_515_fix",
+          "dims": [
+            1,
+            3,
+            40,
+            40,
+            85
+          ],
+          "data_type": "float32"
+        },
+        {
+          "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_523_fix",
+          "dims": [
+            1,
+            3,
+            20,
+            20,
+            85
+          ],
+          "data_type": "float32"
+        }
+      ],
+      "user_partitions": [
+        {
+          "name": "subgraph_DetectionModel__input_0",
+          "device": "USER",
+          "inputs": [],
+          "outputs": [
+            {
+              "name": "DetectionModel__input_0_fix",
+              "dims": [
+                1,
+                640,
+                640,
+                3
+              ],
+              "data_type": "xint8",
+              "fix_point": 6,
+              "bit_width": 8,
+              "round_mode": "DPU_ROUND"
+            }
+          ]
+        }
+      ],
+      "dpu_and_cpu_boundaries": [
+        {
+          "name": "subgraph_DetectionModel__DetectionModel_C3_model__C3_13__Conv_cv1__Approx_act__ret_307_i0",
+          "device": "DPU",
+          "inputs": [
+            {
+              "name": "DetectionModel__input_0_fix",
+              "dims": [
+                1,
+                640,
+                640,
+                3
+              ],
+              "data_type": "xint8",
+              "fix_point": 6,
+              "bit_width": 8,
+              "round_mode": "DPU_ROUND"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__Conv2d_m__ModuleList_1__ret_511_fix",
+              "dims": [
+                1,
+                40,
+                40,
+                255
+              ],
+              "data_type": "xint8",
+              "fix_point": 3,
+              "bit_width": 8,
+              "round_mode": "DPU_ROUND"
+            },
+            {
+              "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__Conv2d_m__ModuleList_0__ret_503_fix",
+              "dims": [
+                1,
+                80,
+                80,
+                255
+              ],
+              "data_type": "xint8",
+              "fix_point": 2,
+              "bit_width": 8,
+              "round_mode": "DPU_ROUND"
+            },
+            {
+              "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__Conv2d_m__ModuleList_2__ret_519_fix",
+              "dims": [
+                1,
+                20,
+                20,
+                255
+              ],
+              "data_type": "xint8",
+              "fix_point": 3,
+              "bit_width": 8,
+              "round_mode": "DPU_ROUND"
+            }
+          ]
+        },
+        {
+          "name": "subgraph_DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__Conv2d_m__ModuleList_2__ret_519_fix_DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__Conv2d_m__ModuleList_2__ret_519_sink_transpose_2",
+          "device": "CPU",
+          "inputs": [
+            {
+              "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__Conv2d_m__ModuleList_2__ret_519_fix",
+              "dims": [
+                1,
+                20,
+                20,
+                255
+              ],
+              "data_type": "xint8",
+              "fix_point": 3,
+              "bit_width": 8,
+              "round_mode": "DPU_ROUND"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_523_fix",
+              "dims": [
+                1,
+                3,
+                20,
+                20,
+                85
+              ],
+              "data_type": "float32"
+            }
+          ]
+        },
+        {
+          "name": "subgraph_DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__Conv2d_m__ModuleList_1__ret_511_fix_DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__Conv2d_m__ModuleList_1__ret_511_sink_transpose_1",
+          "device": "CPU",
+          "inputs": [
+            {
+              "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__Conv2d_m__ModuleList_1__ret_511_fix",
+              "dims": [
+                1,
+                40,
+                40,
+                255
+              ],
+              "data_type": "xint8",
+              "fix_point": 3,
+              "bit_width": 8,
+              "round_mode": "DPU_ROUND"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_515_fix",
+              "dims": [
+                1,
+                3,
+                40,
+                40,
+                85
+              ],
+              "data_type": "float32"
+            }
+          ]
+        },
+        {
+          "name": "subgraph_DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__Conv2d_m__ModuleList_0__ret_503_fix_DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__Conv2d_m__ModuleList_0__ret_503_sink_transpose_0",
+          "device": "CPU",
+          "inputs": [
+            {
+              "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__Conv2d_m__ModuleList_0__ret_503_fix",
+              "dims": [
+                1,
+                80,
+                80,
+                255
+              ],
+              "data_type": "xint8",
+              "fix_point": 2,
+              "bit_width": 8,
+              "round_mode": "DPU_ROUND"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "DetectionModel__DetectionModel_RawDetect_model__RawDetect_24__ret_507_fix",
+              "dims": [
+                1,
+                3,
+                80,
+                80,
+                85
+              ],
+              "data_type": "float32"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
