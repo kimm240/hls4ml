@@ -1,0 +1,61 @@
+{
+  "scope": "same eight exploratory CloudSEN12+ ROIs, full-model host C simulation",
+  "caveat": "approximate preprocessing, unknown training overlap; partial typedef changes; not dataset accuracy or RTL",
+  "images": 8,
+  "results": {
+    "fixed16_6": {
+      "cpu_pixel_agreement": 0.910400390625,
+      "label_pixel_agreement": 0.768310546875,
+      "cpu_agreement_by_image": [
+        1.0,
+        1.0,
+        0.8408203125,
+        1.0,
+        0.8662109375,
+        0.919921875,
+        0.74609375,
+        0.91015625
+      ],
+      "label_agreement_by_image": [
+        1.0,
+        1.0,
+        0.6689453125,
+        1.0,
+        0.583984375,
+        0.83203125,
+        0.56640625,
+        0.4951171875
+      ],
+      "max_abs_logit_error": 1.5581183220386505,
+      "mean_abs_logit_error": 0.18494695365709585,
+      "wall_seconds": 1729.076025376
+    },
+    "partial_fixed24_6": {
+      "cpu_pixel_agreement": 0.999267578125,
+      "label_pixel_agreement": 0.794677734375,
+      "cpu_agreement_by_image": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.998046875,
+        0.9990234375,
+        0.998046875,
+        0.9990234375
+      ],
+      "label_agreement_by_image": [
+        1.0,
+        1.0,
+        0.716796875,
+        1.0,
+        0.6787109375,
+        0.8798828125,
+        0.5654296875,
+        0.5166015625
+      ],
+      "max_abs_logit_error": 0.01534232671356206,
+      "mean_abs_logit_error": 0.0011356294035464263,
+      "wall_seconds": 2302.140412963001
+    }
+  }
+}

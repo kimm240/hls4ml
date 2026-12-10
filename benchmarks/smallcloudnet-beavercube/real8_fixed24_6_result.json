@@ -1,0 +1,58 @@
+{
+  "status": "completed",
+  "samples": 8,
+  "scope": "partial fixed<24,6> typedef widening; host C simulation, not FPGA latency",
+  "exit_code": 0,
+  "wall_seconds": 2302.140412963001,
+  "per_sample": [
+    {
+      "index": 0,
+      "pixel_agreement": 1.0,
+      "max_abs_error": 0.0024361961364745,
+      "mean_abs_error": 0.000455144142206532
+    },
+    {
+      "index": 1,
+      "pixel_agreement": 1.0,
+      "max_abs_error": 0.0020600843048095285,
+      "mean_abs_error": 0.00037441564500863023
+    },
+    {
+      "index": 2,
+      "pixel_agreement": 1.0,
+      "max_abs_error": 0.006819742827415459,
+      "mean_abs_error": 0.0014369310944884577
+    },
+    {
+      "index": 3,
+      "pixel_agreement": 1.0,
+      "max_abs_error": 0.002010839517593399,
+      "mean_abs_error": 0.0004277442859191452
+    },
+    {
+      "index": 4,
+      "pixel_agreement": 0.998046875,
+      "max_abs_error": 0.0068584069179534884,
+      "mean_abs_error": 0.0011092257123432362
+    },
+    {
+      "index": 5,
+      "pixel_agreement": 0.9990234375,
+      "max_abs_error": 0.005360486972808831,
+      "mean_abs_error": 0.0015243853370095596
+    },
+    {
+      "index": 6,
+      "pixel_agreement": 0.998046875,
+      "max_abs_error": 0.01534232671356206,
+      "mean_abs_error": 0.0024232102264762677
+    },
+    {
+      "index": 7,
+      "pixel_agreement": 0.9990234375,
+      "max_abs_error": 0.005902589149475057,
+      "mean_abs_error": 0.0013339787849195824
+    }
+  ],
+  "pixel_agreement": 0.999267578125
+}
