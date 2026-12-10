@@ -1,0 +1,27 @@
+diff --git a/lib/Transforms/Loop/AffineLoopPerfection.cpp b/lib/Transforms/Loop/AffineLoopPerfection.cpp
+index fb00b01..23d7fe8 100644
+--- a/lib/Transforms/Loop/AffineLoopPerfection.cpp
++++ b/lib/Transforms/Loop/AffineLoopPerfection.cpp
+@@ -4,6 +4,7 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
++#include "mlir/Dialect/Arith/IR/Arith.h"
+ #include "mlir/IR/IntegerSet.h"
+ #include "scalehls/Transforms/Passes.h"
+ #include "scalehls/Transforms/Utils.h"
+@@ -30,6 +31,14 @@ bool scalehls::applyAffineLoopPerfection(AffineLoopBand &band) {
+     for (auto &op : llvm::make_early_inc_range(loop.getOps())) {
+       if (&op == childLoop)
+         break;
++      // Integer addition, multiplication and index casts are pure and can be recomputed in each child
++      // iteration.  A single shared temporary instead creates a hidden
++      // dependence that becomes invalid when subsequent tiling interleaves
++      // different outer-loop iterations.  Keep the value in SSA when every
++      // use stays within the child loop.
++      if (isa<arith::AddIOp, arith::MulIOp, arith::IndexCastOp>(op) && llvm::all_of(op.getUsers(),
++              [&](Operation *user) { return childLoop->isProperAncestor(user); }))
++        continue;
+       for (auto result : op.getResults())
+         if (llvm::any_of(result.getUsers(), [&](Operation *user) {
+               return childLoop->isProperAncestor(user);
