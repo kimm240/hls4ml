@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "scope": "host execution of xc7z020 AXI-Lite-source RF model; not HLS RTL or board",
+  "rf220": {
+    "matched": 2420,
+    "total": 2420,
+    "max_abs_error": 0
+  },
+  "synthetic32": {
+    "matched": 352,
+    "total": 352,
+    "max_abs_error": 0
+  }
+}
