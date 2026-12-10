@@ -1,0 +1,5 @@
+# Experimental conservative perfection guard
+
+This prototype preflights the whole loop band before modifying it and rejects non-arithmetic/effectful prefix or suffix operations and mixed-use prefix values, instead of silently generating the known unsafe scalar-buffer pattern. The standalone pass signals failure and the DSE pass propagates the failure. It is deliberately conservative and can reject valid programs; it is not a complete dependence analysis.
+
+On the experimental build, five small arithmetic examples (multiply, index cast, nonzero bounds including sentinels, addition, subtraction) passed 1024/1024 native C++ outputs each. The memory-read prefix case was rejected with the expected diagnostic both in the standalone pass and in the DSE pipeline, with a nonzero DSE exit. These are targeted checks, not proof of general correctness or RTL validation. The earlier successful full RF native test used a different patch; a guarded full RF compilation is running to measure compatibility.
