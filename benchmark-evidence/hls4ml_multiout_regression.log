@@ -1,0 +1,28 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+test/pytest/test_multiout_onnx.py::test_multiout_onnx[io_parallel]
+test/pytest/test_multiout_onnx.py::test_multiout_onnx[io_stream]
+  /home/user/ai-toolchain-benchmark-20261208/upstream/hls4ml-worktrees/names/test/pytest/test_multiout_onnx.py:47: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter will be the default. To switch now, set dynamo=True in torch.onnx.export. This new exporter supports features like exporting LLMs with DynamicCache. We encourage you to try it and share feedback to help improve the experience. Learn more about the new export logic: https://pytorch.org/docs/stable/onnx_dynamo.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html.
+    torch.onnx.export(model, x.float(), onnx_file)
+
+test/pytest/test_multiout_onnx.py::test_multiout_onnx[io_parallel]
+test/pytest/test_multiout_onnx.py::test_multiout_onnx[io_stream]
+  /home/user/ai-toolchain-benchmark-20261208/finn/.venv/lib/python3.12/site-packages/torch/onnx/utils.py:179: DeprecationWarning: The feature will be removed. Please remove usage of this function
+    setup_onnx_logging(verbose) as log_ctx,
+
+test/pytest/test_multiout_onnx.py::test_multiout_onnx[io_parallel]
+test/pytest/test_multiout_onnx.py::test_multiout_onnx[io_stream]
+  /home/user/ai-toolchain-benchmark-20261208/hls4ml-isolated-py312/lib/python3.12/site-packages/qonnx/transformation/gemm_to_matmul.py:57: UserWarning: The GemmToMatMul transformation only offers explicit support for version 9 of the Gemm node, but the ONNX version of the supplied model is 18. Thus the transformation may fail or return incomplete results.
+    warnings.warn(
+
+test/pytest/test_multiout_onnx.py::test_multiout_onnx[io_parallel]
+test/pytest/test_multiout_onnx.py::test_multiout_onnx[io_stream]
+  /home/user/ai-toolchain-benchmark-20261208/upstream/hls4ml-worktrees/names/hls4ml/model/optimizer/passes/move_scales.py:93: UserWarning: Failed to propagate quantization scales down MatMul node; model probably not supported.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 8 warnings in 17.38s
+real 18.17
+user 16.77
+sys 1.46
+EXIT=0

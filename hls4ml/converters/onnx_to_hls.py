@@ -193,10 +193,19 @@ def parse_onnx_model(onnx_model):
     all_initializers = [x.name for x in onnx_model.graph.initializer]
     input_layers = [x for x in all_inputs if x not in all_initializers]
     input_name_map = {}
+    sanitized_names = {}
     for name, kind in [(name, "InputLayer") for name in all_inputs if name not in all_initializers] + [(name, "Constant") for name in all_initializers]:
         mapped = {"name": replace_char_inconsitency(name), "class_name": kind}
         sanitize_layer_name(mapped)
-        input_name_map[name] = mapped["name"]
+        sanitized = mapped["name"]
+        previous = sanitized_names.get(sanitized)
+        if previous is not None and previous != name:
+            raise ValueError(
+                f"ONNX graph inputs or initializers {previous!r} and {name!r} "
+                f"both sanitize to {sanitized!r}"
+            )
+        sanitized_names[sanitized] = name
+        input_name_map[name] = sanitized
     constant_layers = all_initializers  # no need to copy it even though we change it
     output_layers = get_out_layer_name(onnx_model.graph)
 
