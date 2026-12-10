@@ -1,0 +1,254 @@
+#-----------------------------------------------------------
+# xsim v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Thu Dec 10 10:53:31 2026
+# Process ID         : 230316
+# Current directory  : /home/user/ai-toolchain-benchmark-20261208/rf/direct_rtl_integer8_220_20261210
+# Command line       : xsim -mode tcl -source {xsim.dir/rf_tb_snapshot/xsim_script.tcl}
+# Log file           : /home/user/ai-toolchain-benchmark-20261208/rf/direct_rtl_integer8_220_20261210/xsim.log
+# Journal file       : /home/user/ai-toolchain-benchmark-20261208/rf/direct_rtl_integer8_220_20261210/xsim.jou
+# Running On         : user-A300AM4-TI5
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 22.04.5 LTS
+# Processor Detail   : AMD Ryzen 7 5700G with Radeon Graphics
+# CPU Frequency      : 3571.423 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 66771 MB
+# Swap memory        : 2147 MB
+# Total Virtual      : 68919 MB
+# Available Virtual  : 28091 MB
+#-----------------------------------------------------------
+source xsim.dir/rf_tb_snapshot/xsim_script.tcl
+# xsim {rf_tb_snapshot} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+sample=0 cycles=198656 outputs=11 matched
+sample=1 cycles=198656 outputs=11 matched
+sample=2 cycles=198656 outputs=11 matched
+sample=3 cycles=198656 outputs=11 matched
+sample=4 cycles=198656 outputs=11 matched
+sample=5 cycles=198656 outputs=11 matched
+sample=6 cycles=198656 outputs=11 matched
+sample=7 cycles=198656 outputs=11 matched
+sample=8 cycles=198656 outputs=11 matched
+sample=9 cycles=198656 outputs=11 matched
+sample=10 cycles=198656 outputs=11 matched
+sample=11 cycles=198656 outputs=11 matched
+sample=12 cycles=198656 outputs=11 matched
+sample=13 cycles=198656 outputs=11 matched
+sample=14 cycles=198656 outputs=11 matched
+sample=15 cycles=198656 outputs=11 matched
+sample=16 cycles=198656 outputs=11 matched
+sample=17 cycles=198656 outputs=11 matched
+sample=18 cycles=198656 outputs=11 matched
+sample=19 cycles=198656 outputs=11 matched
+sample=20 cycles=198656 outputs=11 matched
+sample=21 cycles=198656 outputs=11 matched
+sample=22 cycles=198656 outputs=11 matched
+sample=23 cycles=198656 outputs=11 matched
+sample=24 cycles=198656 outputs=11 matched
+sample=25 cycles=198656 outputs=11 matched
+sample=26 cycles=198656 outputs=11 matched
+sample=27 cycles=198656 outputs=11 matched
+sample=28 cycles=198656 outputs=11 matched
+sample=29 cycles=198656 outputs=11 matched
+sample=30 cycles=198656 outputs=11 matched
+sample=31 cycles=198656 outputs=11 matched
+sample=32 cycles=198656 outputs=11 matched
+sample=33 cycles=198656 outputs=11 matched
+sample=34 cycles=198656 outputs=11 matched
+sample=35 cycles=198656 outputs=11 matched
+sample=36 cycles=198656 outputs=11 matched
+sample=37 cycles=198656 outputs=11 matched
+sample=38 cycles=198656 outputs=11 matched
+sample=39 cycles=198656 outputs=11 matched
+sample=40 cycles=198656 outputs=11 matched
+sample=41 cycles=198656 outputs=11 matched
+sample=42 cycles=198656 outputs=11 matched
+sample=43 cycles=198656 outputs=11 matched
+sample=44 cycles=198656 outputs=11 matched
+sample=45 cycles=198656 outputs=11 matched
+sample=46 cycles=198656 outputs=11 matched
+sample=47 cycles=198656 outputs=11 matched
+sample=48 cycles=198656 outputs=11 matched
+sample=49 cycles=198656 outputs=11 matched
+sample=50 cycles=198656 outputs=11 matched
+sample=51 cycles=198656 outputs=11 matched
+sample=52 cycles=198656 outputs=11 matched
+sample=53 cycles=198656 outputs=11 matched
+sample=54 cycles=198656 outputs=11 matched
+sample=55 cycles=198656 outputs=11 matched
+sample=56 cycles=198656 outputs=11 matched
+sample=57 cycles=198656 outputs=11 matched
+sample=58 cycles=198656 outputs=11 matched
+sample=59 cycles=198656 outputs=11 matched
+sample=60 cycles=198656 outputs=11 matched
+sample=61 cycles=198656 outputs=11 matched
+sample=62 cycles=198656 outputs=11 matched
+sample=63 cycles=198656 outputs=11 matched
+sample=64 cycles=198656 outputs=11 matched
+sample=65 cycles=198656 outputs=11 matched
+sample=66 cycles=198656 outputs=11 matched
+sample=67 cycles=198656 outputs=11 matched
+sample=68 cycles=198656 outputs=11 matched
+sample=69 cycles=198656 outputs=11 matched
+sample=70 cycles=198656 outputs=11 matched
+sample=71 cycles=198656 outputs=11 matched
+sample=72 cycles=198656 outputs=11 matched
+sample=73 cycles=198656 outputs=11 matched
+sample=74 cycles=198656 outputs=11 matched
+sample=75 cycles=198656 outputs=11 matched
+sample=76 cycles=198656 outputs=11 matched
+sample=77 cycles=198656 outputs=11 matched
+sample=78 cycles=198656 outputs=11 matched
+sample=79 cycles=198656 outputs=11 matched
+sample=80 cycles=198656 outputs=11 matched
+sample=81 cycles=198656 outputs=11 matched
+sample=82 cycles=198656 outputs=11 matched
+sample=83 cycles=198656 outputs=11 matched
+sample=84 cycles=198656 outputs=11 matched
+sample=85 cycles=198656 outputs=11 matched
+sample=86 cycles=198656 outputs=11 matched
+sample=87 cycles=198656 outputs=11 matched
+sample=88 cycles=198656 outputs=11 matched
+sample=89 cycles=198656 outputs=11 matched
+sample=90 cycles=198656 outputs=11 matched
+sample=91 cycles=198656 outputs=11 matched
+sample=92 cycles=198656 outputs=11 matched
+sample=93 cycles=198656 outputs=11 matched
+sample=94 cycles=198656 outputs=11 matched
+sample=95 cycles=198656 outputs=11 matched
+sample=96 cycles=198656 outputs=11 matched
+sample=97 cycles=198656 outputs=11 matched
+sample=98 cycles=198656 outputs=11 matched
+sample=99 cycles=198656 outputs=11 matched
+sample=100 cycles=198656 outputs=11 matched
+sample=101 cycles=198656 outputs=11 matched
+sample=102 cycles=198656 outputs=11 matched
+sample=103 cycles=198656 outputs=11 matched
+sample=104 cycles=198656 outputs=11 matched
+sample=105 cycles=198656 outputs=11 matched
+sample=106 cycles=198656 outputs=11 matched
+sample=107 cycles=198656 outputs=11 matched
+sample=108 cycles=198656 outputs=11 matched
+sample=109 cycles=198656 outputs=11 matched
+sample=110 cycles=198656 outputs=11 matched
+sample=111 cycles=198656 outputs=11 matched
+sample=112 cycles=198656 outputs=11 matched
+sample=113 cycles=198656 outputs=11 matched
+sample=114 cycles=198656 outputs=11 matched
+sample=115 cycles=198656 outputs=11 matched
+sample=116 cycles=198656 outputs=11 matched
+sample=117 cycles=198656 outputs=11 matched
+sample=118 cycles=198656 outputs=11 matched
+sample=119 cycles=198656 outputs=11 matched
+sample=120 cycles=198656 outputs=11 matched
+sample=121 cycles=198656 outputs=11 matched
+sample=122 cycles=198656 outputs=11 matched
+sample=123 cycles=198656 outputs=11 matched
+sample=124 cycles=198656 outputs=11 matched
+sample=125 cycles=198656 outputs=11 matched
+sample=126 cycles=198656 outputs=11 matched
+sample=127 cycles=198656 outputs=11 matched
+sample=128 cycles=198656 outputs=11 matched
+sample=129 cycles=198656 outputs=11 matched
+sample=130 cycles=198656 outputs=11 matched
+sample=131 cycles=198656 outputs=11 matched
+sample=132 cycles=198656 outputs=11 matched
+sample=133 cycles=198656 outputs=11 matched
+sample=134 cycles=198656 outputs=11 matched
+sample=135 cycles=198656 outputs=11 matched
+sample=136 cycles=198656 outputs=11 matched
+sample=137 cycles=198656 outputs=11 matched
+sample=138 cycles=198656 outputs=11 matched
+sample=139 cycles=198656 outputs=11 matched
+sample=140 cycles=198656 outputs=11 matched
+sample=141 cycles=198656 outputs=11 matched
+sample=142 cycles=198656 outputs=11 matched
+sample=143 cycles=198656 outputs=11 matched
+sample=144 cycles=198656 outputs=11 matched
+sample=145 cycles=198656 outputs=11 matched
+sample=146 cycles=198656 outputs=11 matched
+sample=147 cycles=198656 outputs=11 matched
+sample=148 cycles=198656 outputs=11 matched
+sample=149 cycles=198656 outputs=11 matched
+sample=150 cycles=198656 outputs=11 matched
+sample=151 cycles=198656 outputs=11 matched
+sample=152 cycles=198656 outputs=11 matched
+sample=153 cycles=198656 outputs=11 matched
+sample=154 cycles=198656 outputs=11 matched
+sample=155 cycles=198656 outputs=11 matched
+sample=156 cycles=198656 outputs=11 matched
+sample=157 cycles=198656 outputs=11 matched
+sample=158 cycles=198656 outputs=11 matched
+sample=159 cycles=198656 outputs=11 matched
+sample=160 cycles=198656 outputs=11 matched
+sample=161 cycles=198656 outputs=11 matched
+sample=162 cycles=198656 outputs=11 matched
+sample=163 cycles=198656 outputs=11 matched
+sample=164 cycles=198656 outputs=11 matched
+sample=165 cycles=198656 outputs=11 matched
+sample=166 cycles=198656 outputs=11 matched
+sample=167 cycles=198656 outputs=11 matched
+sample=168 cycles=198656 outputs=11 matched
+sample=169 cycles=198656 outputs=11 matched
+sample=170 cycles=198656 outputs=11 matched
+sample=171 cycles=198656 outputs=11 matched
+sample=172 cycles=198656 outputs=11 matched
+sample=173 cycles=198656 outputs=11 matched
+sample=174 cycles=198656 outputs=11 matched
+sample=175 cycles=198656 outputs=11 matched
+sample=176 cycles=198656 outputs=11 matched
+sample=177 cycles=198656 outputs=11 matched
+sample=178 cycles=198656 outputs=11 matched
+sample=179 cycles=198656 outputs=11 matched
+sample=180 cycles=198656 outputs=11 matched
+sample=181 cycles=198656 outputs=11 matched
+sample=182 cycles=198656 outputs=11 matched
+sample=183 cycles=198656 outputs=11 matched
+sample=184 cycles=198656 outputs=11 matched
+sample=185 cycles=198656 outputs=11 matched
+sample=186 cycles=198656 outputs=11 matched
+sample=187 cycles=198656 outputs=11 matched
+sample=188 cycles=198656 outputs=11 matched
+sample=189 cycles=198656 outputs=11 matched
+sample=190 cycles=198656 outputs=11 matched
+sample=191 cycles=198656 outputs=11 matched
+sample=192 cycles=198656 outputs=11 matched
+sample=193 cycles=198656 outputs=11 matched
+sample=194 cycles=198656 outputs=11 matched
+sample=195 cycles=198656 outputs=11 matched
+sample=196 cycles=198656 outputs=11 matched
+sample=197 cycles=198656 outputs=11 matched
+sample=198 cycles=198656 outputs=11 matched
+sample=199 cycles=198656 outputs=11 matched
+sample=200 cycles=198656 outputs=11 matched
+sample=201 cycles=198656 outputs=11 matched
+sample=202 cycles=198656 outputs=11 matched
+sample=203 cycles=198656 outputs=11 matched
+sample=204 cycles=198656 outputs=11 matched
+sample=205 cycles=198656 outputs=11 matched
+sample=206 cycles=198656 outputs=11 matched
+sample=207 cycles=198656 outputs=11 matched
+sample=208 cycles=198656 outputs=11 matched
+sample=209 cycles=198656 outputs=11 matched
+sample=210 cycles=198656 outputs=11 matched
+sample=211 cycles=198656 outputs=11 matched
+sample=212 cycles=198656 outputs=11 matched
+sample=213 cycles=198656 outputs=11 matched
+sample=214 cycles=198656 outputs=11 matched
+sample=215 cycles=198656 outputs=11 matched
+sample=216 cycles=198656 outputs=11 matched
+sample=217 cycles=198656 outputs=11 matched
+sample=218 cycles=198656 outputs=11 matched
+sample=219 cycles=198656 outputs=11 matched
+TEST_PASS 220 inputs, 2420 integer outputs match validated native reference
+$finish called at time : 437613041 ns : File "/home/user/ai-toolchain-benchmark-20261208/rf/direct_rtl_integer8_220_20261210/tb.sv" Line 41
+run: Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:12 . Memory (MB): peak = 1316.363 ; gain = 0.000 ; free physical = 15000 ; free virtual = 26634
+exit
+INFO: xsimkernel Simulation Memory Usage: 258224 KB (Peak: 319400 KB), Simulation CPU Usage: 13110 ms
+INFO: [Common 17-206] Exiting xsim at Thu Dec 10 10:53:47 2026...
+EXIT=0

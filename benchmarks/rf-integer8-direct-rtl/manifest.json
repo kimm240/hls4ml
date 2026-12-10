@@ -1,0 +1,6 @@
+{
+  "model_sha256": "8d9c1aa6f6d3dade25a76ca7abbf44bdcb69a47b8efd660345e71ce2935e0865",
+  "source": "same FINN integer graph and five held-out inputs",
+  "rtl_scope": "full model, custom local input/output register interface",
+  "caveat": "testbench and ROM data local; no AXI or CPU transfer, 5 samples not exhaustive"
+}

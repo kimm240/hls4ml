@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "scope": "220 held-out RF signals, QONNX vs native custom integer C++; not RTL",
+  "samples": 220,
+  "output_values": 2420,
+  "mismatched_values": 0,
+  "mismatched_samples": 0,
+  "max_abs_error": 0,
+  "top1_agreement": 1.0,
+  "wall_seconds": 15.096612653999728
+}
