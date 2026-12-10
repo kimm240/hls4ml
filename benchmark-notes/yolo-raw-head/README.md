@@ -30,3 +30,9 @@ All variants use the same original weights, three raw quantized heads plus CPU d
 | all 57 | 0.2336 | 0.2155 | 1 / 3 / 1 |
 
 The external CPU decode is in addition to compiled graph CPU partitions. Partition counts are not proportional to runtime, and the quantized raw-output interface, communication cost and actual device behavior remain unverified. More representative held-out evaluation and potentially retraining are required before deciding that any approximation is acceptable.
+
+## Raw-head interface metadata and CPU-only reconstruction
+
+The compiled all57 approximation's single DPU subgraph declares signed INT8 NHWC head outputs `[1,80,80,255]`, `[1,40,40,255]`, and `[1,20,20,255]` with fix points 2, 3, and 3 respectively. The graph also contains three CPU subgraphs producing float32 `[1,3,H,W,85]` heads, after which the separate CPU box decode runs. XIR root outputs appear in different orders across model variants, so their order must be determined from tensor metadata, not assumed from a particular model. The root subgraph reports no input tensor because a USER subgraph owns the graph input; that USER boundary is `[1,640,640,3]` signed INT8, fix point 6. See `xmodel-interface-summary.json` for names and graph hashes.
+
+For the all57 model, hooks on the CPU fake-quantized head convolutions supplied synthetic boundary values, packed them as INT8 NHWC using the metadata's fix points, then dequantized and reshaped them to `[1,3,H,W,85]`. All 205,632,000 checked values across the same 96 evaluation images matched the fake-quantized raw-head outputs exactly. This validates the packing/reshape hypothesis for those CPU-produced values and this model, not DPU numerical equivalence, actual hardware buffer contents, runtime API behavior, rounding at device input, or transfer timing.
