@@ -58,8 +58,8 @@ PartitionLoop:
         for (unsigned i_rf = 0; i_rf < CONFIG_T::reuse_factor; i_rf++) {
             #pragma HLS PIPELINE II=1 rewind
 
-            unsigned i_in = i_rf;
-            unsigned i_out = 0;
+            unsigned i_in = i_rf % mult_n_in;
+            unsigned i_out = CONFIG_T::reuse_factor >= mult_n_in ? i_rf / mult_n_in : 0;
             unsigned i_acc = 0;
 
         MultLoop:
@@ -75,17 +75,19 @@ PartitionLoop:
                             data_buf[i_pxl][i_in], weights_2d[i_blk][i_rf]));
                 }
 
-                // Increment i_in
-                i_in += CONFIG_T::reuse_factor;
-                if (i_in >= mult_n_in) {
-                    i_in = i_rf;
-                }
-                // Increment i_out
-                if (i_acc + 1 >= multscale) {
-                    i_acc = 0;
-                    i_out++;
+                if (CONFIG_T::reuse_factor >= mult_n_in) {
+                    i_out += CONFIG_T::reuse_factor / mult_n_in;
                 } else {
-                    i_acc++;
+                    i_in += CONFIG_T::reuse_factor;
+                    if (i_in >= mult_n_in) {
+                        i_in = i_rf;
+                    }
+                    if (i_acc + 1 >= multscale) {
+                        i_acc = 0;
+                        i_out++;
+                    } else {
+                        i_acc++;
+                    }
                 }
             }
         }
