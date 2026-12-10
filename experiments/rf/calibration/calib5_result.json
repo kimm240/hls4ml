@@ -1,0 +1,18 @@
+{
+  "status": "fake_quant_completed",
+  "scope": "same RF graph with training-only calibration; Vitis AI fake-quant CPU, not DPU inference",
+  "calibration_per_stratum": 5,
+  "test_samples": 220,
+  "calibration_samples": 1100,
+  "calibration_seconds": 10.038311787999191,
+  "correct": 48,
+  "fp32_correct": 63,
+  "agree_fp32": 118,
+  "max_abs_logit_error": 20.5520076751709,
+  "mean_abs_logit_error": 1.1600428819656372,
+  "fake_quant_seconds": 10.550274303999686,
+  "xmodel_export": "completed",
+  "xmodel_paths": [
+    "/work/rf/vitis_ai/tune_calib5_20261210/quant/SmallRFResNet_int.xmodel"
+  ]
+}
