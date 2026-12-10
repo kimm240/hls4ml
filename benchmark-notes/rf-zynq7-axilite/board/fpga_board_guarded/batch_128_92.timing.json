@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "rf-fpga-board",
+  "stage": "batch-128-92",
+  "host": "user-A300AM4-TI5",
+  "cwd": "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210",
+  "argv": [
+    "/tools/Xilinx/Vitis/2024.2/bin/xsdb",
+    "run_board.tcl",
+    "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/vivado/rf_board.runs/impl_1/system_wrapper.bit",
+    "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/vivado/rf_board.gen/sources_1/bd/system/ip/system_ps_0/ps7_init.tcl",
+    "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/runner.elf",
+    "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/fpga_board_guarded/batch_128_92.input.bin",
+    "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/fpga_board_guarded/batch_128_92.output.bin",
+    "92"
+  ],
+  "scope": "one commanded stage; excludes preparation before wrapper starts",
+  "state": "completed",
+  "wrapper_pid": 480690,
+  "start_utc": "2026-12-10T06:54:13.188459+00:00",
+  "child_pid": 480691,
+  "child_start_utc": "2026-12-10T06:54:13.189033+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-10T06:54:28.685139+00:00",
+  "wall_seconds": 15.496643048,
+  "child_user_cpu_seconds": 1.8628749999999998,
+  "child_system_cpu_seconds": 0.328777
+}

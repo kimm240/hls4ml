@@ -1,0 +1,42 @@
+{
+  "scope": "same 220 RF inputs and integer outputs, CPU-only versus ARM/AXI/FPGA; excludes JTAG, preprocessing and postprocessing",
+  "samples": 220,
+  "matched_outputs_each": 2420,
+  "cpu_clock_mhz_configured": 650,
+  "fpga_clock_mhz_configured": 25,
+  "clock_caveat": "nominal design configuration, not independently measured",
+  "cpu_cache_caveat": "both runs report I-cache, D-cache and MMU disabled; not a typical optimized Linux baseline",
+  "pmu_caveat": "32-bit per-phase CPU cycle counter, not independently calibrated",
+  "cpu_total_cpu_cycles": {
+    "min": 33705706,
+    "median": 33712986.0,
+    "p95_nearest_rank": 33716159,
+    "max": 33717704
+  },
+  "fpga_total_cpu_cycles": {
+    "min": 580614,
+    "median": 580617.0,
+    "p95_nearest_rank": 580617,
+    "max": 580629
+  },
+  "cpu_kernel_cpu_cycles": {
+    "min": 33682562,
+    "median": 33689886.0,
+    "p95_nearest_rank": 33693192,
+    "max": 33694818
+  },
+  "fpga_compute_wrapper_cycles": null,
+  "fpga_compute_caveat": "HLS IP has no hardware cycle counter; use cosimulation estimate separately",
+  "cpu_total_nominal_ms": {
+    "min": 51.85493230769231,
+    "median": 51.86613230769231,
+    "p95_nearest_rank": 51.87101384615384,
+    "max": 51.87339076923077
+  },
+  "fpga_total_nominal_ms": {
+    "min": 0.8932523076923077,
+    "median": 0.8932569230769231,
+    "p95_nearest_rank": 0.8932569230769231,
+    "max": 0.8932753846153846
+  }
+}

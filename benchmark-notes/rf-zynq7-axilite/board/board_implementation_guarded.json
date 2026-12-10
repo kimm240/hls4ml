@@ -1,0 +1,20 @@
+{
+  "state": "complete",
+  "enqueued_utc": "2026-12-10T06:47:07.175639+00:00",
+  "min_start_kib": 25165824,
+  "pause_below_kib": 16777216,
+  "resume_above_kib": 20971520,
+  "memory_events": [],
+  "scope": "whole Vivado project synthesis and implementation; excludes previous development and queue",
+  "updated_utc": "2026-12-10T06:53:57.176943+00:00",
+  "started_utc": "2026-12-10T06:47:07.175926+00:00",
+  "start_available_kib": 26874872,
+  "pid": 341747,
+  "available_kib": 31020556,
+  "exit_code": 0,
+  "ended_utc": "2026-12-10T06:53:57.176923+00:00",
+  "elapsed_wall_seconds": 410.0010157889992,
+  "memory_paused_seconds": 0,
+  "child_user_cpu_seconds": 424.23906,
+  "child_system_cpu_seconds": 26.174078
+}
