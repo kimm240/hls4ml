@@ -21,3 +21,7 @@ The second output row corresponds to subset index 9, label 1. Both FP32 CPU and 
 ### Single-image result and ten-image follow-up
 
 On the first image, FP32 CPU class was 0. The original selected `fixed<24,12>` types produced class 4; replacing 25 typedefs by `fixed<32,12>` while leaving other types unchanged produced class 0. Max/mean absolute logit error changed from 4.86559/1.33475 to 0.00236017/0.00115032. Vitis HLS C simulation completed in 875.82 seconds under shared load. This one-image observation identifies precision as an effective intervention for this example only; it is not RTL validation or a general accuracy result. A separate run of the 32-bit diagnostic on the same 10 class-balanced images has started; it is not yet complete. See `experiments/eurosat/precision32_sample16_result.json` and `run_eurosat_hls10_32.py`.
+
+## Third completed image (run still in progress)
+
+The third output is subset index 2, label 2; both FP32 CPU and the fixed<24,12> hls4ml C simulation predict class 2. Its max absolute logit error is 4.10721. For the first three selected images, CPU matches 3/3 labels and hls4ml 2/3. Seven images remain; these partial counts are not final accuracy. The selected-wider-precision ten-image run also continues independently.
