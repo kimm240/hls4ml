@@ -1,0 +1,7 @@
+# YOLO decoded output quantization diagnosis
+
+The Vitis AI PyTorch fake-quantized original YOLOv5n produced mAP50–95 of 0 on the 96-image evaluation subset after calibrating on 32 different COCO128 images. Both subsets come from COCO train2017 and are not independent of pretraining. This is CPU fake quant, not DPU execution.
+
+On one evaluation image, FP32 pre-NMS objectness ranged up to 0.719 with 52 NMS candidates, while fake-quant objectness was identically zero and yielded no NMS candidates. The quantization configuration assigns `[8,-3]` to four decoded-output concatenation nodes: an 8-bit fixed-point step of 8. Those tensors combine pixel-scale box coordinates with confidence values in [0,1], so the common scale is a plausible cause of lost confidence. In a separate one-image diagnostic only, manually changing those four concat configurations to `[16,5]` restored nonzero objectness (maximum 0.8125) and 12 NMS candidates. That modification is not shown to be supported on the DPU and is not an end-to-end accuracy fix.
+
+A distinct experiment removes box decoding and mixed-scale output concatenation from the quantized graph: the model returns three raw heads, and the CPU applies the original sigmoid, grid/anchor decode and NMS. Before quantization its first input matched the original decoded output exactly. The 32-image calibration and 96-image fake-quant evaluation are running. This CPU decode partition is a graph/interface change; RTL, DPU runtime, transfer overhead and device support remain unverified.
