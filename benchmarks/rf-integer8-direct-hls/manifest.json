@@ -1,0 +1,7 @@
+{
+  "model_sha256": "8d9c1aa6f6d3dade25a76ca7abbf44bdcb69a47b8efd660345e71ce2935e0865",
+  "source": "model-specific FINN integer QONNX graph; same quantized weights and thresholds",
+  "samples": 5,
+  "test_scope": "QONNX vs C++ exact 11 integer outputs for first five held-out samples",
+  "caveat": "direct agent-written implementation; 16-bit storage of 8-bit activations; AXI interface differs from FINN"
+}
