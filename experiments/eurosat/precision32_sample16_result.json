@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "scope": "one held-out EuroSAT image; partial precision diagnostic, native HLS C simulation only",
+  "sample_index": 16,
+  "baseline": "24,12",
+  "diagnostic": "32,12",
+  "other_types": "unchanged",
+  "changed_typedefs": 25,
+  "setup_seconds": 0.4928157519989327,
+  "exit_code": 0,
+  "wall_seconds": 875.8233621500003,
+  "cpu_class": 0,
+  "baseline_class": 4,
+  "diagnostic_class": 0,
+  "baseline_max_abs_error": 4.865590561676026,
+  "diagnostic_max_abs_error": 0.0023601716995238498,
+  "baseline_mean_abs_error": 1.3347453590507508,
+  "diagnostic_mean_abs_error": 0.0011503171195983875
+}
