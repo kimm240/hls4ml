@@ -6,7 +6,6 @@ p=root/'engines/scalehls-qor-nonaffine'
 res=p/'rf_patched_native_result.json'
 r={'status':'compiling','scope':'ScaleHLS whole RF generated C++, not RTL or FPGA'}
 res.write_text(json.dumps(r,indent=2)+'\n')
-if r['status']!='completed':raise SystemExit(1)
 harness='''#include <ap_int.h>\n#include <iostream>\nvoid rf_integer8(ap_int<8> input[256], ap_int<32> output[11]);\nint main(){while(true){ap_int<8> x[256];ap_int<32> y[11];int v;if(!(std::cin>>v))break;x[0]=v;for(int i=1;i<256;i++){if(!(std::cin>>v))return 2;x[i]=v;}rf_integer8(x,y);for(int i=0;i<11;i++)std::cout<<y[i].to_int()<<(i==10?"\\n":" ");}}\n'''
 (p/'rf_patched_tb.cpp').write_text(harness)
 t=time.monotonic()
@@ -31,3 +30,4 @@ try:
  r['status']='completed' if all(r[label]['matched']==r[label]['total'] for label in ('real220','synthetic32')) else 'mismatch'
 except Exception as e:r.update(status='failed',error=repr(e))
 res.write_text(json.dumps(r,indent=2)+'\n')
+if r['status']!='completed':raise SystemExit(1)
