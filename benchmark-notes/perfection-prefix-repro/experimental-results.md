@@ -1,0 +1,5 @@
+# Experimental perfection fix
+
+A narrowly scoped change recomputes integer multiplication and index casts inside the child loop when all their uses are inside that child, avoiding the single shared prefix buffer for those values. On the standalone perfection-plus-tiling reproducer, generated native C++ changed from 744/1024 mismatches to 0/1024. This patch was built on top of the experimental nested-reduction and non-affine QoR changes. It does not fix or reject all possible effectful prefix operations; additional regression tests and a general legality fix are required before upstream contribution.
+
+Separately, manually changing only the first-layer offsets in the old full RF generated C++ made the first intermediate agree for 220/220 inputs, but did not repair end-to-end outputs: 0/2420 dataset logits and 0/352 synthetic logits matched. The full RF model is being regenerated with the compiler patch for further diagnosis. These are native C++ results; no RTL or FPGA performance claim is implied.
