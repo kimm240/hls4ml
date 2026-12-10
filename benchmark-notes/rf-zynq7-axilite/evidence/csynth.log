@@ -1,0 +1,463 @@
+
+****** v++ v2024.2 (64-bit)
+  **** SW Build 5239630 on 2024-11-10-11:19:46
+  **** Start of session at: Thu Dec 10 15:42:27 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2024.2 5238294
+INFO: [HLS 200-2005] Using work_dir /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8 
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'syn.file=rf_integer8.cpp' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(5)
+INFO: [HLS 200-10] Adding design file '/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=tb.cpp' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(7)
+INFO: [HLS 200-10] Adding test bench file '/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/tb.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=fixtures.txt' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(8)
+INFO: [HLS 200-10] Adding test bench file '/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/fixtures.txt' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.top=rf_integer8' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(6)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'part=xc7z020clg400-1' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(1)
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1465] Applying ini 'clock=40ns' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(3)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 40ns.
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 3.78 seconds. CPU system time: 0.57 seconds. Elapsed time: 4.15 seconds; current allocated memory: 642.832 MB.
+INFO: [HLS 200-10] Analyzing design file 'rf_integer8.cpp' ... 
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 2.53 seconds. CPU system time: 0.59 seconds. Elapsed time: 3.13 seconds; current allocated memory: 644.629 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 884 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 719 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 616 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 545 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 544 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 541 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 541 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 541 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 541 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 562 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 562 instructions in the design after the 'Performance (step 1)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,393 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 4,406 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,629 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,623 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,690 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-178] Inlining function 'threshold(int, int const*, int)' into 'void conv<2>(short const (*) [128], short (*) [128], signed char const*, int const*, int)' (rf_integer8.cpp:17:0)
+INFO: [HLS 214-178] Inlining function 'threshold(int, int const*, int)' into 'void conv<8>(short const (*) [128], short (*) [128], signed char const*, int const*, int)' (rf_integer8.cpp:17:0)
+INFO: [HLS 214-178] Inlining function 'threshold(int, int const*, int)' into 'residual(short (*) [128], short const (*) [128], int const*, int const*, short (*) [128])' (rf_integer8.cpp:32:0)
+INFO: [HLS 214-178] Inlining function 'void conv<2>(short const (*) [128], short (*) [128], signed char const*, int const*, int)' into 'rf_integer8(ap_int<8> const*, ap_int<32>*)' (rf_integer8.cpp:40:0)
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_34_2> at rf_integer8.cpp:34:26 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_19_2> at rf_integer8.cpp:19:26 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_45_2> at rf_integer8.cpp:45:67 
+INFO: [HLS 214-376] automatically set the pipeline for Loop< VITIS_LOOP_55_5> at rf_integer8.cpp:55:71 
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_21_3' is marked as complete unroll implied by the pipeline pragma (rf_integer8.cpp:21:30)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_22_4' is marked as complete unroll implied by the pipeline pragma (rf_integer8.cpp:22:34)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_7_1' is marked as complete unroll implied by the pipeline pragma (rf_integer8.cpp:7:21)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_21_3' (rf_integer8.cpp:21:30) in function 'rf_integer8' completely with a factor of 2 (rf_integer8.cpp:40:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_22_4' (rf_integer8.cpp:22:34) in function 'rf_integer8' completely with a factor of 3 (rf_integer8.cpp:40:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_7_1' (rf_integer8.cpp:7:21) in function 'rf_integer8' completely with a factor of 8 (rf_integer8.cpp:40:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_7_1' (rf_integer8.cpp:7:21) in function 'residual' completely with a factor of 8 (rf_integer8.cpp:32:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_21_3' (rf_integer8.cpp:21:30) in function 'conv<8>' completely with a factor of 8 (rf_integer8.cpp:17:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_22_4' (rf_integer8.cpp:22:34) in function 'conv<8>' completely with a factor of 3 (rf_integer8.cpp:17:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_7_1' (rf_integer8.cpp:7:21) in function 'conv<8>' completely with a factor of 8 (rf_integer8.cpp:17:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=1' for array 'head_w' due to pipeline pragma (./weights.h:3:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=1' for array 'res1_c1_w' due to pipeline pragma (./weights.h:4:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=1' for array 'res1_c2_w' due to pipeline pragma (./weights.h:5:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=1' for array 'res2_c1_w' due to pipeline pragma (./weights.h:6:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=1' for array 'res2_c2_w' due to pipeline pragma (./weights.h:7:0)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=1' for array 'a' due to pipeline pragma (rf_integer8.cpp:44:37)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=1' for array 'head' due to pipeline pragma (rf_integer8.cpp:44:23)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=cyclic factor=3 dim=2' for array 'inp' due to pipeline pragma (rf_integer8.cpp:44:10)
+INFO: [HLS 214-270] Inferring pragma 'array_partition type=complete dim=1' for array 'r1' due to pipeline pragma (rf_integer8.cpp:44:59)
+INFO: [HLS 214-248] Applying array_partition to '_ZL9res2_c2_w': Cyclic partitioning with factor 3 on dimension 1. (./weights.h:7:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZL9res2_c1_w': Cyclic partitioning with factor 3 on dimension 1. (./weights.h:6:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZL9res1_c2_w': Cyclic partitioning with factor 3 on dimension 1. (./weights.h:5:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZL9res1_c1_w': Cyclic partitioning with factor 3 on dimension 1. (./weights.h:4:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZL6head_w': Cyclic partitioning with factor 3 on dimension 1. (./weights.h:3:0)
+INFO: [HLS 214-248] Applying array_partition to 'inp': Cyclic partitioning with factor 3 on dimension 2. (rf_integer8.cpp:44:10)
+INFO: [HLS 214-248] Applying array_partition to 'head': Complete partitioning on dimension 1. (rf_integer8.cpp:44:23)
+INFO: [HLS 214-248] Applying array_partition to 'a': Complete partitioning on dimension 1. (rf_integer8.cpp:44:37)
+INFO: [HLS 214-248] Applying array_partition to 'r1': Complete partitioning on dimension 1. (rf_integer8.cpp:44:59)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 2.6 seconds. CPU system time: 0.52 seconds. Elapsed time: 7.4 seconds; current allocated memory: 646.809 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 646.809 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 649.707 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.08 seconds. CPU system time: 0 seconds. Elapsed time: 0.09 seconds; current allocated memory: 651.402 MB.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (rf_integer8.cpp:19:35) to (rf_integer8.cpp:27:26) in function 'rf_integer8'... converting 21 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (rf_integer8.cpp:34:35) to (rf_integer8.cpp:34:26) in function 'residual.2'... converting 25 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (rf_integer8.cpp:34:35) to (rf_integer8.cpp:36:25) in function 'residual'... converting 25 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (rf_integer8.cpp:19:35) to (rf_integer8.cpp:19:26) in function 'conv<8>.1'... converting 45 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (rf_integer8.cpp:19:35) to (rf_integer8.cpp:27:26) in function 'conv<8>'... converting 45 basic blocks.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 0.43 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.43 seconds; current allocated memory: 676.754 MB.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_45_1'(rf_integer8.cpp:45:22) and 'VITIS_LOOP_45_2'(rf_integer8.cpp:45:67) in function 'rf_integer8' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_18_1'(rf_integer8.cpp:18:22) and 'VITIS_LOOP_19_2'(rf_integer8.cpp:19:26) in function 'rf_integer8' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_55_4'(rf_integer8.cpp:55:26) and 'VITIS_LOOP_55_5'(rf_integer8.cpp:55:71) in function 'rf_integer8' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_53_3'(rf_integer8.cpp:53:22) and 'VITIS_LOOP_55_4'(rf_integer8.cpp:55:26) in function 'rf_integer8' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_33_1'(rf_integer8.cpp:33:22) and 'VITIS_LOOP_34_2'(rf_integer8.cpp:34:26) in function 'residual.2' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_33_1'(rf_integer8.cpp:33:22) and 'VITIS_LOOP_34_2'(rf_integer8.cpp:34:26) in function 'residual' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_18_1'(rf_integer8.cpp:18:22) and 'VITIS_LOOP_19_2'(rf_integer8.cpp:19:26) in function 'conv<8>.1' into perfectly nested loops.
+INFO: [HLS 200-2061] Successfully converted nested loops 'VITIS_LOOP_18_1'(rf_integer8.cpp:18:22) and 'VITIS_LOOP_19_2'(rf_integer8.cpp:19:26) in function 'conv<8>' into perfectly nested loops.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_45_1' (rf_integer8.cpp:45:22) in function 'rf_integer8'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_18_1' (rf_integer8.cpp:18:22) in function 'rf_integer8'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_55_4' (rf_integer8.cpp:55:26) in function 'rf_integer8'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_53_3' (rf_integer8.cpp:53:22) in function 'rf_integer8'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_33_1' (rf_integer8.cpp:33:22) in function 'residual.2'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_33_1' (rf_integer8.cpp:33:22) in function 'residual'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_18_1' (rf_integer8.cpp:18:22) in function 'conv<8>.1'.
+INFO: [XFORM 203-541] Flattening a loop nest 'VITIS_LOOP_18_1' (rf_integer8.cpp:18:22) in function 'conv<8>'.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 0.43 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.45 seconds; current allocated memory: 737.977 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'rf_integer8' ...
+WARNING: [SYN 201-103] Legalizing function name 'conv<8>' to 'conv_8_s'.
+WARNING: [SYN 201-103] Legalizing function name 'conv<8>.1' to 'conv_8_1'.
+WARNING: [SYN 201-103] Legalizing function name 'residual.2' to 'residual_2'.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'rf_integer8_Pipeline_VITIS_LOOP_45_1_VITIS_LOOP_45_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln45_3) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'inp_2'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'inp'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'inp_1'. Use bind_storage pragma to override this type.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_45_1_VITIS_LOOP_45_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 12, loop 'VITIS_LOOP_45_1_VITIS_LOOP_45_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.05 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.1 seconds; current allocated memory: 739.766 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.02 seconds. CPU system time: 0 seconds. Elapsed time: 0.02 seconds; current allocated memory: 739.766 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=sum_9) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_8) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_6) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_4) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'inp_2'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'inp_1'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'inp'. Use bind_storage pragma to override this type.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_18_1_VITIS_LOOP_19_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 28, loop 'VITIS_LOOP_18_1_VITIS_LOOP_19_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.15 seconds; current allocated memory: 743.285 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.05 seconds; current allocated memory: 743.285 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv_8_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=sum_87) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_86) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_84) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_82) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_81) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_79) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_77) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_76) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_74) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_72) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_71) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_69) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_67) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_66) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_64) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_62) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_61) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_59) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_57) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_56) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_54) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_52) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_51) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_7'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_0'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_1'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_2'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_3'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_4'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_5'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'out_6'. Use bind_storage pragma to override this type.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_18_1_VITIS_LOOP_19_2'.
+WARNING: [HLS 200-885] The II Violation in module 'conv_8_s' (loop 'VITIS_LOOP_18_1_VITIS_LOOP_19_2'): Unable to schedule 'load' operation 8 bit ('in_0_load_4', rf_integer8.cpp:24) on array 'in_0' due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array 'in_0'.
+Resolution: For help on HLS 200-885 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-885.html
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 2, Depth = 35, loop 'VITIS_LOOP_18_1_VITIS_LOOP_19_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.22 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.23 seconds; current allocated memory: 746.949 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.07 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 746.949 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'conv_8_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=sum_48) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_47) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_45) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_43) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_42) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_40) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_38) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_37) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_35) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_33) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_32) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_30) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_28) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_27) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_25) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_23) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_22) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_20) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_18) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_17) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_15) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_13) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=sum_12) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'in_7'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'in_6'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'in_5'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'in_4'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'in_3'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'in_2'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'in_1'. Use bind_storage pragma to override this type.
+INFO: [HLS 200-1457] Automatically inferring inferring RAM_1WNR storage type for array 'in_0'. Use bind_storage pragma to override this type.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_18_1_VITIS_LOOP_19_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 34, loop 'VITIS_LOOP_18_1_VITIS_LOOP_19_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.23 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.23 seconds; current allocated memory: 750.227 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 750.227 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'residual' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 13, loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.16 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 754.121 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 754.121 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'residual_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 11, loop 'VITIS_LOOP_33_1_VITIS_LOOP_34_2'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.11 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.11 seconds; current allocated memory: 754.289 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 754.289 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [HLS 200-486] Changing DSP latency (root=sum_3) to 3 in order to utilize available DSP registers.
+INFO: [HLS 200-486] Changing DSP latency (root=add_ln56_1) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5'.
+INFO: [HLS 200-1470] Pipelining result : Target II = NA, Final II = 1, Depth = 10, loop 'VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.06 seconds; current allocated memory: 754.289 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.03 seconds; current allocated memory: 754.289 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'rf_integer8' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.04 seconds. CPU system time: 0 seconds. Elapsed time: 0.04 seconds; current allocated memory: 754.512 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0 seconds. Elapsed time: 0.03 seconds; current allocated memory: 754.512 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'rf_integer8_Pipeline_VITIS_LOOP_45_1_VITIS_LOOP_45_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'rf_integer8_Pipeline_VITIS_LOOP_45_1_VITIS_LOOP_45_2' pipeline 'VITIS_LOOP_45_1_VITIS_LOOP_45_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_6ns_2ns_7ns_7_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8ns_10ns_17_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_8ns_3ns_2_12_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'rf_integer8_Pipeline_VITIS_LOOP_45_1_VITIS_LOOP_45_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.06 seconds. CPU system time: 0 seconds. Elapsed time: 0.07 seconds; current allocated memory: 754.699 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2' pipeline 'VITIS_LOOP_18_1_VITIS_LOOP_19_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_15s_16_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_16s_17_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_17s_17_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_17s_18_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8s_8s_18s_18_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_64ns_66ns_129_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8ns_10ns_17_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8s_8s_15_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_7_2_8_1_1': 6 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'urem_8ns_3ns_2_12_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2'.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2_head_th_ROM_AUTO_1R' using auto ROMs with 8 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2_p_ZL6head_w_0_ROM_AUTO_1R' using auto ROMs with 2 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2_p_ZL6head_w_1_ROM_AUTO_1R' using auto ROMs with 2 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2_p_ZL6head_w_2_ROM_AUTO_1R' using auto ROMs with 2 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.16 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 759.531 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv_8_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv_8_s' pipeline 'VITIS_LOOP_18_1_VITIS_LOOP_19_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_16s_17_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_17s_18_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_18s_18_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_18s_19_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_19s_19_4_1': 3 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_19s_20_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_20s_20_4_1': 7 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_20s_21_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_21s_21_4_1': 7 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8ns_8s_16_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_8_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.25 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.28 seconds; current allocated memory: 768.172 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv_8_1' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'conv_8_1' pipeline 'VITIS_LOOP_18_1_VITIS_LOOP_19_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_16s_17_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_17s_18_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_18s_18_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_18s_19_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_19s_19_4_1': 3 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_19s_20_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_20s_20_4_1': 7 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_20s_21_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_21s_21_4_1': 7 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mul_8ns_8s_16_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_8_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.3 seconds. CPU system time: 0.03 seconds. Elapsed time: 0.33 seconds; current allocated memory: 780.012 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'residual' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'residual' pipeline 'VITIS_LOOP_33_1_VITIS_LOOP_34_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_17_3_8_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'residual'.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_residual_res1_skip_th_ROM_AUTO_1R' using auto ROMs with 4 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_residual_res1_th_ROM_AUTO_1R' using auto ROMs with 7 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.24 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.26 seconds; current allocated memory: 789.402 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'residual_2' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'residual_2' pipeline 'VITIS_LOOP_33_1_VITIS_LOOP_34_2' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_17_3_8_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'residual_2'.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_residual_2_res2_skip_th_ROM_AUTO_1R' using auto ROMs with 2 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.16 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 795.668 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SYN 201-210] Renamed object name 'rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5_fc_weight_ROM_AUTO_1R' to 'rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5_fc_weighbkb' due to the length limit 80
+INFO: [SYN 201-210] Renamed object name 'rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5_fc_bias_ROM_AUTO_1R' to 'rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5_fc_bias_cud' due to the length limit 80
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5' pipeline 'VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_10ns_4ns_4ns_14_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mac_muladd_8ns_8s_32s_32_4_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5'.
+INFO: [RTMG 210-279] Implementing memory 'rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5_fc_weighbkb' using auto ROMs.
+INFO: [RTMG 210-279] Implementing memory 'rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5_fc_bias_cud' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.12 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.14 seconds; current allocated memory: 801.418 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'rf_integer8' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'rf_integer8/input_r' to 's_axilite & ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on port 'rf_integer8/output_r' to 's_axilite & ap_memory'.
+INFO: [RTGEN 206-500] Setting interface mode on function 'rf_integer8' to 's_axilite & ap_ctrl_hs'.
+INFO: [RTGEN 206-100] Bundling port 'output_r', 'input_r' and 'return' to AXI-Lite port control.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'rf_integer8'.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_p_ZL9res1_c1_w_0_ROM_AUTO_1R' using auto ROMs with 4 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_p_ZL9res1_c1_w_1_ROM_AUTO_1R' using auto ROMs with 4 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_p_ZL9res1_c1_w_2_ROM_AUTO_1R' using auto ROMs with 4 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_res1_c1_th_ROM_AUTO_1R' using auto ROMs with 4 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_p_ZL9res1_c2_w_0_ROM_AUTO_1R' using auto ROMs with 8 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_p_ZL9res1_c2_w_1_ROM_AUTO_1R' using auto ROMs with 8 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_p_ZL9res1_c2_w_2_ROM_AUTO_1R' using auto ROMs with 8 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_res1_c2_th_ROM_AUTO_1R' using auto ROMs with 8 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_p_ZL9res2_c1_w_0_ROM_AUTO_1R' using auto ROMs with 4 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_p_ZL9res2_c1_w_1_ROM_AUTO_1R' using auto ROMs with 4 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_p_ZL9res2_c1_w_2_ROM_AUTO_1R' using auto ROMs with 4 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_res2_c1_th_ROM_AUTO_1R' using auto ROMs with 4 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_p_ZL9res2_c2_w_0_ROM_AUTO_1R' using auto ROMs with 8 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_p_ZL9res2_c2_w_1_ROM_AUTO_1R' using auto ROMs with 8 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_p_ZL9res2_c2_w_2_ROM_AUTO_1R' using auto ROMs with 8 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-2168] Implementing memory 'rf_integer8_res2_c2_th_ROM_AUTO_1R' using auto ROMs with 8 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [RTMG 210-278] Implementing memory 'rf_integer8_inp_RAM_1WNR_AUTO_1R1W' using auto RAMs.
+INFO: [RTMG 210-278] Implementing memory 'rf_integer8_head_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-2167] Implementing memory 'rf_integer8_a_RAM_1WNR_AUTO_1R1W' using auto RAMs with 2 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [RTMG 210-278] Implementing memory 'rf_integer8_b_RAM_AUTO_1R1W' using auto RAMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.17 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.19 seconds; current allocated memory: 807.363 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.34 seconds. CPU system time: 0.07 seconds. Elapsed time: 0.41 seconds; current allocated memory: 811.191 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.5 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.53 seconds; current allocated memory: 829.102 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for rf_integer8.
+INFO: [VLOG 209-307] Generating Verilog RTL for rf_integer8.
+INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were NOT satisfied.
+INFO: [HLS 200-789] **** Estimated Fmax: 59.71 MHz
+INFO: [IMPL 213-8] Exporting RTL as a Vivado IP.
+
+****** Vivado v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Thu Dec 10 15:42:53 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source run_ippack.tcl -notrace
+INFO: calling package_hls_ip ip_types=vitis sysgen json_file=/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/hls_data.json outdir=/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/impl/ip srcdir=/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls sort_interfaces_ports=false
+INFO: Copied 1 ipmisc file(s) to /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/impl/ip/misc
+INFO: Copied 90 verilog file(s) to /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/impl/ip/hdl/verilog
+INFO: Copied 63 vhdl file(s) to /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/impl/ip/hdl/vhdl
+INFO: Copied 10 swdriver file(s) to /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/impl/ip/drivers
+ipx::create_core: Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 1517.965 ; gain = 24.805 ; free physical = 14377 ; free virtual = 30519
+INFO: Import ports from HDL: /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/impl/ip/hdl/vhdl/rf_integer8.vhd (rf_integer8)
+INFO: Add axi4lite interface s_axi_control
+INFO: Add clock interface ap_clk
+INFO: Add reset interface ap_rst_n
+INFO: Add interrupt interface interrupt
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1704] No user IP repositories specified
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/Vivado/2024.2/data/ip'.
+INFO: Calling post_process_vitis to specialize IP
+INFO: Calling post_process_sysgen to specialize IP
+Generating sysgen info xml from json file
+INFO: Created IP /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/impl/ip/component.xml
+INFO: Created IP archive /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/impl/ip/xilinx_com_hls_rf_integer8_1_0.zip
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 10 15:43:02 2026...
+INFO: [HLS 200-802] Generated output file rf_integer8/rf_integer8.zip
+INFO: [HLS 200-112] Total CPU user time: 26 seconds. Total CPU system time: 2.87 seconds. Total elapsed time: 35.09 seconds; peak allocated memory: 831.707 MB.
+INFO: [v++ 60-791] Total elapsed time: 0h 0m 38s

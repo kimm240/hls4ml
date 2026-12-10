@@ -1,0 +1,338 @@
+
+****** vitis-run v2024.2 (64-bit)
+  **** SW Build 5239630 on 2024-11-10-11:19:46
+  **** Start of session at: Thu Dec 10 15:43:09 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+  **** HLS Build v2024.2 5238294
+INFO: [HLS 200-2005] Using work_dir /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8 
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'syn.file=rf_integer8.cpp' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(5)
+INFO: [HLS 200-10] Adding design file '/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=tb.cpp' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(7)
+INFO: [HLS 200-10] Adding test bench file '/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/tb.cpp' to the project
+INFO: [HLS 200-1465] Applying ini 'tb.file=fixtures.txt' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(8)
+INFO: [HLS 200-10] Adding test bench file '/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/fixtures.txt' to the project
+INFO: [HLS 200-1465] Applying ini 'syn.top=rf_integer8' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(6)
+INFO: [HLS 200-1465] Applying ini 'flow_target=vivado' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(4)
+INFO: [HLS 200-1505] Using flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1465] Applying ini 'part=xc7z020clg400-1' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(1)
+INFO: [HLS 200-1465] Applying ini 'clock=40ns' from /home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8.cfg(3)
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 40ns.
+INFO: [COSIM 212-47] Using XSIM for RTL simulation.
+INFO: [COSIM 212-14] Instrumenting C test bench ...
+   Build using "/tools/Xilinx/Vitis/2024.2/vcxx/libexec//clang++"
+   Compiling apatb_rf_integer8.cpp
+   Compiling rf_integer8.cpp_pre.cpp.tb.cpp
+   Compiling tb.cpp_pre.cpp.tb.cpp
+   Compiling apatb_rf_integer8_ir.ll
+   Generating cosim.tv.exe
+INFO: [COSIM 212-302] Starting C TB testing ... 
+PASS: 5 samples, all 55 integer outputs matched QONNX
+INFO: [COSIM 212-333] Generating C post check test bench ...
+INFO: [COSIM 212-12] Generating RTL test bench ...
+INFO: [COSIM 212-1] *** C/RTL co-simulation file generation completed. ***
+INFO: [COSIM 212-323] Starting verilog simulation. 
+INFO: [COSIM 212-15] Starting XSIM ...
+Vivado Simulator v2024.2.0
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+Running: /tools/Xilinx/Vivado/2024.2/bin/unwrapped/lnx64.o/xelab xil_defaultlib.apatb_rf_integer8_top glbl -Oenable_linking_all_libraries -prj rf_integer8.prj -L smartconnect_v1_0 -L axi_protocol_checker_v1_1_12 -L axi_protocol_checker_v1_1_13 -L axis_protocol_checker_v1_1_11 -L axis_protocol_checker_v1_1_12 -L xil_defaultlib -L unisims_ver -L xpm -L floating_point_v7_0_24 -L floating_point_v7_1_19 --lib ieee_proposed=./ieee_proposed -s rf_integer8 
+Multi-threading is on. Using 14 slave threads.
+WARNING: [XSIM 43-3431] One or more environment variables have been detected which affect the operation of the C compiler. These are typically not set in standard installations and are not tested by AMD, however they may be appropriate for your system, so the flow will attempt to continue.  If errors occur, try running xelab with the "-mt off -v 1" switches to see more information from the C compiler. The following environment variables have been detected:
+    LIBRARY_PATH
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/glbl.v" into library work
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5_fc_weighbkb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5_fc_weighbkb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_p_ZL9res2_c2_w_2_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_p_ZL9res2_c2_w_2_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8s_8s_17s_17_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8s_8s_17s_17_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8s_8s_17s_17_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8s_8s_18s_18_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8s_8s_18s_18_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8s_8s_18s_18_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8ns_8s_18s_18_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_18s_18_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_18s_18_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8ns_8s_21s_21_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_21s_21_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_21s_21_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_res1_c2_th_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_res1_c2_th_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8ns_8s_20s_21_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_20s_21_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_20s_21_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_p_ZL9res2_c1_w_2_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_p_ZL9res2_c1_w_2_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8ns_8s_19s_20_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_19s_20_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_19s_20_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_p_ZL9res2_c2_w_0_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_p_ZL9res2_c2_w_0_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2_p_ZL6head_w_2_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2_p_ZL6head_w_2_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_10ns_4ns_4ns_14_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_10ns_4ns_4ns_14_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_10ns_4ns_4ns_14_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5_fc_bias_cud.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_53_3_VITIS_LOOP_55_4_VITIS_LOOP_55_5_fc_bias_cud
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_sparsemux_7_2_8_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_sparsemux_7_2_8_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_residual.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_residual
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_inp_RAM_1WNR_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_inp_RAM_1WNR_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_p_ZL9res1_c1_w_2_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_p_ZL9res1_c1_w_2_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8ns_8s_32s_32_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_32s_32_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_32s_32_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/AESL_axi_slave_control.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module AESL_axi_slave_control
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_residual_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_residual_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_p_ZL9res1_c2_w_0_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_p_ZL9res1_c2_w_0_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mul_64ns_66ns_129_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mul_64ns_66ns_129_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_control_s_axi.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_control_s_axi
+INFO: [VRFC 10-311] analyzing module rf_integer8_control_s_axi_ram
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2_p_ZL6head_w_1_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2_p_ZL6head_w_1_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_p_ZL9res2_c1_w_0_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_p_ZL9res2_c1_w_0_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_p_ZL9res1_c2_w_1_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_p_ZL9res1_c2_w_1_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8s_8s_17s_18_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8s_8s_17s_18_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8s_8s_17s_18_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_6ns_2ns_7ns_7_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_6ns_2ns_7ns_7_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_6ns_2ns_7ns_7_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_p_ZL9res2_c1_w_1_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_p_ZL9res2_c1_w_1_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_res2_c2_th_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_res2_c2_th_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_p_ZL9res2_c2_w_1_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_p_ZL9res2_c2_w_1_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8ns_8s_20s_20_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_20s_20_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_20s_20_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8.autotb.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module apatb_rf_integer8_top
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_res2_c1_th_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_res2_c1_th_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mul_8s_8s_15_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mul_8s_8s_15_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_flow_control_loop_pipe_sequential_init.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_flow_control_loop_pipe_sequential_init
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8s_8s_15s_16_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8s_8s_15s_16_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8s_8s_15s_16_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_residual_res1_skip_th_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_residual_res1_skip_th_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8ns_8s_17s_18_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_17s_18_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_17s_18_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_head_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_head_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_p_ZL9res1_c2_w_2_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_p_ZL9res1_c2_w_2_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_residual_2_res2_skip_th_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_residual_2_res2_skip_th_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2_head_th_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2_head_th_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8ns_8s_18s_19_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_18s_19_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_18s_19_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_45_1_VITIS_LOOP_45_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_45_1_VITIS_LOOP_45_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8ns_8s_19s_19_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_19s_19_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_19s_19_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_urem_8ns_3ns_2_12_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_urem_8ns_3ns_2_12_1_divider
+INFO: [VRFC 10-311] analyzing module rf_integer8_urem_8ns_3ns_2_12_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_b_RAM_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_b_RAM_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_conv_8_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_conv_8_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_a_RAM_1WNR_AUTO_1R1W.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_a_RAM_1WNR_AUTO_1R1W
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_conv_8_s.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_conv_8_s
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_res1_c1_th_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_res1_c1_th_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8ns_8s_16s_17_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_16s_17_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8ns_8s_16s_17_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mul_8ns_8s_16_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mul_8ns_8s_16_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_p_ZL9res1_c1_w_1_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_p_ZL9res1_c1_w_1_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mac_muladd_8s_8s_16s_17_4_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8s_8s_16s_17_4_1_DSP48_0
+INFO: [VRFC 10-311] analyzing module rf_integer8_mac_muladd_8s_8s_16s_17_4_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_sparsemux_17_3_8_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_sparsemux_17_3_8_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_mul_8ns_10ns_17_1_1.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_mul_8ns_10ns_17_1_1
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2_p_ZL6head_w_0_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_rf_integer8_Pipeline_VITIS_LOOP_18_1_VITIS_LOOP_19_2_p_ZL6head_w_0_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_residual_res1_th_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_residual_res1_th_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_p_ZL9res1_c1_w_0_ROM_AUTO_1R.v" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module rf_integer8_p_ZL9res1_c1_w_0_ROM_AUTO_1R
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/dataflow_monitor.sv" into library xil_defaultlib
+INFO: [VRFC 10-311] analyzing module dataflow_monitor
+Starting static elaboration
+Pass Through NonSizing Optimizer
+WARNING: [VRFC 10-9543] actual bit length 8 differs from formal bit length 32 for port 'd0' [/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8_control_s_axi.v:181]
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling package xil_defaultlib.$unit_dataflow_monitor_sv
+Compiling module xil_defaultlib.rf_integer8_p_ZL9res1_c1_w_0_ROM...
+Compiling module xil_defaultlib.rf_integer8_p_ZL9res1_c1_w_1_ROM...
+Compiling module xil_defaultlib.rf_integer8_p_ZL9res1_c1_w_2_ROM...
+Compiling module xil_defaultlib.rf_integer8_res1_c1_th_ROM_AUTO_...
+Compiling module xil_defaultlib.rf_integer8_p_ZL9res1_c2_w_0_ROM...
+Compiling module xil_defaultlib.rf_integer8_p_ZL9res1_c2_w_1_ROM...
+Compiling module xil_defaultlib.rf_integer8_p_ZL9res1_c2_w_2_ROM...
+Compiling module xil_defaultlib.rf_integer8_res1_c2_th_ROM_AUTO_...
+Compiling module xil_defaultlib.rf_integer8_p_ZL9res2_c1_w_0_ROM...
+Compiling module xil_defaultlib.rf_integer8_p_ZL9res2_c1_w_1_ROM...
+Compiling module xil_defaultlib.rf_integer8_p_ZL9res2_c1_w_2_ROM...
+Compiling module xil_defaultlib.rf_integer8_res2_c1_th_ROM_AUTO_...
+Compiling module xil_defaultlib.rf_integer8_p_ZL9res2_c2_w_0_ROM...
+Compiling module xil_defaultlib.rf_integer8_p_ZL9res2_c2_w_1_ROM...
+Compiling module xil_defaultlib.rf_integer8_p_ZL9res2_c2_w_2_ROM...
+Compiling module xil_defaultlib.rf_integer8_res2_c2_th_ROM_AUTO_...
+Compiling module xil_defaultlib.rf_integer8_inp_RAM_1WNR_AUTO_1R...
+Compiling module xil_defaultlib.rf_integer8_head_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.rf_integer8_a_RAM_1WNR_AUTO_1R1W
+Compiling module xil_defaultlib.rf_integer8_b_RAM_AUTO_1R1W
+Compiling module xil_defaultlib.rf_integer8_urem_8ns_3ns_2_12_1_...
+Compiling module xil_defaultlib.rf_integer8_urem_8ns_3ns_2_12_1(...
+Compiling module xil_defaultlib.rf_integer8_mul_8ns_10ns_17_1_1(...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_6ns_2ns_7...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_6ns_2ns_7...
+Compiling module xil_defaultlib.rf_integer8_flow_control_loop_pi...
+Compiling module xil_defaultlib.rf_integer8_rf_integer8_Pipeline...
+Compiling module xil_defaultlib.rf_integer8_rf_integer8_Pipeline...
+Compiling module xil_defaultlib.rf_integer8_rf_integer8_Pipeline...
+Compiling module xil_defaultlib.rf_integer8_rf_integer8_Pipeline...
+Compiling module xil_defaultlib.rf_integer8_rf_integer8_Pipeline...
+Compiling module xil_defaultlib.rf_integer8_mul_64ns_66ns_129_1_...
+Compiling module xil_defaultlib.rf_integer8_sparsemux_7_2_8_1_1(...
+Compiling module xil_defaultlib.rf_integer8_mul_8s_8s_15_1_1(NUM...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8s_8s_15s...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8s_8s_15s...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8s_8s_16s...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8s_8s_16s...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8s_8s_17s...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8s_8s_17s...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8s_8s_17s...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8s_8s_17s...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8s_8s_18s...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8s_8s_18s...
+Compiling module xil_defaultlib.rf_integer8_rf_integer8_Pipeline...
+Compiling module xil_defaultlib.rf_integer8_mul_8ns_8s_16_1_1(NU...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_16...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_16...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_17...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_17...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_18...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_18...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_18...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_18...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_19...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_19...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_19...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_19...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_20...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_20...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_20...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_20...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_21...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_21...
+Compiling module xil_defaultlib.rf_integer8_conv_8_s
+Compiling module xil_defaultlib.rf_integer8_conv_8_1
+Compiling module xil_defaultlib.rf_integer8_residual_res1_skip_t...
+Compiling module xil_defaultlib.rf_integer8_residual_res1_th_ROM...
+Compiling module xil_defaultlib.rf_integer8_sparsemux_17_3_8_1_1...
+Compiling module xil_defaultlib.rf_integer8_residual
+Compiling module xil_defaultlib.rf_integer8_residual_2_res2_skip...
+Compiling module xil_defaultlib.rf_integer8_residual_2
+Compiling module xil_defaultlib.rf_integer8_rf_integer8_Pipeline...
+Compiling module xil_defaultlib.rf_integer8_rf_integer8_Pipeline...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_10ns_4ns_...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_10ns_4ns_...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_32...
+Compiling module xil_defaultlib.rf_integer8_mac_muladd_8ns_8s_32...
+Compiling module xil_defaultlib.rf_integer8_rf_integer8_Pipeline...
+Compiling module xil_defaultlib.rf_integer8_control_s_axi_ram(DE...
+Compiling module xil_defaultlib.rf_integer8_control_s_axi_ram(ME...
+Compiling module xil_defaultlib.rf_integer8_control_s_axi
+Compiling module xil_defaultlib.rf_integer8
+Compiling module xil_defaultlib.AESL_axi_slave_control
+WARNING: [XSIM 43-3373] "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/AESL_axi_slave_control.v" Line 642. System function $fread is used as system task. This system function should have a LHS e.g. x=$fread().
+WARNING: [XSIM 43-3373] "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/AESL_axi_slave_control.v" Line 651. System function $fread is used as system task. This system function should have a LHS e.g. x=$fread().
+WARNING: [XSIM 43-3373] "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/AESL_axi_slave_control.v" Line 692. System function $fread is used as system task. This system function should have a LHS e.g. x=$fread().
+Compiling module xil_defaultlib.nodf_module_intf_default
+Compiling module xil_defaultlib.upc_loop_intf(FSM_WIDTH=1)
+Compiling module xil_defaultlib.upc_loop_intf_default
+Compiling module xil_defaultlib.dataflow_monitor_1
+Compiling module xil_defaultlib.apatb_rf_integer8_top
+Compiling module work.glbl
+Built simulation snapshot rf_integer8
+
+****** xsim v2024.2 (64-bit)
+  **** SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Thu Dec 10 15:43:37 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/rf_integer8/xsim_script.tcl
+# xsim {rf_integer8} -autoloadwcfg -tclbatch {rf_integer8.tcl}
+Time resolution is 1 ps
+source rf_integer8.tcl
+## run all
+////////////////////////////////////////////////////////////////////////////////////
+// Inter-Transaction Progress: Completed Transaction / Total Transaction
+// Intra-Transaction Progress: Measured Latency / Latency Estimation * 100%
+//
+// RTL Simulation : "Inter-Transaction Progress" ["Intra-Transaction Progress"] @ "Simulation Time"
+////////////////////////////////////////////////////////////////////////////////////
+// RTL Simulation : 0 / 5 [0.00%] @ "180000"
+// RTL Simulation : 1 / 5 [0.65%] @ "857260000"
+// RTL Simulation : 2 / 5 [0.65%] @ "1714300000"
+// RTL Simulation : 3 / 5 [0.65%] @ "2571340000"
+// RTL Simulation : 4 / 5 [0.65%] @ "3428380000"
+// RTL Simulation : 5 / 5 [100.00%] @ "4285420000"
+////////////////////////////////////////////////////////////////////////////////////
+$finish called at time : 4285660 ns : File "/home/user/ai-toolchain-benchmark-20261208/rf/zynq7_rf_hls_unified_20261210/rf_integer8/hls/sim/verilog/rf_integer8.autotb.v" Line 279
+run: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:06 . Memory (MB): peak = 1280.363 ; gain = 0.000 ; free physical = 14630 ; free virtual = 30805
+## quit
+INFO: [Common 17-206] Exiting xsim at Thu Dec 10 15:43:45 2026...
+INFO: [COSIM 212-316] Starting C post checking ...
+PASS: 5 samples, all 55 integer outputs matched QONNX
+INFO: [COSIM 212-1000] *** C/RTL co-simulation finished: PASS ***
+INFO: [HLS 200-112] Total CPU user time: 40.31 seconds. Total CPU system time: 3.55 seconds. Total elapsed time: 32.61 seconds; peak allocated memory: 714.199 MB.
+INFO: [vitis-run 60-791] Total elapsed time: 0h 0m 36s
