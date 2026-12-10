@@ -1,0 +1,190 @@
+diff --git a/include/scalehls/Transforms/Explorer.h b/include/scalehls/Transforms/Explorer.h
+index e593ba7..00fd8ac 100644
+--- a/include/scalehls/Transforms/Explorer.h
++++ b/include/scalehls/Transforms/Explorer.h
+@@ -177,7 +177,7 @@ public:
+   bool exploreDesignSpace(func::FuncOp func, bool directiveOnly,
+                           StringRef outputRootPath, StringRef csvRootPath);
+ 
+-  void applyDesignSpaceExplore(func::FuncOp func, bool directiveOnly,
++  bool applyDesignSpaceExplore(func::FuncOp func, bool directiveOnly,
+                                StringRef outputRootPath, StringRef csvRootPath);
+ 
+   ScaleHLSEstimator &estimator;
+diff --git a/lib/Transforms/DesignSpaceExplore.cpp b/lib/Transforms/DesignSpaceExplore.cpp
+index 68f7d30..ab08c38 100644
+--- a/lib/Transforms/DesignSpaceExplore.cpp
++++ b/lib/Transforms/DesignSpaceExplore.cpp
+@@ -711,7 +711,10 @@ bool ScaleHLSExplorer::optimizeLoopBands(func::FuncOp func,
+   for (unsigned i = 0; i < targetNum; ++i) {
+     auto &band = targetBands[i];
+     LLVM_DEBUG(llvm::dbgs() << "Loop band " << i << ": ";);
+-    applyAffineLoopPerfection(band);
++    if (!applyAffineLoopPerfection(band)) {
++      func.emitError("unsafe loop perfection: unsupported prefix or suffix dependency");
++      return false;
++    }
+ 
+     // If only explore directive optimizations, disable loop oreder opt.
+     if (!directiveOnly)
+@@ -803,7 +806,7 @@ bool ScaleHLSExplorer::exploreDesignSpace(func::FuncOp func, bool directiveOnly,
+ //===----------------------------------------------------------------------===//
+ 
+ /// This is a temporary approach that does not scale.
+-void ScaleHLSExplorer::applyDesignSpaceExplore(func::FuncOp func,
++bool ScaleHLSExplorer::applyDesignSpaceExplore(func::FuncOp func,
+                                                bool directiveOnly,
+                                                StringRef outputRootPath,
+                                                StringRef csvRootPath) {
+@@ -811,16 +814,17 @@ void ScaleHLSExplorer::applyDesignSpaceExplore(func::FuncOp func,
+ 
+   // Simplify loop nests by unrolling.
+   if (!simplifyLoopNests(func))
+-    return;
++    return false;
+ 
+   // Optimize loop bands by loop perfection, loop order permutation, and loop
+   // rectangularization.
+   if (!optimizeLoopBands(func, directiveOnly))
+-    return;
++    return false;
+ 
+   // Explore the design space through a multiple level approach.
+   if (!exploreDesignSpace(func, directiveOnly, outputRootPath, csvRootPath))
+-    return;
++    return false;
++  return true;
+ }
+ 
+ namespace {
+@@ -894,9 +898,10 @@ struct DesignSpaceExplore : public DesignSpaceExploreBase<DesignSpaceExplore> {
+     // Optimize the top function.
+     // TODO: Support to contain sub-functions.
+     for (auto func : module.getOps<func::FuncOp>()) {
+-      if (hasTopFuncAttr(func))
+-        explorer.applyDesignSpaceExplore(func, directiveOnly, outputPath,
+-                                         csvPath);
++      if (hasTopFuncAttr(func) &&
++          !explorer.applyDesignSpaceExplore(func, directiveOnly, outputPath,
++                                           csvPath))
++        return signalPassFailure();
+     }
+   }
+ };
+diff --git a/lib/Transforms/Loop/AffineLoopPerfection.cpp b/lib/Transforms/Loop/AffineLoopPerfection.cpp
+index fb00b01..80acbf0 100644
+--- a/lib/Transforms/Loop/AffineLoopPerfection.cpp
++++ b/lib/Transforms/Loop/AffineLoopPerfection.cpp
+@@ -4,18 +4,79 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
++#include "mlir/Dialect/Arith/IR/Arith.h"
+ #include "mlir/IR/IntegerSet.h"
++#include "mlir/Interfaces/SideEffectInterfaces.h"
+ #include "scalehls/Transforms/Passes.h"
+ #include "scalehls/Transforms/Utils.h"
+ 
+ using namespace mlir;
+ using namespace scalehls;
+ 
++// Only direct accesses are supported. A local buffer may be read repeatedly
++// when no operation inside the band writes it and no alias or unknown user
++// exists. Constants use the same strict user check.
++static bool isStableDirectRead(Operation &op, AffineForOp outer) {
++  auto load = dyn_cast<AffineLoadOp>(&op);
++  if (!load) return false;
++  auto memref = load.getMemRef();
++  bool constant = static_cast<bool>(memref.getDefiningOp<hls::ConstBufferOp>());
++  bool local = static_cast<bool>(memref.getDefiningOp<hls::BufferOp>());
++  if (!constant && !local) return false;
++  return llvm::all_of(memref.getUsers(), [&](Operation *user) {
++    if (isa<AffineLoadOp>(user)) return true;
++    if (local && isa<AffineStoreOp>(user)) {
++      Operation *scope = user;
++      while (scope && scope->getBlock() != outer->getBlock()) {
++        scope = scope->getParentOp();
++        if (!scope || !isa<AffineForOp>(scope)) return false;
++      }
++      return scope && scope->isBeforeInBlock(outer);
++    }
++    return false;
++  });
++}
++
+ /// Apply loop perfection. Try to sink all operations between loop statements
+ /// into the innermost loop of the input loop band.
+ bool scalehls::applyAffineLoopPerfection(AffineLoopBand &band) {
+   assert(!band.empty() && "no loops provided");
+ 
++  // Conservative preflight: perfection moves prefix/suffix operations into
++  // inner loops, after which tiling may interleave outer iterations.  Reject
++  // non-arithmetic effects and shared prefix values we cannot recompute.
++  // Check the entire band before mutating it so failure leaves it unchanged.
++  for (unsigned i = 1; i < band.size(); ++i) {
++    auto loop = band[i - 1];
++    auto child = band[i];
++    bool prefix = true;
++    for (auto &op : loop.getOps()) {
++      if (&op == child) { prefix = false; continue; }
++      if (isa<AffineYieldOp>(op)) continue;
++      auto iface = dyn_cast<MemoryEffectOpInterface>(&op);
++      SmallVector<MemoryEffects::EffectInstance> effects;
++      if (iface) iface.getEffects(effects);
++      bool safeArithmetic = op.getName().getDialectNamespace() == "arith" &&
++          op.getNumRegions() == 0 && iface && effects.empty();
++      if (!safeArithmetic && !isStableDirectRead(op, band.front())) {
++        op.emitRemark("guard rejected non-arithmetic or effectful boundary operation");
++        return false;
++      }
++      if (prefix) {
++        bool inside = llvm::any_of(op.getUsers(), [&](Operation *user) {
++          return child->isProperAncestor(user);
++        });
++        bool outside = llvm::any_of(op.getUsers(), [&](Operation *user) {
++          return !child->isProperAncestor(user);
++        });
++        if (inside && outside) {
++          op.emitRemark("guard rejected prefix value with mixed child and outside uses");
++          return false;
++        }
++      }
++    }
++  }
++
+   auto innermostLoop = band.back();
+   auto builder = OpBuilder(innermostLoop);
+ 
+@@ -30,6 +91,20 @@ bool scalehls::applyAffineLoopPerfection(AffineLoopBand &band) {
+     for (auto &op : llvm::make_early_inc_range(loop.getOps())) {
+       if (&op == childLoop)
+         break;
++      // Pure, region-free arithmetic can be recomputed in the child loop.
++      // A shared scalar buffer becomes incorrect if tiling interleaves
++      // outer iterations. Never recompute loads or unknown-effect operations.
++      auto effectsInterface = dyn_cast<MemoryEffectOpInterface>(&op);
++      SmallVector<MemoryEffects::EffectInstance> effects;
++      if (effectsInterface)
++        effectsInterface.getEffects(effects);
++      bool safeArithmetic = op.getName().getDialectNamespace() == "arith" &&
++          op.getNumRegions() == 0 && effectsInterface && effects.empty();
++      if ((safeArithmetic || isStableDirectRead(op, band.front())) &&
++          llvm::all_of(op.getUsers(), [&](Operation *user) {
++            return childLoop->isProperAncestor(user);
++          }))
++        continue;
+       for (auto result : op.getResults())
+         if (llvm::any_of(result.getUsers(), [&](Operation *user) {
+               return childLoop->isProperAncestor(user);
+@@ -178,7 +253,10 @@ struct AffineLoopPerfection
+ 
+     // Apply loop order optimization to each loop band.
+     for (auto &band : targetBands)
+-      applyAffineLoopPerfection(band);
++      if (!applyAffineLoopPerfection(band)) {
++        getOperation().emitError("unsafe loop perfection: unsupported prefix or suffix dependency");
++        return signalPassFailure();
++      }
+   }
+ };
+ } // namespace
