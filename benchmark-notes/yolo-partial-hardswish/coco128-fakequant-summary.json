@@ -1,0 +1,118 @@
+{
+  "status": "completed",
+  "scope": "COCO128 train2017 subset; 32 calibration, 96 disjoint evaluation; FP32 and Vitis AI PyTorch fake quant on CPU, not held-out pretraining data, not DPU",
+  "dataset_zip_sha256": "61e5e3028863d8ffc3b81d6a514603954889f0edd5e4b44c4ce60b2da99aeb8e",
+  "weights_sha256": "4f180cf23ba0717ada0badd6c685026d73d48f184d00fc159c2641284b2ac0a3",
+  "results": {
+    "original": {
+      "fp32": {
+        "precision": 0.6821685952354536,
+        "recall": 0.4810246427930233,
+        "map50": 0.5587249003983086,
+        "map50_95": 0.36203221170851696,
+        "reported_preprocess_inference_nms_ms": [
+          0.49108266830444336,
+          112.23521083593369,
+          6.367171804110209
+        ]
+      },
+      "fake_quant": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "reported_preprocess_inference_nms_ms": [
+          0.5010093251864115,
+          589.2782459656397,
+          4.013036688168843
+        ]
+      },
+      "elapsed_seconds": 145.16172164199816
+    },
+    "last16": {
+      "fp32": {
+        "precision": 0.7334742825158885,
+        "recall": 0.46754044010626217,
+        "map50": 0.5585693533990354,
+        "map50_95": 0.35243736673287507,
+        "reported_preprocess_inference_nms_ms": [
+          0.49830724795659387,
+          90.20767112572987,
+          3.9687852064768476
+        ]
+      },
+      "fake_quant": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "reported_preprocess_inference_nms_ms": [
+          0.4823903242746989,
+          599.3905862172445,
+          0.3320177396138509
+        ]
+      },
+      "elapsed_seconds": 148.68049095600145
+    },
+    "last32": {
+      "fp32": {
+        "precision": 0.6124431015526797,
+        "recall": 0.41333806997400635,
+        "map50": 0.4677696396014904,
+        "map50_95": 0.2816794531315513,
+        "reported_preprocess_inference_nms_ms": [
+          0.49961606661478675,
+          91.8009380499522,
+          2.752862870693207
+        ]
+      },
+      "fake_quant": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "reported_preprocess_inference_nms_ms": [
+          0.5968684951464335,
+          645.7121024529139,
+          0.3368084629376729
+        ]
+      },
+      "elapsed_seconds": 157.5331093829991
+    },
+    "all57": {
+      "fp32": {
+        "precision": 0.5933349892828369,
+        "recall": 0.3450170441418969,
+        "map50": 0.40074777738430417,
+        "map50_95": 0.2336038149544089,
+        "reported_preprocess_inference_nms_ms": [
+          0.6006633241971334,
+          95.29698888460796,
+          2.648763358592987
+        ]
+      },
+      "fake_quant": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "map50": 0.0,
+        "map50_95": 0.0,
+        "reported_preprocess_inference_nms_ms": [
+          0.4883110523223877,
+          695.3777074813843,
+          0.3089110056559245
+        ]
+      },
+      "elapsed_seconds": 176.08903907100103
+    }
+  },
+  "settings": {
+    "imgsz": 640,
+    "batch": 1,
+    "rect": false,
+    "threads": 1,
+    "conf_thres": 0.001,
+    "nms_iou": 0.6,
+    "max_det": 300
+  },
+  "split_note": "32 calibration and 96 disjoint evaluation filenames in remote result.json"
+}
