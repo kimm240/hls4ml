@@ -1,0 +1,5 @@
+# RF direct HLS OOC implementation on xc7z020
+
+The full integer RF HLS kernel, same weights and xc7z020clg400-1 part as the direct RTL board experiment, passed 5-input C/RTL cosimulation. The latency report gives 21,425 to 21,563 simulated cycles; it is not a hardware measurement. HLS synthesis wall time was 42.214 s, cosimulation 39.185 s and the HLS IP implementation stage 271.264 s on the shared host. The IP's out-of-context place-and-route report shows 3,334 LUT, 3,459 FF, 72 DSP and 46.5 BRAM tiles (21 RAMB36 and 51 RAMB18); post-route timing was met at 40 ns with WNS +22.031 ns. HLS's summary BRAM count 93 is in 18-kilobit block equivalents, not 93 physical tiles.
+
+This OOC IP number must not be compared as if it included the CPU, AXI interconnect or processing-system logic. Full-system integration and actual 220-input board verification are still running. Direct RTL's physical design used a different register map and resource/performance architecture. Agent development time is not established for this inherited code.

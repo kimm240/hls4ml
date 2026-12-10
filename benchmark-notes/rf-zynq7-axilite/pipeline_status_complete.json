@@ -1,0 +1,125 @@
+{
+  "state": "complete",
+  "started_utc": "2026-12-10T06:42:11.126689+00:00",
+  "part": "xc7z020clg400-1",
+  "target_clock_ns": 40,
+  "scope": "full integer RF model, 5 test vectors, AXI-Lite IP",
+  "stages": [
+    {
+      "name": "csim",
+      "state": "complete",
+      "enqueued_utc": "2026-12-10T06:42:11.126877+00:00",
+      "argv": [
+        "vitis-run",
+        "--mode",
+        "hls",
+        "--config",
+        "rf_integer8.cfg",
+        "--work_dir",
+        "rf_integer8",
+        "--csim"
+      ],
+      "started_utc": "2026-12-10T06:42:11.127125+00:00",
+      "available_kib": 30826372,
+      "pid": 339104,
+      "exit_code": 0,
+      "ended_utc": "2026-12-10T06:42:26.203398+00:00",
+      "wall_seconds": 15.076291875997413,
+      "memory_paused_seconds": 0,
+      "child_user_cpu_seconds": 10.193242,
+      "child_system_cpu_seconds": 1.464986,
+      "gate_pass": true
+    },
+    {
+      "name": "csynth",
+      "state": "complete",
+      "enqueued_utc": "2026-12-10T06:42:26.209057+00:00",
+      "argv": [
+        "v++",
+        "--compile",
+        "--mode",
+        "hls",
+        "--config",
+        "rf_integer8.cfg",
+        "--work_dir",
+        "rf_integer8"
+      ],
+      "started_utc": "2026-12-10T06:42:26.209517+00:00",
+      "available_kib": 30700856,
+      "pid": 339337,
+      "exit_code": 0,
+      "ended_utc": "2026-12-10T06:43:08.423239+00:00",
+      "wall_seconds": 42.21374352199928,
+      "memory_paused_seconds": 0,
+      "child_user_cpu_seconds": 29.383476,
+      "child_system_cpu_seconds": 3.390073,
+      "gate_pass": true
+    },
+    {
+      "name": "cosim",
+      "state": "complete",
+      "enqueued_utc": "2026-12-10T06:43:08.423583+00:00",
+      "argv": [
+        "vitis-run",
+        "--mode",
+        "hls",
+        "--config",
+        "rf_integer8.cfg",
+        "--work_dir",
+        "rf_integer8",
+        "--cosim"
+      ],
+      "started_utc": "2026-12-10T06:43:08.429028+00:00",
+      "available_kib": 30723016,
+      "pid": 339594,
+      "exit_code": 0,
+      "ended_utc": "2026-12-10T06:43:47.614221+00:00",
+      "wall_seconds": 39.18521512499865,
+      "memory_paused_seconds": 0,
+      "child_user_cpu_seconds": 43.628979,
+      "child_system_cpu_seconds": 4.023537,
+      "gate_pass": true
+    },
+    {
+      "name": "impl",
+      "state": "complete",
+      "enqueued_utc": "2026-12-10T06:43:47.614549+00:00",
+      "argv": [
+        "vitis-run",
+        "--mode",
+        "hls",
+        "--config",
+        "rf_integer8.cfg",
+        "--work_dir",
+        "rf_integer8",
+        "--impl"
+      ],
+      "started_utc": "2026-12-10T06:43:47.619888+00:00",
+      "available_kib": 30716496,
+      "pid": 340189,
+      "exit_code": 0,
+      "ended_utc": "2026-12-10T06:48:18.883924+00:00",
+      "wall_seconds": 271.26406068600045,
+      "memory_paused_seconds": 6.024789289000182,
+      "child_user_cpu_seconds": 185.774922,
+      "child_system_cpu_seconds": 12.957977999999999,
+      "gate_pass": true
+    }
+  ],
+  "memory_events": [
+    {
+      "stage": "impl",
+      "event": "paused",
+      "utc": "2026-12-10T06:46:45.449785+00:00",
+      "available_kib": 15971820
+    },
+    {
+      "stage": "impl",
+      "event": "resumed",
+      "utc": "2026-12-10T06:46:51.474583+00:00",
+      "available_kib": 27895876
+    }
+  ],
+  "updated_utc": "2026-12-10T06:48:18.889456+00:00",
+  "ended_utc": "2026-12-10T06:48:18.889438+00:00"
+}
