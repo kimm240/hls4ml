@@ -1,0 +1,8 @@
+{
+  "status": "rewritten",
+  "scope": "experimental skip of a single scalar-move node; CPU sample and hardware-lowering only",
+  "baseline_top1": 6,
+  "skip_top1": 2,
+  "max_abs_diff": 0.018681049346923828,
+  "elapsed_seconds": 35.93554187200061
+}

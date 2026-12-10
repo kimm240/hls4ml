@@ -1,0 +1,6 @@
+{
+  "scope": "first convolution one image; PyTorch FP32 accumulation using dumped actual ap_fixed input/weights/bias vs HLS C++",
+  "count": 802816,
+  "max_abs_error": 1.33514404296875e-05,
+  "mean_abs_error": 7.703724236307607e-08
+}

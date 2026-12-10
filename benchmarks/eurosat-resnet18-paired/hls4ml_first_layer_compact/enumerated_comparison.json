@@ -1,0 +1,7 @@
+{
+  "scope": "one image, original enumerated buffer Vitis clang vs compact buffer GCC native C++; first conv only",
+  "count": 802816,
+  "exact_equal": true,
+  "unequal_values": 0,
+  "max_abs_diff": 0.0
+}

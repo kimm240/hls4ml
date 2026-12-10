@@ -1,0 +1,10 @@
+{
+  "scope": "one MatMul element on one image; float64 dot as higher-precision reference, not hardware result",
+  "vector_length": 1152,
+  "scale_fp32": 0.12307225167751312,
+  "float64_dot_times_scale": 1284.5050907582045,
+  "threshold": 1284.5050048828125,
+  "cpu_original_float32": 1284.5047607421875,
+  "cpu_moved_float32": 1284.505126953125,
+  "float64_above_threshold": true
+}

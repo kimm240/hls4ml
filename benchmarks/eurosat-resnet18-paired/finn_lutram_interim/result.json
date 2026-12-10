@@ -1,0 +1,36 @@
+{
+  "scope": "two matched standalone HLS IP estimates; not a complete model or placement",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "rows": {
+    "MVAU_hls_7": {
+      "lowpe": {
+        "LUT": 14721,
+        "FF": 18820,
+        "BRAM_18K": 177,
+        "DSP": 0
+      },
+      "lowpe_lutram": {
+        "LUT": 65675,
+        "FF": 25158,
+        "BRAM_18K": 0,
+        "DSP": 0
+      }
+    },
+    "MVAU_hls_8": {
+      "lowpe": {
+        "LUT": 15334,
+        "FF": 37413,
+        "BRAM_18K": 185,
+        "DSP": 0
+      },
+      "lowpe_lutram": {
+        "LUT": 68320,
+        "FF": 44005,
+        "BRAM_18K": 0,
+        "DSP": 0
+      }
+    }
+  },
+  "lutram_two_ip_lut_sum": 133995,
+  "device_lut_count": 230400
+}

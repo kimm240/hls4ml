@@ -1,0 +1,10 @@
+{
+  "start_utc": "2026-12-09T08:13:21.336119+00:00",
+  "model": "/home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel_a7/model_qonnx.onnx",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "quantization": "8-bit per-channel weights and input, 7-bit ReLU PTQ; calibrated with 100 validation images",
+  "builder_status": -1,
+  "status": "failed",
+  "elapsed_seconds": 100.79764657800115,
+  "finish_utc": "2026-12-09T08:15:02.133766+00:00"
+}

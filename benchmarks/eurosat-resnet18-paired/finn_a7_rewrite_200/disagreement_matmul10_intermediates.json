@@ -1,0 +1,768 @@
+{
+  "scope": "one input, independently moved Mul_13 across MatMul_10; CPU QONNX intermediates; changed-name middle tensor omitted",
+  "sample_index": 166,
+  "mul": "Mul_13",
+  "matmul": "MatMul_10",
+  "output_tensor": "MatMul_10_out0",
+  "changed_tensors": [
+    {
+      "node": "MatMul_10",
+      "op": "MatMul",
+      "tensor": "MatMul_10_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "max_abs": 0.0107421875,
+      "different_values": 44950
+    },
+    {
+      "node": "MultiThreshold_10",
+      "op": "MultiThreshold",
+      "tensor": "MultiThreshold_10_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "max_abs": 1.0,
+      "different_values": 1
+    },
+    {
+      "node": "Im2Col_12",
+      "op": "Im2Col",
+      "tensor": "Im2Col_12_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        2304
+      ],
+      "max_abs": 1.0,
+      "different_values": 9
+    },
+    {
+      "node": "MatMul_12",
+      "op": "MatMul",
+      "tensor": "MatMul_12_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "max_abs": 98.0,
+      "different_values": 2232
+    },
+    {
+      "node": "Transpose_15",
+      "op": "Transpose",
+      "tensor": "Transpose_15_out0",
+      "shape": [
+        1,
+        256,
+        14,
+        14
+      ],
+      "max_abs": 98.0,
+      "different_values": 2232
+    },
+    {
+      "node": "Mul_16",
+      "op": "Mul",
+      "tensor": "Mul_16_out0",
+      "shape": [
+        1,
+        256,
+        14,
+        14
+      ],
+      "max_abs": 0.041090965270996094,
+      "different_values": 2232
+    },
+    {
+      "node": "Add_10",
+      "op": "Add",
+      "tensor": "Add_10_out0",
+      "shape": [
+        1,
+        256,
+        14,
+        14
+      ],
+      "max_abs": 0.041090965270996094,
+      "different_values": 2232
+    },
+    {
+      "node": "Add_11",
+      "op": "Add",
+      "tensor": "Add_11_out0",
+      "shape": [
+        1,
+        256,
+        14,
+        14
+      ],
+      "max_abs": 0.041090965270996094,
+      "different_values": 2232
+    },
+    {
+      "node": "MultiThreshold_11",
+      "op": "MultiThreshold",
+      "tensor": "MultiThreshold_11_out0",
+      "shape": [
+        1,
+        256,
+        14,
+        14
+      ],
+      "max_abs": 1.0,
+      "different_values": 25
+    },
+    {
+      "node": "Mul_17",
+      "op": "Mul",
+      "tensor": "Mul_17_out0",
+      "shape": [
+        1,
+        256,
+        14,
+        14
+      ],
+      "max_abs": 0.11340093612670898,
+      "different_values": 25
+    },
+    {
+      "node": "Transpose_16",
+      "op": "Transpose",
+      "tensor": "Transpose_16_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "max_abs": 1.0,
+      "different_values": 25
+    },
+    {
+      "node": "Im2Col_13",
+      "op": "Im2Col",
+      "tensor": "Im2Col_13_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        2304
+      ],
+      "max_abs": 1.0,
+      "different_values": 225
+    },
+    {
+      "node": "Mul_18",
+      "op": "Mul",
+      "tensor": "Mul_18_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        2304
+      ],
+      "max_abs": 0.11340093612670898,
+      "different_values": 225
+    },
+    {
+      "node": "MatMul_13",
+      "op": "MatMul",
+      "tensor": "MatMul_13_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "max_abs": 48.537109375,
+      "different_values": 6368
+    },
+    {
+      "node": "MultiThreshold_12",
+      "op": "MultiThreshold",
+      "tensor": "MultiThreshold_12_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "max_abs": 1.0,
+      "different_values": 34
+    },
+    {
+      "node": "Im2Col_14",
+      "op": "Im2Col",
+      "tensor": "Im2Col_14_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        2304
+      ],
+      "max_abs": 1.0,
+      "different_values": 306
+    },
+    {
+      "node": "MatMul_14",
+      "op": "MatMul",
+      "tensor": "MatMul_14_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "max_abs": 374.0,
+      "different_values": 11143
+    },
+    {
+      "node": "Transpose_17",
+      "op": "Transpose",
+      "tensor": "Transpose_17_out0",
+      "shape": [
+        1,
+        256,
+        14,
+        14
+      ],
+      "max_abs": 374.0,
+      "different_values": 11143
+    },
+    {
+      "node": "Mul_19",
+      "op": "Mul",
+      "tensor": "Mul_19_out0",
+      "shape": [
+        1,
+        256,
+        14,
+        14
+      ],
+      "max_abs": 0.3288116455078125,
+      "different_values": 11143
+    },
+    {
+      "node": "Add_12",
+      "op": "Add",
+      "tensor": "Add_12_out0",
+      "shape": [
+        1,
+        256,
+        14,
+        14
+      ],
+      "max_abs": 0.3288116455078125,
+      "different_values": 11143
+    },
+    {
+      "node": "Add_13",
+      "op": "Add",
+      "tensor": "Add_13_out0",
+      "shape": [
+        1,
+        256,
+        14,
+        14
+      ],
+      "max_abs": 0.3288116455078125,
+      "different_values": 11143
+    },
+    {
+      "node": "MultiThreshold_13",
+      "op": "MultiThreshold",
+      "tensor": "MultiThreshold_13_out0",
+      "shape": [
+        1,
+        256,
+        14,
+        14
+      ],
+      "max_abs": 2.0,
+      "different_values": 565
+    },
+    {
+      "node": "Transpose_18",
+      "op": "Transpose",
+      "tensor": "Transpose_18_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "max_abs": 2.0,
+      "different_values": 565
+    },
+    {
+      "node": "Transpose_19",
+      "op": "Transpose",
+      "tensor": "Transpose_19_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "max_abs": 2.0,
+      "different_values": 565
+    },
+    {
+      "node": "Im2Col_15",
+      "op": "Im2Col",
+      "tensor": "Im2Col_15_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        256
+      ],
+      "max_abs": 2.0,
+      "different_values": 164
+    },
+    {
+      "node": "Im2Col_16",
+      "op": "Im2Col",
+      "tensor": "Im2Col_16_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        2304
+      ],
+      "max_abs": 2.0,
+      "different_values": 1254
+    },
+    {
+      "node": "Mul_20",
+      "op": "Mul",
+      "tensor": "Mul_20_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        2304
+      ],
+      "max_abs": 0.2620527744293213,
+      "different_values": 1254
+    },
+    {
+      "node": "Mul_21",
+      "op": "Mul",
+      "tensor": "Mul_21_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        256
+      ],
+      "max_abs": 0.2620527148246765,
+      "different_values": 164
+    },
+    {
+      "node": "MatMul_15",
+      "op": "MatMul",
+      "tensor": "MatMul_15_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        512
+      ],
+      "max_abs": 192.73876953125,
+      "different_values": 8171
+    },
+    {
+      "node": "MatMul_16",
+      "op": "MatMul",
+      "tensor": "MatMul_16_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        512
+      ],
+      "max_abs": 79.40185546875,
+      "different_values": 7131
+    },
+    {
+      "node": "Transpose_20",
+      "op": "Transpose",
+      "tensor": "Transpose_20_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 79.40185546875,
+      "different_values": 7131
+    },
+    {
+      "node": "MultiThreshold_14",
+      "op": "MultiThreshold",
+      "tensor": "MultiThreshold_14_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        512
+      ],
+      "max_abs": 1.0,
+      "different_values": 117
+    },
+    {
+      "node": "Mul_22",
+      "op": "Mul",
+      "tensor": "Mul_22_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 0.1579921841621399,
+      "different_values": 7128
+    },
+    {
+      "node": "Im2Col_17",
+      "op": "Im2Col",
+      "tensor": "Im2Col_17_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        4608
+      ],
+      "max_abs": 1.0,
+      "different_values": 909
+    },
+    {
+      "node": "Add_14",
+      "op": "Add",
+      "tensor": "Add_14_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 0.15799236297607422,
+      "different_values": 7126
+    },
+    {
+      "node": "MatMul_17",
+      "op": "MatMul",
+      "tensor": "MatMul_17_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        512
+      ],
+      "max_abs": 729.0,
+      "different_values": 12764
+    },
+    {
+      "node": "Transpose_21",
+      "op": "Transpose",
+      "tensor": "Transpose_21_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 729.0,
+      "different_values": 12764
+    },
+    {
+      "node": "Mul_23",
+      "op": "Mul",
+      "tensor": "Mul_23_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 0.3340275287628174,
+      "different_values": 12764
+    },
+    {
+      "node": "Add_15",
+      "op": "Add",
+      "tensor": "Add_15_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 0.3340275287628174,
+      "different_values": 12764
+    },
+    {
+      "node": "Add_16",
+      "op": "Add",
+      "tensor": "Add_16_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 0.34273648262023926,
+      "different_values": 12779
+    },
+    {
+      "node": "MultiThreshold_15",
+      "op": "MultiThreshold",
+      "tensor": "MultiThreshold_15_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 2.0,
+      "different_values": 634
+    },
+    {
+      "node": "Mul_24",
+      "op": "Mul",
+      "tensor": "Mul_24_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 0.2107388973236084,
+      "different_values": 634
+    },
+    {
+      "node": "Transpose_22",
+      "op": "Transpose",
+      "tensor": "Transpose_22_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        512
+      ],
+      "max_abs": 2.0,
+      "different_values": 634
+    },
+    {
+      "node": "Im2Col_18",
+      "op": "Im2Col",
+      "tensor": "Im2Col_18_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        4608
+      ],
+      "max_abs": 2.0,
+      "different_values": 4977
+    },
+    {
+      "node": "Mul_25",
+      "op": "Mul",
+      "tensor": "Mul_25_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        4608
+      ],
+      "max_abs": 0.2107388973236084,
+      "different_values": 4977
+    },
+    {
+      "node": "MatMul_18",
+      "op": "MatMul",
+      "tensor": "MatMul_18_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        512
+      ],
+      "max_abs": 214.42724609375,
+      "different_values": 18412
+    },
+    {
+      "node": "MultiThreshold_16",
+      "op": "MultiThreshold",
+      "tensor": "MultiThreshold_16_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        512
+      ],
+      "max_abs": 1.0,
+      "different_values": 216
+    },
+    {
+      "node": "Im2Col_19",
+      "op": "Im2Col",
+      "tensor": "Im2Col_19_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        4608
+      ],
+      "max_abs": 1.0,
+      "different_values": 1744
+    },
+    {
+      "node": "MatMul_19",
+      "op": "MatMul",
+      "tensor": "MatMul_19_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        512
+      ],
+      "max_abs": 857.0,
+      "different_values": 24967
+    },
+    {
+      "node": "Transpose_23",
+      "op": "Transpose",
+      "tensor": "Transpose_23_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 857.0,
+      "different_values": 24967
+    },
+    {
+      "node": "Mul_26",
+      "op": "Mul",
+      "tensor": "Mul_26_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 0.7260107323527336,
+      "different_values": 24967
+    },
+    {
+      "node": "Add_17",
+      "op": "Add",
+      "tensor": "Add_17_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 0.726010799407959,
+      "different_values": 24967
+    },
+    {
+      "node": "Add_18",
+      "op": "Add",
+      "tensor": "Add_18_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 0.726010799407959,
+      "different_values": 24969
+    },
+    {
+      "node": "MultiThreshold_17",
+      "op": "MultiThreshold",
+      "tensor": "MultiThreshold_17_out0",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ],
+      "max_abs": 6.0,
+      "different_values": 3015
+    },
+    {
+      "node": "GlobalAveragePool_0",
+      "op": "GlobalAveragePool",
+      "tensor": "GlobalAveragePool_0_out0",
+      "shape": [
+        1,
+        512,
+        1,
+        1
+      ],
+      "max_abs": 0.5102043151855469,
+      "different_values": 395
+    },
+    {
+      "node": "Flatten_0",
+      "op": "Flatten",
+      "tensor": "Flatten_0_out0",
+      "shape": [
+        1,
+        512
+      ],
+      "max_abs": 0.5102043151855469,
+      "different_values": 395
+    },
+    {
+      "node": "MatMul_20",
+      "op": "MatMul",
+      "tensor": "MatMul_20_out0",
+      "shape": [
+        1,
+        10
+      ],
+      "max_abs": 372.890625,
+      "different_values": 10
+    },
+    {
+      "node": "Mul_27",
+      "op": "Mul",
+      "tensor": "Mul_27_out0",
+      "shape": [
+        1,
+        10
+      ],
+      "max_abs": 0.018681049346923828,
+      "different_values": 10
+    },
+    {
+      "node": "Add_19",
+      "op": "Add",
+      "tensor": "global_out",
+      "shape": [
+        1,
+        10
+      ],
+      "max_abs": 0.018681049346923828,
+      "different_values": 10
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "scope": "five partial FINN per-IP HLS estimates only; no integrated implementation",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "rows": {
+    "MVAU_hls_4": {
+      "legal": {
+        "PE": 32,
+        "SIMD": 4,
+        "MH": 128,
+        "MW": 1152,
+        "inputs": [
+          "Im2Col_8_out0",
+          "MatMul_8_param0"
+        ],
+        "LUT": 366496,
+        "FF": 201759,
+        "DSP": 0,
+        "BRAM_18K": 0
+      },
+      "lowpe": {
+        "PE": 1,
+        "SIMD": 4,
+        "MH": 128,
+        "MW": 1152,
+        "inputs": [
+          "Im2Col_8_out0",
+          "MatMul_8_param0"
+        ],
+        "LUT": 13039,
+        "FF": 9597,
+        "DSP": 0,
+        "BRAM_18K": 163
+      }
+    },
+    "MVAU_hls_5": {
+      "legal": {
+        "PE": 16,
+        "SIMD": 4,
+        "MH": 256,
+        "MW": 1152,
+        "inputs": [
+          "Im2Col_11_out0",
+          "MatMul_11_param0"
+        ],
+        "LUT": 207083,
+        "FF": 109546,
+        "DSP": 0,
+        "BRAM_18K": 0
+      },
+      "lowpe": {
+        "PE": 1,
+        "SIMD": 4,
+        "MH": 256,
+        "MW": 1152,
+        "inputs": [
+          "Im2Col_11_out0",
+          "MatMul_11_param0"
+        ],
+        "LUT": 13298,
+        "FF": 9600,
+        "DSP": 0,
+        "BRAM_18K": 170
+      }
+    },
+    "MVAU_hls_6": {
+      "legal": {
+        "PE": 32,
+        "SIMD": 4,
+        "MH": 256,
+        "MW": 2304,
+        "inputs": [
+          "Im2Col_13_out0",
+          "MatMul_13_param0"
+        ],
+        "LUT": 388685,
+        "FF": 219163,
+        "DSP": 0,
+        "BRAM_18K": 0
+      },
+      "lowpe": {
+        "PE": 1,
+        "SIMD": 4,
+        "MH": 256,
+        "MW": 2304,
+        "inputs": [
+          "Im2Col_13_out0",
+          "MatMul_13_param0"
+        ],
+        "LUT": 14463,
+        "FF": 18817,
+        "DSP": 0,
+        "BRAM_18K": 170
+      }
+    },
+    "MVAU_hls_7": {
+      "legal": {
+        "PE": 16,
+        "SIMD": 4,
+        "MH": 512,
+        "MW": 2304,
+        "inputs": [
+          "Im2Col_16_out0",
+          "MatMul_16_param0"
+        ],
+        "LUT": 238860,
+        "FF": 122862,
+        "DSP": 0,
+        "BRAM_18K": 0
+      },
+      "lowpe": {
+        "PE": 1,
+        "SIMD": 4,
+        "MH": 512,
+        "MW": 2304,
+        "inputs": [
+          "Im2Col_16_out0",
+          "MatMul_16_param0"
+        ],
+        "LUT": 14721,
+        "FF": 18820,
+        "DSP": 0,
+        "BRAM_18K": 177
+      }
+    },
+    "MVAU_hls_8": {
+      "legal": {
+        "PE": 32,
+        "SIMD": 8,
+        "MH": 512,
+        "MW": 4608,
+        "inputs": [
+          "Im2Col_18_out0",
+          "MatMul_18_param0"
+        ],
+        "LUT": 445089,
+        "FF": 256096,
+        "DSP": 0,
+        "BRAM_18K": 0
+      },
+      "lowpe": {
+        "PE": 1,
+        "SIMD": 8,
+        "MH": 512,
+        "MW": 4608,
+        "inputs": [
+          "Im2Col_18_out0",
+          "MatMul_18_param0"
+        ],
+        "LUT": 15334,
+        "FF": 37413,
+        "DSP": 0,
+        "BRAM_18K": 185
+      }
+    }
+  },
+  "lowpe_5_ip_bram18_estimate_sum": 865,
+  "target_bram18_count": 624,
+  "disclaimer": "Sum of separate HLS estimates is a risk indicator, not integrated placed resource utilization."
+}

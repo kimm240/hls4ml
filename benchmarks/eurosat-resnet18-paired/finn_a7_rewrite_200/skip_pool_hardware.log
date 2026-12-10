@@ -1,0 +1,59 @@
+CPU_CHECKS [{"index": 0, "before_top1": 4, "after_top1": 4, "max_abs_diff": 9.5367431640625e-07}, {"index": 79, "before_top1": 2, "after_top1": 2, "max_abs_diff": 0.033255577087402344}, {"index": 159, "before_top1": 4, "after_top1": 4, "max_abs_diff": 0.042200565338134766}, {"index": 166, "before_top1": 6, "after_top1": 6, "max_abs_diff": 9.5367431640625e-07}]
+/home/user/ai-toolchain-benchmark-20261208/finn-im2col-worktree/src/finn/transformation/streamline/reorder.py:1404: UserWarning: Producers not identical, skipping
+  warnings.warn("Producers not identical, skipping")
+Traceback (most recent call last):
+  File "/home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel_a7/try_skip_pool_hardware.py", line 54, in <module>
+    h=step_convert_to_hw(m,cfg)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ai-toolchain-benchmark-20261208/finn-im2col-worktree/src/finn/builder/build_dataflow_steps.py", line 748, in step_convert_to_hw
+    raise AssertionError(validation_result["message"])
+AssertionError: Non-contiguous dataflow block detected.
+Layer 'MatMul_0' (op_type: MatMul) at position 64 is not a fpgadataflow layer but is between dataflow layers.
+Dataflow block spans positions 1 to 116.
+Unconverted layers:
+  [0] Transpose_0 (op_type: Transpose)
+  [64] MatMul_0 (op_type: MatMul)
+
+{
+  "status": "failed",
+  "scope": "one-node exclusion; CPU samples then FINN hardware-operator conversion, no RTL",
+  "checks": [
+    {
+      "index": 0,
+      "before_top1": 4,
+      "after_top1": 4,
+      "max_abs_diff": 9.5367431640625e-07
+    },
+    {
+      "index": 79,
+      "before_top1": 2,
+      "after_top1": 2,
+      "max_abs_diff": 0.033255577087402344
+    },
+    {
+      "index": 159,
+      "before_top1": 4,
+      "after_top1": 4,
+      "max_abs_diff": 0.042200565338134766
+    },
+    {
+      "index": 166,
+      "before_top1": 6,
+      "after_top1": 6,
+      "max_abs_diff": 9.5367431640625e-07
+    }
+  ],
+  "matching_target_nodes": [
+    {
+      "name": "MatMul_11",
+      "input_dtype": "FLOAT32"
+    }
+  ],
+  "error": "Non-contiguous dataflow block detected.\nLayer 'MatMul_0' (op_type: MatMul) at position 64 is not a fpgadataflow layer but is between dataflow layers.\nDataflow block spans positions 1 to 116.\nUnconverted layers:\n  [0] Transpose_0 (op_type: Transpose)\n  [64] MatMul_0 (op_type: MatMul)",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel_a7/try_skip_pool_hardware.py\", line 54, in <module>\n    h=step_convert_to_hw(m,cfg)\n      ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn-im2col-worktree/src/finn/builder/build_dataflow_steps.py\", line 748, in step_convert_to_hw\n    raise AssertionError(validation_result[\"message\"])\nAssertionError: Non-contiguous dataflow block detected.\nLayer 'MatMul_0' (op_type: MatMul) at position 64 is not a fpgadataflow layer but is between dataflow layers.\nDataflow block spans positions 1 to 116.\nUnconverted layers:\n  [0] Transpose_0 (op_type: Transpose)\n  [64] MatMul_0 (op_type: MatMul)\n",
+  "elapsed_seconds": 78.65223012500064
+}
+real 82.02
+user 69.41
+sys 20.66
+EXIT=0

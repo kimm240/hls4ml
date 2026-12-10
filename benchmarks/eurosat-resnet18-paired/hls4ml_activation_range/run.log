@@ -1,0 +1,19 @@
+index 0 layers_with_outside 2 of 48
+Conv /layer2/layer2.1/conv1/Conv -32.6286 6.1747 4e-05
+Add /layer3/layer3.0/Add -33.2119 20.9488 2e-05
+index 79 layers_with_outside 21 of 48
+Conv /conv1/Conv -50.0434 48.1988 2.5e-05
+Relu /relu/Relu 0.0 48.1988 1.2e-05
+MaxPool /maxpool/MaxPool 0.0 48.1988 3.5e-05
+Conv /layer1/layer1.0/conv1/Conv -42.2394 20.4746 1e-05
+Conv /layer1/layer1.0/conv2/Conv -58.9313 24.7914 0.000224
+Add /layer1/layer1.0/Add -43.0894 34.2331 9.5e-05
+Relu /layer1/layer1.0/relu_1/Relu 0.0 34.2331 5e-06
+Conv /layer1/layer1.1/conv1/Conv -35.9371 10.8817 3e-05
+Conv /layer1/layer1.1/conv2/Conv -53.3406 31.1795 0.000324
+Add /layer1/layer1.1/Add -53.3406 53.0449 0.000364
+Relu /layer1/layer1.1/relu_1/Relu 0.0 53.0449 5.5e-05
+Conv /layer2/layer2.0/conv1/Conv -35.9063 15.4572 2e-05
+index 159 layers_with_outside 2 of 48
+Add /layer3/layer3.0/Add -33.7739 18.4223 4e-05
+Conv /layer4/layer4.1/conv1/Conv -32.8854 3.9204 4e-05

@@ -1,0 +1,506 @@
+[0;93m2026-12-09 17:00:09.884181538 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:09.884484524 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:09.884518829 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:09.923417140 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:09.923721909 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:09.923755192 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:09.933287540 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:09.933594734 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:09.933627626 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:09.956337486 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:09.956620383 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:09.956654238 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:09.968373510 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:09.968686264 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:09.968720489 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:09.988289672 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:09.988572199 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:09.988606173 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:09.995329385 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:09.995638111 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:09.995676635 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.005257935 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.005515945 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.005546564 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.029294505 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.029561382 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.029592772 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.046277817 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.046548982 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.046580201 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.069293648 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.069564783 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.069594610 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.085408550 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.085751020 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.085792259 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.098250635 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.098542649 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.098587735 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.124292314 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.124566344 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.124598085 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.139217285 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.139461900 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.139489612 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.161344869 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.161600585 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.161630111 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.173463409 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.173762618 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.173798496 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.185216295 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.185456201 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.185485126 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.208272743 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.208523820 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.208553156 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.236435331 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.236725673 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.236759306 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.306337558 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.306601309 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.306631386 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.335620143 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.335915103 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.335955640 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.348402575 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.348685843 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.348720629 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.366400554 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.366674995 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.366709360 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.385457144 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.385755350 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.385790357 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.403464601 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.403784839 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.403822751 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.408439832 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.408719904 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.408755231 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.423375714 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.423651919 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.423685793 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.441371669 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.441685325 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.441721033 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.457468948 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.457781802 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.457817379 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.481451615 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.481775851 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.481810337 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.500410469 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.500728043 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.500767377 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.513244649 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.513510935 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.513544088 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.536334631 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.536626466 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.536662805 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.555387214 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.555687845 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.555721919 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.578407984 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.578698486 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.578732811 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.591686338 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.592014892 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.592059526 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.602378088 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.602684830 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.602722362 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.633291551 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.633586702 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.633623031 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.650386455 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.650670063 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.650704699 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.940574838 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.940888884 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.940929471 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.980794530 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.981155636 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.981197776 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.997315753 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:10.997610453 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:10.997645820 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.013378516 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.013673597 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.013708984 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.025321092 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.025618066 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.025665847 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.044273164 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.044556652 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.044592520 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.055414999 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.055720079 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.055756939 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.065433831 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.065724623 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.065760712 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.081299068 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.081571005 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.081603697 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.090279318 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.090544642 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.090575650 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.107377848 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.107675263 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.107710269 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.119452555 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.119764848 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.119800706 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.135712262 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.136016650 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.136052548 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.159263681 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.159548412 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.159581735 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.175268003 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.175529089 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.175559406 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.198295275 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.198579094 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.198613149 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.208610060 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.208942421 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.208984751 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.220426216 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.220736816 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.220771131 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.250311125 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.250588241 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.250620322 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.274483092 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.274771089 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.274804112 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.352473924 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.352776599 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.352817306 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.388463150 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.388763480 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.388799809 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.398298783 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.398563256 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.398595096 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.417402082 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.417699157 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.417734083 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.429707347 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.430055829 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.430104762 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.453430412 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.453735842 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.453770307 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.460485063 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.460783249 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.460818967 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.475369307 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.475671311 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.475707910 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.500355822 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.500647766 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.500683945 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.513325990 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.513625088 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.513662359 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.531321174 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.531622546 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.531656641 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.539472618 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.539815970 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.539859633 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.553253637 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.553532226 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.553565609 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.574249290 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.574536105 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.574569368 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.587348353 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.587616673 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.587648393 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.611247062 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.611539737 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.611574513 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.623368457 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.623665672 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.623713843 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.637420040 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.637721142 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.637756769 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.662255387 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.662566007 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.662601334 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.680731605 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.681099113 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.681144198 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.979389678 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.979703293 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.979739873 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.999438052 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:11.999759573 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:11.999799919 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.011529130 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.011837155 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.011875258 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.034511117 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.034811197 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.034850732 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.052473208 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.052787535 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.052825106 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.075397435 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.075673640 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.075707133 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.086431235 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.086729070 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.086765359 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.098504589 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.098816802 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.098854203 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.120476217 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.120751690 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.120781737 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.134489667 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.134775710 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.134807070 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.156487234 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.156786442 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.156822300 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.165573083 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.165901607 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.165941763 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.175417424 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.175695211 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.175729577 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.203346107 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.203622853 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.203654242 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.221798740 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.222170356 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.222223987 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.250218256 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.250501464 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.250546359 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.262885929 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.263281301 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.263338189 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.275225390 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.275520660 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.275553904 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.299397557 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.299697627 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.299733505 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.319431454 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.319737545 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.319773584 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.387374839 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.387642037 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.387673216 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.413605748 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.413957837 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.414002632 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.426470867 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.426727454 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.426760637 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.444729892 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.445063014 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.445103071 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.462448971 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.462745524 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.462780611 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.480378580 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.480671517 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.480703197 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.486556406 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.486859702 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.486898165 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.498388562 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.498687370 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.498719701 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.517378115 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.517698163 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.517731637 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.529369003 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.529682629 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.529715822 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.547338137 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.547596368 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.547627737 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.553452141 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.553715782 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.553749025 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.563204347 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.563448691 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.563476003 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.585377537 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.585681445 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.585717613 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.601294714 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.601562162 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.601593010 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.634388739 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.634679812 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.634713546 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.645526948 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.645852606 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.645896920 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.658423536 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.658732633 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.658769764 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.678325251 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.678586898 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.678617416 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.705314170 [W:onnxruntime:, model.cc:290 Model] ONNX Runtime only *guarantees* support for models stamped with opset version 7 or above for opset domain 'ai.onnx'. Please upgrade your model to opset 7 or higher. For now, this opset 1 model may run depending upon legacy support of some older opset version operators.[m
+[0;93m2026-12-09 17:00:12.705584203 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+[0;93m2026-12-09 17:00:12.705616915 [W:onnxruntime:, transpose_optimizer.cc:37 ApplyImpl] Transpose optimizer failed: Unsupported ONNX opset: 1[m
+Output layers:  ['Gemm_0_bias_add']
+Input shape: [3, 224, 224]
+Topology:
+Layer name: generated_0_Transpose, layer type: Transpose, current shape: [[1, 3, 224, 224]]
+Layer name: Conv_0, layer type: Conv, current shape: [[1, 224, 224, 3], [64, 7, 7, 3], [64]]
+Layer name: Relu_0, layer type: Activation, current shape: [[1, 112, 112, 64]]
+Layer name: MaxPool_0, layer type: MaxPooling2D, current shape: [[1, 112, 112, 64]]
+Layer name: Conv_1, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Relu_1, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_2, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Add_0, layer type: Merge, current shape: [[1, 56, 56, 64], [1, 56, 56, 64]]
+Layer name: Relu_2, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_3, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Relu_3, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_4, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Add_1, layer type: Merge, current shape: [[1, 56, 56, 64], [1, 56, 56, 64]]
+Layer name: Relu_4, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_5, layer type: Conv, current shape: [[1, 56, 56, 64], [128, 3, 3, 64], [128]]
+Layer name: Conv_6, layer type: Conv, current shape: [[1, 56, 56, 64], [128, 1, 1, 64], [128]]
+Layer name: Relu_5, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_7, layer type: Conv, current shape: [[1, 28, 28, 128], [128, 3, 3, 128], [128]]
+Layer name: Add_2, layer type: Merge, current shape: [[1, 28, 28, 128], [1, 28, 28, 128]]
+Layer name: Relu_6, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_8, layer type: Conv, current shape: [[1, 28, 28, 128], [128, 3, 3, 128], [128]]
+Layer name: Relu_7, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_9, layer type: Conv, current shape: [[1, 28, 28, 128], [128, 3, 3, 128], [128]]
+Layer name: Add_3, layer type: Merge, current shape: [[1, 28, 28, 128], [1, 28, 28, 128]]
+Layer name: Relu_8, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_10, layer type: Conv, current shape: [[1, 28, 28, 128], [256, 3, 3, 128], [256]]
+Layer name: Conv_11, layer type: Conv, current shape: [[1, 28, 28, 128], [256, 1, 1, 128], [256]]
+Layer name: Relu_9, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_12, layer type: Conv, current shape: [[1, 14, 14, 256], [256, 3, 3, 256], [256]]
+Layer name: Add_4, layer type: Merge, current shape: [[1, 14, 14, 256], [1, 14, 14, 256]]
+Layer name: Relu_10, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_13, layer type: Conv, current shape: [[1, 14, 14, 256], [256, 3, 3, 256], [256]]
+Layer name: Relu_11, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_14, layer type: Conv, current shape: [[1, 14, 14, 256], [256, 3, 3, 256], [256]]
+Layer name: Add_5, layer type: Merge, current shape: [[1, 14, 14, 256], [1, 14, 14, 256]]
+Layer name: Relu_12, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_15, layer type: Conv, current shape: [[1, 14, 14, 256], [512, 3, 3, 256], [512]]
+Layer name: Conv_16, layer type: Conv, current shape: [[1, 14, 14, 256], [512, 1, 1, 256], [512]]
+Layer name: Relu_13, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: Conv_17, layer type: Conv, current shape: [[1, 7, 7, 512], [512, 3, 3, 512], [512]]
+Layer name: Add_6, layer type: Merge, current shape: [[1, 7, 7, 512], [1, 7, 7, 512]]
+Layer name: Relu_14, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: Conv_18, layer type: Conv, current shape: [[1, 7, 7, 512], [512, 3, 3, 512], [512]]
+Layer name: Relu_15, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: Conv_19, layer type: Conv, current shape: [[1, 7, 7, 512], [512, 3, 3, 512], [512]]
+Layer name: Add_7, layer type: Merge, current shape: [[1, 7, 7, 512], [1, 7, 7, 512]]
+Layer name: Relu_16, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: generated_47_Transpose, layer type: Transpose, current shape: [[1, 7, 7, 512]]
+Layer name: GlobalAveragePool_0, layer type: GlobalAveragePooling2D, current shape: [[1, 512, 7, 7]]
+Layer name: Flatten_0, layer type: Reshape, current shape: [[1, 512, 1, 1]]
+Layer name: Gemm_0_matmul, layer type: MatMul, current shape: [[1, 512], [512, 10]]
+Layer name: Gemm_0_bias_add, layer type: Merge, current shape: [[1, 10], [10]]
+Interpreting Model ...
+Output layers:  ['Gemm_0_bias_add']
+Input shape: [3, 224, 224]
+Topology:
+Layer name: generated_0_Transpose, layer type: Transpose, current shape: [[1, 3, 224, 224]]
+Layer name: Conv_0, layer type: Conv, current shape: [[1, 224, 224, 3], [64, 7, 7, 3], [64]]
+Layer name: Relu_0, layer type: Activation, current shape: [[1, 112, 112, 64]]
+Layer name: MaxPool_0, layer type: MaxPooling2D, current shape: [[1, 112, 112, 64]]
+Layer name: Conv_1, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Relu_1, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_2, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Add_0, layer type: Merge, current shape: [[1, 56, 56, 64], [1, 56, 56, 64]]
+Layer name: Relu_2, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_3, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Relu_3, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_4, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Add_1, layer type: Merge, current shape: [[1, 56, 56, 64], [1, 56, 56, 64]]
+Layer name: Relu_4, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_5, layer type: Conv, current shape: [[1, 56, 56, 64], [128, 3, 3, 64], [128]]
+Layer name: Conv_6, layer type: Conv, current shape: [[1, 56, 56, 64], [128, 1, 1, 64], [128]]
+Layer name: Relu_5, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_7, layer type: Conv, current shape: [[1, 28, 28, 128], [128, 3, 3, 128], [128]]
+Layer name: Add_2, layer type: Merge, current shape: [[1, 28, 28, 128], [1, 28, 28, 128]]
+Layer name: Relu_6, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_8, layer type: Conv, current shape: [[1, 28, 28, 128], [128, 3, 3, 128], [128]]
+Layer name: Relu_7, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_9, layer type: Conv, current shape: [[1, 28, 28, 128], [128, 3, 3, 128], [128]]
+Layer name: Add_3, layer type: Merge, current shape: [[1, 28, 28, 128], [1, 28, 28, 128]]
+Layer name: Relu_8, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_10, layer type: Conv, current shape: [[1, 28, 28, 128], [256, 3, 3, 128], [256]]
+Layer name: Conv_11, layer type: Conv, current shape: [[1, 28, 28, 128], [256, 1, 1, 128], [256]]
+Layer name: Relu_9, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_12, layer type: Conv, current shape: [[1, 14, 14, 256], [256, 3, 3, 256], [256]]
+Layer name: Add_4, layer type: Merge, current shape: [[1, 14, 14, 256], [1, 14, 14, 256]]
+Layer name: Relu_10, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_13, layer type: Conv, current shape: [[1, 14, 14, 256], [256, 3, 3, 256], [256]]
+Layer name: Relu_11, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_14, layer type: Conv, current shape: [[1, 14, 14, 256], [256, 3, 3, 256], [256]]
+Layer name: Add_5, layer type: Merge, current shape: [[1, 14, 14, 256], [1, 14, 14, 256]]
+Layer name: Relu_12, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_15, layer type: Conv, current shape: [[1, 14, 14, 256], [512, 3, 3, 256], [512]]
+Layer name: Conv_16, layer type: Conv, current shape: [[1, 14, 14, 256], [512, 1, 1, 256], [512]]
+Layer name: Relu_13, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: Conv_17, layer type: Conv, current shape: [[1, 7, 7, 512], [512, 3, 3, 512], [512]]
+Layer name: Add_6, layer type: Merge, current shape: [[1, 7, 7, 512], [1, 7, 7, 512]]
+Layer name: Relu_14, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: Conv_18, layer type: Conv, current shape: [[1, 7, 7, 512], [512, 3, 3, 512], [512]]
+Layer name: Relu_15, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: Conv_19, layer type: Conv, current shape: [[1, 7, 7, 512], [512, 3, 3, 512], [512]]
+Layer name: Add_7, layer type: Merge, current shape: [[1, 7, 7, 512], [1, 7, 7, 512]]
+Layer name: Relu_16, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: generated_47_Transpose, layer type: Transpose, current shape: [[1, 7, 7, 512]]
+Layer name: GlobalAveragePool_0, layer type: GlobalAveragePooling2D, current shape: [[1, 512, 7, 7]]
+Layer name: Flatten_0, layer type: Reshape, current shape: [[1, 512, 1, 1]]
+Layer name: Gemm_0_matmul, layer type: MatMul, current shape: [[1, 512], [512, 10]]
+Layer name: Gemm_0_bias_add, layer type: Merge, current shape: [[1, 10], [10]]
+Creating HLS model
+{
+  "status": "hls_generated",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "clock_ns": 10,
+  "precision": "fixed<16,6>",
+  "reuse_factor": 256,
+  "scope": "hls4ml project generation; not HLS synthesis or FPGA execution",
+  "onnx_checks": [
+    {
+      "index": 0,
+      "rewrite_max_abs": 1.430511474609375e-06,
+      "onnx_reference_max_abs": 2.771615982055664e-06,
+      "top1_equal": true
+    },
+    {
+      "index": 79,
+      "rewrite_max_abs": 9.5367431640625e-07,
+      "onnx_reference_max_abs": 8.940696716308594e-07,
+      "top1_equal": true
+    },
+    {
+      "index": 159,
+      "rewrite_max_abs": 9.5367431640625e-07,
+      "onnx_reference_max_abs": 4.291534423828125e-06,
+      "top1_equal": true
+    }
+  ],
+  "layers": 52,
+  "elapsed_seconds": 57.08197738099989
+}
+real 57.50
+user 61.73
+sys 3.63
+EXIT=0

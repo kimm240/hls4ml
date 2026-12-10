@@ -1,0 +1,7 @@
+{
+  "scope": "static equivalence of first-layer buffer index assignments only; not arithmetic or full model",
+  "partitions": 12544,
+  "assignments": 1843968,
+  "mismatches_first10": [],
+  "match": true
+}

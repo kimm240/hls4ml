@@ -1,0 +1,78 @@
+{
+  "scope": "single-sample CPU QONNX, stop at first top1 change; pass plus standard cleanup",
+  "baseline_top1": 6,
+  "rows": [
+    {
+      "pass": "ConvertSubToAdd",
+      "top1": 6,
+      "max_abs_from_fork": 0.0,
+      "elapsed_s": 3.6070471159982844
+    },
+    {
+      "pass": "ConvertDivToMul",
+      "top1": 6,
+      "max_abs_from_fork": 0.0,
+      "elapsed_s": 3.5747085670009255
+    },
+    {
+      "pass": "BatchNormToAffine",
+      "top1": 6,
+      "max_abs_from_fork": 0.0,
+      "elapsed_s": 3.6591284809983335
+    },
+    {
+      "pass": "ConvertSignToThres",
+      "top1": 6,
+      "max_abs_from_fork": 0.0,
+      "elapsed_s": 3.6110162129989476
+    },
+    {
+      "pass": "MoveMulPastMaxPool",
+      "top1": 6,
+      "max_abs_from_fork": 0.0,
+      "elapsed_s": 3.724745236002491
+    },
+    {
+      "pass": "AbsorbScalarBiasIntoMultiThreshold",
+      "top1": 6,
+      "max_abs_from_fork": 0.0,
+      "elapsed_s": 3.6580337819978013
+    },
+    {
+      "pass": "MoveScalarLinearPastInvariants",
+      "top1": 6,
+      "max_abs_from_fork": 0.0,
+      "elapsed_s": 3.95691274300043
+    },
+    {
+      "pass": "MoveScalarMulPastIm2Col",
+      "top1": 6,
+      "max_abs_from_fork": 0.0,
+      "elapsed_s": 7.704876575997332
+    },
+    {
+      "pass": "MoveAddPastMul",
+      "top1": 6,
+      "max_abs_from_fork": 0.0,
+      "elapsed_s": 4.345064369001193
+    },
+    {
+      "pass": "MoveScalarAddPastMatMul",
+      "top1": 6,
+      "max_abs_from_fork": 0.0,
+      "elapsed_s": 4.332006354001351
+    },
+    {
+      "pass": "MoveAddPastConv",
+      "top1": 6,
+      "max_abs_from_fork": 0.0,
+      "elapsed_s": 4.201691711001331
+    },
+    {
+      "pass": "MoveScalarMulPastMatMul",
+      "top1": 2,
+      "max_abs_from_fork": 0.018681049346923828,
+      "elapsed_s": 4.6190356590013835
+    }
+  ]
+}

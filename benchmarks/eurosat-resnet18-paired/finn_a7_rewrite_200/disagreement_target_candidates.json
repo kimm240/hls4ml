@@ -1,0 +1,79 @@
+[
+  {
+    "mul": "Mul_1",
+    "matmul": "MatMul_1",
+    "scale": 0.18584036827087402,
+    "input": "Im2Col_1_out0",
+    "output": "MatMul_1_out0"
+  },
+  {
+    "mul": "Mul_4",
+    "matmul": "MatMul_3",
+    "scale": 0.09557519853115082,
+    "input": "Im2Col_3_out0",
+    "output": "MatMul_3_out0"
+  },
+  {
+    "mul": "Mul_6",
+    "matmul": "MatMul_5",
+    "scale": 0.12427277863025665,
+    "input": "Im2Col_6_out0",
+    "output": "MatMul_5_out0"
+  },
+  {
+    "mul": "Mul_7",
+    "matmul": "MatMul_6",
+    "scale": 0.12427277863025665,
+    "input": "Im2Col_5_out0",
+    "output": "MatMul_6_out0"
+  },
+  {
+    "mul": "Mul_11",
+    "matmul": "MatMul_8",
+    "scale": 0.10520473122596741,
+    "input": "Im2Col_8_out0",
+    "output": "MatMul_8_out0"
+  },
+  {
+    "mul": "Mul_13",
+    "matmul": "MatMul_10",
+    "scale": 0.12307225167751312,
+    "input": "Im2Col_11_out0",
+    "output": "MatMul_10_out0"
+  },
+  {
+    "mul": "Mul_14",
+    "matmul": "MatMul_11",
+    "scale": 0.12307225167751312,
+    "input": "Im2Col_10_out0",
+    "output": "MatMul_11_out0"
+  },
+  {
+    "mul": "Mul_18",
+    "matmul": "MatMul_13",
+    "scale": 0.11340075731277466,
+    "input": "Im2Col_13_out0",
+    "output": "MatMul_13_out0"
+  },
+  {
+    "mul": "Mul_20",
+    "matmul": "MatMul_15",
+    "scale": 0.13102635741233826,
+    "input": "Im2Col_16_out0",
+    "output": "MatMul_15_out0"
+  },
+  {
+    "mul": "Mul_21",
+    "matmul": "MatMul_16",
+    "scale": 0.13102635741233826,
+    "input": "Im2Col_15_out0",
+    "output": "MatMul_16_out0"
+  },
+  {
+    "mul": "Mul_25",
+    "matmul": "MatMul_18",
+    "scale": 0.10536938905715942,
+    "input": "Im2Col_18_out0",
+    "output": "MatMul_18_out0"
+  }
+]

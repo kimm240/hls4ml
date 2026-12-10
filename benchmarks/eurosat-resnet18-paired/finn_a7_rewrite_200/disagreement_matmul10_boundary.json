@@ -1,0 +1,11 @@
+{
+  "scope": "one changed threshold element after one independently moved scalar multiplication",
+  "channel": 171,
+  "threshold_index": 16,
+  "threshold": 1284.5050048828125,
+  "original_input": 1284.5047607421875,
+  "moved_input": 1284.505126953125,
+  "original_quantized": 16.0,
+  "moved_quantized": 17.0,
+  "threshold_between_inputs": true
+}

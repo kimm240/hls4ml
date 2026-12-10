@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_rewrite_realdata_perchannel_a7.py", line 8, in <module>
+    from finn.transformation.streamline.move_scalar_mul_im2col import MoveScalarMulPastIm2Col
+ModuleNotFoundError: No module named 'finn.transformation.streamline.move_scalar_mul_im2col'
+real 0.23
+user 0.20
+sys 0.10
+EXIT=1

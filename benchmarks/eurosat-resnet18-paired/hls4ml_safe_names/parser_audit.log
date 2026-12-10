@@ -1,0 +1,152 @@
+Output layers:  ['Gemm_0_bias_add']
+Input shape: [3, 224, 224]
+Topology:
+Layer name: generated_0_Transpose, layer type: Transpose, current shape: [[1, 3, 224, 224]]
+Layer name: Conv_0, layer type: Conv, current shape: [[1, 224, 224, 3], [64, 7, 7, 3], [64]]
+Layer name: Relu_0, layer type: Activation, current shape: [[1, 112, 112, 64]]
+Layer name: MaxPool_0, layer type: MaxPooling2D, current shape: [[1, 112, 112, 64]]
+Layer name: Conv_1, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Relu_1, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_2, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Add_0, layer type: Merge, current shape: [[1, 56, 56, 64], [1, 56, 56, 64]]
+Layer name: Relu_2, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_3, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Relu_3, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_4, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Add_1, layer type: Merge, current shape: [[1, 56, 56, 64], [1, 56, 56, 64]]
+Layer name: Relu_4, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_5, layer type: Conv, current shape: [[1, 56, 56, 64], [128, 3, 3, 64], [128]]
+Layer name: Conv_6, layer type: Conv, current shape: [[1, 56, 56, 64], [128, 1, 1, 64], [128]]
+Layer name: Relu_5, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_7, layer type: Conv, current shape: [[1, 28, 28, 128], [128, 3, 3, 128], [128]]
+Layer name: Add_2, layer type: Merge, current shape: [[1, 28, 28, 128], [1, 28, 28, 128]]
+Layer name: Relu_6, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_8, layer type: Conv, current shape: [[1, 28, 28, 128], [128, 3, 3, 128], [128]]
+Layer name: Relu_7, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_9, layer type: Conv, current shape: [[1, 28, 28, 128], [128, 3, 3, 128], [128]]
+Layer name: Add_3, layer type: Merge, current shape: [[1, 28, 28, 128], [1, 28, 28, 128]]
+Layer name: Relu_8, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_10, layer type: Conv, current shape: [[1, 28, 28, 128], [256, 3, 3, 128], [256]]
+Layer name: Conv_11, layer type: Conv, current shape: [[1, 28, 28, 128], [256, 1, 1, 128], [256]]
+Layer name: Relu_9, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_12, layer type: Conv, current shape: [[1, 14, 14, 256], [256, 3, 3, 256], [256]]
+Layer name: Add_4, layer type: Merge, current shape: [[1, 14, 14, 256], [1, 14, 14, 256]]
+Layer name: Relu_10, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_13, layer type: Conv, current shape: [[1, 14, 14, 256], [256, 3, 3, 256], [256]]
+Layer name: Relu_11, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_14, layer type: Conv, current shape: [[1, 14, 14, 256], [256, 3, 3, 256], [256]]
+Layer name: Add_5, layer type: Merge, current shape: [[1, 14, 14, 256], [1, 14, 14, 256]]
+Layer name: Relu_12, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_15, layer type: Conv, current shape: [[1, 14, 14, 256], [512, 3, 3, 256], [512]]
+Layer name: Conv_16, layer type: Conv, current shape: [[1, 14, 14, 256], [512, 1, 1, 256], [512]]
+Layer name: Relu_13, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: Conv_17, layer type: Conv, current shape: [[1, 7, 7, 512], [512, 3, 3, 512], [512]]
+Layer name: Add_6, layer type: Merge, current shape: [[1, 7, 7, 512], [1, 7, 7, 512]]
+Layer name: Relu_14, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: Conv_18, layer type: Conv, current shape: [[1, 7, 7, 512], [512, 3, 3, 512], [512]]
+Layer name: Relu_15, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: Conv_19, layer type: Conv, current shape: [[1, 7, 7, 512], [512, 3, 3, 512], [512]]
+Layer name: Add_7, layer type: Merge, current shape: [[1, 7, 7, 512], [1, 7, 7, 512]]
+Layer name: Relu_16, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: generated_47_Transpose, layer type: Transpose, current shape: [[1, 7, 7, 512]]
+Layer name: GlobalAveragePool_0, layer type: GlobalAveragePooling2D, current shape: [[1, 512, 7, 7]]
+Layer name: Flatten_0, layer type: Reshape, current shape: [[1, 512, 1, 1]]
+Layer name: Gemm_0_matmul, layer type: MatMul, current shape: [[1, 512], [512, 10]]
+Layer name: Gemm_0_bias_add, layer type: Merge, current shape: [[1, 10], [10]]
+MODEL hls4ml/model_decomposed.onnx
+Conv_0 inputs ['HN1AEn', 'auMDQP', 'Conv_0_param1'] weight matched True bias matched True
+Conv_1 inputs ['E3x8xA', 'AKNsQK', 'Conv_1_param1'] weight matched True bias matched True
+Conv_2 inputs ['DK0Ka9', 'Mhkmvz', 'Conv_2_param1'] weight matched True bias matched True
+Conv_3 inputs ['Add_0_out0', 'O6c6Rs', 'Conv_3_param1'] weight matched True bias matched True
+Conv_4 inputs ['0FuQgK', 'constant0Fu9FA', 'Conv_4_param1'] weight matched True bias matched True
+Conv_5 inputs ['Add_1_out0', 'constant4kFcWu', 'Conv_5_param1'] weight matched True bias matched True
+Conv_6 inputs ['Add_1_out0', 'sUT6rm', 'Conv_6_param1'] weight matched True bias matched True
+Conv_7 inputs ['bCIm7a', 'zap3Y4', 'Conv_7_param1'] weight matched True bias matched True
+Conv_8 inputs ['Add_2_out0', 'LXkaXN', 'Conv_8_param1'] weight matched True bias matched True
+Conv_9 inputs ['X3K6Tg', 'constant8kAPAe', 'Conv_9_param1'] weight matched True bias matched True
+Conv_10 inputs ['Add_3_out0', 'constant1wyzQf', 'Conv_10_param1'] weight matched True bias matched True
+Conv_11 inputs ['Add_3_out0', 'de8GiL', 'Conv_11_param1'] weight matched True bias matched True
+Conv_12 inputs ['PsW2FQ', 'constant7kVbfc', 'Conv_12_param1'] weight matched True bias matched True
+Conv_13 inputs ['Add_4_out0', 'Cb4qFj', 'Conv_13_param1'] weight matched True bias matched True
+Conv_14 inputs ['IplhXH', 'qPahH3', 'Conv_14_param1'] weight matched True bias matched True
+Conv_15 inputs ['Add_5_out0', 'constant98CzDU', 'Conv_15_param1'] weight matched True bias matched True
+Conv_16 inputs ['Add_5_out0', 'constant7wtUrd', 'Conv_16_param1'] weight matched True bias matched True
+Conv_17 inputs ['paB7xn', 'constant09UIjl', 'Conv_17_param1'] weight matched True bias matched True
+Conv_18 inputs ['Add_6_out0', 'Fjle8a', 'Conv_18_param1'] weight matched True bias matched True
+Conv_19 inputs ['IPJySM', 'ptETtV', 'Conv_19_param1'] weight matched True bias matched True
+Output layers:  ['Gemm_0_bias_add']
+Input shape: [3, 224, 224]
+Topology:
+Layer name: generated_0_Transpose, layer type: Transpose, current shape: [[1, 3, 224, 224]]
+Layer name: Conv_0, layer type: Conv, current shape: [[1, 224, 224, 3], [64, 7, 7, 3], [64]]
+Layer name: Relu_0, layer type: Activation, current shape: [[1, 112, 112, 64]]
+Layer name: MaxPool_0, layer type: MaxPooling2D, current shape: [[1, 112, 112, 64]]
+Layer name: Conv_1, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Relu_1, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_2, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Add_0, layer type: Merge, current shape: [[1, 56, 56, 64], [1, 56, 56, 64]]
+Layer name: Relu_2, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_3, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Relu_3, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_4, layer type: Conv, current shape: [[1, 56, 56, 64], [64, 3, 3, 64], [64]]
+Layer name: Add_1, layer type: Merge, current shape: [[1, 56, 56, 64], [1, 56, 56, 64]]
+Layer name: Relu_4, layer type: Activation, current shape: [[1, 56, 56, 64]]
+Layer name: Conv_5, layer type: Conv, current shape: [[1, 56, 56, 64], [128, 3, 3, 64], [128]]
+Layer name: Conv_6, layer type: Conv, current shape: [[1, 56, 56, 64], [128, 1, 1, 64], [128]]
+Layer name: Relu_5, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_7, layer type: Conv, current shape: [[1, 28, 28, 128], [128, 3, 3, 128], [128]]
+Layer name: Add_2, layer type: Merge, current shape: [[1, 28, 28, 128], [1, 28, 28, 128]]
+Layer name: Relu_6, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_8, layer type: Conv, current shape: [[1, 28, 28, 128], [128, 3, 3, 128], [128]]
+Layer name: Relu_7, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_9, layer type: Conv, current shape: [[1, 28, 28, 128], [128, 3, 3, 128], [128]]
+Layer name: Add_3, layer type: Merge, current shape: [[1, 28, 28, 128], [1, 28, 28, 128]]
+Layer name: Relu_8, layer type: Activation, current shape: [[1, 28, 28, 128]]
+Layer name: Conv_10, layer type: Conv, current shape: [[1, 28, 28, 128], [256, 3, 3, 128], [256]]
+Layer name: Conv_11, layer type: Conv, current shape: [[1, 28, 28, 128], [256, 1, 1, 128], [256]]
+Layer name: Relu_9, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_12, layer type: Conv, current shape: [[1, 14, 14, 256], [256, 3, 3, 256], [256]]
+Layer name: Add_4, layer type: Merge, current shape: [[1, 14, 14, 256], [1, 14, 14, 256]]
+Layer name: Relu_10, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_13, layer type: Conv, current shape: [[1, 14, 14, 256], [256, 3, 3, 256], [256]]
+Layer name: Relu_11, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_14, layer type: Conv, current shape: [[1, 14, 14, 256], [256, 3, 3, 256], [256]]
+Layer name: Add_5, layer type: Merge, current shape: [[1, 14, 14, 256], [1, 14, 14, 256]]
+Layer name: Relu_12, layer type: Activation, current shape: [[1, 14, 14, 256]]
+Layer name: Conv_15, layer type: Conv, current shape: [[1, 14, 14, 256], [512, 3, 3, 256], [512]]
+Layer name: Conv_16, layer type: Conv, current shape: [[1, 14, 14, 256], [512, 1, 1, 256], [512]]
+Layer name: Relu_13, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: Conv_17, layer type: Conv, current shape: [[1, 7, 7, 512], [512, 3, 3, 512], [512]]
+Layer name: Add_6, layer type: Merge, current shape: [[1, 7, 7, 512], [1, 7, 7, 512]]
+Layer name: Relu_14, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: Conv_18, layer type: Conv, current shape: [[1, 7, 7, 512], [512, 3, 3, 512], [512]]
+Layer name: Relu_15, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: Conv_19, layer type: Conv, current shape: [[1, 7, 7, 512], [512, 3, 3, 512], [512]]
+Layer name: Add_7, layer type: Merge, current shape: [[1, 7, 7, 512], [1, 7, 7, 512]]
+Layer name: Relu_16, layer type: Activation, current shape: [[1, 7, 7, 512]]
+Layer name: generated_47_Transpose, layer type: Transpose, current shape: [[1, 7, 7, 512]]
+Layer name: GlobalAveragePool_0, layer type: GlobalAveragePooling2D, current shape: [[1, 512, 7, 7]]
+Layer name: Flatten_0, layer type: Reshape, current shape: [[1, 512, 1, 1]]
+Layer name: Gemm_0_matmul, layer type: MatMul, current shape: [[1, 512], [512, 10]]
+Layer name: Gemm_0_bias_add, layer type: Merge, current shape: [[1, 10], [10]]
+MODEL hls4ml_safe_names/model_decomposed.onnx
+Conv_0 inputs ['HN1AEn', 'auMDQP', 'Conv_0_param1'] weight matched True bias matched True
+Conv_1 inputs ['E3x8xA', 'AKNsQK', 'Conv_1_param1'] weight matched True bias matched True
+Conv_2 inputs ['DK0Ka9', 'Mhkmvz', 'Conv_2_param1'] weight matched True bias matched True
+Conv_3 inputs ['Add_0_out0', 'O6c6Rs', 'Conv_3_param1'] weight matched True bias matched True
+Conv_4 inputs ['safe_0FuQgK', 'safe_0Fu9FA', 'Conv_4_param1'] weight matched True bias matched True
+Conv_5 inputs ['Add_1_out0', 'safe_4kFcWu', 'Conv_5_param1'] weight matched True bias matched True
+Conv_6 inputs ['Add_1_out0', 'sUT6rm', 'Conv_6_param1'] weight matched True bias matched True
+Conv_7 inputs ['bCIm7a', 'zap3Y4', 'Conv_7_param1'] weight matched True bias matched True
+Conv_8 inputs ['Add_2_out0', 'LXkaXN', 'Conv_8_param1'] weight matched True bias matched True
+Conv_9 inputs ['X3K6Tg', 'safe_8kAPAe', 'Conv_9_param1'] weight matched True bias matched True
+Conv_10 inputs ['Add_3_out0', 'safe_1wyzQf', 'Conv_10_param1'] weight matched True bias matched True
+Conv_11 inputs ['Add_3_out0', 'de8GiL', 'Conv_11_param1'] weight matched True bias matched True
+Conv_12 inputs ['PsW2FQ', 'safe_7kVbfc', 'Conv_12_param1'] weight matched True bias matched True
+Conv_13 inputs ['Add_4_out0', 'Cb4qFj', 'Conv_13_param1'] weight matched True bias matched True
+Conv_14 inputs ['IplhXH', 'qPahH3', 'Conv_14_param1'] weight matched True bias matched True
+Conv_15 inputs ['Add_5_out0', 'safe_98CzDU', 'Conv_15_param1'] weight matched True bias matched True
+Conv_16 inputs ['Add_5_out0', 'safe_7wtUrd', 'Conv_16_param1'] weight matched True bias matched True
+Conv_17 inputs ['paB7xn', 'safe_09UIjl', 'Conv_17_param1'] weight matched True bias matched True
+Conv_18 inputs ['Add_6_out0', 'Fjle8a', 'Conv_18_param1'] weight matched True bias matched True
+Conv_19 inputs ['IPJySM', 'ptETtV', 'Conv_19_param1'] weight matched True bias matched True

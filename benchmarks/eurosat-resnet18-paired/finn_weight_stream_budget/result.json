@@ -1,0 +1,218 @@
+{
+  "scope": "hypothetical external source per MVAU weight stream, no caching/reuse, not DDR measurement",
+  "layers": [
+    {
+      "name": "MVAU_hls_0",
+      "weight_stream_shape": [
+        12544,
+        3136,
+        3
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 118013952
+    },
+    {
+      "name": "MVAU_hls_1",
+      "weight_stream_shape": [
+        3136,
+        9216,
+        4
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 115605504
+    },
+    {
+      "name": "MVAU_rtl_0",
+      "weight_stream_shape": [
+        3136,
+        288,
+        128
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 115605504
+    },
+    {
+      "name": "MVAU_hls_2",
+      "weight_stream_shape": [
+        3136,
+        9216,
+        4
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 115605504
+    },
+    {
+      "name": "MVAU_rtl_1",
+      "weight_stream_shape": [
+        3136,
+        288,
+        128
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 115605504
+    },
+    {
+      "name": "MVAU_rtl_2",
+      "weight_stream_shape": [
+        784,
+        1024,
+        8
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 6422528
+    },
+    {
+      "name": "MVAU_hls_3",
+      "weight_stream_shape": [
+        784,
+        18432,
+        4
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 57802752
+    },
+    {
+      "name": "MVAU_rtl_3",
+      "weight_stream_shape": [
+        784,
+        1152,
+        128
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 115605504
+    },
+    {
+      "name": "MVAU_hls_4",
+      "weight_stream_shape": [
+        784,
+        36864,
+        4
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 115605504
+    },
+    {
+      "name": "MVAU_rtl_4",
+      "weight_stream_shape": [
+        784,
+        1152,
+        128
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 115605504
+    },
+    {
+      "name": "MVAU_rtl_5",
+      "weight_stream_shape": [
+        196,
+        4096,
+        8
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 6422528
+    },
+    {
+      "name": "MVAU_hls_5",
+      "weight_stream_shape": [
+        196,
+        73728,
+        4
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 57802752
+    },
+    {
+      "name": "MVAU_rtl_6",
+      "weight_stream_shape": [
+        196,
+        4608,
+        128
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 115605504
+    },
+    {
+      "name": "MVAU_hls_6",
+      "weight_stream_shape": [
+        196,
+        147456,
+        4
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 115605504
+    },
+    {
+      "name": "MVAU_rtl_7",
+      "weight_stream_shape": [
+        196,
+        4608,
+        128
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 115605504
+    },
+    {
+      "name": "MVAU_rtl_8",
+      "weight_stream_shape": [
+        49,
+        16384,
+        8
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 6422528
+    },
+    {
+      "name": "MVAU_hls_7",
+      "weight_stream_shape": [
+        49,
+        294912,
+        4
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 57802752
+    },
+    {
+      "name": "MVAU_rtl_9",
+      "weight_stream_shape": [
+        49,
+        18432,
+        128
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 115605504
+    },
+    {
+      "name": "MVAU_hls_8",
+      "weight_stream_shape": [
+        49,
+        294912,
+        8
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 115605504
+    },
+    {
+      "name": "MVAU_rtl_10",
+      "weight_stream_shape": [
+        49,
+        18432,
+        128
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 115605504
+    },
+    {
+      "name": "MVAU_rtl_11",
+      "weight_stream_shape": [
+        1,
+        5120,
+        1
+      ],
+      "weight_dtype": "INT8",
+      "stream_bytes_per_inference": 5120
+    }
+  ],
+  "total_bytes_per_inference": 1813566464,
+  "reference_finn_estimated_fps": 2.5420723136193253,
+  "bytes_per_second_at_reference_fps": 4610217097.042899
+}

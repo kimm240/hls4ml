@@ -1,0 +1,473 @@
+
+****** Vitis HLS - High-Level Synthesis from C, C++ and OpenCL v2024.2 (64-bit)
+  **** SW Build 5238294 on Nov  8 2024
+  **** IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+  **** SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+  **** Start of session at: Wed Dec  9 17:08:04 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /tools/Xilinx/Vitis/2024.2/scripts/vitis_hls/hls.tcl -notrace
+INFO: [HLS 200-10] For user 'user' on host 'user-A300AM4-TI5' (Linux_x86_64 version 6.8.0-149-generic) on Wed Dec 09 17:08:06 KST 2026
+INFO: [HLS 200-10] On os Ubuntu 22.04.5 LTS
+INFO: [HLS 200-10] In directory '/home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial'
+WARNING: [HLS 200-2053] The vitis_hls executable is deprecated. Consider using vitis-run --mode hls --tcl
+Sourcing Tcl script 'synth.tcl'
+INFO: [HLS 200-1510] Running: open_project lutram_project 
+INFO: [HLS 200-10] Creating and opening project '/home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project'.
+INFO: [HLS 200-1510] Running: set_top MVAU_hls_4 
+INFO: [HLS 200-1510] Running: add_files top_MVAU_hls_4.cpp -cflags -std=c++14 -I/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib -I/home/user/ai-toolchain-benchmark-20261208/finn/custom_hls 
+INFO: [HLS 200-10] Adding design file 'top_MVAU_hls_4.cpp' to the project
+INFO: [HLS 200-1510] Running: open_solution sol1 
+INFO: [HLS 200-10] Creating and opening solution '/home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1'.
+INFO: [HLS 200-1505] Using default flow_target 'vivado'
+Resolution: For help on HLS 200-1505 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-1505.html
+INFO: [HLS 200-1510] Running: set_part xczu7ev-ffvc1156-2-e 
+INFO: [HLS 200-1611] Setting target device to 'xczu7ev-ffvc1156-2-e'
+INFO: [HLS 200-1510] Running: config_compile -disable_unroll_code_size_check -pipeline_style flp 
+WARNING: [XFORM 203-506] Disable code size check when do loop unroll.
+INFO: [HLS 200-1510] Running: config_interface -m_axi_addr64 
+INFO: [HLS 200-1510] Running: config_rtl -module_auto_prefix 
+INFO: [HLS 200-1510] Running: config_rtl -deadlock_detection none 
+INFO: [HLS 200-1510] Running: create_clock -period 10 -name default 
+INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
+INFO: [HLS 200-1510] Running: csynth_design 
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0.07 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.08 seconds; current allocated memory: 648.648 MB.
+INFO: [HLS 200-10] Analyzing design file 'top_MVAU_hls_4.cpp' ... 
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (top_MVAU_hls_4.cpp:25:40)
+Resolution: For help on HLS 214-113 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=214-113.html
+WARNING: [HLS 214-113] Either use an argument of the function or declare the variable inside the dataflow loop body (top_MVAU_hls_4.cpp:25:49)
+Resolution: For help on HLS 214-113 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=214-113.html
+WARNING: [HLS 200-471] Dataflow form checks found 2 issue(s) in file top_MVAU_hls_4.cpp
+Resolution: For help on HLS 200-471 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-471.html
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 32.05 seconds. CPU system time: 2.34 seconds. Elapsed time: 34.4 seconds; current allocated memory: 656.168 MB.
+INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
+INFO: [HLS 200-1995] There were 841 instructions in the design after the 'Compile/Link' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,431 instructions in the design after the 'Unroll/Inline (step 1)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,406 instructions in the design after the 'Unroll/Inline (step 2)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,403 instructions in the design after the 'Unroll/Inline (step 3)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 1,391 instructions in the design after the 'Unroll/Inline (step 4)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,540 instructions in the design after the 'Array/Struct (step 1)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,538 instructions in the design after the 'Array/Struct (step 2)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,538 instructions in the design after the 'Array/Struct (step 3)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,793 instructions in the design after the 'Array/Struct (step 4)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,285 instructions in the design after the 'Array/Struct (step 5)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,285 instructions in the design after the 'Performance' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,285 instructions in the design after the 'Performance (step 2)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,285 instructions in the design after the 'Performance (step 3)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,285 instructions in the design after the 'Performance (step 4)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,288 instructions in the design after the 'HW Transforms (step 1)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 200-1995] There were 2,297 instructions in the design after the 'HW Transforms (step 2)' phase of compilation. See the Design Size Report for more details: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/mvau4_lutram_trial/lutram_project/sol1/syn/report/csynth_design_size.rpt
+INFO: [HLS 214-131] Inlining function 'comp::less_equal<ap_int<23>, ap_int<23> >::operator()(ap_int<23> const&, ap_int<23> const&) const' into 'ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >::activate(unsigned int, unsigned int, ap_int<23> const&) const' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/activations.hpp:251:9)
+INFO: [HLS 214-131] Inlining function 'tensor_ref<ap_uint<8>, 8u, 8u> tensor<ap_uint<8>, 1u>::ref_at_static<8u>(ap_uint<8u>&, unsigned int, unsigned int)' into 'decltype(tensor<ap_uint<8>, 1u>::ref_at_static<8u>(decltype(__declval<tensor<ap_uint<8>, 1u> >(0)) std::declval<ap_uint<8>&>()(), 0u, 0u)) tensor_ref<tensor<ap_uint<8>, 1u>, 8u, 8u>::operator[]<tensor<ap_uint<8>, 1u> >(unsigned int)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/tensor.hpp:100:9)
+INFO: [HLS 214-131] Inlining function 'ap_uint<8> to_bitimage<8>(ap_uint<8> const&)' into 'tensor_ref<ap_uint<8>, 8u, 8u>::operator=(ap_uint<8> const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/tensor.hpp:88:33)
+INFO: [HLS 214-131] Inlining function 'BitImage<tensor<ap_int<8>, 4u> >::from(ap_uint<32> const&)' into 'tensor<ap_int<8>, 1u, 4u>::operator[](unsigned int) const' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/tensor.hpp:392:9)
+INFO: [HLS 214-131] Inlining function 'BitImage<ap_int<8> >::from(ap_uint<8> const&)' into 'tensor<ap_int<8>, 4u>::operator[](unsigned int) const' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/tensor.hpp:341:9)
+INFO: [HLS 214-131] Inlining function 'tensor_ref<ap_uint<8>, 8u, 32u> tensor<ap_uint<8>, 4u>::ref_at_static<32u>(ap_uint<32u>&, unsigned int, unsigned int)' into 'decltype(tensor<ap_uint<8>, 4u>::ref_at_static<32u>(decltype(__declval<tensor<ap_uint<8>, 4u> >(0)) std::declval<ap_uint<32>&>()(), 0u, 0u)) tensor_ref<tensor<ap_uint<8>, 4u>, 32u, 32u>::operator[]<tensor<ap_uint<8>, 4u> >(unsigned int)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/tensor.hpp:100:9)
+INFO: [HLS 214-131] Inlining function 'BitImage<ap_uint<8> >::from(ap_uint<8> const&)' into 'tensor_ref<ap_uint<8>, 8u, 32u>::operator ap_uint<8>() const' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/tensor.hpp:84:9)
+INFO: [HLS 214-131] Inlining function 'ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >::activate(unsigned int, unsigned int, ap_int<23> const&) const' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:215:26)
+INFO: [HLS 214-131] Inlining function 'void mac<ap_int<23>, ap_int<8>, ap_uint<8> >(ap_int<23>&, ap_int<8>, ap_uint<8>, ap_resource_lut const&)' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:253:2)
+INFO: [HLS 214-131] Inlining function 'tensor_ref<ap_uint<8>, 8u, 32u>::operator ap_uint<8>() const' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:253:30)
+INFO: [HLS 214-131] Inlining function 'decltype(tensor<ap_uint<8>, 4u>::ref_at_static<32u>(decltype(__declval<tensor<ap_uint<8>, 4u> >(0)) std::declval<ap_uint<32>&>()(), 0u, 0u)) tensor_ref<tensor<ap_uint<8>, 4u>, 32u, 32u>::operator[]<tensor<ap_uint<8>, 4u> >(unsigned int)' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:253:30)
+INFO: [HLS 214-131] Inlining function 'tensor<ap_uint<8>, 1u, 1u>::operator[](unsigned int)' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:215:2)
+INFO: [HLS 214-131] Inlining function 'decltype(tensor<ap_uint<8>, 1u>::ref_at_static<8u>(decltype(__declval<tensor<ap_uint<8>, 1u> >(0)) std::declval<ap_uint<8>&>()(), 0u, 0u)) tensor_ref<tensor<ap_uint<8>, 1u>, 8u, 8u>::operator[]<tensor<ap_uint<8>, 1u> >(unsigned int)' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:215:2)
+INFO: [HLS 214-131] Inlining function 'tensor_ref<ap_uint<8>, 8u, 8u>::operator=(ap_uint<8> const&)' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:215:13)
+INFO: [HLS 214-131] Inlining function 'tensor<ap_uint<8>, 1u, 4u>::operator[](unsigned int)' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:253:30)
+INFO: [HLS 214-131] Inlining function 'tensor<ap_int<8>, 4u>::operator[](unsigned int) const' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:253:21)
+INFO: [HLS 214-131] Inlining function 'tensor<ap_int<8>, 1u, 4u>::operator[](unsigned int) const' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:248:17)
+INFO: [HLS 214-131] Inlining function 'ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >::init(unsigned int, unsigned int) const' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:239:29)
+INFO: [HLS 214-377] Adding 'threshs' into disaggregation list because there's array-reshape pragma applied on the struct field (top_MVAU_hls_4.cpp:22:9)
+INFO: [HLS 214-377] Adding 'threshs' into disaggregation list because there's array-partition pragma applied on the struct field (top_MVAU_hls_4.cpp:21:9)
+INFO: [HLS 214-178] Inlining function 'tensor_ref<tensor<ap_uint<8>, 1u>, 8u, 8u>::tensor_ref(ap_uint<8>&, unsigned int)' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:185:0)
+INFO: [HLS 214-178] Inlining function 'tensor_ref<ap_uint<8>, 8u, 8u>::tensor_ref(ap_uint<8>&, unsigned int)' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:185:0)
+INFO: [HLS 214-178] Inlining function 'tensor_ref<tensor<ap_uint<8>, 4u>, 32u, 32u>::tensor_ref(ap_uint<32>&, unsigned int)' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:185:0)
+INFO: [HLS 214-178] Inlining function 'tensor_ref<ap_uint<8>, 8u, 32u>::tensor_ref(ap_uint<32>&, unsigned int)' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:185:0)
+INFO: [HLS 214-210] Disaggregating variable 'threshs' (./thresh.h:1:0)
+Resolution: For help on HLS 214-210 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=214-210.html
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_246_5' is marked as complete unroll implied by the pipeline pragma (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:246:21)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_249_6' is marked as complete unroll implied by the pipeline pragma (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:249:22)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_251_7' is marked as complete unroll implied by the pipeline pragma (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:251:20)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_235_3' is marked as complete unroll implied by the pipeline pragma (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:235:22)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_237_4' is marked as complete unroll implied by the pipeline pragma (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:237:20)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_211_1' is marked as complete unroll implied by the pipeline pragma (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:211:21)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_213_2' is marked as complete unroll implied by the pipeline pragma (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:213:20)
+INFO: [HLS 214-291] Loop 'VITIS_LOOP_249_1' is marked as complete unroll implied by the pipeline pragma (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/activations.hpp:249:20)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_246_5' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:246:21) in function 'Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>' completely with a factor of 1 (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:185:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_249_6' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:249:22) in function 'Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>' completely with a factor of 1 (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:185:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_251_7' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:251:20) in function 'Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>' completely with a factor of 4 (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:185:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_235_3' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:235:22) in function 'Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>' completely with a factor of 1 (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:185:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_237_4' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:237:20) in function 'Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>' completely with a factor of 1 (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:185:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_211_1' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:211:21) in function 'Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>' completely with a factor of 1 (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:185:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_213_2' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:213:20) in function 'Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>' completely with a factor of 1 (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:185:0)
+INFO: [HLS 214-186] Unrolling loop 'VITIS_LOOP_249_1' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/activations.hpp:249:20) in function 'Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>' completely with a factor of 255 (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:185:0)
+INFO: [HLS 214-178] Inlining function 'tensor<ap_int<8>, 4u>::tensor(ap_uint<32> const&)' into 'void Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>(hls::stream<tensor<ap_uint<8>, 1u, 4u>, 0>&, hls::stream<tensor<ap_uint<8>, 1u, 1u>, 0>&, hls::stream<tensor<ap_int<8>, 1u, 4u>, 0>&, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > > const&, ap_resource_lut const&)' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:185:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZL7threshs': Complete partitioning on dimension 1. (./thresh.h:1:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7ap_uintILi8EES3_20ThresholdsActivationILj128ELj1ELj255ES0_ILi23EES3_Li0EN4comp10less_equalIS5_S5_EEE15ap_resource_lutEvRN3hls6streamI6tensorIT5_JXT3_EXT1_EEELi0EEERNSC_ISD_IT6_JXT3_EXT2_EEELi0EEERNSC_ISD_IT4_JXT2_EXT1_EEELi0EEERKT7_RKT8_E4accu': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:193:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7ap_uintILi8EES3_20ThresholdsActivationILj128ELj1ELj255ES0_ILi23EES3_Li0EN4comp10less_equalIS5_S5_EEE15ap_resource_lutEvRN3hls6streamI6tensorIT5_JXT3_EXT1_EEELi0EEERNSC_ISD_IT6_JXT3_EXT2_EEELi0EEERNSC_ISD_IT4_JXT2_EXT1_EEELi0EEERKT7_RKT8_E8inputBuf': Complete partitioning on dimension 1. (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:194:0)
+INFO: [HLS 214-248] Applying array_reshape to '_ZL7threshs.46': Complete reshaping on dimension 2.
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 22.3 seconds. CPU system time: 1.01 seconds. Elapsed time: 24.58 seconds; current allocated memory: 665.766 MB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0.01 seconds. CPU system time: 0 seconds. Elapsed time: 0 seconds; current allocated memory: 665.766 MB.
+INFO: [HLS 200-10] Starting code transformations ...
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 0.13 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.14 seconds; current allocated memory: 671.102 MB.
+INFO: [HLS 200-10] Checking synthesizability ...
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 0.15 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.17 seconds; current allocated memory: 672.695 MB.
+INFO: [XFORM 203-712] Applying dataflow to function 'MVAU_hls_4' (top_MVAU_hls_4.cpp:14:1), detected/extracted 1 process function(s): 
+	 'Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>'.
+INFO: [XFORM 203-11] Balancing expressions in function 'Matrix_Vector_Activate_Stream_Batch<1152u, 128u, 4u, 1u, 1u, ap_int<8>, ap_uint<8>, ap_uint<8>, ThresholdsActivation<128u, 1u, 255u, ap_int<23>, ap_uint<8>, 0, comp::less_equal<ap_int<23>, ap_int<23> > >, ap_resource_lut>' (/home/user/ai-toolchain-benchmark-20261208/finn/deps/finn-hlslib/mvau.hpp:50:3)...256 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 1.24 seconds. CPU system time: 0.01 seconds. Elapsed time: 1.26 seconds; current allocated memory: 702.402 MB.
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 2.53 seconds. CPU system time: 0.02 seconds. Elapsed time: 2.55 seconds; current allocated memory: 743.664 MB.
+INFO: [HLS 200-10] Starting hardware synthesis ...
+INFO: [HLS 200-10] Synthesizing 'MVAU_hls_4' ...
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'Matrix_Vector_Activate_Stream_Batch' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining function 'Matrix_Vector_Activate_Stream_Batch'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 5, function 'Matrix_Vector_Activate_Stream_Batch'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1.63 seconds. CPU system time: 0.08 seconds. Elapsed time: 1.71 seconds; current allocated memory: 771.859 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.5 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.51 seconds; current allocated memory: 771.859 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'MVAU_hls_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0.25 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.26 seconds; current allocated memory: 771.859 MB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0.03 seconds. CPU system time: 0.01 seconds. Elapsed time: 0.04 seconds; current allocated memory: 771.859 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'Matrix_Vector_Activate_Stream_Batch' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Register 'push' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_Matrix_Vector_Activate_Stream_Batch_stream_stream_stream_ThresholdsActiv_10' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'nf_out' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'nf' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'sf' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_Matrix_Vector_Activate_Stream_Batch_stream_stream_stream_ThresholdsActiv_9' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_Matrix_Vector_Activate_Stream_Batch_stream_stream_stream_ThresholdsActiv_8' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_Matrix_Vector_Activate_Stream_Batch_stream_stream_stream_ThresholdsActiv_7' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_Matrix_Vector_Activate_Stream_Batch_stream_stream_stream_ThresholdsActiv_6' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_Matrix_Vector_Activate_Stream_Batch_stream_stream_stream_ThresholdsActiv_5' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_Matrix_Vector_Activate_Stream_Batch_stream_stream_stream_ThresholdsActiv_4' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_Matrix_Vector_Activate_Stream_Batch_stream_stream_stream_ThresholdsActiv_3' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_Matrix_Vector_Activate_Stream_Batch_stream_stream_stream_ThresholdsActiv_2' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_Matrix_Vector_Activate_Stream_Batch_stream_stream_stream_ThresholdsActiv_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'void_Matrix_Vector_Activate_Stream_Batch_stream_stream_stream_ThresholdsActiv' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_277' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_288' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_299' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_310' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_321' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_332' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_343' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_354' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_365' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_376' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_387' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_398' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_409' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_420' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_431' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_442' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_453' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_90' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_79' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_70' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_69' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_68' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_67' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_66' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_65' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_64' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_63' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_62' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_61' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_60' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_59' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_58' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_57' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_56' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_55' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_54' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_53' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_52' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_51' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_50' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_49' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_48' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_47' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_46' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_45' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_44' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_43' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_42' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_41' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_40' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_39' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_38' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_37' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_36' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_35' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_34' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_33' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_32' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_31' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_30' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_29' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_28' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_27' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_26' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_25' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_24' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_23' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_22' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_21' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_20' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_19' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_18' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_17' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_16' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_15' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_14' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_13' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_12' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_11' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_10' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_9' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_8' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_7' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_6' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_5' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_4' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_3' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_2' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_1' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_278' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_279' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_280' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_281' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_282' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_283' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_284' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_285' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_286' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_287' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_289' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_290' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_291' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_292' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_293' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_294' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_295' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_296' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_297' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_298' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_300' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_301' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_302' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_303' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_304' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_305' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_306' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_307' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_308' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_309' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_311' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_312' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_313' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_314' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_315' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_316' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_317' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_318' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_319' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_320' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_322' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_323' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_324' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_325' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_326' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_327' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_328' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_329' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_330' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_331' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_333' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_334' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_335' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_336' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_337' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_338' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_339' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_340' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_341' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_342' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_344' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_345' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_346' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_347' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_348' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_349' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_350' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_351' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_352' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_353' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_355' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_356' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_357' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_358' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_359' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_360' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_361' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_362' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_363' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_364' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_366' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_367' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_368' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_369' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_370' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_371' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_372' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_373' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_374' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_375' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_377' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_378' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_379' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_380' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_381' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_382' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_383' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_384' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_385' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_386' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_388' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_389' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_390' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_391' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_392' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_393' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_394' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_395' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_396' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_397' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_399' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_400' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_401' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_402' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_403' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_404' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_405' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_406' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_407' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_408' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_410' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_411' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_412' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_413' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_414' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_415' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_416' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_417' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_418' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_419' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_421' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_422' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_423' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_424' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_425' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_426' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_427' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_428' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_429' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_430' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_432' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_433' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_434' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_435' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_436' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_437' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_438' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_439' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_440' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_441' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_443' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_444' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_445' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_446' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_447' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_448' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_449' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_450' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_451' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_452' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_454' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_99' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_98' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_97' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_96' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_95' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_94' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_93' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_92' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_91' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_89' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_88' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_87' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_86' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_85' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_84' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_83' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_82' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_81' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_80' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_78' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_77' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_76' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_75' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_74' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_73' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_72' is power-on initialization.
+WARNING: [RTGEN 206-101] Register 'p_ZZ35Matrix_Vector_Activate_Stream_BatchILj1152ELj128ELj4ELj1ELj1E6ap_intILi8EE7_71' is power-on initialization.
+INFO: [RTGEN 206-100] Generating core module 'mul_8ns_8s_16_1_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_577_9_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'Matrix_Vector_Activate_Stream_Batch'.
+INFO: [RTMG 210-279] Implementing memory 'MVAU_hls_4_Matrix_Vector_Activate_Stream_Batch_threshs_46_48_ROM_1P_LUTRAM_1R' using distributed ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1.27 seconds. CPU system time: 0.09 seconds. Elapsed time: 1.37 seconds; current allocated memory: 797.598 MB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'MVAU_hls_4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+INFO: [RTGEN 206-500] Setting interface mode on port 'MVAU_hls_4/in0_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'MVAU_hls_4/in1_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on port 'MVAU_hls_4/out0_V' to 'axis' (register, both mode).
+INFO: [RTGEN 206-500] Setting interface mode on function 'MVAU_hls_4' to 'ap_ctrl_none'.
+WARNING: [HLS 200-656] Deadlocks can occur since process Matrix_Vector_Activate_Stream_Batch is instantiated in a dataflow region with ap_ctrl_none or without start propagation and contains an auto-rewind pipeline.
+Resolution: For help on HLS 200-656 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-656.html
+WARNING: [HLS 200-656] Deadlocks can occur since process Matrix_Vector_Activate_Stream_Batch is instantiated in a dataflow region with ap_ctrl_none or without start propagation and contains an auto-rewind pipeline.
+Resolution: For help on HLS 200-656 see docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=200-656.html
+INFO: [HLS 200-633] Setting ap_ctrl_none interface for MVAU_hls_4
+INFO: [RTGEN 206-100] Finished creating RTL model for 'MVAU_hls_4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0.97 seconds. CPU system time: 0.13 seconds. Elapsed time: 1.09 seconds; current allocated memory: 849.266 MB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 0.32 seconds. CPU system time: 0.02 seconds. Elapsed time: 0.34 seconds; current allocated memory: 849.266 MB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 0.49 seconds. CPU system time: 0.04 seconds. Elapsed time: 0.52 seconds; current allocated memory: 854.020 MB.
+INFO: [VHDL 208-304] Generating VHDL RTL for MVAU_hls_4.
+INFO: [VLOG 209-307] Generating Verilog RTL for MVAU_hls_4.
+INFO: [HLS 200-789] **** Estimated Fmax: 139.10 MHz
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 00:01:09; Allocated memory: 205.492 MB.
+INFO: [HLS 200-112] Total CPU user time: 68.14 seconds. Total CPU system time: 4.48 seconds. Total elapsed time: 73.69 seconds; peak allocated memory: 854.141 MB.
+real 74.94
+user 69.17
+sys 4.72
+EXIT=0

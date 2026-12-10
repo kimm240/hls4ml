@@ -1,0 +1,16 @@
+{
+  "scope": "CPU QONNX graph rewrite before vs after; not RTL",
+  "changed_predictions": [
+    {
+      "index": 166,
+      "row_id": "2217",
+      "label": 2,
+      "before_top1": 6,
+      "after_top1": 2,
+      "fakequant_top1": 6,
+      "before_top2_margin": 0.03351902961730957,
+      "max_abs_logit_change": 0.018681049346923828
+    }
+  ],
+  "count": 1
+}

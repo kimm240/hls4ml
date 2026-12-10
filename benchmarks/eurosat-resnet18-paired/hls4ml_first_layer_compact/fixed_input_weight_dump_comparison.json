@@ -1,0 +1,29 @@
+{
+  "x": {
+    "count": 150528,
+    "unequal": 0,
+    "max_abs": 0.0,
+    "mean_signed": 0.0,
+    "first_differences": []
+  },
+  "w": {
+    "count": 9408,
+    "unequal": 387,
+    "max_abs": 0.0009765625,
+    "mean_signed": 4.017109677079134e-05,
+    "first_differences": [
+      39,
+      47,
+      103,
+      111,
+      167
+    ]
+  },
+  "b": {
+    "count": 64,
+    "unequal": 0,
+    "max_abs": 0.0,
+    "mean_signed": 0.0,
+    "first_differences": []
+  }
+}

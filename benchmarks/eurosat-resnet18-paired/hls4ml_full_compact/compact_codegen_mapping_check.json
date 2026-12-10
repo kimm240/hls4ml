@@ -1,0 +1,128 @@
+{
+  "scope": "exhaustive input-buffer mapping comparison of generated 2D convolution buffers, not numeric/RTL equivalence",
+  "configs": {
+    "98": {
+      "partitions": 12544,
+      "assignments": 1843968,
+      "mismatches": 0,
+      "examples": []
+    },
+    "99": {
+      "partitions": 3136,
+      "assignments": 1806336,
+      "mismatches": 0,
+      "examples": []
+    },
+    "100": {
+      "partitions": 3136,
+      "assignments": 1806336,
+      "mismatches": 0,
+      "examples": []
+    },
+    "101": {
+      "partitions": 3136,
+      "assignments": 1806336,
+      "mismatches": 0,
+      "examples": []
+    },
+    "102": {
+      "partitions": 3136,
+      "assignments": 1806336,
+      "mismatches": 0,
+      "examples": []
+    },
+    "103": {
+      "partitions": 784,
+      "assignments": 451584,
+      "mismatches": 0,
+      "examples": []
+    },
+    "118": {
+      "partitions": 784,
+      "assignments": 50176,
+      "mismatches": 0,
+      "examples": []
+    },
+    "105": {
+      "partitions": 784,
+      "assignments": 903168,
+      "mismatches": 0,
+      "examples": []
+    },
+    "106": {
+      "partitions": 784,
+      "assignments": 903168,
+      "mismatches": 0,
+      "examples": []
+    },
+    "107": {
+      "partitions": 784,
+      "assignments": 903168,
+      "mismatches": 0,
+      "examples": []
+    },
+    "108": {
+      "partitions": 196,
+      "assignments": 225792,
+      "mismatches": 0,
+      "examples": []
+    },
+    "119": {
+      "partitions": 196,
+      "assignments": 25088,
+      "mismatches": 0,
+      "examples": []
+    },
+    "110": {
+      "partitions": 196,
+      "assignments": 451584,
+      "mismatches": 0,
+      "examples": []
+    },
+    "111": {
+      "partitions": 196,
+      "assignments": 451584,
+      "mismatches": 0,
+      "examples": []
+    },
+    "112": {
+      "partitions": 196,
+      "assignments": 451584,
+      "mismatches": 0,
+      "examples": []
+    },
+    "113": {
+      "partitions": 49,
+      "assignments": 112896,
+      "mismatches": 0,
+      "examples": []
+    },
+    "120": {
+      "partitions": 49,
+      "assignments": 12544,
+      "mismatches": 0,
+      "examples": []
+    },
+    "115": {
+      "partitions": 49,
+      "assignments": 225792,
+      "mismatches": 0,
+      "examples": []
+    },
+    "116": {
+      "partitions": 49,
+      "assignments": 225792,
+      "mismatches": 0,
+      "examples": []
+    },
+    "117": {
+      "partitions": 49,
+      "assignments": 225792,
+      "mismatches": 0,
+      "examples": []
+    }
+  },
+  "total_assignments": 14689024,
+  "total_mismatches": 0,
+  "elapsed_seconds": 32.50846038199961
+}

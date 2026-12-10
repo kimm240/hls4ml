@@ -1,0 +1,27 @@
+{
+  "scope": "diagnostic-only generated project copy; convolution buffer index mapping statically validated, full numerical equivalence unverified",
+  "classes": [
+    "98",
+    "99",
+    "100",
+    "101",
+    "102",
+    "103",
+    "118",
+    "105",
+    "106",
+    "107",
+    "108",
+    "119",
+    "110",
+    "111",
+    "112",
+    "113",
+    "120",
+    "115",
+    "116",
+    "117"
+  ],
+  "original_header_bytes": 443426045,
+  "compact_header_bytes": 25824
+}

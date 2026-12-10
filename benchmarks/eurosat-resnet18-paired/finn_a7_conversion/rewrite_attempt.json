@@ -1,0 +1,37 @@
+{
+  "status": "rewritten_samples_compared",
+  "scope": "graph optimization, not end-to-end hardware validation",
+  "before": {
+    "total": 41,
+    "integer_inputs": 18,
+    "float_inputs": 23
+  },
+  "after_fork": {
+    "total": 41,
+    "integer_inputs": 40,
+    "float_inputs": 1
+  },
+  "after_im2col": {
+    "total": 41,
+    "integer_inputs": 40,
+    "float_inputs": 1
+  },
+  "checks": [
+    {
+      "subset_index": 0,
+      "max_abs_error": 0.0,
+      "top1_equal": true
+    },
+    {
+      "subset_index": 79,
+      "max_abs_error": 0.03325510025024414,
+      "top1_equal": true
+    },
+    {
+      "subset_index": 159,
+      "max_abs_error": 0.04027271270751953,
+      "top1_equal": true
+    }
+  ],
+  "elapsed_seconds": 50.19115875599891
+}

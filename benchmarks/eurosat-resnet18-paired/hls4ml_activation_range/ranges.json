@@ -1,0 +1,1320 @@
+{
+  "scope": "FP32 original ONNX intermediate ranges; not a bit-accurate HLS trace",
+  "range_fixed16_6": [
+    -32,
+    32
+  ],
+  "samples": [
+    {
+      "index": 0,
+      "nodes": [
+        {
+          "node": "/conv1/Conv",
+          "op": "Conv",
+          "output": "/conv1/Conv_output_0",
+          "min": -19.59351921081543,
+          "max": 18.99443244934082,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 802816
+        },
+        {
+          "node": "/relu/Relu",
+          "op": "Relu",
+          "output": "/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 18.99443244934082,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 802816
+        },
+        {
+          "node": "/maxpool/MaxPool",
+          "op": "MaxPool",
+          "output": "/maxpool/MaxPool_output_0",
+          "min": 0.0,
+          "max": 18.99443244934082,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer1/layer1.0/conv1/Conv_output_0",
+          "min": -13.415520668029785,
+          "max": 7.012397289276123,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/relu/Relu",
+          "op": "Relu",
+          "output": "/layer1/layer1.0/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 7.012397289276123,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer1/layer1.0/conv2/Conv_output_0",
+          "min": -31.334747314453125,
+          "max": 8.852096557617188,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/Add",
+          "op": "Add",
+          "output": "/layer1/layer1.0/Add_output_0",
+          "min": -30.548877716064453,
+          "max": 14.80472469329834,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer1/layer1.0/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 14.80472469329834,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer1/layer1.1/conv1/Conv_output_0",
+          "min": -8.95814323425293,
+          "max": 6.30908203125,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/relu/Relu",
+          "op": "Relu",
+          "output": "/layer1/layer1.1/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 6.30908203125,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer1/layer1.1/conv2/Conv_output_0",
+          "min": -24.591190338134766,
+          "max": 12.20138168334961,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/Add",
+          "op": "Add",
+          "output": "/layer1/layer1.1/Add_output_0",
+          "min": -24.591190338134766,
+          "max": 13.615205764770508,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer1/layer1.1/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 13.615205764770508,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer2/layer2.0/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.0/conv1/Conv_output_0",
+          "min": -10.564713478088379,
+          "max": 6.657892227172852,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/relu/Relu",
+          "op": "Relu",
+          "output": "/layer2/layer2.0/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 6.657892227172852,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.0/conv2/Conv_output_0",
+          "min": -18.655305862426758,
+          "max": 16.87717056274414,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/downsample/downsample.0/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.0/downsample/downsample.0/Conv_output_0",
+          "min": -16.78274917602539,
+          "max": 8.552050590515137,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/Add",
+          "op": "Add",
+          "output": "/layer2/layer2.0/Add_output_0",
+          "min": -21.5631103515625,
+          "max": 14.043893814086914,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer2/layer2.0/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 14.043893814086914,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.1/conv1/Conv_output_0",
+          "min": -32.628639221191406,
+          "max": 6.174671173095703,
+          "fraction_outside_fixed16_6": 3.985969387755102e-05,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/relu/Relu",
+          "op": "Relu",
+          "output": "/layer2/layer2.1/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 6.174671173095703,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.1/conv2/Conv_output_0",
+          "min": -26.75596809387207,
+          "max": 14.681001663208008,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/Add",
+          "op": "Add",
+          "output": "/layer2/layer2.1/Add_output_0",
+          "min": -26.75596809387207,
+          "max": 17.30558967590332,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer2/layer2.1/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 17.30558967590332,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer3/layer3.0/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.0/conv1/Conv_output_0",
+          "min": -20.925399780273438,
+          "max": 8.332816123962402,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/relu/Relu",
+          "op": "Relu",
+          "output": "/layer3/layer3.0/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 8.332816123962402,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.0/conv2/Conv_output_0",
+          "min": -23.367353439331055,
+          "max": 17.779144287109375,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/downsample/downsample.0/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.0/downsample/downsample.0/Conv_output_0",
+          "min": -15.915400505065918,
+          "max": 7.646349906921387,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/Add",
+          "op": "Add",
+          "output": "/layer3/layer3.0/Add_output_0",
+          "min": -33.211910247802734,
+          "max": 20.94882583618164,
+          "fraction_outside_fixed16_6": 1.992984693877551e-05,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer3/layer3.0/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 20.94882583618164,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.1/conv1/Conv_output_0",
+          "min": -17.404937744140625,
+          "max": 12.696462631225586,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/relu/Relu",
+          "op": "Relu",
+          "output": "/layer3/layer3.1/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 12.696462631225586,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.1/conv2/Conv_output_0",
+          "min": -27.784440994262695,
+          "max": 17.61811065673828,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/Add",
+          "op": "Add",
+          "output": "/layer3/layer3.1/Add_output_0",
+          "min": -24.798351287841797,
+          "max": 24.868379592895508,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer3/layer3.1/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 24.868379592895508,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer4/layer4.0/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.0/conv1/Conv_output_0",
+          "min": -15.29075813293457,
+          "max": 10.595122337341309,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/relu/Relu",
+          "op": "Relu",
+          "output": "/layer4/layer4.0/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 10.595122337341309,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.0/conv2/Conv_output_0",
+          "min": -18.34317398071289,
+          "max": 15.618351936340332,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/downsample/downsample.0/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.0/downsample/downsample.0/Conv_output_0",
+          "min": -8.72022819519043,
+          "max": 13.6467866897583,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/Add",
+          "op": "Add",
+          "output": "/layer4/layer4.0/Add_output_0",
+          "min": -20.68219757080078,
+          "max": 29.265138626098633,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer4/layer4.0/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 29.265138626098633,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.1/conv1/Conv_output_0",
+          "min": -29.593793869018555,
+          "max": 4.54277229309082,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/relu/Relu",
+          "op": "Relu",
+          "output": "/layer4/layer4.1/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 4.54277229309082,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.1/conv2/Conv_output_0",
+          "min": -19.023040771484375,
+          "max": 10.030159950256348,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/Add",
+          "op": "Add",
+          "output": "/layer4/layer4.1/Add_output_0",
+          "min": -17.185914993286133,
+          "max": 12.063652038574219,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer4/layer4.1/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 12.063652038574219,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/avgpool/GlobalAveragePool",
+          "op": "GlobalAveragePool",
+          "output": "/avgpool/GlobalAveragePool_output_0",
+          "min": 0.0,
+          "max": 4.303900241851807,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 512
+        },
+        {
+          "node": "/fc/Gemm",
+          "op": "Gemm",
+          "output": "logits",
+          "min": -3.063472270965576,
+          "max": 6.318386554718018,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "index": 79,
+      "nodes": [
+        {
+          "node": "/conv1/Conv",
+          "op": "Conv",
+          "output": "/conv1/Conv_output_0",
+          "min": -50.043373107910156,
+          "max": 48.19881057739258,
+          "fraction_outside_fixed16_6": 2.491230867346939e-05,
+          "count": 802816
+        },
+        {
+          "node": "/relu/Relu",
+          "op": "Relu",
+          "output": "/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 48.19881057739258,
+          "fraction_outside_fixed16_6": 1.2456154336734694e-05,
+          "count": 802816
+        },
+        {
+          "node": "/maxpool/MaxPool",
+          "op": "MaxPool",
+          "output": "/maxpool/MaxPool_output_0",
+          "min": 0.0,
+          "max": 48.19881057739258,
+          "fraction_outside_fixed16_6": 3.487723214285714e-05,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer1/layer1.0/conv1/Conv_output_0",
+          "min": -42.23943328857422,
+          "max": 20.474559783935547,
+          "fraction_outside_fixed16_6": 9.964923469387754e-06,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/relu/Relu",
+          "op": "Relu",
+          "output": "/layer1/layer1.0/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 20.474559783935547,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer1/layer1.0/conv2/Conv_output_0",
+          "min": -58.931278228759766,
+          "max": 24.791433334350586,
+          "fraction_outside_fixed16_6": 0.0002242107780612245,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/Add",
+          "op": "Add",
+          "output": "/layer1/layer1.0/Add_output_0",
+          "min": -43.08937072753906,
+          "max": 34.233131408691406,
+          "fraction_outside_fixed16_6": 9.466677295918367e-05,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer1/layer1.0/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 34.233131408691406,
+          "fraction_outside_fixed16_6": 4.982461734693877e-06,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer1/layer1.1/conv1/Conv_output_0",
+          "min": -35.93714904785156,
+          "max": 10.881664276123047,
+          "fraction_outside_fixed16_6": 2.9894770408163265e-05,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/relu/Relu",
+          "op": "Relu",
+          "output": "/layer1/layer1.1/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 10.881664276123047,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer1/layer1.1/conv2/Conv_output_0",
+          "min": -53.340599060058594,
+          "max": 31.17954444885254,
+          "fraction_outside_fixed16_6": 0.000323860012755102,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/Add",
+          "op": "Add",
+          "output": "/layer1/layer1.1/Add_output_0",
+          "min": -53.340599060058594,
+          "max": 53.044891357421875,
+          "fraction_outside_fixed16_6": 0.0003637197066326531,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer1/layer1.1/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 53.044891357421875,
+          "fraction_outside_fixed16_6": 5.480707908163265e-05,
+          "count": 200704
+        },
+        {
+          "node": "/layer2/layer2.0/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.0/conv1/Conv_output_0",
+          "min": -35.906333923339844,
+          "max": 15.45717716217041,
+          "fraction_outside_fixed16_6": 1.992984693877551e-05,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/relu/Relu",
+          "op": "Relu",
+          "output": "/layer2/layer2.0/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 15.45717716217041,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.0/conv2/Conv_output_0",
+          "min": -38.507102966308594,
+          "max": 16.290620803833008,
+          "fraction_outside_fixed16_6": 2.9894770408163265e-05,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/downsample/downsample.0/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.0/downsample/downsample.0/Conv_output_0",
+          "min": -49.65837478637695,
+          "max": 16.836441040039062,
+          "fraction_outside_fixed16_6": 5.978954081632653e-05,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/Add",
+          "op": "Add",
+          "output": "/layer2/layer2.0/Add_output_0",
+          "min": -68.12528228759766,
+          "max": 21.92331314086914,
+          "fraction_outside_fixed16_6": 0.000408561862244898,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer2/layer2.0/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 21.92331314086914,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.1/conv1/Conv_output_0",
+          "min": -32.37334060668945,
+          "max": 13.641729354858398,
+          "fraction_outside_fixed16_6": 1.992984693877551e-05,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/relu/Relu",
+          "op": "Relu",
+          "output": "/layer2/layer2.1/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 13.641729354858398,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.1/conv2/Conv_output_0",
+          "min": -53.94511413574219,
+          "max": 16.110294342041016,
+          "fraction_outside_fixed16_6": 0.0004384566326530612,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/Add",
+          "op": "Add",
+          "output": "/layer2/layer2.1/Add_output_0",
+          "min": -53.94511413574219,
+          "max": 26.977569580078125,
+          "fraction_outside_fixed16_6": 0.00042849170918367346,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer2/layer2.1/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 26.977569580078125,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer3/layer3.0/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.0/conv1/Conv_output_0",
+          "min": -44.35810852050781,
+          "max": 12.351658821105957,
+          "fraction_outside_fixed16_6": 7.971938775510203e-05,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/relu/Relu",
+          "op": "Relu",
+          "output": "/layer3/layer3.0/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 12.351658821105957,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.0/conv2/Conv_output_0",
+          "min": -35.26795196533203,
+          "max": 19.522829055786133,
+          "fraction_outside_fixed16_6": 1.992984693877551e-05,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/downsample/downsample.0/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.0/downsample/downsample.0/Conv_output_0",
+          "min": -15.145964622497559,
+          "max": 9.8976411819458,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/Add",
+          "op": "Add",
+          "output": "/layer3/layer3.0/Add_output_0",
+          "min": -50.413917541503906,
+          "max": 29.169715881347656,
+          "fraction_outside_fixed16_6": 0.00045838647959183676,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer3/layer3.0/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 29.169715881347656,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.1/conv1/Conv_output_0",
+          "min": -20.81656837463379,
+          "max": 15.797933578491211,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/relu/Relu",
+          "op": "Relu",
+          "output": "/layer3/layer3.1/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 15.797933578491211,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.1/conv2/Conv_output_0",
+          "min": -28.488555908203125,
+          "max": 17.03401756286621,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/Add",
+          "op": "Add",
+          "output": "/layer3/layer3.1/Add_output_0",
+          "min": -28.488555908203125,
+          "max": 27.99701690673828,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer3/layer3.1/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 27.99701690673828,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer4/layer4.0/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.0/conv1/Conv_output_0",
+          "min": -18.417911529541016,
+          "max": 6.475879669189453,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/relu/Relu",
+          "op": "Relu",
+          "output": "/layer4/layer4.0/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 6.475879669189453,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.0/conv2/Conv_output_0",
+          "min": -17.136823654174805,
+          "max": 11.26889705657959,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/downsample/downsample.0/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.0/downsample/downsample.0/Conv_output_0",
+          "min": -13.0704984664917,
+          "max": 9.985725402832031,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/Add",
+          "op": "Add",
+          "output": "/layer4/layer4.0/Add_output_0",
+          "min": -24.310592651367188,
+          "max": 17.15046501159668,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer4/layer4.0/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 17.15046501159668,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.1/conv1/Conv_output_0",
+          "min": -14.855384826660156,
+          "max": 4.779714107513428,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/relu/Relu",
+          "op": "Relu",
+          "output": "/layer4/layer4.1/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 4.779714107513428,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.1/conv2/Conv_output_0",
+          "min": -13.893287658691406,
+          "max": 21.36442756652832,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/Add",
+          "op": "Add",
+          "output": "/layer4/layer4.1/Add_output_0",
+          "min": -13.246895790100098,
+          "max": 26.042205810546875,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer4/layer4.1/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 26.042205810546875,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/avgpool/GlobalAveragePool",
+          "op": "GlobalAveragePool",
+          "output": "/avgpool/GlobalAveragePool_output_0",
+          "min": 0.0,
+          "max": 4.0853071212768555,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 512
+        },
+        {
+          "node": "/fc/Gemm",
+          "op": "Gemm",
+          "output": "logits",
+          "min": -3.9067373275756836,
+          "max": 5.260361671447754,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 10
+        }
+      ]
+    },
+    {
+      "index": 159,
+      "nodes": [
+        {
+          "node": "/conv1/Conv",
+          "op": "Conv",
+          "output": "/conv1/Conv_output_0",
+          "min": -16.34038734436035,
+          "max": 16.26481819152832,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 802816
+        },
+        {
+          "node": "/relu/Relu",
+          "op": "Relu",
+          "output": "/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 16.26481819152832,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 802816
+        },
+        {
+          "node": "/maxpool/MaxPool",
+          "op": "MaxPool",
+          "output": "/maxpool/MaxPool_output_0",
+          "min": 0.0,
+          "max": 16.26481819152832,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer1/layer1.0/conv1/Conv_output_0",
+          "min": -12.119599342346191,
+          "max": 6.131296634674072,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/relu/Relu",
+          "op": "Relu",
+          "output": "/layer1/layer1.0/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 6.131296634674072,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer1/layer1.0/conv2/Conv_output_0",
+          "min": -26.80633544921875,
+          "max": 8.792947769165039,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/Add",
+          "op": "Add",
+          "output": "/layer1/layer1.0/Add_output_0",
+          "min": -25.845645904541016,
+          "max": 13.957891464233398,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.0/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer1/layer1.0/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 13.957891464233398,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer1/layer1.1/conv1/Conv_output_0",
+          "min": -12.585280418395996,
+          "max": 6.0431132316589355,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/relu/Relu",
+          "op": "Relu",
+          "output": "/layer1/layer1.1/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 6.0431132316589355,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer1/layer1.1/conv2/Conv_output_0",
+          "min": -21.51763153076172,
+          "max": 11.845056533813477,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/Add",
+          "op": "Add",
+          "output": "/layer1/layer1.1/Add_output_0",
+          "min": -21.51763153076172,
+          "max": 14.36525821685791,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer1/layer1.1/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer1/layer1.1/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 14.36525821685791,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 200704
+        },
+        {
+          "node": "/layer2/layer2.0/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.0/conv1/Conv_output_0",
+          "min": -10.250570297241211,
+          "max": 6.058610916137695,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/relu/Relu",
+          "op": "Relu",
+          "output": "/layer2/layer2.0/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 6.058610916137695,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.0/conv2/Conv_output_0",
+          "min": -16.93566131591797,
+          "max": 15.328908920288086,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/downsample/downsample.0/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.0/downsample/downsample.0/Conv_output_0",
+          "min": -16.72774887084961,
+          "max": 8.576990127563477,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/Add",
+          "op": "Add",
+          "output": "/layer2/layer2.0/Add_output_0",
+          "min": -22.30335807800293,
+          "max": 11.737205505371094,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.0/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer2/layer2.0/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 11.737205505371094,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.1/conv1/Conv_output_0",
+          "min": -28.310319900512695,
+          "max": 7.689174652099609,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/relu/Relu",
+          "op": "Relu",
+          "output": "/layer2/layer2.1/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 7.689174652099609,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer2/layer2.1/conv2/Conv_output_0",
+          "min": -23.413570404052734,
+          "max": 16.018367767333984,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/Add",
+          "op": "Add",
+          "output": "/layer2/layer2.1/Add_output_0",
+          "min": -22.126907348632812,
+          "max": 19.389892578125,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer2/layer2.1/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer2/layer2.1/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 19.389892578125,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 100352
+        },
+        {
+          "node": "/layer3/layer3.0/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.0/conv1/Conv_output_0",
+          "min": -22.700477600097656,
+          "max": 11.35549259185791,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/relu/Relu",
+          "op": "Relu",
+          "output": "/layer3/layer3.0/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 11.35549259185791,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.0/conv2/Conv_output_0",
+          "min": -23.09668731689453,
+          "max": 16.117290496826172,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/downsample/downsample.0/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.0/downsample/downsample.0/Conv_output_0",
+          "min": -15.335311889648438,
+          "max": 8.193808555603027,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/Add",
+          "op": "Add",
+          "output": "/layer3/layer3.0/Add_output_0",
+          "min": -33.77392578125,
+          "max": 18.42226791381836,
+          "fraction_outside_fixed16_6": 3.985969387755102e-05,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.0/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer3/layer3.0/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 18.42226791381836,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.1/conv1/Conv_output_0",
+          "min": -17.222328186035156,
+          "max": 12.493071556091309,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/relu/Relu",
+          "op": "Relu",
+          "output": "/layer3/layer3.1/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 12.493071556091309,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer3/layer3.1/conv2/Conv_output_0",
+          "min": -25.154926300048828,
+          "max": 17.188396453857422,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/Add",
+          "op": "Add",
+          "output": "/layer3/layer3.1/Add_output_0",
+          "min": -23.664596557617188,
+          "max": 23.829200744628906,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer3/layer3.1/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer3/layer3.1/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 23.829200744628906,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 50176
+        },
+        {
+          "node": "/layer4/layer4.0/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.0/conv1/Conv_output_0",
+          "min": -13.917455673217773,
+          "max": 8.391730308532715,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/relu/Relu",
+          "op": "Relu",
+          "output": "/layer4/layer4.0/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 8.391730308532715,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.0/conv2/Conv_output_0",
+          "min": -18.913555145263672,
+          "max": 15.416518211364746,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/downsample/downsample.0/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.0/downsample/downsample.0/Conv_output_0",
+          "min": -9.70479965209961,
+          "max": 13.130845069885254,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/Add",
+          "op": "Add",
+          "output": "/layer4/layer4.0/Add_output_0",
+          "min": -21.290910720825195,
+          "max": 28.54736328125,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.0/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer4/layer4.0/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 28.54736328125,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/conv1/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.1/conv1/Conv_output_0",
+          "min": -32.88536071777344,
+          "max": 3.9204368591308594,
+          "fraction_outside_fixed16_6": 3.985969387755102e-05,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/relu/Relu",
+          "op": "Relu",
+          "output": "/layer4/layer4.1/relu/Relu_output_0",
+          "min": 0.0,
+          "max": 3.9204368591308594,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/conv2/Conv",
+          "op": "Conv",
+          "output": "/layer4/layer4.1/conv2/Conv_output_0",
+          "min": -19.289352416992188,
+          "max": 8.780525207519531,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/Add",
+          "op": "Add",
+          "output": "/layer4/layer4.1/Add_output_0",
+          "min": -15.719676971435547,
+          "max": 11.893806457519531,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/layer4/layer4.1/relu_1/Relu",
+          "op": "Relu",
+          "output": "/layer4/layer4.1/relu_1/Relu_output_0",
+          "min": 0.0,
+          "max": 11.893806457519531,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 25088
+        },
+        {
+          "node": "/avgpool/GlobalAveragePool",
+          "op": "GlobalAveragePool",
+          "output": "/avgpool/GlobalAveragePool_output_0",
+          "min": 0.0,
+          "max": 4.521133899688721,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 512
+        },
+        {
+          "node": "/fc/Gemm",
+          "op": "Gemm",
+          "output": "logits",
+          "min": -2.951655864715576,
+          "max": 6.0574517250061035,
+          "fraction_outside_fixed16_6": 0.0,
+          "count": 10
+        }
+      ]
+    }
+  ]
+}

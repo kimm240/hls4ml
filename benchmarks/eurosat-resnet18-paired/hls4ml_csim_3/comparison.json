@@ -1,0 +1,26 @@
+{
+  "status": "compared",
+  "scope": "manual native HLS C simulation; three held-out images",
+  "indices": [
+    0,
+    79,
+    159
+  ],
+  "max_abs_error": 6.329146854718018,
+  "mean_abs_error": 2.5436188114962763,
+  "top1_equal": [
+    false,
+    false,
+    false
+  ],
+  "hls_top1": [
+    5,
+    5,
+    5
+  ],
+  "cpu_top1": [
+    4,
+    2,
+    4
+  ]
+}

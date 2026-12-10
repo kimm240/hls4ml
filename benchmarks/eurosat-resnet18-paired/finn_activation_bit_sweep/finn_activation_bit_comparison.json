@@ -1,0 +1,50 @@
+{
+  "scope": "CPU fake-quantization, no QAT or FPGA; same checkpoint, input8, weight8, 100 calibration and 200 test images",
+  "runs": {
+    "4": {
+      "fakequant_correct": 98,
+      "fp32_correct": 190,
+      "total": 200,
+      "top1_agreement": 0.505,
+      "max_abs_logit_error": 11.315145492553711,
+      "mean_abs_logit_error": 1.531211018562317,
+      "elapsed_seconds": 38.27042639099818
+    },
+    "5": {
+      "fakequant_correct": 143,
+      "fp32_correct": 190,
+      "total": 200,
+      "top1_agreement": 0.735,
+      "max_abs_logit_error": 7.762688159942627,
+      "mean_abs_logit_error": 0.9553139805793762,
+      "elapsed_seconds": 51.933551119000185
+    },
+    "6": {
+      "fakequant_correct": 179,
+      "fp32_correct": 190,
+      "total": 200,
+      "top1_agreement": 0.91,
+      "max_abs_logit_error": 4.4438958168029785,
+      "mean_abs_logit_error": 0.44258198142051697,
+      "elapsed_seconds": 50.72308116000204
+    },
+    "7": {
+      "fakequant_correct": 187,
+      "fp32_correct": 190,
+      "total": 200,
+      "top1_agreement": 0.935,
+      "max_abs_logit_error": 3.2320470809936523,
+      "mean_abs_logit_error": 0.2918098270893097,
+      "elapsed_seconds": 53.20334762899802
+    },
+    "8": {
+      "fakequant_correct": 190,
+      "fp32_correct": 190,
+      "total": 200,
+      "top1_agreement": 0.95,
+      "max_abs_logit_error": 2.803632974624634,
+      "mean_abs_logit_error": 0.25592201948165894,
+      "elapsed_seconds": 50.88526925900078
+    }
+  }
+}

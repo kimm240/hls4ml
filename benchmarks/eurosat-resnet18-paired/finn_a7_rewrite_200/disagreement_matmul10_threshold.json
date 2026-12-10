@@ -1,0 +1,21 @@
+{
+  "threshold_node": "MultiThreshold_10",
+  "threshold_shape": [
+    256,
+    127
+  ],
+  "details": [
+    {
+      "index": [
+        0,
+        3,
+        9,
+        171
+      ],
+      "original_quantized": 16.0,
+      "moved_quantized": 17.0,
+      "original_input": 1284.5047607421875,
+      "moved_input": 1284.505126953125
+    }
+  ]
+}

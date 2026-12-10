@@ -1,0 +1,6 @@
+{
+  "scope": "diagnostic full-model C simulation; first image only; changed generated default ap_fixed<16,6> types to ap_fixed<24,12>; other inferred precisions unchanged",
+  "replaced_type_occurrences": 25,
+  "source": "generated_compact",
+  "runtime_numerical_equivalence_unverified": true
+}

@@ -1,0 +1,11 @@
+{
+  "status": "completed",
+  "scope": "CPU QONNX pool rewrite; no RTL or FPGA",
+  "samples": 200,
+  "before_correct": 190,
+  "after_correct": 190,
+  "top1_agreement": 1.0,
+  "max_abs_error": 3.814697265625e-06,
+  "mean_abs_error": 3.513870865390345e-07,
+  "elapsed_seconds": 1077.8476223760008
+}

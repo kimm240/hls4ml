@@ -1,0 +1,11 @@
+{
+  "scope": "first generated convolution only; one real image; fixed vs FP32",
+  "count": 802816,
+  "max_abs": 0.2015695571899414,
+  "mean_abs": 0.15724442899227142,
+  "rmse": 0.16432076692581177,
+  "reference_min": -19.593509674072266,
+  "reference_max": 18.994434356689453,
+  "hls_min": -19.502090454101562,
+  "hls_max": 19.094066619873047
+}

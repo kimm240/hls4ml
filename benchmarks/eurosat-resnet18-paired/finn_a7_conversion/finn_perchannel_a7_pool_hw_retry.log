@@ -1,0 +1,11 @@
+/home/user/ai-toolchain-benchmark-20261208/finn-im2col-worktree/src/finn/transformation/streamline/reorder.py:1404: UserWarning: Producers not identical, skipping
+  warnings.warn("Producers not identical, skipping")
+{
+  "status": "converted",
+  "scope": "convert rewritten streamlined graph into FINN hardware operators",
+  "elapsed_seconds": 37.820588091999525
+}
+real 41.25
+user 26.58
+sys 14.78
+EXIT=0

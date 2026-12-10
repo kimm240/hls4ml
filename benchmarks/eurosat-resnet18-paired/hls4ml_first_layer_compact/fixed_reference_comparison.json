@@ -1,0 +1,8 @@
+{
+  "scope": "CPU emulation of fixed<16,6> input/weight/bias quantization vs compact-buffer HLS C++ first convolution; one image",
+  "max_abs_error": 0.322540283203125,
+  "mean_abs_error": 0.013881513848900795,
+  "count": 802816,
+  "rounding": "floor to 1/1024; no overflow expected for fixture",
+  "not_bit_exact": "PyTorch FP32 accumulation differs from ap_fixed accumulation"
+}

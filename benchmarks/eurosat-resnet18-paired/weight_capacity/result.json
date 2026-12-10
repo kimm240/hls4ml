@@ -1,0 +1,239 @@
+{
+  "scope": "uncompressed 8-bit representation of original Conv/Gemm weights only; not measured FPGA use",
+  "layers": [
+    {
+      "name": "/conv1/Conv",
+      "op": "Conv",
+      "shape": [
+        64,
+        3,
+        7,
+        7
+      ],
+      "elements": 9408
+    },
+    {
+      "name": "/layer1/layer1.0/conv1/Conv",
+      "op": "Conv",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "elements": 36864
+    },
+    {
+      "name": "/layer1/layer1.0/conv2/Conv",
+      "op": "Conv",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "elements": 36864
+    },
+    {
+      "name": "/layer1/layer1.1/conv1/Conv",
+      "op": "Conv",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "elements": 36864
+    },
+    {
+      "name": "/layer1/layer1.1/conv2/Conv",
+      "op": "Conv",
+      "shape": [
+        64,
+        64,
+        3,
+        3
+      ],
+      "elements": 36864
+    },
+    {
+      "name": "/layer2/layer2.0/conv1/Conv",
+      "op": "Conv",
+      "shape": [
+        128,
+        64,
+        3,
+        3
+      ],
+      "elements": 73728
+    },
+    {
+      "name": "/layer2/layer2.0/conv2/Conv",
+      "op": "Conv",
+      "shape": [
+        128,
+        128,
+        3,
+        3
+      ],
+      "elements": 147456
+    },
+    {
+      "name": "/layer2/layer2.0/downsample/downsample.0/Conv",
+      "op": "Conv",
+      "shape": [
+        128,
+        64,
+        1,
+        1
+      ],
+      "elements": 8192
+    },
+    {
+      "name": "/layer2/layer2.1/conv1/Conv",
+      "op": "Conv",
+      "shape": [
+        128,
+        128,
+        3,
+        3
+      ],
+      "elements": 147456
+    },
+    {
+      "name": "/layer2/layer2.1/conv2/Conv",
+      "op": "Conv",
+      "shape": [
+        128,
+        128,
+        3,
+        3
+      ],
+      "elements": 147456
+    },
+    {
+      "name": "/layer3/layer3.0/conv1/Conv",
+      "op": "Conv",
+      "shape": [
+        256,
+        128,
+        3,
+        3
+      ],
+      "elements": 294912
+    },
+    {
+      "name": "/layer3/layer3.0/conv2/Conv",
+      "op": "Conv",
+      "shape": [
+        256,
+        256,
+        3,
+        3
+      ],
+      "elements": 589824
+    },
+    {
+      "name": "/layer3/layer3.0/downsample/downsample.0/Conv",
+      "op": "Conv",
+      "shape": [
+        256,
+        128,
+        1,
+        1
+      ],
+      "elements": 32768
+    },
+    {
+      "name": "/layer3/layer3.1/conv1/Conv",
+      "op": "Conv",
+      "shape": [
+        256,
+        256,
+        3,
+        3
+      ],
+      "elements": 589824
+    },
+    {
+      "name": "/layer3/layer3.1/conv2/Conv",
+      "op": "Conv",
+      "shape": [
+        256,
+        256,
+        3,
+        3
+      ],
+      "elements": 589824
+    },
+    {
+      "name": "/layer4/layer4.0/conv1/Conv",
+      "op": "Conv",
+      "shape": [
+        512,
+        256,
+        3,
+        3
+      ],
+      "elements": 1179648
+    },
+    {
+      "name": "/layer4/layer4.0/conv2/Conv",
+      "op": "Conv",
+      "shape": [
+        512,
+        512,
+        3,
+        3
+      ],
+      "elements": 2359296
+    },
+    {
+      "name": "/layer4/layer4.0/downsample/downsample.0/Conv",
+      "op": "Conv",
+      "shape": [
+        512,
+        256,
+        1,
+        1
+      ],
+      "elements": 131072
+    },
+    {
+      "name": "/layer4/layer4.1/conv1/Conv",
+      "op": "Conv",
+      "shape": [
+        512,
+        512,
+        3,
+        3
+      ],
+      "elements": 2359296
+    },
+    {
+      "name": "/layer4/layer4.1/conv2/Conv",
+      "op": "Conv",
+      "shape": [
+        512,
+        512,
+        3,
+        3
+      ],
+      "elements": 2359296
+    },
+    {
+      "name": "/fc/Gemm",
+      "op": "Gemm",
+      "shape": [
+        10,
+        512
+      ],
+      "elements": 5120
+    }
+  ],
+  "weight_elements": 11172032,
+  "uncompressed_8bit_bytes": 11172032,
+  "zcu104_bram18_count": 624,
+  "zcu104_uram_count": 96,
+  "nominal_bram_uram_bytes": 4976640
+}

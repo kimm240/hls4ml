@@ -1,0 +1,159 @@
+[2026-12-09 17:13:21,338] INFO - finn.builder.build_dataflow: Building dataflow accelerator from /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel_a7/model_qonnx.onnx
+[2026-12-09 17:13:21,422] INFO - finn.builder.build_dataflow: Intermediate outputs will be generated in /home/user/ai-toolchain-benchmark-20261208/finn_build_eurosat_perchannel_a7
+[2026-12-09 17:13:21,422] INFO - finn.builder.build_dataflow: Final outputs will be generated in /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel_a7/finn_estimates
+[2026-12-09 17:13:21,422] INFO - finn.builder.build_dataflow: Build log is at /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel_a7/finn_estimates/build_dataflow.log
+[2026-12-09 17:13:21,423] INFO - finn.builder.build_dataflow: ======================================================================
+FINN Build Configuration Check Report
+======================================================================
+Timestamp: 2026-12-09T17:13:21.423098
+Vivado: 2024.2
+----------------------------------------------------------------------
+
+WARNINGS:
+  [!] standalone_thresholds: standalone_thresholds=False: MatMul+MultiThreshold patterns will be fused into MVAU with output activation, which cannot use RTL MVAU. In those cases HLS MVAU will be used instead
+      -> Set standalone_thresholds=True if you want to make sure to always get the RTL MVAU implementation
+
+SUMMARY: 0 errors, 1 warnings, 0 info
+======================================================================
+[2026-12-09 17:13:21,423] INFO - finn.builder.build_dataflow: Configuration check report saved to: /home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel_a7/finn_estimates/config_check_report.txt
+[2026-12-09 17:13:21,423] INFO phase_prepare_model finn.builder.build_dataflow: Running step: phase_prepare_model [1/6]
+[2026-12-09 17:13:22,638] WARNING phase_prepare_model py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/deps/qonnx/src/qonnx/transformation/gemm_to_matmul.py:57: UserWarning: The GemmToMatMul transformation only offers explicit support for version 9 of the Gemm node, but the ONNX version of the supplied model is 18. Thus the transformation may fail or return incomplete results.
+  warnings.warn(
+[2026-12-09 17:13:29,677] WARNING phase_prepare_model py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/deps/qonnx/src/qonnx/transformation/infer_data_layouts.py:151: UserWarning: Assuming 4D input is NCHW
+  warnings.warn("Assuming 4D input is NCHW")
+[2026-12-09 17:13:31,472] INFO phase_optimize_model finn.builder.build_dataflow: Running step: phase_optimize_model [2/6]
+[2026-12-09 17:13:31,484] WARNING phase_optimize_model py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/streamline/absorb.py:190: UserWarning: AbsorbScalarBiasIntoMultiThreshold: Output datatype for MultiThreshold_0 changing from UINT8 to INT8
+  warnings.warn(
+[2026-12-09 17:14:19,795] WARNING phase_optimize_model py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/streamline/reorder.py:585: UserWarning: MoveScalarLinearPastInvariants: Skipping near match: Mul_0 is a fork-node, try MoveLinearPastFork first
+  warnings.warn(
+[2026-12-09 17:14:19,796] WARNING phase_optimize_model py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/streamline/reorder.py:585: UserWarning: MoveScalarLinearPastInvariants: Skipping near match: Mul_2 is a fork-node, try MoveLinearPastFork first
+  warnings.warn(
+[2026-12-09 17:14:19,796] WARNING phase_optimize_model py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/streamline/reorder.py:585: UserWarning: MoveScalarLinearPastInvariants: Skipping near match: Mul_4 is a fork-node, try MoveLinearPastFork first
+  warnings.warn(
+[2026-12-09 17:14:19,796] WARNING phase_optimize_model py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/streamline/reorder.py:585: UserWarning: MoveScalarLinearPastInvariants: Skipping near match: Mul_7 is a fork-node, try MoveLinearPastFork first
+  warnings.warn(
+[2026-12-09 17:14:19,797] WARNING phase_optimize_model py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/streamline/reorder.py:585: UserWarning: MoveScalarLinearPastInvariants: Skipping near match: Mul_9 is a fork-node, try MoveLinearPastFork first
+  warnings.warn(
+[2026-12-09 17:14:19,797] WARNING phase_optimize_model py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/streamline/reorder.py:585: UserWarning: MoveScalarLinearPastInvariants: Skipping near match: Mul_12 is a fork-node, try MoveLinearPastFork first
+  warnings.warn(
+[2026-12-09 17:14:19,797] WARNING phase_optimize_model py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/streamline/reorder.py:585: UserWarning: MoveScalarLinearPastInvariants: Skipping near match: Mul_14 is a fork-node, try MoveLinearPastFork first
+  warnings.warn(
+[2026-12-09 17:14:19,798] WARNING phase_optimize_model py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/streamline/reorder.py:585: UserWarning: MoveScalarLinearPastInvariants: Skipping near match: Mul_17 is a fork-node, try MoveLinearPastFork first
+  warnings.warn(
+[2026-12-09 17:14:27,802] INFO phase_convert_to_hardware finn.builder.build_dataflow: Running step: phase_convert_to_hardware [3/6]
+[2026-12-09 17:14:35,207] WARNING phase_convert_to_hardware py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/streamline/reorder.py:1404: UserWarning: Producers not identical, skipping
+  warnings.warn("Producers not identical, skipping")
+[2026-12-09 17:14:54,068] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: standalone_thresholds are set to False.
+            Please be aware that this means the MVAUs might be implemented in HLS
+            because the RTL variant doesn't support the merge of
+            MatMul + MultiThreshold into one layer. If you would like to have the RTL variant,
+            please set standalone_thresholds to True.
+[2026-12-09 17:14:54,069] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: Converting quantized matmul layers...
+[2026-12-09 17:14:54,243] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: Converting vector-vector activation...
+[2026-12-09 17:14:54,267] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: Converting high-bitwidth input quantization as requant...
+[2026-12-09 17:14:54,291] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: Converting threshold layers...
+[2026-12-09 17:14:54,322] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: Converting elementwise binary operations...
+[2026-12-09 17:15:00,606] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: Converting pooling layers...
+[2026-12-09 17:15:00,786] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: Converting conv input generator...
+[2026-12-09 17:15:00,797] WARNING phase_convert_to_hardware py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/fpgadataflow/convert_to_hw_layers.py:74: UserWarning: Im2Col_1 : Input is not int. Can't infer ConvInpGen.
+  warnings.warn("%s : Input is not int. Can't infer ConvInpGen." % n.name)
+[2026-12-09 17:15:00,798] WARNING phase_convert_to_hardware py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/fpgadataflow/convert_to_hw_layers.py:74: UserWarning: Im2Col_3 : Input is not int. Can't infer ConvInpGen.
+  warnings.warn("%s : Input is not int. Can't infer ConvInpGen." % n.name)
+[2026-12-09 17:15:00,799] WARNING phase_convert_to_hardware py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/fpgadataflow/convert_to_hw_layers.py:74: UserWarning: Im2Col_5 : Input is not int. Can't infer ConvInpGen.
+  warnings.warn("%s : Input is not int. Can't infer ConvInpGen." % n.name)
+[2026-12-09 17:15:00,799] WARNING phase_convert_to_hardware py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/fpgadataflow/convert_to_hw_layers.py:74: UserWarning: Im2Col_6 : Input is not int. Can't infer ConvInpGen.
+  warnings.warn("%s : Input is not int. Can't infer ConvInpGen." % n.name)
+[2026-12-09 17:15:00,800] WARNING phase_convert_to_hardware py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/fpgadataflow/convert_to_hw_layers.py:74: UserWarning: Im2Col_8 : Input is not int. Can't infer ConvInpGen.
+  warnings.warn("%s : Input is not int. Can't infer ConvInpGen." % n.name)
+[2026-12-09 17:15:00,801] WARNING phase_convert_to_hardware py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/fpgadataflow/convert_to_hw_layers.py:74: UserWarning: Im2Col_10 : Input is not int. Can't infer ConvInpGen.
+  warnings.warn("%s : Input is not int. Can't infer ConvInpGen." % n.name)
+[2026-12-09 17:15:00,801] WARNING phase_convert_to_hardware py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/fpgadataflow/convert_to_hw_layers.py:74: UserWarning: Im2Col_11 : Input is not int. Can't infer ConvInpGen.
+  warnings.warn("%s : Input is not int. Can't infer ConvInpGen." % n.name)
+[2026-12-09 17:15:00,802] WARNING phase_convert_to_hardware py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/fpgadataflow/convert_to_hw_layers.py:74: UserWarning: Im2Col_13 : Input is not int. Can't infer ConvInpGen.
+  warnings.warn("%s : Input is not int. Can't infer ConvInpGen." % n.name)
+[2026-12-09 17:15:00,803] WARNING phase_convert_to_hardware py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/fpgadataflow/convert_to_hw_layers.py:74: UserWarning: Im2Col_15 : Input is not int. Can't infer ConvInpGen.
+  warnings.warn("%s : Input is not int. Can't infer ConvInpGen." % n.name)
+[2026-12-09 17:15:00,803] WARNING phase_convert_to_hardware py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/fpgadataflow/convert_to_hw_layers.py:74: UserWarning: Im2Col_16 : Input is not int. Can't infer ConvInpGen.
+  warnings.warn("%s : Input is not int. Can't infer ConvInpGen." % n.name)
+[2026-12-09 17:15:00,804] WARNING phase_convert_to_hardware py.warnings: /home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/fpgadataflow/convert_to_hw_layers.py:74: UserWarning: Im2Col_18 : Input is not int. Can't infer ConvInpGen.
+  warnings.warn("%s : Input is not int. Can't infer ConvInpGen." % n.name)
+[2026-12-09 17:15:00,990] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: Converting Flatten...
+[2026-12-09 17:15:01,016] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: Converting global pooling...
+[2026-12-09 17:15:01,301] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: Checking for graph forks (duplicate streams)...
+[2026-12-09 17:15:01,893] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: Converting shuffle/transpose layers...
+[2026-12-09 17:15:02,094] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: Converting reshape layers...
+[2026-12-09 17:15:02,121] INFO phase_convert_to_hardware finn.builder.build_dataflow_steps: Non-contiguous dataflow block detected.
+Layer 'Im2Col_0' (op_type: Im2Col) at position 8 is not a fpgadataflow layer but is between dataflow layers.
+Dataflow block spans positions 1 to 120.
+Unconverted layers:
+  [0] Transpose_0 (op_type: Transpose)
+  [8] Im2Col_0 (op_type: Im2Col)
+  [9] MatMul_0 (op_type: MatMul)
+  [20] Im2Col_1 (op_type: Im2Col)
+  [21] MatMul_1 (op_type: MatMul)
+  [32] Im2Col_2 (op_type: Im2Col)
+  [33] Im2Col_3 (op_type: Im2Col)
+  [34] MatMul_2 (op_type: MatMul)
+  [35] MatMul_3 (op_type: MatMul)
+  [48] Im2Col_4 (op_type: Im2Col)
+  [49] MatMul_4 (op_type: MatMul)
+  [60] Im2Col_5 (op_type: Im2Col)
+  [61] Im2Col_6 (op_type: Im2Col)
+  [62] MatMul_5 (op_type: MatMul)
+  [63] MatMul_6 (op_type: MatMul)
+  [76] Im2Col_7 (op_type: Im2Col)
+  [77] MatMul_7 (op_type: MatMul)
+  [88] Im2Col_8 (op_type: Im2Col)
+  [89] Im2Col_9 (op_type: Im2Col)
+  [90] MatMul_8 (op_type: MatMul)
+  [91] MatMul_9 (op_type: MatMul)
+  [104] Im2Col_10 (op_type: Im2Col)
+  [105] MatMul_10 (op_type: MatMul)
+  [115] Mul_0 (op_type: Mul)
+  [117] Flatten_0 (op_type: Flatten)
+  [118] MatMul_11 (op_type: MatMul)
+[2026-12-09 17:15:02,121] ERROR phase_convert_to_hardware finn.builder.build_dataflow: Step phase_convert_to_hardware failed:
+Traceback (most recent call last):
+  File "/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/builder/build_dataflow.py", line 157, in _run_build_steps
+    model = transform_step(model, cfg)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/builder/build_dataflow_phases.py", line 172, in phase_convert_to_hardware
+    model = _execute_step(step_convert_to_hw, model, cfg)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/builder/build_dataflow_phases.py", line 85, in _execute_step
+    model = step_fn(model, cfg)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/builder/build_dataflow_steps.py", line 748, in step_convert_to_hw
+    raise AssertionError(validation_result["message"])
+AssertionError: Non-contiguous dataflow block detected.
+Layer 'Im2Col_0' (op_type: Im2Col) at position 8 is not a fpgadataflow layer but is between dataflow layers.
+Dataflow block spans positions 1 to 120.
+Unconverted layers:
+  [0] Transpose_0 (op_type: Transpose)
+  [8] Im2Col_0 (op_type: Im2Col)
+  [9] MatMul_0 (op_type: MatMul)
+  [20] Im2Col_1 (op_type: Im2Col)
+  [21] MatMul_1 (op_type: MatMul)
+  [32] Im2Col_2 (op_type: Im2Col)
+  [33] Im2Col_3 (op_type: Im2Col)
+  [34] MatMul_2 (op_type: MatMul)
+  [35] MatMul_3 (op_type: MatMul)
+  [48] Im2Col_4 (op_type: Im2Col)
+  [49] MatMul_4 (op_type: MatMul)
+  [60] Im2Col_5 (op_type: Im2Col)
+  [61] Im2Col_6 (op_type: Im2Col)
+  [62] MatMul_5 (op_type: MatMul)
+  [63] MatMul_6 (op_type: MatMul)
+  [76] Im2Col_7 (op_type: Im2Col)
+  [77] MatMul_7 (op_type: MatMul)
+  [88] Im2Col_8 (op_type: Im2Col)
+  [89] Im2Col_9 (op_type: Im2Col)
+  [90] MatMul_8 (op_type: MatMul)
+  [91] MatMul_9 (op_type: MatMul)
+  [104] Im2Col_10 (op_type: Im2Col)
+  [105] MatMul_10 (op_type: MatMul)
+  [115] Mul_0 (op_type: Mul)
+  [117] Flatten_0 (op_type: Flatten)
+  [118] MatMul_11 (op_type: MatMul)
+[2026-12-09 17:15:02,128] INFO phase_convert_to_hardware finn.builder.build_dataflow: enable_build_pdb_debug not set in build config, exiting...
+[2026-12-09 17:15:02,128] INFO phase_convert_to_hardware finn.builder.build_dataflow: Build failed

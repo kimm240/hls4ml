@@ -1,0 +1,13 @@
+{
+  "scope": "one sample CPU QONNX; isolate pass from post-pass cleanup",
+  "sample_index": 166,
+  "baseline_top1": 6,
+  "before_cleanup": {
+    "top1": 2,
+    "max_abs_from_baseline": 0.018681049346923828
+  },
+  "after_cleanup": {
+    "top1": 2,
+    "max_abs_from_baseline": 0.018681049346923828
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "status": "hls_generated",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "clock_ns": 10,
+  "precision": "fixed<16,6>",
+  "reuse_factor": 256,
+  "scope": "hls4ml project generation; not HLS synthesis or FPGA execution",
+  "onnx_checks": [
+    {
+      "index": 0,
+      "rewrite_max_abs": 1.430511474609375e-06,
+      "onnx_reference_max_abs": 2.771615982055664e-06,
+      "top1_equal": true
+    },
+    {
+      "index": 79,
+      "rewrite_max_abs": 9.5367431640625e-07,
+      "onnx_reference_max_abs": 8.940696716308594e-07,
+      "top1_equal": true
+    },
+    {
+      "index": 159,
+      "rewrite_max_abs": 9.5367431640625e-07,
+      "onnx_reference_max_abs": 4.291534423828125e-06,
+      "top1_equal": true
+    }
+  ],
+  "layers": 52,
+  "elapsed_seconds": 57.08197738099989
+}

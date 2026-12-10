@@ -1,0 +1,14 @@
+{
+  "status": "exported_qonnx",
+  "calibration": "100 disjoint validation examples",
+  "evaluation": "200 test examples",
+  "quantization": "Brevitas 8-bit per-channel weights and input; 5-bit ReLU activations; PTQ",
+  "execution": "CPU fake quantization; not a FINN hardware run",
+  "fp32_correct": 190,
+  "fakequant_correct": 143,
+  "total": 200,
+  "top1_agreement": 0.735,
+  "max_abs_logit_error": 7.762688159942627,
+  "mean_abs_logit_error": 0.9553139805793762,
+  "elapsed_seconds": 51.933551119000185
+}

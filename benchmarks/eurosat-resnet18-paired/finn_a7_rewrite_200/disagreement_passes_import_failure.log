@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel_a7/diagnose_streamline_passes.py", line 10, in <module>
+    m=m.transform(sl.MoveLinearPastFork())
+                  ^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'finn.transformation.streamline' has no attribute 'MoveLinearPastFork'
+real 0.58
+user 0.44
+sys 0.19
+EXIT=1

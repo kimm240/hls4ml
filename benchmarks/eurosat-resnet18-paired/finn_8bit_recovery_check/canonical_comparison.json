@@ -1,0 +1,8 @@
+{
+  "scope": "canonical graph-structure comparison of regenerated 8-bit graphs; not overwritten original nor numerical execution",
+  "same_node_count": true,
+  "nodes_left": 115,
+  "nodes_right": 115,
+  "node_differences": [],
+  "initializers_equal": true
+}

@@ -1,0 +1,10 @@
+{
+  "start_utc": "2026-12-09T07:36:44.453017+00:00",
+  "model": "/home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/finn_perchannel/pool_rewritten_hw/converted.onnx",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "scope": "continue from experimental converted graph; PE=1 low-resource experiment, no fresh end-to-end verification",
+  "builder_status": 0,
+  "status": "generated_estimates",
+  "elapsed_seconds": 2224.826511866002,
+  "finish_utc": "2026-12-09T08:13:49.279532+00:00"
+}

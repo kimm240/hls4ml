@@ -1,0 +1,13 @@
+{
+  "status": "completed",
+  "scope": "200 CPU QONNX examples; not RTL or FPGA execution",
+  "samples": 200,
+  "fakequant_correct": 190,
+  "before_correct": 190,
+  "after_correct": 190,
+  "top1_agreement_before_after": 1.0,
+  "top1_agreement_fake_after": 1.0,
+  "max_abs_rewrite_error": 0.046729087829589844,
+  "mean_abs_rewrite_error": 0.005117497406899929,
+  "elapsed_seconds": 4631.657786754
+}

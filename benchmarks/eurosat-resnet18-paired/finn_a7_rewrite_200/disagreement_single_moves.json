@@ -1,0 +1,95 @@
+{
+  "scope": "one sample; each scalar-mul move tested independently on the same pre-pass CPU QONNX graph",
+  "sample_index": 166,
+  "base_top1": 6,
+  "candidates": [
+    {
+      "mul": "Mul_1",
+      "matmul": "MatMul_1",
+      "scale": 0.18584036827087402,
+      "top1": 6,
+      "max_abs_from_base": 0.0,
+      "elapsed_s": 4.221867266998743
+    },
+    {
+      "mul": "Mul_4",
+      "matmul": "MatMul_3",
+      "scale": 0.09557519853115082,
+      "top1": 6,
+      "max_abs_from_base": 0.0,
+      "elapsed_s": 4.081886305997614
+    },
+    {
+      "mul": "Mul_6",
+      "matmul": "MatMul_5",
+      "scale": 0.12427277863025665,
+      "top1": 6,
+      "max_abs_from_base": 0.0,
+      "elapsed_s": 4.0499462179941474
+    },
+    {
+      "mul": "Mul_7",
+      "matmul": "MatMul_6",
+      "scale": 0.12427277863025665,
+      "top1": 6,
+      "max_abs_from_base": 0.0,
+      "elapsed_s": 4.16299568300019
+    },
+    {
+      "mul": "Mul_11",
+      "matmul": "MatMul_8",
+      "scale": 0.10520473122596741,
+      "top1": 6,
+      "max_abs_from_base": 0.0,
+      "elapsed_s": 4.132062472002872
+    },
+    {
+      "mul": "Mul_13",
+      "matmul": "MatMul_10",
+      "scale": 0.12307225167751312,
+      "top1": 2,
+      "max_abs_from_base": 0.018681049346923828,
+      "elapsed_s": 4.233723558994825
+    },
+    {
+      "mul": "Mul_14",
+      "matmul": "MatMul_11",
+      "scale": 0.12307225167751312,
+      "top1": 6,
+      "max_abs_from_base": 0.0,
+      "elapsed_s": 4.194106151997403
+    },
+    {
+      "mul": "Mul_18",
+      "matmul": "MatMul_13",
+      "scale": 0.11340075731277466,
+      "top1": 6,
+      "max_abs_from_base": 0.0,
+      "elapsed_s": 3.983857546998479
+    },
+    {
+      "mul": "Mul_20",
+      "matmul": "MatMul_15",
+      "scale": 0.13102635741233826,
+      "top1": 6,
+      "max_abs_from_base": 0.0,
+      "elapsed_s": 3.9599916949955514
+    },
+    {
+      "mul": "Mul_21",
+      "matmul": "MatMul_16",
+      "scale": 0.13102635741233826,
+      "top1": 6,
+      "max_abs_from_base": 0.0,
+      "elapsed_s": 4.111953312996775
+    },
+    {
+      "mul": "Mul_25",
+      "matmul": "MatMul_18",
+      "scale": 0.10536938905715942,
+      "top1": 6,
+      "max_abs_from_base": 0.0,
+      "elapsed_s": 4.108889622999413
+    }
+  ]
+}

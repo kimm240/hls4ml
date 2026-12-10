@@ -1,0 +1,7 @@
+{
+  "scope": "comparison of ONNX FP32 weights to generated decimal-loaded ap_fixed weights; first conv",
+  "different_count": 387,
+  "different_original_weight_max_abs": 7.433294431369308e-12,
+  "different_weights_all_negative": true,
+  "actual_values_all_zero": true
+}
