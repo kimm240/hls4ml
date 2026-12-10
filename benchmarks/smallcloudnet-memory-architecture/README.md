@@ -18,8 +18,8 @@ measurement of FPGA resource reduction.
 The serial and serial-plus-constant-compaction projects each matched all
 recorded prior C-simulation logit values on one synthetic input, after using
 the existing checked convolution-buffer compaction. Recorded text equality
-is not an internal bitwise guarantee or dataset-level verification. The
-looped variant and full-model synthesis remain pending.
+is not an internal bitwise guarantee or dataset-level verification. The looped variant also matches the recorded baseline on one synthetic input;
+full-model synthesis remains queued.
 
 The standalone 64x1024 channel affine stage uses the model's actual first
 scale and bias and synthetic test inputs. C simulation and Verilog XSim
