@@ -1,0 +1,7 @@
+# EuroSAT ResNet-18: ten-class hls4ml C-simulation run
+
+The prior full-model compiler-generated fixed<24,12> hls4ml C simulation had one real image with CPU and HLS top-1 agreement but substantial logit error. This new run selects the first example of each of the ten classes from the existing class-balanced held-out subset and verifies that the precomputed CPU logits refer to exactly the same row IDs and labels. It runs the existing generated C-simulation executable for all ten images and records per-image errors, class agreement, and predicted labels.
+
+The first launch exited with signal 11 under the host's default stack size. The retry uses `ulimit -s unlimited`, as did the original successful C simulation. The retry was running when this note was written; inspect `models/eurosat_resnet18/hls4ml_pool_compiler24/ten_class_real_retry_20261210/result.json` and `csim.log` on the benchmark host for the current outcome. A running status is not a pass.
+
+This is hls4ml native C simulation of the full 20-convolution model, not RTL, FPGA execution or an estimate of full dataset accuracy. The ten images are class balanced, selected deterministically rather than randomly, and are too few to establish general model accuracy. The executable, generated weights, model and dataset subset are local prerequisites; `run_eurosat_hls10.py` records their expected workspace paths. Wall time under concurrent builds is not agent development time or FPGA inference latency.
