@@ -9,3 +9,7 @@ This is hls4ml native C simulation of the full 20-convolution model, not RTL, FP
 ## First completed image (run still in progress)
 
 The first output row is available for input subset index 16, dataset row ID 226, label 0. FP32 CPU class is 0; the fixed<24,12> hls4ml C-simulation class is 4, with max absolute logit error 4.86559. This is an intermediate observation on one image, not the outcome or accuracy of the ten-image run. The simulator remains live; the other nine images are pending. The direct executable retry with unlimited stack produced this first output successfully, but this observation alone does not prove the original segmentation fault's cause.
+
+## Precision diagnostic in progress
+
+For the first mismatching image only (subset index 16), a separate diagnostic copies the compiler-generated 24,12 project and changes 25 selected `ap_fixed<24,12>` typedefs to `ap_fixed<32,12>`; all other types are unchanged. It reruns Vitis HLS C simulation with the same input and CPU reference to test whether extra fractional precision improves this case. Inspect `models/eurosat_resnet18/hls4ml_pool_compiler24/precision32_sample16_20261210/result.json` for the actual outcome; it was running when this note was written. This is a manually modified diagnostic, not a compiler-generated precision recommendation, hardware result, or proof of accuracy on other samples. The runner is `experiments/eurosat/run_eurosat_precision32.py` and needs the existing local generated project and ten-image fixtures.
