@@ -1146,6 +1146,16 @@ class VivadoWriter(Writer):
 
     def write_hls(self, model, is_multigraph=False):
         if not is_multigraph:
+            # ONNX Conv is an intermediate graph node with no HLS template.
+            # If lowering did not replace it, emitting its consumer alone
+            # would create a project with an unwritten intermediate tensor.
+            unlowered = [layer.name for layer in model.get_layers() if layer.class_name == 'Conv']
+            if unlowered:
+                raise ValueError(
+                    'Cannot generate HLS for unlowered ONNX Conv layer(s): '
+                    + ', '.join(unlowered)
+                    + '. Ensure convolution weights and bias are constant and supported by the backend.'
+                )
             self.write_project_dir(model)
             self.write_project_cpp(model)
             self.write_project_header(model)
