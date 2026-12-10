@@ -1,0 +1,104 @@
+{
+  "status": "completed",
+  "scope": "same 220 RadioML dataset signals; Vitis AI NNDCT fake-quant CPU simulation, not DPU execution",
+  "samples": 220,
+  "fp32_correct": 63,
+  "finn_integer_correct": 61,
+  "vitis_fake_quant_correct": 44,
+  "vitis_fp32_agreement": 117,
+  "finn_fp32_agreement": 180,
+  "vitis_finn_agreement": 125,
+  "vitis_max_abs_logit_error": 20.6145076751709,
+  "vitis_mean_abs_logit_error": 1.1670188903808594,
+  "per_class": [
+    {
+      "name": "8PSK",
+      "samples": 20,
+      "fp32_correct": 4,
+      "finn_integer_correct": 3,
+      "vitis_fake_quant_correct": 2,
+      "vitis_finn_agree": 10
+    },
+    {
+      "name": "AM-DSB",
+      "samples": 20,
+      "fp32_correct": 13,
+      "finn_integer_correct": 14,
+      "vitis_fake_quant_correct": 12,
+      "vitis_finn_agree": 16
+    },
+    {
+      "name": "AM-SSB",
+      "samples": 20,
+      "fp32_correct": 13,
+      "finn_integer_correct": 13,
+      "vitis_fake_quant_correct": 15,
+      "vitis_finn_agree": 16
+    },
+    {
+      "name": "BPSK",
+      "samples": 20,
+      "fp32_correct": 2,
+      "finn_integer_correct": 2,
+      "vitis_fake_quant_correct": 0,
+      "vitis_finn_agree": 12
+    },
+    {
+      "name": "CPFSK",
+      "samples": 20,
+      "fp32_correct": 7,
+      "finn_integer_correct": 8,
+      "vitis_fake_quant_correct": 14,
+      "vitis_finn_agree": 13
+    },
+    {
+      "name": "GFSK",
+      "samples": 20,
+      "fp32_correct": 4,
+      "finn_integer_correct": 3,
+      "vitis_fake_quant_correct": 0,
+      "vitis_finn_agree": 13
+    },
+    {
+      "name": "PAM4",
+      "samples": 20,
+      "fp32_correct": 8,
+      "finn_integer_correct": 6,
+      "vitis_fake_quant_correct": 0,
+      "vitis_finn_agree": 6
+    },
+    {
+      "name": "QAM16",
+      "samples": 20,
+      "fp32_correct": 3,
+      "finn_integer_correct": 6,
+      "vitis_fake_quant_correct": 0,
+      "vitis_finn_agree": 8
+    },
+    {
+      "name": "QAM64",
+      "samples": 20,
+      "fp32_correct": 6,
+      "finn_integer_correct": 6,
+      "vitis_fake_quant_correct": 0,
+      "vitis_finn_agree": 4
+    },
+    {
+      "name": "QPSK",
+      "samples": 20,
+      "fp32_correct": 1,
+      "finn_integer_correct": 0,
+      "vitis_fake_quant_correct": 1,
+      "vitis_finn_agree": 10
+    },
+    {
+      "name": "WBFM",
+      "samples": 20,
+      "fp32_correct": 2,
+      "finn_integer_correct": 0,
+      "vitis_fake_quant_correct": 0,
+      "vitis_finn_agree": 17
+    }
+  ],
+  "wall_seconds": 1.1064676820005843
+}
