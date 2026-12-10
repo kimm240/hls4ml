@@ -17,3 +17,16 @@ The calibrated raw-head graph also compiled for ZCU104 DPUCZDX8G B4096 in 13.54 
 Replacing the last 16 SiLUs with hard-swish changes the model while preserving weights. With the same 32 calibration and 96 evaluation filenames, its FP32 CPU mAP50 / mAP50–95 were 0.5586 / 0.3524, and raw-head CPU fake quant followed by CPU decode gave 0.5254 / 0.3187. Its ZCU104 DPU compile produced 41 DPU, 44 CPU and 1 USER partitions, versus the unchanged model's 56/60/1 raw-head partitions. The unquantized split decoder matched that approximate model exactly on one calibration input. Both are small training-domain evaluations, and the candidate selection involved exploratory images; neither proves dataset generalization. No graph has been run on DPU or checked at the compiled raw-output interface, and there is no actual transfer or end-to-end latency measurement. Last32 and all57 experiments remain queued/running.
 
 The last32 approximate-activation raw-head variant also completed the identical 32-calibration/96-evaluation split. FP32 mAP50–95 was 0.2817; CPU fake quant plus CPU decode gave 0.2535. The calibrated graph compiled to 26 DPU, 28 CPU and 1 USER partitions. The original raw-head and last16 variants remain 0.3127 and 0.3187 fake-quant mAP50–95, with 56/60 and 41/44 DPU/CPU partitions respectively. Approximate variants alter the model, and these are not independent held-out or DPU results. All57 evaluation is still running.
+
+## Completed raw-head variants
+
+All variants use the same original weights, three raw quantized heads plus CPU decode, the same 32-image calibration set and 96-image evaluation set from COCO128 train2017, and the same ZCU104 B4096 DPU compilation target. Approximation changes the model's activation function and the evaluated data are not independent of pretraining. The comparison is CPU fake-quant metrics plus compiler partition counts, not compiled DPU inference or latency.
+
+| SiLUs approximated | FP32 CPU mAP50–95 | Fake-quant CPU mAP50–95 | DPU / CPU / USER partitions |
+|---|---:|---:|---:|
+| 0 | 0.3620 | 0.3127 | 56 / 60 / 1 |
+| last 16 | 0.3524 | 0.3187 | 41 / 44 / 1 |
+| last 32 | 0.2817 | 0.2535 | 26 / 28 / 1 |
+| all 57 | 0.2336 | 0.2155 | 1 / 3 / 1 |
+
+The external CPU decode is in addition to compiled graph CPU partitions. Partition counts are not proportional to runtime, and the quantized raw-output interface, communication cost and actual device behavior remain unverified. More representative held-out evaluation and potentially retraining are required before deciding that any approximation is acceptable.
