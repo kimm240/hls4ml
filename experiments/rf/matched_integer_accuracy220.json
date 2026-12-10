@@ -1,0 +1,237 @@
+{
+  "status": "completed",
+  "scope": "220 stratified RadioML2016.10a test signals, one per modulation/SNR stratum; FP32 CPU and quantized model outputs; no board execution",
+  "samples": 220,
+  "fp32_correct": 63,
+  "int_correct": 61,
+  "top1_agree": 180,
+  "fp32_recompute_max_abs_error": 0.0,
+  "mean_abs_logit_error": 0.1787638038834078,
+  "max_abs_logit_error": 4.565978948924593,
+  "float_logit_scale": 8.708353398124588e-05,
+  "per_class": [
+    {
+      "name": "8PSK",
+      "samples": 20,
+      "fp32_correct": 4,
+      "int_correct": 3,
+      "agree": 17
+    },
+    {
+      "name": "AM-DSB",
+      "samples": 20,
+      "fp32_correct": 13,
+      "int_correct": 14,
+      "agree": 17
+    },
+    {
+      "name": "AM-SSB",
+      "samples": 20,
+      "fp32_correct": 13,
+      "int_correct": 13,
+      "agree": 19
+    },
+    {
+      "name": "BPSK",
+      "samples": 20,
+      "fp32_correct": 2,
+      "int_correct": 2,
+      "agree": 16
+    },
+    {
+      "name": "CPFSK",
+      "samples": 20,
+      "fp32_correct": 7,
+      "int_correct": 8,
+      "agree": 18
+    },
+    {
+      "name": "GFSK",
+      "samples": 20,
+      "fp32_correct": 4,
+      "int_correct": 3,
+      "agree": 16
+    },
+    {
+      "name": "PAM4",
+      "samples": 20,
+      "fp32_correct": 8,
+      "int_correct": 6,
+      "agree": 14
+    },
+    {
+      "name": "QAM16",
+      "samples": 20,
+      "fp32_correct": 3,
+      "int_correct": 6,
+      "agree": 16
+    },
+    {
+      "name": "QAM64",
+      "samples": 20,
+      "fp32_correct": 6,
+      "int_correct": 6,
+      "agree": 15
+    },
+    {
+      "name": "QPSK",
+      "samples": 20,
+      "fp32_correct": 1,
+      "int_correct": 0,
+      "agree": 15
+    },
+    {
+      "name": "WBFM",
+      "samples": 20,
+      "fp32_correct": 2,
+      "int_correct": 0,
+      "agree": 17
+    }
+  ],
+  "per_snr": [
+    {
+      "snr_db": -20,
+      "samples": 11,
+      "fp32_correct": 1,
+      "int_correct": 1,
+      "agree": 8
+    },
+    {
+      "snr_db": -18,
+      "samples": 11,
+      "fp32_correct": 2,
+      "int_correct": 2,
+      "agree": 9
+    },
+    {
+      "snr_db": -16,
+      "samples": 11,
+      "fp32_correct": 1,
+      "int_correct": 1,
+      "agree": 10
+    },
+    {
+      "snr_db": -14,
+      "samples": 11,
+      "fp32_correct": 2,
+      "int_correct": 1,
+      "agree": 10
+    },
+    {
+      "snr_db": -12,
+      "samples": 11,
+      "fp32_correct": 2,
+      "int_correct": 2,
+      "agree": 9
+    },
+    {
+      "snr_db": -10,
+      "samples": 11,
+      "fp32_correct": 4,
+      "int_correct": 3,
+      "agree": 8
+    },
+    {
+      "snr_db": -8,
+      "samples": 11,
+      "fp32_correct": 1,
+      "int_correct": 1,
+      "agree": 9
+    },
+    {
+      "snr_db": -6,
+      "samples": 11,
+      "fp32_correct": 4,
+      "int_correct": 3,
+      "agree": 6
+    },
+    {
+      "snr_db": -4,
+      "samples": 11,
+      "fp32_correct": 4,
+      "int_correct": 4,
+      "agree": 9
+    },
+    {
+      "snr_db": -2,
+      "samples": 11,
+      "fp32_correct": 5,
+      "int_correct": 5,
+      "agree": 10
+    },
+    {
+      "snr_db": 0,
+      "samples": 11,
+      "fp32_correct": 5,
+      "int_correct": 4,
+      "agree": 8
+    },
+    {
+      "snr_db": 2,
+      "samples": 11,
+      "fp32_correct": 4,
+      "int_correct": 5,
+      "agree": 9
+    },
+    {
+      "snr_db": 4,
+      "samples": 11,
+      "fp32_correct": 3,
+      "int_correct": 3,
+      "agree": 9
+    },
+    {
+      "snr_db": 6,
+      "samples": 11,
+      "fp32_correct": 2,
+      "int_correct": 3,
+      "agree": 10
+    },
+    {
+      "snr_db": 8,
+      "samples": 11,
+      "fp32_correct": 3,
+      "int_correct": 3,
+      "agree": 11
+    },
+    {
+      "snr_db": 10,
+      "samples": 11,
+      "fp32_correct": 2,
+      "int_correct": 2,
+      "agree": 11
+    },
+    {
+      "snr_db": 12,
+      "samples": 11,
+      "fp32_correct": 6,
+      "int_correct": 5,
+      "agree": 10
+    },
+    {
+      "snr_db": 14,
+      "samples": 11,
+      "fp32_correct": 3,
+      "int_correct": 5,
+      "agree": 8
+    },
+    {
+      "snr_db": 16,
+      "samples": 11,
+      "fp32_correct": 3,
+      "int_correct": 3,
+      "agree": 10
+    },
+    {
+      "snr_db": 18,
+      "samples": 11,
+      "fp32_correct": 6,
+      "int_correct": 5,
+      "agree": 6
+    }
+  ],
+  "selection": "one deterministic test member per modulation/SNR stratum, index 80 of seeded 100; calibration is index 0; training indices 0..79",
+  "caveat": "test set was evaluated every training epoch; this is not an untouched final evaluation; one example per stratum",
+  "model_sha256": "8d9c1aa6f6d3dade25a76ca7abbf44bdcb69a47b8efd660345e71ce2935e0865",
+  "wall_seconds": 3.3298128800015547
+}
