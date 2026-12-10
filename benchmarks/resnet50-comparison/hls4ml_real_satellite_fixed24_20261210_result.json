@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "scope": "one exploratory satellite patch, ImageNet ResNet-50 OOD; C simulation, not FPGA",
+  "input_preprocess": "CloudSEN12 exploratory RGB 32x32 -> bilinear 224x224 -> ImageNet mean/std",
+  "source_sample_index": 2,
+  "exit_code": 0,
+  "wall_seconds": 1768.8533746369994,
+  "cpu_class": 293,
+  "hls_class": 80,
+  "max_abs_error": 2.087081861495972,
+  "mean_abs_error": 0.29269060324464724
+}

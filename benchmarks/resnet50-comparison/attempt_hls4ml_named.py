@@ -1,0 +1,8 @@
+import os,time,json,traceback,datetime
+import onnx,hls4ml
+root='/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison';os.makedirs(root+'/hls4ml',exist_ok=True);start=time.monotonic();result={'start_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'target':'xczu7ev-ffvc1156-2-e','model':'channels_last.onnx'}
+try:
+ m=onnx.shape_inference.infer_shapes(onnx.load(root+'/channels_last.onnx')); [setattr(n, "name", n.name or ("generated_" + str(i) + "_" + n.op_type)) for i,n in enumerate(m.graph.node)]; existing={v.name for v in list(m.graph.value_info)+list(m.graph.input)+list(m.graph.output)}; m.graph.value_info.extend([onnx.helper.make_tensor_value_info(i.name,i.data_type,i.dims) for i in m.graph.initializer if i.name not in existing]); cfg=hls4ml.utils.config_from_onnx_model(m,granularity='name',backend='Vitis',default_precision='fixed<16,6>',default_reuse_factor=256); h=hls4ml.converters.convert_from_onnx_model(m,output_dir=root+'/hls4ml/generated',project_name='resnet50',backend='Vitis',hls_config=cfg,part=result['target'],clock_period=10);h.write();result['status']='hls_generated';result['layers']=len(list(h.get_layers()));print('GENERATED',result,flush=True)
+except Exception as e:
+ result.update(status='failed',error_type=type(e).__name__,error=str(e),traceback=traceback.format_exc());print(result['traceback'],flush=True)
+result['elapsed_seconds']=time.monotonic()-start;result['finish_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat();open(root+'/hls4ml/attempt_named_channels_last.json','w').write(json.dumps(result,indent=2));print(json.dumps(result,indent=2),flush=True)

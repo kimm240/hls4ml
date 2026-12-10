@@ -1,0 +1,15 @@
+{
+  "scope": "C simulation against provided CPU reference; not RTL or FPGA",
+  "pid": 0,
+  "status": "completed",
+  "samples": [
+    {
+      "index": 0,
+      "cpu_class": 21,
+      "hls_class": 21,
+      "max_abs_error": 0.5763352500000001,
+      "mean_abs_error": 0.08309143179743
+    }
+  ],
+  "top1_matches": 1
+}
