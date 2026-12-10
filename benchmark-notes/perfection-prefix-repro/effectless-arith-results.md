@@ -1,0 +1,5 @@
+# Effectless arithmetic experiment
+
+This experimental patch replaces the individual-operation allowlist with a check for a region-free `arith` operation that implements the memory effect interface with no effects and whose uses are all in the child loop. Five small native C++ tests (multiply, index cast, nonzero bounds with sentinel, add, and subtract) each matched 1024/1024 outputs after perfection and tiling. No full RF model validation or RTL simulation has yet been run on this revision.
+
+A memory-read prefix is intentionally excluded from the new arithmetic shortcut, but the old transformation still moves the read and writes its result to a shared buffer. Subsequent tiling can invalidate that buffering. Thus this patch remains unsafe for general use; exclusion alone does not fix the memory-dependent case. The `read-prefix.mlir` input exposes the remaining pattern. The next change must conservatively reject unsafe perfection or prove and preserve the relevant dependencies, with tests for side effects and failure handling.
