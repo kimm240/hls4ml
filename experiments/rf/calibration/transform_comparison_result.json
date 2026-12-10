@@ -1,0 +1,58 @@
+{
+  "status": "completed",
+  "scope": "exploratory DPU INT8 quantizer option study; NNDCT fake-quant CPU, not hardware inference",
+  "samples": 220,
+  "calibration_samples": 1100,
+  "baseline_correct": 48,
+  "variants": [
+    {
+      "name": "no_cle",
+      "correct": 48,
+      "agree_fp32": 118,
+      "include_cle": false,
+      "include_bias_corr": true,
+      "outputs_exact_to_baseline": true,
+      "max_abs_difference_to_baseline": 0.0,
+      "mean_abs_logit_error_to_fp32": 1.1600428819656372,
+      "devices": {
+        "USER": 1,
+        "DPU": 3,
+        "CPU": 3
+      },
+      "xmodel_sha256": "37d2c07273c5ac6103ff8ec743350bf0db764b7c6387b8f448f14dfa696c95a3"
+    },
+    {
+      "name": "no_bias_corr",
+      "correct": 45,
+      "agree_fp32": 115,
+      "include_cle": true,
+      "include_bias_corr": false,
+      "outputs_exact_to_baseline": false,
+      "max_abs_difference_to_baseline": 0.203125,
+      "mean_abs_logit_error_to_fp32": 1.173592209815979,
+      "devices": {
+        "USER": 1,
+        "DPU": 3,
+        "CPU": 3
+      },
+      "xmodel_sha256": "72826c7add2babed79d72dad7004bad939fd1c803ff32998033b351fe50b6b17"
+    },
+    {
+      "name": "neither",
+      "correct": 45,
+      "agree_fp32": 115,
+      "include_cle": false,
+      "include_bias_corr": false,
+      "outputs_exact_to_baseline": false,
+      "max_abs_difference_to_baseline": 0.203125,
+      "mean_abs_logit_error_to_fp32": 1.173592209815979,
+      "devices": {
+        "USER": 1,
+        "DPU": 3,
+        "CPU": 3
+      },
+      "xmodel_sha256": "014501d77a8071784c5ea20d9e843bbfe25dd5c53bfa49314a880e1fd38766dd"
+    }
+  ],
+  "caveat": "Configuration comparison uses an inspected test split that was also evaluated during model training; no independent final accuracy or DPU execution demonstrated."
+}
