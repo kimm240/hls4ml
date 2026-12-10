@@ -13,3 +13,7 @@ Vitis HLS 2024.2 C simulation, synthesis and XSim Verilog co-simulation passed 1
 ## Verifier retry
 
 The first attempt to verify full-model generated C++ stopped before compilation: a previous edit accidentally placed the failure-status check immediately after writing the initial `compiling` state. Thus that attempt produced no model output and establishes neither a pass nor a numerical mismatch. The check was moved to the end of the shared verifier, its location checked, and a new full compilation and 220+32 input comparison were started. Check the local `rf/scalehls_integer8_private_v2_lower_20261210/rf_patched_native_result.json` and `native_queue.json` for their current actual states. The failed pre-fix status was retained separately. This orchestration issue did not launch FPGA synthesis.
+
+## Full RF generated-output check
+
+After fixing the premature verifier gate and rerunning, the original binary-threshold RF graph generated with this nested-reduction/QoR prototype still failed numerical equivalence: 0/2,420 outputs matched on 220 RF inputs (max absolute error 191,175), and 0/352 on 32 synthetic inputs (max error 697,366). Unlike the earliest failure, the eleven outputs are not all identical, but other errors remain. The verification result is authoritative; the conditional HLS synthesis job recorded `not_started`. A first-layer intermediate trace using instrumented native generated and reference C++ is running to locate the earliest discrepancy. These results do not establish FPGA execution, timing, or successful full-model conversion.
