@@ -20,3 +20,7 @@ The fixed<24,12> run has now produced 7/10 images and the selected fixed<32,12> 
 ## Fifth paired image
 
 The fixed<24,12> run has produced 7/10 images and the selected fixed<32,12> run 5/10. On image 5, both C-simulation variants and CPU select class 4; maximum absolute logit errors are 0.88691655 and 0.026405943 respectively. The runs are still in progress, and five images do not establish dataset-level accuracy or hardware performance.
+
+## Completed ten-image 24-bit run
+
+All ten `fixed<24,12>` full-model native C simulations finished successfully in 7,766.42 s wall time on the shared host. HLS predicted `[4,1,2,3,4,5,6,7,3,9]`; FP32 CPU predicted `[0,1,2,3,4,5,6,7,3,9]` for labels `[0,1,2,3,4,5,6,7,8,9]`. HLS agrees with CPU on 9/10 images; label correctness is 8/10 for HLS and 9/10 for CPU. Maximum absolute logit error is 4.86559; mean absolute error across logits is 0.86287. This ten-image class-balanced smoke subset is not a dataset accuracy estimate or RTL simulation; wall time is not FPGA inference latency. Wider selected-type simulation remains in progress. Full details are in `eurosat-ten-class-24bit-result.json`.
