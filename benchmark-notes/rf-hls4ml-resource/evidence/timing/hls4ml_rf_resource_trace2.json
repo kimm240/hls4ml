@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "hls4ml-rf-resource",
+  "stage": "trace2",
+  "host": "user-A300AM4-TI5",
+  "cwd": "/home/user/ai-toolchain-benchmark-20261208/rf/hls4ml_rf_resource_zynq_20261210/trace_project",
+  "argv": [
+    "bash",
+    "-c",
+    "source /tools/Xilinx/Vitis/2024.2/settings64.sh; ulimit -s unlimited; vitis_hls -f build_prj.tcl"
+  ],
+  "scope": "one commanded stage; excludes preparation before wrapper starts",
+  "state": "completed",
+  "wrapper_pid": 493141,
+  "start_utc": "2026-12-10T07:20:49.378849+00:00",
+  "child_pid": 493142,
+  "child_start_utc": "2026-12-10T07:20:49.379400+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-10T07:21:05.254571+00:00",
+  "wall_seconds": 15.87568396,
+  "child_user_cpu_seconds": 14.721031,
+  "child_system_cpu_seconds": 1.428115
+}
