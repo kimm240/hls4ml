@@ -22,3 +22,16 @@ python examples/onnx_multithreshold/run_rf_csim_portable.py \
 ```
 
 The verifier writes testbench input/output files, `build_opt.tcl`, `portable_csim.log` and `portable_csim_result.json` in the supplied project, deleting an existing C-simulation output before starting. Use a dedicated project copy. Original 220-vector run matched 2,420/2,420; the parameterized script also matched 2,420/2,420 in an independent project copy, and its final stale-output guard was tested with 5 inputs (55/55). These are C-simulation results, not RTL, accuracy across a dataset, or FPGA throughput. The full HLS synthesis and queued RTL co-simulation have separate statuses.
+
+## Parameterized project generation
+
+From this repository root, with the matching Python dependencies installed and this source tree selected for imports, the following generates a Vitis HLS project without invoking synthesis. The script checks the QONNX channels-last graph rewrite against five supplied inputs before emitting code; it is intentionally limited to this RF model's NCHW input and supported operator subset.
+
+```sh
+PYTHONPATH="$PWD" python examples/onnx_multithreshold/generate_rf_project.py \\
+  --model /path/to/rf_integer8_full.onnx \\
+  --inputs /path/to/native_220_inputs.txt \\
+  --output /path/to/new/output
+```
+
+Use `/path/to/new/output/project` as the `--project` argument to the C-simulation verifier above. On the benchmark host, the generator added five missing default Conv dilation attributes, verified five unchanged graph outputs, and generated five convolution plus nine MultiThreshold calls. Its emitted firmware was byte-identical to the guarded firmware used by the 220-input C-simulation experiment. The inputless-precision change on this branch is required. Selecting the incorrect editable hls4ml installation led to an inputless-node `IndexError` in one initial run, so the source-tree `PYTHONPATH` is significant. Neither source generation nor rewrite checks establish RTL or timing correctness.
