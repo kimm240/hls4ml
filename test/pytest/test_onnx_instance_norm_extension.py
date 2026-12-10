@@ -8,7 +8,6 @@ onnx = pytest.importorskip('onnx')
 from onnx import TensorProto, helper, numpy_helper  # noqa: E402
 
 import hls4ml  # noqa: E402
-from hls4ml.model.layers import Constant  # noqa: E402
 
 EXT = Path(__file__).resolve().parents[2] / 'examples/onnx_instance_norm/instance_norm_extension.py'
 spec = importlib.util.spec_from_file_location('experimental_instance_norm', EXT)
@@ -32,8 +31,7 @@ def make_model():
 
 
 @pytest.mark.parametrize('backend', ['Vivado', 'Vitis'])
-def test_instance_norm_native(tmp_path, monkeypatch, backend):
-    monkeypatch.setattr(Constant, 'get_input_variable', lambda self, input_name=None: None)
+def test_instance_norm_native(tmp_path, backend):
     model = make_model()
     cfg = hls4ml.utils.config_from_onnx_model(model, granularity='name', backend=backend, default_precision='fixed<32,16>')
     hls = hls4ml.converters.convert_from_onnx_model(
@@ -56,8 +54,7 @@ def test_instance_norm_native(tmp_path, monkeypatch, backend):
     np.testing.assert_allclose(np.asarray(hls.predict(x)).reshape(ref.shape), ref, rtol=0, atol=0.01)
 
 
-def test_instance_norm_rejects_stream(tmp_path, monkeypatch):
-    monkeypatch.setattr(Constant, 'get_input_variable', lambda self, input_name=None: None)
+def test_instance_norm_rejects_stream(tmp_path):
     model = make_model()
     cfg = hls4ml.utils.config_from_onnx_model(model, granularity='name', backend='Vitis', default_precision='fixed<32,16>')
     with pytest.raises(NotImplementedError, match='requires io_parallel'):
