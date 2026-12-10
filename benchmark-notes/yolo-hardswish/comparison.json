@@ -1,0 +1,182 @@
+{
+  "scope": "SiLU replaced by hard-swish approximation, no retraining, single zero calibration; partition graph and FP32 single-image detections only",
+  "baseline": {
+    "devices": {
+      "USER": 1,
+      "DPU": 60,
+      "CPU": 64
+    },
+    "ops_by_device": {
+      "USER": {
+        "data-fix": 1
+      },
+      "DPU": {
+        "upload": 87,
+        "const-fix": 135,
+        "download": 67,
+        "conv2d-fix": 60,
+        "eltwise-fix": 22,
+        "concat-fix": 17,
+        "pool-fix": 3,
+        "upsample-fix": 2,
+        "strided_slice-fix": 6,
+        "reshape-fix": 12
+      },
+      "CPU": {
+        "float2fix": 66,
+        "fix2float": 67,
+        "aten::silu_": 57,
+        "fix": 117,
+        "transpose": 120,
+        "sigmoid": 3,
+        "strided_slice-fix": 3,
+        "reshape-fix": 3,
+        "aten::pow": 3
+      }
+    }
+  },
+  "approx": {
+    "devices": {
+      "USER": 1,
+      "DPU": 5,
+      "CPU": 7
+    },
+    "ops_by_device": {
+      "USER": {
+        "data-fix": 1
+      },
+      "DPU": {
+        "upload": 13,
+        "const-fix": 135,
+        "hard-sigmoid-fix": 57,
+        "conv2d-fix": 60,
+        "eltwise-fix": 79,
+        "concat-fix": 17,
+        "pool-fix": 3,
+        "upsample-fix": 2,
+        "download": 7,
+        "strided_slice-fix": 6,
+        "reshape-fix": 12
+      },
+      "CPU": {
+        "fix": 3,
+        "transpose": 6,
+        "sigmoid": 3,
+        "fix2float": 10,
+        "float2fix": 9,
+        "reshape-fix": 3,
+        "strided_slice-fix": 3,
+        "aten::pow": 3
+      }
+    }
+  },
+  "fp32_outputs": [
+    {
+      "input": "zero",
+      "shape": [
+        1,
+        25200,
+        85
+      ],
+      "max_abs": 300.29876708984375,
+      "mean_abs": 0.34886816143989563
+    },
+    {
+      "input": "random",
+      "shape": [
+        1,
+        25200,
+        85
+      ],
+      "max_abs": 366.6719665527344,
+      "mean_abs": 0.35188278555870056
+    },
+    {
+      "input": "bus_resize",
+      "shape": [
+        1,
+        25200,
+        85
+      ],
+      "max_abs": 513.824951171875,
+      "mean_abs": 0.2863875925540924
+    }
+  ],
+  "detection_check": {
+    "status": "completed",
+    "scope": "single simply-resized bus image, pre-trained weights, approximate activation, FP32 CPU NMS; no dataset mAP or DPU execution",
+    "baseline_detections": [
+      [
+        41.35668182373047,
+        237.48365783691406,
+        175.15057373046875,
+        536.7404174804688,
+        0.8504785895347595,
+        0.0
+      ],
+      [
+        541.6268920898438,
+        226.5127410888672,
+        639.7783813476562,
+        520.7172241210938,
+        0.7936857342720032,
+        0.0
+      ],
+      [
+        178.3073272705078,
+        242.7942352294922,
+        271.34515380859375,
+        509.07818603515625,
+        0.7565445303916931,
+        0.0
+      ],
+      [
+        0.3150959014892578,
+        327.61505126953125,
+        55.53440856933594,
+        523.0665893554688,
+        0.47750481963157654,
+        0.0
+      ],
+      [
+        39.252838134765625,
+        105.17286682128906,
+        650.345458984375,
+        454.33319091796875,
+        0.3437001705169678,
+        5.0
+      ]
+    ],
+    "approx_detections": [
+      [
+        549.0393676757812,
+        227.4149627685547,
+        637.2240600585938,
+        525.353271484375,
+        0.9126181602478027,
+        0.0
+      ],
+      [
+        40.135772705078125,
+        234.3005828857422,
+        172.34152221679688,
+        536.27392578125,
+        0.888704240322113,
+        0.0
+      ],
+      [
+        177.67816162109375,
+        246.5933837890625,
+        269.660888671875,
+        510.30987548828125,
+        0.7915188074111938,
+        0.0
+      ]
+    ],
+    "baseline_count": 5,
+    "approx_count": 3,
+    "conf_threshold": 0.25,
+    "iou_threshold": 0.45
+  },
+  "weights_sha256": "4f180cf23ba0717ada0badd6c685026d73d48f184d00fc159c2641284b2ac0a3"
+}
