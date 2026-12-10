@@ -11,4 +11,8 @@ if r.get('status')!='generated':status.write_text(json.dumps({'status':'not_star
 s=(root/'engines/scalehls-qor-nonaffine/verify_scalehls_rf_patched.py').read_text().replace("root/'engines/scalehls-qor-nonaffine'","root/'rf/scalehls_integer8_fc_interchange_lower_20261210'").replace('rf_patched_dce_generated.cpp','generated.cpp')
 (p/'verify.py').write_text(s);status.write_text(json.dumps({'status':'running_verifier'},indent=2)+'\n')
 with (p/'verify.log').open('w') as log:proc=subprocess.run([str(root/'hls4ml-isolated-py312/bin/python'),str(p/'verify.py')],cwd=p,stdout=log,stderr=subprocess.STDOUT)
-status.write_text(json.dumps({'status':'finished','verifier_exit':proc.returncode},indent=2)+'\n')
+result_path=p/'rf_patched_native_result.json'
+result=json.loads(result_path.read_text()) if result_path.exists() else {'status':'missing_result'}
+ok=proc.returncode==0 and result.get('status')=='completed'
+status.write_text(json.dumps({'status':'passed' if ok else 'failed','verifier_exit':proc.returncode,'verification_status':result.get('status')},indent=2)+'\n')
+if not ok:raise SystemExit(1)
