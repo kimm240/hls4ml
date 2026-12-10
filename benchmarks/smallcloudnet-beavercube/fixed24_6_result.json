@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "scope": "manual width diagnostic; other intermediate types unchanged; one real input",
+  "changed_typedefs": 69,
+  "baseline": "16,6",
+  "diagnostic": "24,6",
+  "exit_code": 0,
+  "wall_seconds": 299.7574088659994,
+  "pixel_agreement": 1.0,
+  "max_abs_error": 0.006819742827415459,
+  "mean_abs_error": 0.0014369310944884577
+}
