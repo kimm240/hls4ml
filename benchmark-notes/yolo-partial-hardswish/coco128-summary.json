@@ -1,0 +1,70 @@
+{
+  "status": "completed",
+  "scope": "COCO128 first 128 COCO train2017 images; FP32 CPU, same pretrained weights and preprocessing, not independent test, not quantized or DPU",
+  "dataset_zip_sha256": "61e5e3028863d8ffc3b81d6a514603954889f0edd5e4b44c4ce60b2da99aeb8e",
+  "weights_sha256": "4f180cf23ba0717ada0badd6c685026d73d48f184d00fc159c2641284b2ac0a3",
+  "variants": {
+    "original": {
+      "replaced_count": 0,
+      "precision": 0.6100675238511353,
+      "recall": 0.49650716925551225,
+      "map50": 0.5528355491752599,
+      "map50_95": 0.3512744222625284,
+      "elapsed_seconds": 12.73063854999782,
+      "reported_preprocess_inference_nms_ms": [
+        0.47501176595687866,
+        87.92552538216114,
+        5.42014092206955
+      ]
+    },
+    "last16": {
+      "replaced_count": 16,
+      "precision": 0.6516277970648444,
+      "recall": 0.4750134537024417,
+      "map50": 0.5420270396107213,
+      "map50_95": 0.3376703976744623,
+      "elapsed_seconds": 11.643010830001003,
+      "reported_preprocess_inference_nms_ms": [
+        0.4129726439714432,
+        80.11151477694511,
+        5.03774918615818
+      ]
+    },
+    "last32": {
+      "replaced_count": 32,
+      "precision": 0.585189577092987,
+      "recall": 0.4065087910901976,
+      "map50": 0.4584039207969303,
+      "map50_95": 0.2690235391821979,
+      "elapsed_seconds": 11.495431494000513,
+      "reported_preprocess_inference_nms_ms": [
+        0.41044503450393677,
+        80.04255592823029,
+        4.001539200544357
+      ]
+    },
+    "all57": {
+      "replaced_count": 57,
+      "precision": 0.49902547970585076,
+      "recall": 0.34990134884497737,
+      "map50": 0.3856293698671671,
+      "map50_95": 0.22122181669572963,
+      "elapsed_seconds": 11.525005501000123,
+      "reported_preprocess_inference_nms_ms": [
+        0.4131011664867401,
+        80.09203895926476,
+        4.149196669459343
+      ]
+    }
+  },
+  "images": 128,
+  "settings": {
+    "imgsz": 640,
+    "batch": 1,
+    "conf_thres": 0.001,
+    "nms_iou": 0.6,
+    "max_det": 300,
+    "rect": true,
+    "threads": 1
+  }
+}
