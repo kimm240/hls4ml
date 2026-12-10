@@ -105,5 +105,11 @@ class PoolingFunctionTemplate(FunctionCallTemplate):
     def format(self, node):
         params = self._default_function_params(node)
         params['data_format'] = 'cf' if node.get_attr('data_format') == 'channels_first' else 'cl'
+        if (
+            node.class_name in ('GlobalPooling1D', 'GlobalPooling2D')
+            and params['data_format'] == 'cf'
+            and node.model.config.get_config_value('IOType') != 'io_parallel'
+        ):
+            raise NotImplementedError('Channels-first global pooling requires io_parallel')
 
         return self.templates[node.class_name].format(**params)

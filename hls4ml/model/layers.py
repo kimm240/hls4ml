@@ -929,7 +929,11 @@ class GlobalPooling1D(Layer):
         # get_attr with a default: initialize() runs before defaults of expected attributes are
         # applied, and not every frontend sets 'keepdims'
         if self.get_attr('keepdims', False):
-            shape = [1, self.attributes['n_filt']]
+            shape = (
+                [self.attributes['n_filt'], 1]
+                if self.get_attr('data_format') == 'channels_first'
+                else [1, self.attributes['n_filt']]
+            )
         else:
             shape = [self.attributes['n_filt']]
         self.add_output_variable(shape)
@@ -947,7 +951,11 @@ class GlobalPooling2D(Layer):
 
     def initialize(self):
         if self.get_attr('keepdims', False):
-            shape = [1, 1, self.attributes['n_filt']]
+            shape = (
+                [self.attributes['n_filt'], 1, 1]
+                if self.get_attr('data_format') == 'channels_first'
+                else [1, 1, self.attributes['n_filt']]
+            )
         else:
             shape = [self.attributes['n_filt']]
         self.add_output_variable(shape)

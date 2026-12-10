@@ -79,7 +79,10 @@ def parse_global_pooling_layer(node, input_names, input_shapes, graph):
     layer['inputs'] = input_names
     layer['outputs'] = list(node.output)
     layer['class_name'] = node.op_type
-    layer['data_format'] = 'channels_last'  # default QONNX
+    if node.domain not in ('', 'ai.onnx'):
+        raise NotImplementedError(f'Global pooling domain {node.domain!r} is not supported')
+    layer['data_format'] = 'channels_first'  # Standard ONNX uses NCHW / NCW
+    layer['keepdims'] = True
 
     # Sonme default parameters for global pooling
     layer['n_out'] = 1
