@@ -1,0 +1,8 @@
+{
+  "samples": 220,
+  "total": 2420,
+  "matched": 2420,
+  "max_abs_error": 0.0,
+  "mismatched_samples": 0,
+  "scope": "host HLS C simulation; same integer RF reference; no RTL or FPGA result"
+}
