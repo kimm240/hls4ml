@@ -1,0 +1,16 @@
+{
+  "status": "completed",
+  "scope": "32 synthetic INT8 inputs incl extreme values; QONNX vs generated hls4ml C simulation, not RTL",
+  "reference_seconds": 2.3529278109999723,
+  "csim": {
+    "status": "completed",
+    "scope": "native HLS C simulation, not RTL or dataset accuracy",
+    "samples": 32,
+    "exit_code": 0,
+    "wall_seconds": 21.63840972199978,
+    "matched_values": 352,
+    "total_values": 352,
+    "max_abs_error": 0.0
+  },
+  "total_seconds": 24.161671941999884
+}
