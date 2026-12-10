@@ -7,3 +7,7 @@ The stable local buffer example passed 1024/1024 native C++ outputs after perfec
 The same RF model with an equivalent classifier loop interchange is undergoing guarded compilation using this revision. Its numerical equivalence must be validated against the reference before any HLS synthesis. The earlier full model's existing queue uses a different compiler revision and generated artifact.
 
 Two additional direct pass tests confirm conservative rejection with nonzero exit when the local buffer has a later store (`later-write.mlir`) or an otherwise unused `memref.cast` alias (`alias.mlir`). Rejecting a later sequential store is over-conservative in some cases. These checks do not establish general concurrency safety or cover all MLIR operations.
+
+## Full RF native result
+
+The complete same-model, same-weight RF graph with the classifier loop order interchanged compiled through this guarded experimental revision. Optimizer wall time was 160.91 s and generated native C++ compilation 29.68 s on the shared host. The generated full model matched 2420/2420 integer logits for 220 RadioML dataset inputs and 352/352 for 32 synthetic edge inputs. This is sample-based native C++ correctness, not a formal or RTL proof and not a resource/latency measurement. The unmodified classifier loop order remains rejected by the conservative guard. The existing HLS/implementation queue targets the separate earlier verified artifact, not this reordered revision.
