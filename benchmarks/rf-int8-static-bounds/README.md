@@ -11,7 +11,7 @@ inputs, passed the same five output checks and took 252,353–252,378 cycles;
 its HLS top-level latency was unknown. Static specialization changed the
 generated hardware and HLS resource estimates (LUT 15,980 vs 6,081, DSP 70
 vs 4); this is not simply an improved estimate for identical RTL. Static
-variant post-route implementation is running and remains unverified.
+variant OOC route completed; see routed_comparison.md for resources and timing limits.
 
 For the original dynamic-bound direct-HLS design, OOC route completed:
 2,858 LUT, 3,922 FF, 4 DSP, 16.5 BRAM tiles, WNS +4.410 ns at 10 ns,
