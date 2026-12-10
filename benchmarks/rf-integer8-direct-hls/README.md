@@ -9,8 +9,8 @@ alone is not a portable one-command reproduction.
 
 The native implementation matched all 2,420 integer outputs of the QONNX
 reference across 220 held-out RF signals. Vitis HLS C simulation independently
-passed 5 of these signals. At the time of this commit the full-model C/RTL
-co-simulation is running; no RTL correctness or latency is claimed yet.
+passed 5 of these signals. Full-model Verilog C/RTL co-simulation passed five inputs (all 55 outputs)
+with latency 252,353–252,378 cycles for an AXI simulation memory model.
 The direct code stores integer activations in 16-bit variables even though
 their values are 8-bit; its AXI memory interface differs from FINN streaming.
 The exact model-specific quantization differs from the FP32 source model and
