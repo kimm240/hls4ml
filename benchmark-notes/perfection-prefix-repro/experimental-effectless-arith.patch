@@ -1,0 +1,34 @@
+diff --git a/lib/Transforms/Loop/AffineLoopPerfection.cpp b/lib/Transforms/Loop/AffineLoopPerfection.cpp
+index fb00b01..08fa3c7 100644
+--- a/lib/Transforms/Loop/AffineLoopPerfection.cpp
++++ b/lib/Transforms/Loop/AffineLoopPerfection.cpp
+@@ -4,7 +4,9 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
++#include "mlir/Dialect/Arith/IR/Arith.h"
+ #include "mlir/IR/IntegerSet.h"
++#include "mlir/Interfaces/SideEffectInterfaces.h"
+ #include "scalehls/Transforms/Passes.h"
+ #include "scalehls/Transforms/Utils.h"
+ 
+@@ -30,6 +32,19 @@ bool scalehls::applyAffineLoopPerfection(AffineLoopBand &band) {
+     for (auto &op : llvm::make_early_inc_range(loop.getOps())) {
+       if (&op == childLoop)
+         break;
++      // Pure, region-free arithmetic can be recomputed in the child loop.
++      // A shared scalar buffer becomes incorrect if tiling interleaves
++      // outer iterations. Never recompute loads or unknown-effect operations.
++      auto effectsInterface = dyn_cast<MemoryEffectOpInterface>(&op);
++      SmallVector<MemoryEffects::EffectInstance> effects;
++      if (effectsInterface)
++        effectsInterface.getEffects(effects);
++      if (op.getName().getDialectNamespace() == "arith" &&
++          op.getNumRegions() == 0 && effectsInterface && effects.empty() &&
++          llvm::all_of(op.getUsers(), [&](Operation *user) {
++            return childLoop->isProperAncestor(user);
++          }))
++        continue;
+       for (auto result : op.getResults())
+         if (llvm::any_of(result.getUsers(), [&](Operation *user) {
+               return childLoop->isProperAncestor(user);
