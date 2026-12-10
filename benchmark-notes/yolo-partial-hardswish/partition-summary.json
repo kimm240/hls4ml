@@ -1,0 +1,144 @@
+{
+  "original": {
+    "devices": {
+      "USER": 1,
+      "DPU": 60,
+      "CPU": 64
+    },
+    "ops_by_device": {
+      "USER": {
+        "data-fix": 1
+      },
+      "DPU": {
+        "upload": 87,
+        "const-fix": 135,
+        "download": 67,
+        "conv2d-fix": 60,
+        "eltwise-fix": 22,
+        "concat-fix": 17,
+        "pool-fix": 3,
+        "upsample-fix": 2,
+        "strided_slice-fix": 6,
+        "reshape-fix": 12
+      },
+      "CPU": {
+        "float2fix": 66,
+        "fix2float": 67,
+        "aten::silu_": 57,
+        "fix": 117,
+        "transpose": 120,
+        "sigmoid": 3,
+        "strided_slice-fix": 3,
+        "reshape-fix": 3,
+        "aten::pow": 3
+      }
+    }
+  },
+  "last16": {
+    "devices": {
+      "USER": 1,
+      "DPU": 45,
+      "CPU": 48
+    },
+    "ops_by_device": {
+      "USER": {
+        "data-fix": 1
+      },
+      "DPU": {
+        "const-fix": 135,
+        "download": 52,
+        "conv2d-fix": 60,
+        "upload": 70,
+        "eltwise-fix": 38,
+        "concat-fix": 17,
+        "pool-fix": 3,
+        "upsample-fix": 2,
+        "hard-sigmoid-fix": 16,
+        "strided_slice-fix": 6,
+        "reshape-fix": 12
+      },
+      "CPU": {
+        "transpose": 88,
+        "fix": 85,
+        "aten::silu_": 41,
+        "fix2float": 51,
+        "float2fix": 50,
+        "strided_slice-fix": 3,
+        "sigmoid": 3,
+        "reshape-fix": 3,
+        "aten::pow": 3
+      }
+    }
+  },
+  "last32": {
+    "devices": {
+      "USER": 1,
+      "DPU": 30,
+      "CPU": 32
+    },
+    "ops_by_device": {
+      "USER": {
+        "data-fix": 1
+      },
+      "DPU": {
+        "const-fix": 135,
+        "download": 35,
+        "conv2d-fix": 60,
+        "upload": 48,
+        "eltwise-fix": 54,
+        "concat-fix": 17,
+        "hard-sigmoid-fix": 32,
+        "pool-fix": 3,
+        "upsample-fix": 2,
+        "strided_slice-fix": 6,
+        "reshape-fix": 12
+      },
+      "CPU": {
+        "transpose": 56,
+        "fix": 53,
+        "aten::silu_": 25,
+        "fix2float": 35,
+        "float2fix": 34,
+        "reshape-fix": 3,
+        "strided_slice-fix": 3,
+        "sigmoid": 3,
+        "aten::pow": 3
+      }
+    }
+  },
+  "all": {
+    "devices": {
+      "USER": 1,
+      "DPU": 5,
+      "CPU": 7
+    },
+    "ops_by_device": {
+      "USER": {
+        "data-fix": 1
+      },
+      "DPU": {
+        "upload": 13,
+        "const-fix": 135,
+        "hard-sigmoid-fix": 57,
+        "conv2d-fix": 60,
+        "eltwise-fix": 79,
+        "concat-fix": 17,
+        "pool-fix": 3,
+        "upsample-fix": 2,
+        "download": 7,
+        "strided_slice-fix": 6,
+        "reshape-fix": 12
+      },
+      "CPU": {
+        "fix": 3,
+        "transpose": 6,
+        "sigmoid": 3,
+        "fix2float": 10,
+        "float2fix": 9,
+        "reshape-fix": 3,
+        "strided_slice-fix": 3,
+        "aten::pow": 3
+      }
+    }
+  }
+}
