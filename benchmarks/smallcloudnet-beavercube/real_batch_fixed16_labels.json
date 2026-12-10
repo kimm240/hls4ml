@@ -1,0 +1,66 @@
+{
+  "scope": "eight exploratory CloudSEN12+ ROIs, not a representative accuracy study",
+  "caveat": "Preprocessing approximate; training overlap unverified; C simulation only",
+  "valid_pixels": 8192,
+  "cpu_vs_hls_all_pixels": 0.910400390625,
+  "cpu_vs_label_valid": 0.794921875,
+  "hls_vs_label_valid": 0.768310546875,
+  "samples": [
+    {
+      "index": 0,
+      "valid_pixels": 1024,
+      "cpu_vs_hls": 1.0,
+      "cpu_vs_label": 1.0,
+      "hls_vs_label": 1.0
+    },
+    {
+      "index": 1,
+      "valid_pixels": 1024,
+      "cpu_vs_hls": 1.0,
+      "cpu_vs_label": 1.0,
+      "hls_vs_label": 1.0
+    },
+    {
+      "index": 2,
+      "valid_pixels": 1024,
+      "cpu_vs_hls": 0.8408203125,
+      "cpu_vs_label": 0.716796875,
+      "hls_vs_label": 0.6689453125
+    },
+    {
+      "index": 3,
+      "valid_pixels": 1024,
+      "cpu_vs_hls": 1.0,
+      "cpu_vs_label": 1.0,
+      "hls_vs_label": 1.0
+    },
+    {
+      "index": 4,
+      "valid_pixels": 1024,
+      "cpu_vs_hls": 0.8662109375,
+      "cpu_vs_label": 0.6806640625,
+      "hls_vs_label": 0.583984375
+    },
+    {
+      "index": 5,
+      "valid_pixels": 1024,
+      "cpu_vs_hls": 0.919921875,
+      "cpu_vs_label": 0.880859375,
+      "hls_vs_label": 0.83203125
+    },
+    {
+      "index": 6,
+      "valid_pixels": 1024,
+      "cpu_vs_hls": 0.74609375,
+      "cpu_vs_label": 0.5654296875,
+      "hls_vs_label": 0.56640625
+    },
+    {
+      "index": 7,
+      "valid_pixels": 1024,
+      "cpu_vs_hls": 0.91015625,
+      "cpu_vs_label": 0.515625,
+      "hls_vs_label": 0.4951171875
+    }
+  ]
+}

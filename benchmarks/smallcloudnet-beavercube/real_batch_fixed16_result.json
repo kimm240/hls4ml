@@ -1,0 +1,58 @@
+{
+  "status": "completed",
+  "samples": 8,
+  "scope": "host C simulation, not FPGA latency",
+  "exit_code": 0,
+  "wall_seconds": 1729.076025376,
+  "per_sample": [
+    {
+      "index": 0,
+      "pixel_agreement": 1.0,
+      "max_abs_error": 0.3763765038108826,
+      "mean_abs_error": 0.08259209980993623
+    },
+    {
+      "index": 1,
+      "pixel_agreement": 1.0,
+      "max_abs_error": 0.36508008430480965,
+      "mean_abs_error": 0.07409696049011777
+    },
+    {
+      "index": 2,
+      "pixel_agreement": 0.8408203125,
+      "max_abs_error": 1.1049747428274155,
+      "mean_abs_error": 0.2569387566940564
+    },
+    {
+      "index": 3,
+      "pixel_agreement": 1.0,
+      "max_abs_error": 0.3538919408798218,
+      "mean_abs_error": 0.07915509568014731
+    },
+    {
+      "index": 4,
+      "pixel_agreement": 0.8662109375,
+      "max_abs_error": 1.2515438653182984,
+      "mean_abs_error": 0.2315012280968765
+    },
+    {
+      "index": 5,
+      "pixel_agreement": 0.919921875,
+      "max_abs_error": 0.8099815365455151,
+      "mean_abs_error": 0.20365346902667847
+    },
+    {
+      "index": 6,
+      "pixel_agreement": 0.74609375,
+      "max_abs_error": 1.5581183220386505,
+      "mean_abs_error": 0.3334660003457808
+    },
+    {
+      "index": 7,
+      "pixel_agreement": 0.91015625,
+      "max_abs_error": 0.8636448387908935,
+      "mean_abs_error": 0.2181720191131733
+    }
+  ],
+  "pixel_agreement": 0.910400390625
+}
