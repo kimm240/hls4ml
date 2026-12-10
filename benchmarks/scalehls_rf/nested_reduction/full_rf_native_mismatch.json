@@ -1,0 +1,18 @@
+{
+  "status": "mismatch",
+  "scope": "ScaleHLS whole RF generated C++, not RTL or FPGA",
+  "compile_exit": 0,
+  "compile_seconds": 295.2680336150006,
+  "real220": {
+    "matched": 0,
+    "total": 2420,
+    "max_abs_error": 191175,
+    "wall_seconds": 1.5919257090008614
+  },
+  "synthetic32": {
+    "matched": 0,
+    "total": 352,
+    "max_abs_error": 697366,
+    "wall_seconds": 0.23682847000054608
+  }
+}
