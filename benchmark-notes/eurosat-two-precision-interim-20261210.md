@@ -8,3 +8,7 @@ Full-model hls4ml native C simulation, compared against CPU FP32 logits, for the
 | 1 | 1 | 1 | 1.54463183 | 1 | 0.00810918 |
 
 The 24-bit run has four of ten outputs and the 32-bit run two of ten as of this snapshot. Wider precision improves these two examples, but does not establish general accuracy or a feasible implementation. Results derive from `tb_data/csim_results.log` and the paired `tb_output_predictions.dat` under the respective `ten_class_real_retry_20261210` and `ten_class_precision32_20261210` directories in the experiment workspace.
+
+## Later interim snapshot
+
+The baseline has now produced 5/10 images; the wider selected-type run has produced 3/10. For the third image, both CPU and both C-simulation variants select class 2; maximum absolute logit error is 4.10721484 with fixed<24,12> and 0.01591484 with the selected fixed<32,12> types. Both runs remain in progress. These examples are not a dataset-level accuracy result or an RTL/resource measurement.
