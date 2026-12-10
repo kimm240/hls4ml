@@ -1,0 +1,84 @@
+{
+  "status": "completed",
+  "scope": "compiled xmodel partitions, not execution",
+  "devices": {
+    "USER": 1,
+    "DPU": 3,
+    "CPU": 3
+  },
+  "partitions": [
+    {
+      "name": "subgraph_SmallRFResNet__input_0",
+      "device": "USER",
+      "ops": 1,
+      "op_types": {
+        "data-fix": 1
+      }
+    },
+    {
+      "name": "subgraph_SmallRFResNet__SmallRFResNet_Conv1d_head__ret_3_input_inserted_reshape",
+      "device": "DPU",
+      "ops": 17,
+      "op_types": {
+        "conv2d-fix": 3,
+        "const-fix": 6,
+        "download": 2,
+        "reshape-fix": 5,
+        "upload": 1
+      }
+    },
+    {
+      "name": "subgraph_SmallRFResNet__SmallRFResNet_Residual_res1__ret_13_new",
+      "device": "CPU",
+      "ops": 1,
+      "op_types": {
+        "eltwise-fix": 1
+      }
+    },
+    {
+      "name": "subgraph_SmallRFResNet__SmallRFResNet_Residual_res2__Conv1d_conv1__ret_17_input_inserted_reshape",
+      "device": "DPU",
+      "ops": 11,
+      "op_types": {
+        "conv2d-fix": 2,
+        "download": 1,
+        "reshape-fix": 3,
+        "const-fix": 4,
+        "upload": 1
+      }
+    },
+    {
+      "name": "subgraph_SmallRFResNet__SmallRFResNet_521",
+      "device": "CPU",
+      "ops": 6,
+      "op_types": {
+        "float2fix": 1,
+        "fix": 1,
+        "aten::mean": 1,
+        "transpose": 1,
+        "fix2float": 1,
+        "eltwise-fix": 1
+      }
+    },
+    {
+      "name": "subgraph_SmallRFResNet__SmallRFResNet_521_fix_reshaped",
+      "device": "DPU",
+      "ops": 7,
+      "op_types": {
+        "conv2d-fix": 1,
+        "reshape-fix": 2,
+        "upload": 1,
+        "const-fix": 2,
+        "download": 1
+      }
+    },
+    {
+      "name": "subgraph_SmallRFResNet__SmallRFResNet_Linear_fc__ret_fix_",
+      "device": "CPU",
+      "ops": 1,
+      "op_types": {
+        "fix2float": 1
+      }
+    }
+  ]
+}
