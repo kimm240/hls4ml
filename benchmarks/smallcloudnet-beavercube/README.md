@@ -22,7 +22,7 @@ comparison is running. On the third real input, manual replacement of 69
 `fixed<16,6>` typedefs with `fixed<24,12>` raised CPU pixel agreement from
 84.08% to 98.63%; remaining types were not recalculated. This intervenes on
 input, intermediate and some parameter types together and does not identify
-the offending layer. Precision factorial experiments are running. One sample
+the offending layer. The partial four-way precision diagnostic is recorded in `precision_factorial.md`. One sample
 and exploratory preprocessing do not establish task accuracy.
 
 All stated comparisons are host C simulation, not FPGA latency or RTL
