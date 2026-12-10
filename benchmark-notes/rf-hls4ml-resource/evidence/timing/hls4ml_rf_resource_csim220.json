@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "hls4ml-rf-resource",
+  "stage": "csim220",
+  "host": "user-A300AM4-TI5",
+  "cwd": "/home/user/ai-toolchain-benchmark-20261208/rf/hls4ml_rf_resource_zynq_20261210",
+  "argv": [
+    "bash",
+    "run_csim.sh"
+  ],
+  "scope": "one commanded stage; excludes preparation before wrapper starts",
+  "state": "failed",
+  "wrapper_pid": 491575,
+  "start_utc": "2026-12-10T07:17:28.896160+00:00",
+  "child_pid": 491576,
+  "child_start_utc": "2026-12-10T07:17:28.896689+00:00",
+  "exit_code": 1,
+  "end_utc": "2026-12-10T07:18:14.820781+00:00",
+  "wall_seconds": 45.924583529,
+  "child_user_cpu_seconds": 46.290613,
+  "child_system_cpu_seconds": 1.483234
+}
