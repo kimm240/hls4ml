@@ -1,0 +1,7 @@
+# ScaleHLS parallel reduction guard prototype
+
+Baseline ScaleHLS b69f334 silently miscompiles the small `fc_repro.c` (case 0 output 0: 188 instead of 111) when reduction storage is hoisted across an enclosing loop marked parallel and DSE unrolls the loop. This conservative prototype detects an affine reduction nested beneath any affine ancestor marked `parallel` and stops the materialization pass with a diagnostic. It prevents this observed silent wrong-result pattern in the tested pipeline; it may reject legal programs and does not repair the optimization or prove absence of other incorrect transformations.
+
+The guarded compiler rejected `fc_repro` with a nonzero exit and the private-accumulator diagnostic. An equivalent input-loop-outermost FC control still optimized and its generated HLS C++ matched 1,100 reference outputs. The initial control test failed because the test runner chose an executable path named `test` that already existed as a directory; the runner was corrected and the repeat passed. This is a small native C++ test, not RTL or full-model validation.
+
+The local scripts depend on the benchmark workspace and tool installations; the build watcher has a fixed PID that must be changed in a new run. The patch is recorded in the user's hls4ml fork because the ScaleHLS fork was unavailable; no upstream PR was opened. A separate accumulator privatization prototype aims to support the pattern rather than reject it and remains under test.

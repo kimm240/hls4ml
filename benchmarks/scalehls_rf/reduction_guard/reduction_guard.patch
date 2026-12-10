@@ -1,0 +1,29 @@
+diff --git a/lib/Transforms/Loop/MaterializeReduction.cpp b/lib/Transforms/Loop/MaterializeReduction.cpp
+index 1173ee8..d21fc58 100644
+--- a/lib/Transforms/Loop/MaterializeReduction.cpp
++++ b/lib/Transforms/Loop/MaterializeReduction.cpp
+@@ -77,6 +77,24 @@ struct MaterializeReduction
+     : public MaterializeReductionBase<MaterializeReduction> {
+   void runOnOperation() override {
+     auto func = getOperation();
++    // Hoisting a materialized scalar reduction across a parallel ancestor and
++    // subsequently unrolling that ancestor can make distinct lanes alias.
++    // Reject this pattern until the buffer can be privatized per lane.
++    if (func.walk([&](AffineForOp loop) {
++          if (!loop.getNumIterOperands())
++            return WalkResult::advance();
++          for (auto parent = loop->getParentOfType<AffineForOp>(); parent;
++               parent = parent->getParentOfType<AffineForOp>()) {
++            if (parent->hasAttr("parallel")) {
++              loop.emitError("nested reduction under a parallel loop requires private accumulators; refusing unsafe DSE");
++              return WalkResult::interrupt();
++            }
++          }
++          return WalkResult::advance();
++        }).wasInterrupted()) {
++      signalPassFailure();
++      return;
++    }
+     mlir::RewritePatternSet patterns(func.getContext());
+     patterns.add<MaterializeReductionPattern>(func.getContext());
+     (void)applyPatternsAndFoldGreedily(func, std::move(patterns));
