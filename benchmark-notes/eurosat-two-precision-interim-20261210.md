@@ -16,3 +16,7 @@ The baseline has now produced 5/10 images; the wider selected-type run has produ
 ## Fourth paired image
 
 The fixed<24,12> run has now produced 7/10 images and the selected fixed<32,12> run 4/10. On the fourth image, both simulations and CPU select class 3. The maximum absolute logit error is 3.18129048 for fixed<24,12> and 0.015507927 for the wider selected types. This remains a partial native C-simulation snapshot; do not treat it as a dataset-level accuracy result or an RTL/resource measurement.
+
+## Fifth paired image
+
+The fixed<24,12> run has produced 7/10 images and the selected fixed<32,12> run 5/10. On image 5, both C-simulation variants and CPU select class 4; maximum absolute logit errors are 0.88691655 and 0.026405943 respectively. The runs are still in progress, and five images do not establish dataset-level accuracy or hardware performance.
