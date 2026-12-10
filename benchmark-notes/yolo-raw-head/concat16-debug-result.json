@@ -1,0 +1,36 @@
+{
+  "status": "completed",
+  "scope": "one input with manually widened decoded-output concat quantization to 16 bits; diagnostic only, not DPU",
+  "image": "000000000025.jpg",
+  "manual_widened_concat": [
+    "DetectionModel::nndct_concat_175",
+    "DetectionModel::nndct_concat_196",
+    "DetectionModel::nndct_concat_217",
+    "DetectionModel::nndct_concat_221"
+  ],
+  "shape": [
+    1,
+    25200,
+    85
+  ],
+  "fp32": {
+    "finite_fraction": 1.0,
+    "min": 3.219575939183983e-09,
+    "max": 637.635498046875,
+    "objectness_min": 3.219575939183983e-09,
+    "objectness_max": 0.7190341353416443,
+    "objectness_gt_001": 538,
+    "nms_count_001": 52
+  },
+  "fake_quant": {
+    "finite_fraction": 1.0,
+    "min": 0.0,
+    "max": 640.0,
+    "objectness_min": 0.0,
+    "objectness_max": 0.8125,
+    "objectness_gt_001": 111,
+    "nms_count_001": 12
+  },
+  "max_abs_error": 253.4072265625,
+  "mean_abs_error": 0.2663336992263794
+}
