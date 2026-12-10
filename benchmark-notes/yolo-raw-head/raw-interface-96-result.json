@@ -1,0 +1,28 @@
+{
+  "status": "completed",
+  "scope": "96 disjoint evaluation images, CPU fake-quantized all57 model, hypothetical int8 boundary packing from XIR metadata; no DPU execution",
+  "processed": 96,
+  "heads": [
+    {
+      "head": 0,
+      "fix_point": 2,
+      "values": 156672000,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "head": 1,
+      "fix_point": 3,
+      "values": 39168000,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    },
+    {
+      "head": 2,
+      "fix_point": 3,
+      "values": 9792000,
+      "mismatches": 0,
+      "max_abs_error": 0.0
+    }
+  ]
+}
