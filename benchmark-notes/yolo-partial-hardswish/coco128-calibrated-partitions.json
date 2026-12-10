@@ -1,0 +1,152 @@
+{
+  "status": "completed",
+  "scope": "Vitis AI compiled YOLO variants calibrated on 32 COCO128 train images; compiler partition counts only, no DPU runtime",
+  "variants": {
+    "original": {
+      "compile_seconds": 17.553078632998222,
+      "devices": {
+        "USER": 1,
+        "DPU": 60,
+        "CPU": 64
+      },
+      "ops_by_device": {
+        "USER": {
+          "data-fix": 1
+        },
+        "DPU": {
+          "download": 67,
+          "conv2d-fix": 60,
+          "const-fix": 135,
+          "upload": 87,
+          "concat-fix": 17,
+          "eltwise-fix": 22,
+          "pool-fix": 3,
+          "upsample-fix": 2,
+          "strided_slice-fix": 6,
+          "reshape-fix": 12
+        },
+        "CPU": {
+          "float2fix": 66,
+          "fix": 117,
+          "transpose": 120,
+          "aten::silu_": 57,
+          "fix2float": 67,
+          "sigmoid": 3,
+          "strided_slice-fix": 3,
+          "reshape-fix": 3,
+          "aten::pow": 3
+        }
+      }
+    },
+    "last16": {
+      "compile_seconds": 16.12421155699849,
+      "devices": {
+        "USER": 1,
+        "DPU": 45,
+        "CPU": 48
+      },
+      "ops_by_device": {
+        "USER": {
+          "data-fix": 1
+        },
+        "DPU": {
+          "const-fix": 135,
+          "conv2d-fix": 60,
+          "upload": 70,
+          "download": 52,
+          "concat-fix": 17,
+          "eltwise-fix": 38,
+          "pool-fix": 3,
+          "upsample-fix": 2,
+          "hard-sigmoid-fix": 16,
+          "strided_slice-fix": 6,
+          "reshape-fix": 12
+        },
+        "CPU": {
+          "transpose": 88,
+          "fix2float": 51,
+          "float2fix": 50,
+          "aten::silu_": 41,
+          "fix": 85,
+          "reshape-fix": 3,
+          "strided_slice-fix": 3,
+          "sigmoid": 3,
+          "aten::pow": 3
+        }
+      }
+    },
+    "last32": {
+      "compile_seconds": 15.207897479001986,
+      "devices": {
+        "USER": 1,
+        "DPU": 30,
+        "CPU": 32
+      },
+      "ops_by_device": {
+        "USER": {
+          "data-fix": 1
+        },
+        "DPU": {
+          "const-fix": 135,
+          "conv2d-fix": 60,
+          "upload": 48,
+          "download": 35,
+          "concat-fix": 17,
+          "eltwise-fix": 54,
+          "hard-sigmoid-fix": 32,
+          "upsample-fix": 2,
+          "pool-fix": 3,
+          "strided_slice-fix": 6,
+          "reshape-fix": 12
+        },
+        "CPU": {
+          "fix": 53,
+          "transpose": 56,
+          "aten::silu_": 25,
+          "float2fix": 34,
+          "fix2float": 35,
+          "strided_slice-fix": 3,
+          "reshape-fix": 3,
+          "sigmoid": 3,
+          "aten::pow": 3
+        }
+      }
+    },
+    "all57": {
+      "compile_seconds": 14.90614973600168,
+      "devices": {
+        "USER": 1,
+        "DPU": 5,
+        "CPU": 7
+      },
+      "ops_by_device": {
+        "USER": {
+          "data-fix": 1
+        },
+        "DPU": {
+          "hard-sigmoid-fix": 57,
+          "const-fix": 135,
+          "conv2d-fix": 60,
+          "eltwise-fix": 79,
+          "concat-fix": 17,
+          "download": 7,
+          "upload": 13,
+          "upsample-fix": 2,
+          "pool-fix": 3,
+          "strided_slice-fix": 6,
+          "reshape-fix": 12
+        },
+        "CPU": {
+          "reshape-fix": 3,
+          "fix2float": 10,
+          "transpose": 6,
+          "float2fix": 9,
+          "sigmoid": 3,
+          "fix": 3,
+          "strided_slice-fix": 3,
+          "aten::pow": 3
+        }
+      }
+    }
+  }
+}
