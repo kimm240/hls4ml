@@ -1,0 +1,12 @@
+{
+  "status": "native_passed_hls_not_started",
+  "scope": "same integer RF graph and weights, xc7z020clg400-1 target, AXI-Lite arrays, 25 MHz requested; no board execution yet",
+  "hashes": {
+    "rf_integer8.cpp": "455c8d2b0289d91225d225387661fb980046f1444c442b91f0cc5e1c24b3e5e9",
+    "rf_integer8.hpp": "654df91bf2ce20bf0e4f7aa6a6d0e50659e09f6c67b416746c66fd3df4a7f350",
+    "weights.h": "c37eb3e22205376e736b3e966302c0bf915bac8287cd0d4257bffec652a528e5",
+    "tb.cpp": "35046dda42dd7e4f5f2c4647bc09b1b9155b7fb8e544490dbfda81faa7ab105f",
+    "fixtures.txt": "4e0cae9bdd351518ed3789f285dd34f15b438c49b91cce6fb3fcfeb4db37bb23"
+  },
+  "native_seconds": 1.7901673230007873
+}
