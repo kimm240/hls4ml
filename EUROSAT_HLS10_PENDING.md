@@ -13,3 +13,7 @@ The first output row is available for input subset index 16, dataset row ID 226,
 ## Precision diagnostic in progress
 
 For the first mismatching image only (subset index 16), a separate diagnostic copies the compiler-generated 24,12 project and changes 25 selected `ap_fixed<24,12>` typedefs to `ap_fixed<32,12>`; all other types are unchanged. It reruns Vitis HLS C simulation with the same input and CPU reference to test whether extra fractional precision improves this case. Inspect `models/eurosat_resnet18/hls4ml_pool_compiler24/precision32_sample16_20261210/result.json` for the actual outcome; it was running when this note was written. This is a manually modified diagnostic, not a compiler-generated precision recommendation, hardware result, or proof of accuracy on other samples. The runner is `experiments/eurosat/run_eurosat_precision32.py` and needs the existing local generated project and ten-image fixtures.
+
+## Second completed image (run still in progress)
+
+The second output row corresponds to subset index 9, label 1. Both FP32 CPU and fixed<24,12> hls4ml C simulation predict class 1; its max absolute logit error is 1.54463. Over the first two selected images only, CPU matches both labels while hls4ml matches one. The other eight results are pending; these partial counts are not the final 10-image result or a dataset accuracy estimate.
