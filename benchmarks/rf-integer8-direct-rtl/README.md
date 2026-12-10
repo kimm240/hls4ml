@@ -13,9 +13,8 @@ on those same 220 inputs. An earlier five-input RTL check compared directly
 with QONNX and all 55 outputs matched. The testbench counted 198,656 cycles
 per inference between starting compute and done, excluding 256 input writes
 and output reads. Results cover 220 signals and are not exhaustive or a
-full hardware verification. Vivado OOC synthesis and route are queued.
-No resource, route, or board timing result
-is established until those complete.
+full hardware verification. Vivado OOC route completed; see
+four_way_comparison.md for utilization and clocking limits. No board timing is established.
 
 From the development marker 2026-12-10T01:48:42Z to the five-input XSim PASS
 at 01:51:09Z was 147 seconds elapsed. This is not independent fresh-agent
