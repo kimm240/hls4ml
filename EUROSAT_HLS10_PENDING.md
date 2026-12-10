@@ -25,3 +25,7 @@ On the first image, FP32 CPU class was 0. The original selected `fixed<24,12>` t
 ## Third completed image (run still in progress)
 
 The third output is subset index 2, label 2; both FP32 CPU and the fixed<24,12> hls4ml C simulation predict class 2. Its max absolute logit error is 4.10721. For the first three selected images, CPU matches 3/3 labels and hls4ml 2/3. Seven images remain; these partial counts are not final accuracy. The selected-wider-precision ten-image run also continues independently.
+
+## Fourth baseline result and wider-precision run
+
+The fourth 24-bit output corresponds to subset index 1 and label 3; both FP32 CPU and hls4ml predict class 3, with max absolute logit error 3.18129. Thus the first four labels and CPU predictions are [0,1,2,3], and the 24-bit hls4ml predictions are [4,1,2,3]. Six images remain. The separate selected-32-bit run emitted its first row: CPU and HLS class 0, max error 0.00236017; nine images remain. These partial results are not complete ten-image or dataset accuracy.
