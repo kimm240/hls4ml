@@ -1,0 +1,58 @@
+{
+  "status": "completed",
+  "scope": "original YOLOv5n raw-head quantized graph, CPU decode; DPU compiler partitions only, not DPU runtime or end-to-end timing",
+  "raw_shapes": [
+    [
+      1,
+      3,
+      80,
+      80,
+      85
+    ],
+    [
+      1,
+      3,
+      40,
+      40,
+      85
+    ],
+    [
+      1,
+      3,
+      20,
+      20,
+      85
+    ]
+  ],
+  "compile_exit": 0,
+  "compile_seconds": 13.537528957000177,
+  "devices": {
+    "USER": 1,
+    "DPU": 56,
+    "CPU": 60
+  },
+  "ops_by_device": {
+    "USER": {
+      "data-fix": 1
+    },
+    "DPU": {
+      "download": 63,
+      "const-fix": 120,
+      "upload": 75,
+      "conv2d-fix": 60,
+      "concat-fix": 13,
+      "eltwise-fix": 7,
+      "pool-fix": 3,
+      "upsample-fix": 2
+    },
+    "CPU": {
+      "transpose": 120,
+      "fix2float": 63,
+      "fix": 117,
+      "float2fix": 60,
+      "aten::silu_": 57,
+      "reshape-fix": 3
+    }
+  },
+  "subgraph_count": 117
+}
