@@ -1,0 +1,18 @@
+{
+  "hidden_store": {
+    "exit": 1,
+    "diagnostic": "/home/user/ai-toolchain-benchmark-20261208/engines/scalehls-readonly-global/hidden_store.mlir:4:10: error: mutable or escaping global buffer is unsupported\n    %w = memref.get_global @table : memref<4xi32>\n         ^\n/home/user/ai-toolchain-benchmark",
+    "safe_rejection": true
+  },
+  "escaping": {
+    "exit": 1,
+    "diagnostic": "/home/user/ai-toolchain-benchmark-20261208/engines/scalehls-readonly-global/escaping.mlir:4:10: error: mutable or escaping global buffer is unsupported\n    %w = memref.get_global @table : memref<4xi32>\n         ^\n/home/user/ai-toolchain-benchmark-202",
+    "safe_rejection": true
+  },
+  "uninitialized": {
+    "exit": 1,
+    "diagnostic": "/home/user/ai-toolchain-benchmark-20261208/engines/scalehls-readonly-global/uninitialized.mlir:4:10: error: global buffer requires a concrete initializer\n    %w = memref.get_global @table : memref<4xi32>\n         ^\n/home/user/ai-toolchain-benchmark-2",
+    "safe_rejection": true
+  },
+  "status": "passed"
+}

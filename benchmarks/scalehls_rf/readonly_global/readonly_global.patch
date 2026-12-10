@@ -1,0 +1,107 @@
+diff --git a/lib/Transforms/Dataflow/BufferizeDataflow.cpp b/lib/Transforms/Dataflow/BufferizeDataflow.cpp
+index e7bbba8..f60c115 100644
+--- a/lib/Transforms/Dataflow/BufferizeDataflow.cpp
++++ b/lib/Transforms/Dataflow/BufferizeDataflow.cpp
+@@ -4,7 +4,9 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
++#include "mlir/Dialect/Affine/IR/AffineOps.h"
+ #include "mlir/IR/Dominance.h"
++#include "mlir/IR/SymbolTable.h"
+ #include "mlir/Transforms/GreedyPatternRewriteDriver.h"
+ #include "scalehls/Transforms/Passes.h"
+ #include "scalehls/Transforms/Utils.h"
+@@ -133,8 +135,36 @@ struct ConvertGetGlobalToConstBuffer
+                                 PatternRewriter &rewriter) const override {
+     auto global = SymbolTable::lookupNearestSymbolFrom<memref::GlobalOp>(
+         op, op.getNameAttr());
+-    rewriter.replaceOpWithNewOp<ConstBufferOp>(op, global.getType(),
+-                                               global.getConstantInitValue());
++    if (!global) {
++      op.emitError("cannot resolve global buffer");
++      return failure();
++    }
++    ElementsAttr init = global.getConstantInitValue();
++    if (!init) {
++      // A frontend may omit the constant marker for a C++ const array. Only
++      // fold its initializer when every use of the symbol is a direct load;
++      // otherwise mutable or escaping storage must never become a constant.
++      auto initial = global.getInitialValue();
++      auto uses = SymbolTable::getSymbolUses(global, global->getParentOp());
++      if (!initial || !(init = initial->dyn_cast<ElementsAttr>()) || !uses) {
++        op.emitError("global buffer requires an initialized, provably read-only value");
++        return failure();
++      }
++      for (const auto &use : *uses) {
++        auto access = dyn_cast<memref::GetGlobalOp>(use.getUser());
++        if (!access) {
++          op.emitError("cannot prove all global buffer uses are read-only");
++          return failure();
++        }
++        for (Operation *user : access.getResult().getUsers()) {
++          if (!isa<AffineLoadOp, memref::LoadOp>(user)) {
++            op.emitError("cannot convert a mutable or escaping global buffer to a constant");
++            return failure();
++          }
++        }
++      }
++    }
++    rewriter.replaceOpWithNewOp<ConstBufferOp>(op, global.getType(), init);
+     return success();
+   }
+ };
+diff --git a/lib/Transforms/FuncPreprocess.cpp b/lib/Transforms/FuncPreprocess.cpp
+index b92dedb..d208ac3 100644
+--- a/lib/Transforms/FuncPreprocess.cpp
++++ b/lib/Transforms/FuncPreprocess.cpp
+@@ -5,6 +5,7 @@
+ //===----------------------------------------------------------------------===//
+ 
+ #include "mlir/Dialect/Affine/Analysis/AffineAnalysis.h"
++#include "mlir/IR/SymbolTable.h"
+ #include "mlir/Transforms/GreedyPatternRewriteDriver.h"
+ #include "scalehls/Transforms/Passes.h"
+ #include "scalehls/Transforms/Utils.h"
+@@ -205,6 +206,41 @@ struct FuncPreprocess : public FuncPreprocessBase<FuncPreprocess> {
+ 
+   void runOnOperation() override {
+     auto func = getOperation();
++    // Reject unsupported mutable, uninitialized or escaping globals before
++    // rewriting. Otherwise downstream passes may crash on an unmatched get_global.
++    if (func.walk([&](memref::GetGlobalOp op) {
++          auto global = SymbolTable::lookupNearestSymbolFrom<memref::GlobalOp>(
++              op, op.getNameAttr());
++          if (global && global.getConstantInitValue())
++            return WalkResult::advance();
++          if (!global || !global.getInitialValue() ||
++              !global.getInitialValue()->isa<ElementsAttr>()) {
++            op.emitError("global buffer requires a concrete initializer");
++            return WalkResult::interrupt();
++          }
++          auto uses = SymbolTable::getSymbolUses(global, global->getParentOp());
++          if (!uses) {
++            op.emitError("cannot prove global buffer uses are read-only");
++            return WalkResult::interrupt();
++          }
++          for (const auto &use : *uses) {
++            auto access = dyn_cast<memref::GetGlobalOp>(use.getUser());
++            if (!access) {
++              op.emitError("global buffer escapes read-only analysis");
++              return WalkResult::interrupt();
++            }
++            for (Operation *user : access.getResult().getUsers()) {
++              if (!isa<AffineLoadOp, memref::LoadOp>(user)) {
++                op.emitError("mutable or escaping global buffer is unsupported");
++                return WalkResult::interrupt();
++              }
++            }
++          }
++          return WalkResult::advance();
++        }).wasInterrupted()) {
++      signalPassFailure();
++      return;
++    }
+     auto isTop = func.getName() == topFunc;
+     applyFuncPreprocess(func, isTop);
+   }
