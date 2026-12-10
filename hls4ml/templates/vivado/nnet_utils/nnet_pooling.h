@@ -21,7 +21,7 @@ template <typename T, int N, typename accum_t> accum_t avg(T (&x)[N], unsigned l
     for (int i = 0; i < N; i++) {
         y += x[i];
     }
-    y /= length;
+    y /= static_cast<int>(length);
     return y;
 }
 
