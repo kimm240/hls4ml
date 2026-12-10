@@ -1,0 +1,527 @@
+{
+  "status": "completed",
+  "scope": "same 220 RadioML dataset signals, exploratory calibration-size selection; Vitis fake-quant CPU, not DPU runtime",
+  "fp32_correct": 63,
+  "finn_integer_correct": 61,
+  "variants": [
+    {
+      "name": "baseline220",
+      "correct": 44,
+      "agree_fp32": 117,
+      "agree_finn": 125,
+      "max_abs_logit_error": 20.6145076751709,
+      "mean_abs_logit_error": 1.1670188903808594,
+      "per_class": [
+        {
+          "class": "8PSK",
+          "correct": 2,
+          "samples": 20
+        },
+        {
+          "class": "AM-DSB",
+          "correct": 12,
+          "samples": 20
+        },
+        {
+          "class": "AM-SSB",
+          "correct": 15,
+          "samples": 20
+        },
+        {
+          "class": "BPSK",
+          "correct": 0,
+          "samples": 20
+        },
+        {
+          "class": "CPFSK",
+          "correct": 14,
+          "samples": 20
+        },
+        {
+          "class": "GFSK",
+          "correct": 0,
+          "samples": 20
+        },
+        {
+          "class": "PAM4",
+          "correct": 0,
+          "samples": 20
+        },
+        {
+          "class": "QAM16",
+          "correct": 0,
+          "samples": 20
+        },
+        {
+          "class": "QAM64",
+          "correct": 0,
+          "samples": 20
+        },
+        {
+          "class": "QPSK",
+          "correct": 1,
+          "samples": 20
+        },
+        {
+          "class": "WBFM",
+          "correct": 0,
+          "samples": 20
+        }
+      ],
+      "per_snr": [
+        {
+          "snr_db": -20,
+          "correct": 1,
+          "samples": 11
+        },
+        {
+          "snr_db": -18,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": -16,
+          "correct": 1,
+          "samples": 11
+        },
+        {
+          "snr_db": -14,
+          "correct": 1,
+          "samples": 11
+        },
+        {
+          "snr_db": -12,
+          "correct": 1,
+          "samples": 11
+        },
+        {
+          "snr_db": -10,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": -8,
+          "correct": 0,
+          "samples": 11
+        },
+        {
+          "snr_db": -6,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": -4,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": -2,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": 0,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": 2,
+          "correct": 4,
+          "samples": 11
+        },
+        {
+          "snr_db": 4,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": 6,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": 8,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": 10,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": 12,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": 14,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": 16,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": 18,
+          "correct": 4,
+          "samples": 11
+        }
+      ],
+      "calibration_samples": 220
+    },
+    {
+      "name": "calib1100",
+      "correct": 48,
+      "agree_fp32": 118,
+      "agree_finn": 124,
+      "max_abs_logit_error": 20.5520076751709,
+      "mean_abs_logit_error": 1.1600428819656372,
+      "per_class": [
+        {
+          "class": "8PSK",
+          "correct": 4,
+          "samples": 20
+        },
+        {
+          "class": "AM-DSB",
+          "correct": 12,
+          "samples": 20
+        },
+        {
+          "class": "AM-SSB",
+          "correct": 15,
+          "samples": 20
+        },
+        {
+          "class": "BPSK",
+          "correct": 0,
+          "samples": 20
+        },
+        {
+          "class": "CPFSK",
+          "correct": 14,
+          "samples": 20
+        },
+        {
+          "class": "GFSK",
+          "correct": 0,
+          "samples": 20
+        },
+        {
+          "class": "PAM4",
+          "correct": 0,
+          "samples": 20
+        },
+        {
+          "class": "QAM16",
+          "correct": 0,
+          "samples": 20
+        },
+        {
+          "class": "QAM64",
+          "correct": 1,
+          "samples": 20
+        },
+        {
+          "class": "QPSK",
+          "correct": 1,
+          "samples": 20
+        },
+        {
+          "class": "WBFM",
+          "correct": 1,
+          "samples": 20
+        }
+      ],
+      "per_snr": [
+        {
+          "snr_db": -20,
+          "correct": 1,
+          "samples": 11
+        },
+        {
+          "snr_db": -18,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": -16,
+          "correct": 1,
+          "samples": 11
+        },
+        {
+          "snr_db": -14,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": -12,
+          "correct": 1,
+          "samples": 11
+        },
+        {
+          "snr_db": -10,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": -8,
+          "correct": 0,
+          "samples": 11
+        },
+        {
+          "snr_db": -6,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": -4,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": -2,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": 0,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": 2,
+          "correct": 5,
+          "samples": 11
+        },
+        {
+          "snr_db": 4,
+          "correct": 4,
+          "samples": 11
+        },
+        {
+          "snr_db": 6,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": 8,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": 10,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": 12,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": 14,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": 16,
+          "correct": 4,
+          "samples": 11
+        },
+        {
+          "snr_db": 18,
+          "correct": 4,
+          "samples": 11
+        }
+      ],
+      "calibration_samples": 1100,
+      "calibration_seconds": 10.038311787999191,
+      "xmodel_sha256": "ccf1675891f23df20e1a1e2da718ed66d831817f02ec9145167058e478e4e628",
+      "devices": {
+        "USER": 1,
+        "DPU": 3,
+        "CPU": 3
+      }
+    },
+    {
+      "name": "calib4400",
+      "correct": 49,
+      "agree_fp32": 118,
+      "agree_finn": 123,
+      "max_abs_logit_error": 20.5520076751709,
+      "mean_abs_logit_error": 1.1604912281036377,
+      "per_class": [
+        {
+          "class": "8PSK",
+          "correct": 4,
+          "samples": 20
+        },
+        {
+          "class": "AM-DSB",
+          "correct": 12,
+          "samples": 20
+        },
+        {
+          "class": "AM-SSB",
+          "correct": 16,
+          "samples": 20
+        },
+        {
+          "class": "BPSK",
+          "correct": 0,
+          "samples": 20
+        },
+        {
+          "class": "CPFSK",
+          "correct": 14,
+          "samples": 20
+        },
+        {
+          "class": "GFSK",
+          "correct": 0,
+          "samples": 20
+        },
+        {
+          "class": "PAM4",
+          "correct": 0,
+          "samples": 20
+        },
+        {
+          "class": "QAM16",
+          "correct": 0,
+          "samples": 20
+        },
+        {
+          "class": "QAM64",
+          "correct": 1,
+          "samples": 20
+        },
+        {
+          "class": "QPSK",
+          "correct": 1,
+          "samples": 20
+        },
+        {
+          "class": "WBFM",
+          "correct": 1,
+          "samples": 20
+        }
+      ],
+      "per_snr": [
+        {
+          "snr_db": -20,
+          "correct": 1,
+          "samples": 11
+        },
+        {
+          "snr_db": -18,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": -16,
+          "correct": 1,
+          "samples": 11
+        },
+        {
+          "snr_db": -14,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": -12,
+          "correct": 1,
+          "samples": 11
+        },
+        {
+          "snr_db": -10,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": -8,
+          "correct": 0,
+          "samples": 11
+        },
+        {
+          "snr_db": -6,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": -4,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": -2,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": 0,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": 2,
+          "correct": 5,
+          "samples": 11
+        },
+        {
+          "snr_db": 4,
+          "correct": 4,
+          "samples": 11
+        },
+        {
+          "snr_db": 6,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": 8,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": 10,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": 12,
+          "correct": 3,
+          "samples": 11
+        },
+        {
+          "snr_db": 14,
+          "correct": 2,
+          "samples": 11
+        },
+        {
+          "snr_db": 16,
+          "correct": 4,
+          "samples": 11
+        },
+        {
+          "snr_db": 18,
+          "correct": 4,
+          "samples": 11
+        }
+      ],
+      "calibration_samples": 4400,
+      "calibration_seconds": 42.78084723900065,
+      "xmodel_sha256": "f3503f271b7c972b615c1495b8c950ef27828b401059eed952756516786b964c",
+      "devices": {
+        "USER": 1,
+        "DPU": 3,
+        "CPU": 3
+      }
+    }
+  ],
+  "caveats": "model test split was evaluated each epoch; selecting a calibration configuration using these labels makes this exploratory, not a final held-out accuracy; hardware runtime not measured"
+}
