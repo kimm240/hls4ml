@@ -1,0 +1,23 @@
+{
+  "repository": "https://huggingface.co/kreyesp/beavercube-cloud-segmentation",
+  "revision": "4916c9190a04e79577e6c4cb3fe35d8c84e92c97",
+  "license_card": "other; redistribution terms require review",
+  "files": {
+    "README.md": {
+      "sha256": "a22e2bc64f03c6974aa75122d4c6752df5860c88c60a7abe848c3ef67cab7b94",
+      "bytes": 1589
+    },
+    "model.py": {
+      "sha256": "2f6be1959604620e93d6418121f87f73f904cdd69d43d97bd0586b8e5f6eb6b9",
+      "bytes": 2279
+    },
+    "config.py": {
+      "sha256": "071c76247b307959620c31d1d5d4e062fc1c511b0ae66355e461330f7c7189b0",
+      "bytes": 2597
+    },
+    "best_model.pth": {
+      "sha256": "143a6d74f17f027fa337ece7c89541dcd68f4a0f4c50517ef74114599cfed813",
+      "bytes": 7477981
+    }
+  }
+}

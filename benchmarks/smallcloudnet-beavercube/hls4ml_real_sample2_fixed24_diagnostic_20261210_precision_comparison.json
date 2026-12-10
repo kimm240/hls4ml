@@ -1,0 +1,25 @@
+{
+  "scope": "one exploratory real CloudSEN12+ image, not dataset accuracy",
+  "caveat": "Preprocessing and training overlap uncertain; 69 typedefs widened, other types unchanged",
+  "sample_index": 2,
+  "results": {
+    "cpu_fp32": {
+      "cpu_pixel_agreement": 1.0,
+      "labeled_pixel_agreement": 0.716796875,
+      "mean_abs_logit_error": 0.0,
+      "max_abs_logit_error": 0.0
+    },
+    "hls_16_6": {
+      "cpu_pixel_agreement": 0.8408203125,
+      "labeled_pixel_agreement": 0.6689453125,
+      "mean_abs_logit_error": 0.2569387566940564,
+      "max_abs_logit_error": 1.1049747428274155
+    },
+    "hls_partial_24_12": {
+      "cpu_pixel_agreement": 0.986328125,
+      "labeled_pixel_agreement": 0.712890625,
+      "mean_abs_logit_error": 0.061589886581002166,
+      "max_abs_logit_error": 0.3065597428274155
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "scope": "exploratory four validation and four test CloudSEN12+ ROIs; original model training overlap unknown",
+  "status": "downloaded",
+  "samples": [
+    {
+      "split": "validation",
+      "roi_id": "ROI_00009",
+      "sample_id": "ROI_00009__20190513T180929_20190513T181344_T12SWH"
+    },
+    {
+      "split": "validation",
+      "roi_id": "ROI_00022",
+      "sample_id": "ROI_00022__20190120T071221_20190120T071215_T39SXR"
+    },
+    {
+      "split": "validation",
+      "roi_id": "ROI_00040",
+      "sample_id": "ROI_00040__20190706T065631_20190706T065757_T40TGQ"
+    },
+    {
+      "split": "validation",
+      "roi_id": "ROI_00050",
+      "sample_id": "ROI_00050__20190421T081611_20190421T083908_T34JEL"
+    },
+    {
+      "split": "test",
+      "roi_id": "ROI_00001",
+      "sample_id": "ROI_00001__20190212T142031_20190212T143214_T19FDF"
+    },
+    {
+      "split": "test",
+      "roi_id": "ROI_00010",
+      "sample_id": "ROI_00010__20190125T112341_20190125T112624_T28QFG"
+    },
+    {
+      "split": "test",
+      "roi_id": "ROI_00011",
+      "sample_id": "ROI_00011__20190130T103251_20190130T104108_T31REP"
+    },
+    {
+      "split": "test",
+      "roi_id": "ROI_00032",
+      "sample_id": "ROI_00032__20190315T032531_20190315T033351_T49TFH"
+    }
+  ],
+  "elapsed_seconds": 77.9632478420026
+}
