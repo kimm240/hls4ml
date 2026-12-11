@@ -279,6 +279,64 @@ def parse_onnx_model(onnx_model):
         if node.op_type not in supported_layers:
             raise Exception(f'ERROR: Unsupported operation type: {node.op_type}')
 
+        # ONNX Resize with static sizes and omitted ROI/scales. The Vitis
+        # nearest kernel consumes channels-last, while ONNX Resize operates
+        # over the tensor as presented, so preserve the original NCHW ordering
+        # with explicit transposes around a narrowly supported 2x resize.
+        if node.op_type == 'Resize' and len(node.input) == 4 and not node.input[1] and not node.input[2]:
+            from copy import deepcopy
+
+            mode = get_onnx_attribute(node, 'mode', 'nearest')
+            coordinate = get_onnx_attribute(node, 'coordinate_transformation_mode', 'half_pixel')
+            nearest = get_onnx_attribute(node, 'nearest_mode', 'round_prefer_floor')
+            if (
+                (mode, coordinate, nearest) != ('nearest', 'asymmetric', 'floor')
+                or get_onnx_attribute(node, 'axes') is not None
+                or get_onnx_attribute(node, 'antialias', 0) != 0
+                or get_onnx_attribute(node, 'keep_aspect_ratio_policy', 'stretch') != 'stretch'
+            ):
+                raise ValueError('Resize static sizes supports nearest/asymmetric/floor only with default axes and aspect policy')
+            if not node.input[3] or not any(x.name == node.input[3] for x in onnx_model.graph.initializer):
+                raise ValueError('Resize sizes must be a static initializer')
+            shape_node = deepcopy(node)
+            del shape_node.input[1:]
+            shapes = get_input_shape(onnx_model.graph, shape_node)
+            if len(shapes) != 1 or len(shapes[0]) != 4:
+                raise ValueError('Resize static sizes requires one known rank-four input')
+            shape = shapes[0]
+            sizes = get_constant_value(onnx_model.graph, node.input[3]).tolist()
+            if (
+                len(sizes) != 4
+                or any(dim <= 0 for dim in shape)
+                or sizes != [shape[0], shape[1], 2 * shape[2], 2 * shape[3]]
+                or max(shape[2:]) >= 32768
+            ):
+                raise ValueError('Resize static sizes supports only 2x spatial upsampling with fixed batch and channels')
+
+            def reserve_resize_name(suffix):
+                base = f'onnx_resize_{node_index}_{suffix}'
+                name = base
+                number = 0
+                while name in occupied_names:
+                    number += 1
+                    name = f'{base}_{number}'
+                occupied_names.add(name)
+                return name
+
+            pre = reserve_resize_name('to_channels_last')
+            resize = reserve_resize_name('nearest')
+            source = inputs_map.get(node.input[0], node.input[0])
+            layer_list.append({'name': pre, 'class_name': 'Transpose', 'inputs': [source], 'outputs': [pre], 'perm': [1, 2, 0]})
+            layer_list.append({
+                'name': resize, 'class_name': 'Resize', 'inputs': [pre], 'outputs': [resize],
+                'in_height': shape[2], 'in_width': shape[3], 'n_chan': shape[1],
+                'out_height': sizes[2], 'out_width': sizes[3], 'data_format': 'channels_last', 'algorithm': 'nearest',
+            })
+            last = {'name': node.name, 'class_name': 'Transpose', 'inputs': [resize], 'outputs': list(node.output), 'perm': [2, 0, 1]}
+            sanitize_layer_name(last)
+            layer_list.append(last)
+            continue
+
         # Note that at this point, input shape still contains batch dimension
         # in cases where it appears. That is not filtered out till later.
         input_shapes = get_input_shape(onnx_model.graph, node)
