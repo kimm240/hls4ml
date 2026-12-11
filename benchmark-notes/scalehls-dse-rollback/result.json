@@ -1,0 +1,78 @@
+{
+  "state": "passed",
+  "scope": "Experimental DSE rollback: mixed safe/unsafe loop semantics and full RF generated native validation",
+  "limitations": [
+    "host native C++ only",
+    "prebuilt MLIR/LLVM dependencies",
+    "experimental patch and finite regression coverage",
+    "not a proof of no other pass miscompilation"
+  ],
+  "build": {
+    "state": "completed",
+    "scope": "experimental rollback of full DSE function when guard rejects a band",
+    "limitations": [
+      "experimental rollback; unverified semantics and coverage",
+      "clean project source build with prebuilt MLIR dependencies",
+      "semantic verification required"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 276.9938763600003,
+    "scalehls-rollback-opt_sha256": "5342e7494722af697b7be1c0e6a502b64c4b1c9fd9795ca2c88ff5b1104454ea",
+    "scalehls-rollback-translate_sha256": "8df1f6cb0f68a1952a1b828ce859eb4f484b5163ade6daf01518709b74f4ba4c"
+  },
+  "steps": {
+    "mixed_opt": {
+      "exit_code": 0,
+      "wall_seconds": 0.0069137550017330796
+    },
+    "mixed_translate": {
+      "exit_code": 0,
+      "wall_seconds": 0.0029611350037157536
+    },
+    "mixed_compile": {
+      "exit_code": 0,
+      "wall_seconds": 3.997540824995667
+    },
+    "mixed_run": {
+      "exit_code": 0,
+      "wall_seconds": 0.002043863001745194
+    },
+    "rf_opt": {
+      "exit_code": 0,
+      "wall_seconds": 126.2870428830065
+    },
+    "rf_dce": {
+      "exit_code": 0,
+      "wall_seconds": 0.07269936100055929
+    },
+    "rf_translate": {
+      "exit_code": 0,
+      "wall_seconds": 0.06938835099572316
+    },
+    "rf_verify": {
+      "exit_code": 0,
+      "wall_seconds": 28.97756685400236
+    }
+  },
+  "mixed_fallback_seen": true,
+  "mixed_run_output": "mismatches=0/1024\n",
+  "rf_fallback_seen": false,
+  "rf_validation": {
+    "status": "completed",
+    "scope": "ScaleHLS whole RF generated C++, not RTL or FPGA",
+    "compile_exit": 0,
+    "compile_seconds": 27.65200217399979,
+    "real220": {
+      "matched": 2420,
+      "total": 2420,
+      "max_abs_error": 0,
+      "wall_seconds": 1.044155370000226
+    },
+    "synthetic32": {
+      "matched": 352,
+      "total": 352,
+      "max_abs_error": 0,
+      "wall_seconds": 0.15057052500196733
+    }
+  }
+}
