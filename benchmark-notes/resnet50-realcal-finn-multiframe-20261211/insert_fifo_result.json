@@ -1,0 +1,64 @@
+{
+  "state": "completed",
+  "scope": "Insert default-depth FINN FIFOs into ResNet50 graph with width converters, check generic Python output",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "start_utc": "2026-12-11T11:34:58.262825+00:00",
+  "limits": [
+    "default shallow FIFO depths, not sized or validated for deadlock/throughput",
+    "no stitched top-level, generated FIFO RTL simulation or timing closure",
+    "generic Python mapping does not simulate buffering, handshake or finite-width overflow",
+    "three images do not prove correctness",
+    "CPU input Transpose is outside partition"
+  ],
+  "source_sha256": "85f98f949f4595a76f153d3dfe1913d3226c7876068139344f43ef470c0379e4",
+  "insert_seconds": 2.22317025999655,
+  "node_count": 505,
+  "fifo_count": 261,
+  "depth_histogram": {
+    "2": 261
+  },
+  "cases": [
+    {
+      "name": "bus.jpg",
+      "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+      "scores": 1000,
+      "exact_matches": 1000,
+      "max_abs_difference": 0,
+      "top1_reference": 654,
+      "top1_with_fifos": 654,
+      "seconds": [
+        6.642587813003047,
+        11.499805712002853
+      ]
+    },
+    {
+      "name": "zidane.jpg",
+      "input_sha256": "2606421caa30455d8d6603a7c52229d128043775092cc9bb4eba7e8cdf4a4e7a",
+      "scores": 1000,
+      "exact_matches": 1000,
+      "max_abs_difference": 0,
+      "top1_reference": 834,
+      "top1_with_fifos": 834,
+      "seconds": [
+        6.523864021000918,
+        11.494029838002461
+      ]
+    },
+    {
+      "name": "cloudsen_patch_2_u8_resized",
+      "input_sha256": "556931c98c7a61009213a10d5cc9472bed571816eee3a7111398c44fcd2ff6eb",
+      "scores": 1000,
+      "exact_matches": 1000,
+      "max_abs_difference": 0,
+      "top1_reference": 80,
+      "top1_with_fifos": 80,
+      "seconds": [
+        6.62454193400481,
+        11.485264907998499
+      ]
+    }
+  ],
+  "current_case": "cloudsen_patch_2_u8_resized",
+  "elapsed_seconds": 57.23553226200602,
+  "finish_utc": "2026-12-11T11:35:55.498377+00:00"
+}
