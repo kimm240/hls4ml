@@ -1,0 +1,69 @@
+{
+  "state": "completed",
+  "start_utc": "2026-12-11T13:14:31.508450+00:00",
+  "scope": "Three 4x4 patches of real ResNet50 intermediate feature maps through MVAU_hls_1 RTL XSim",
+  "cases": [
+    {
+      "name": "bus.jpg",
+      "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+      "patch_origin": [
+        0,
+        0
+      ],
+      "patch_sha256": "3594731c453dfb889fe4ca4c0aa87e1b884988aa352681ab7cb4f9a89029d351",
+      "elements": 1024,
+      "exact_matches": 1024,
+      "max_abs_error": 0.0,
+      "cycles_rtlsim": 65544,
+      "rtl_seconds": 2.428010573996289,
+      "generic_graph_seconds": 17.14813941399916
+    },
+    {
+      "name": "zidane.jpg",
+      "input_sha256": "2606421caa30455d8d6603a7c52229d128043775092cc9bb4eba7e8cdf4a4e7a",
+      "patch_origin": [
+        13,
+        21
+      ],
+      "patch_sha256": "f23c02ad4e7088757266edbe2f1008a1b2da3ea9121d5b0ac1955a5d9eca525e",
+      "elements": 1024,
+      "exact_matches": 1024,
+      "max_abs_error": 0.0,
+      "cycles_rtlsim": 65544,
+      "rtl_seconds": 1.672202848996676,
+      "generic_graph_seconds": 16.832996017998084
+    },
+    {
+      "name": "cloudsen_patch_2_u8_resized",
+      "input_sha256": "556931c98c7a61009213a10d5cc9472bed571816eee3a7111398c44fcd2ff6eb",
+      "patch_origin": [
+        45,
+        52
+      ],
+      "patch_sha256": "60a67298aa6921c2b2dbb32e7f98c901d3332466e95bf4f4853be9a62c6f4725",
+      "elements": 1024,
+      "exact_matches": 1024,
+      "max_abs_error": 0.0,
+      "cycles_rtlsim": 65544,
+      "rtl_seconds": 1.6924520439933985,
+      "generic_graph_seconds": 16.247970279000583
+    }
+  ],
+  "limits": [
+    "one operator and selected patches only, not entire model or FPGA execution",
+    "direct weight stream, excludes weight streamer and AXI",
+    "one-image-calibrated FINN graph, not matched-calibration build",
+    "three input images do not establish model accuracy",
+    "shared host; 6 GiB per-process virtual memory cap"
+  ],
+  "expected_cycles_per_patch": 65536,
+  "prepare_seconds": 4.272067110003263,
+  "current": 2,
+  "current_name": "cloudsen_patch_2_u8_resized",
+  "summary": {
+    "elements": 3072,
+    "exact_matches": 3072
+  },
+  "wall_seconds": 62.456085589001304,
+  "finish_utc": "2026-12-11T13:15:33.964553+00:00"
+}
