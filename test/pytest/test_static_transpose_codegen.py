@@ -26,3 +26,41 @@ def test_opt_in_and_io_contract():
     assert _static_transpose_enabled(FakeNode({'StaticTranspose':True},'io_parallel'))
     with pytest.raises(ValueError):_static_transpose_enabled(FakeNode({'StaticTranspose':True},'io_stream'))
     with pytest.raises(ValueError):_static_transpose_enabled(FakeNode({'StaticTranspose':'false'},'io_parallel'))
+
+
+@pytest.mark.parametrize('backend', ['Vivado', 'Vitis'])
+@pytest.mark.parametrize('use_static', [False, True])
+def test_onnx_transpose_codegen_and_prediction(tmp_path, backend, use_static):
+    import os
+    onnx = pytest.importorskip('onnx')
+    from onnx import TensorProto, helper
+    import hls4ml
+
+    x = helper.make_tensor_value_info('x_input', TensorProto.FLOAT, [1, 2, 3, 4])
+    y = helper.make_tensor_value_info('output', TensorProto.FLOAT, [1, 4, 2, 3])
+    node = helper.make_node('Transpose', ['x_input'], ['output'], name='permute', perm=[0, 3, 1, 2])
+    model = helper.make_model(
+        helper.make_graph([node], 'transpose_test', [x], [y]),
+        opset_imports=[helper.make_opsetid('', 13)],
+    )
+    model.ir_version = 8
+    cfg = hls4ml.utils.config_from_onnx_model(
+        model, granularity='name', backend=backend, default_precision='fixed<16,8>'
+    )
+    if use_static:
+        cfg['LayerName']['permute']['StaticTranspose'] = True
+    hls_model = hls4ml.converters.convert_from_onnx_model(
+        model, output_dir=str(tmp_path), project_name='transpose_test', backend=backend,
+        hls_config=cfg, part='xc7z020clg400-1', clock_period=40, io_type='io_parallel',
+    )
+    hls_model.write()
+    cpp = (tmp_path / 'firmware/transpose_test.cpp').read_text()
+    params = (tmp_path / 'firmware/parameters.h').read_text()
+    assert ('static_transpose_config' in cpp) == use_static
+    assert ('void static_transpose_config' in params) == use_static
+    if not os.environ.get('XILINX_HLS'):
+        pytest.skip('Xilinx HLS headers are needed for host compilation')
+    hls_model.compile()
+    a = np.arange(24, dtype=np.float32).reshape(1, 2, 3, 4) - 12
+    actual = hls_model.predict(a).reshape(1, 4, 2, 3)
+    np.testing.assert_array_equal(actual, a.transpose(0, 3, 1, 2))
