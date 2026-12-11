@@ -1,0 +1,67 @@
+{
+  "created_utc": "2026-12-11T14:37:40.435426+00:00",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "requested_clock_ns": 10,
+  "device_bram18_capacity": 624,
+  "scope": "default FINN analytical estimation and one-image generic hardware graph CPU check",
+  "variants": {
+    "w4": {
+      "resources_total": {
+        "BRAM_18K": 14348.0,
+        "LUT": 86964.0,
+        "URAM": 0.0,
+        "DSP": 21.0
+      },
+      "resource_report_sha256": "d719a43d79c200e4229619c81002322f90dcdd39bff303e8dfe8ceb2a186ffcf",
+      "network": {
+        "critical_path_cycles": 3758317705,
+        "max_cycles": 118013952,
+        "max_cycles_node_name": "MVAU_hls_0",
+        "estimated_throughput_fps": 0.8473574378731085,
+        "estimated_latency_ns": 37583177050
+      },
+      "network_report_sha256": "01ac4bdb048e175dd1bfb713ad1c5360463f806ee028ce62e20b892a0104dd63",
+      "cpu_graph_check": {
+        "top1_equal": true,
+        "max_abs_error": 0.0,
+        "allclose_rtol_atol_1e-5": true
+      },
+      "cpu_graph_vs_brevitas_max_abs_error": 0.2987022399902344,
+      "conversion_seconds": 205.46687386000121,
+      "conversion_wrapper_seconds": 491.3634145600008
+    },
+    "w6": {
+      "resources_total": {
+        "BRAM_18K": 20072.0,
+        "LUT": 88315.0,
+        "URAM": 0.0,
+        "DSP": 21.0
+      },
+      "resource_report_sha256": "ebdc2641c0696264dfab9d7a4a26aaa8732489152b2af835df83e1f6f1d55b19",
+      "network": {
+        "critical_path_cycles": 3758317705,
+        "max_cycles": 118013952,
+        "max_cycles_node_name": "MVAU_hls_0",
+        "estimated_throughput_fps": 0.8473574378731085,
+        "estimated_latency_ns": 37583177050
+      },
+      "network_report_sha256": "01ac4bdb048e175dd1bfb713ad1c5360463f806ee028ce62e20b892a0104dd63",
+      "cpu_graph_check": {
+        "top1_equal": true,
+        "max_abs_error": 0.0,
+        "allclose_rtol_atol_1e-5": true
+      },
+      "cpu_graph_vs_brevitas_max_abs_error": 0.10849463939666748,
+      "conversion_seconds": 145.43458020000253,
+      "conversion_wrapper_seconds": 389.70211502299935
+    }
+  },
+  "limitations": [
+    "analytical model, not synthesized, placed or routed device resource usage",
+    "default folding, no target-FPS optimization",
+    "initial CPU transpose and system interconnect excluded",
+    "latency_ns uses requested clock and modelled cycles, not measured or timing-closed clock",
+    "one image CPU execution not RTL/FPGA verification",
+    "FP32 agreement is on 32 unlabeled COCO images, not accuracy"
+  ]
+}
