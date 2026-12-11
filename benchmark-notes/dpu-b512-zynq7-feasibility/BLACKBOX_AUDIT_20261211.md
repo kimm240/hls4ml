@@ -5,3 +5,9 @@ An exploratory out-of-context synthesis of the DPUCZDX8G_VAI_v3.0 / DPUCZDX8G_v4
 This concerns this specific DPU source, configuration and target, not every DPU version or every Zynq-7000 design. No functional DPU, bitstream, model inference, or latency result was produced. No attempt is made to treat the UltraScale+ DSP48E2 primitive as a drop-in Zynq-7000 DSP48E1 equivalent.
 
 Original host artifacts: `rf/dpu_synthesis/b512_xc7z020_retry_20261211/{assessment.json,result.json,vivado.log,audit.log,utilization.rpt}` and `timing/dpu_b512_zynq7_retry.json`. Agent development duration was not recorded.
+
+## Historical Zynq-7000 support and follow-up
+
+The [February 2021 PG338 v3.3](https://device.report/m/8aa6f50996c671c1e99807468a2e31b2d38351d22efe4cd13c07c1ea614e0296.pdf) explicitly lists Zynq-7000 support. [AMD's later revision history](https://docs.amd.com/r/4.0-English/pg338-dpu/Revision-History) records its discontinuation in July 2021. [AMD's compatibility table](https://vitisai.docs.amd.com/projects/gen1/en/latest/docs/misc/version_compatibility.html) associates Vitis AI 1.3 / DPU 3.3 with Vivado 2020.2; the available host has Vivado 2024.2, so its compatibility with this older encrypted IP is unverified.
+
+The official [Vitis-AI v1.3 source tree](https://github.com/Xilinx/Vitis-AI/tree/v1.3/dsa/DPU-TRD/dpu_ip) contains DPUCZDX8G 3.3. A separately timed download of 24 IP files was completed and checksums recorded on the original host. A new xc7z020 B512 IP catalog, synthesis and black-box audit run is in progress. This is a distinct older IP attempt; no successful synthesis or DPU model inference is claimed yet.
