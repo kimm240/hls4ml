@@ -1,0 +1,386 @@
+{
+  "state": "completed",
+  "scope": "Hypothetical analysis-only setting all MVAU weight memories to external stream",
+  "limitations": [
+    "No actual external memory controller, streams, topology, bandwidth or timing modeled",
+    "No code generation, partitioning, simulation, synthesis, or functional validation",
+    "Threshold memories remain on chip",
+    "Cannot claim the design will fit or run"
+  ],
+  "changed_nodes": [
+    {
+      "name": "MVAU_hls_0",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_0",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_1",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_2",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_1",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_3",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_4",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_2",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_5",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_6",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_3",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_7",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_4",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_8",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_5",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_9",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_10",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_6",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_11",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_12",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_7",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_13",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_14",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_8",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_15",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_9",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_16",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_10",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_17",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_18",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_11",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_19",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_20",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_12",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_21",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_22",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_13",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_23",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_24",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_14",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_25",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_26",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_15",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_27",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_16",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_28",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_17",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_29",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_30",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_18",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_31",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_hls_32",
+      "op_type": "MVAU_hls",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_19",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    },
+    {
+      "name": "MVAU_rtl_20",
+      "op_type": "MVAU_rtl",
+      "previous_mode": "internal_decoupled",
+      "new_mode": "external"
+    }
+  ],
+  "elapsed_seconds": 0.06303825099894311,
+  "estimated_total": {
+    "BRAM_18K": 7618,
+    "LUT": 88732,
+    "URAM": 0,
+    "DSP": 21
+  },
+  "node_count": 54,
+  "top_bram": [
+    {
+      "name": "Thresholding_rtl_14",
+      "bram18": 1020
+    },
+    {
+      "name": "Thresholding_rtl_15",
+      "bram18": 1020
+    },
+    {
+      "name": "Thresholding_rtl_16",
+      "bram18": 1020
+    },
+    {
+      "name": "Thresholding_rtl_8",
+      "bram18": 510
+    },
+    {
+      "name": "Thresholding_rtl_9",
+      "bram18": 510
+    },
+    {
+      "name": "Thresholding_rtl_10",
+      "bram18": 510
+    },
+    {
+      "name": "Thresholding_rtl_11",
+      "bram18": 510
+    },
+    {
+      "name": "Thresholding_rtl_12",
+      "bram18": 510
+    },
+    {
+      "name": "Thresholding_rtl_13",
+      "bram18": 510
+    },
+    {
+      "name": "Thresholding_rtl_4",
+      "bram18": 255
+    }
+  ]
+}
