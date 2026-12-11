@@ -262,8 +262,20 @@ def parse_onnx_model(onnx_model):
 
     supported_layers = get_supported_onnx_layers() + skip_layers
 
+    # Reserve both tensor and layer identifiers for intermediate concat stages.
+    occupied_names = {
+        replace_char_inconsitency(name)
+        for name in (
+            [node.name for node in onnx_model.graph.node if node.name]
+            + [name for node in onnx_model.graph.node for name in list(node.input) + list(node.output)]
+            + [value.name for value in onnx_model.graph.input]
+            + [value.name for value in onnx_model.graph.initializer]
+        )
+        if name
+    }
+
     print('Topology:')
-    for node in onnx_model.graph.node:
+    for node_index, node in enumerate(onnx_model.graph.node):
         if node.op_type not in supported_layers:
             raise Exception(f'ERROR: Unsupported operation type: {node.op_type}')
 
@@ -282,6 +294,36 @@ def parse_onnx_model(onnx_model):
             continue
 
         input_names = [inputs_map.get(x, x) for x in node.input]
+
+        # Concatenate is associative and the backend accepts exactly two
+        # inputs. Lower a variadic ONNX Concat to an ordered binary chain.
+        if node.op_type == 'Concat' and len(input_names) > 2:
+            axis = get_onnx_attribute(node, 'axis')
+            rank = len(input_shapes[0])
+            if axis is None or not -rank <= axis < rank:
+                raise ValueError(f'Invalid Concat axis {axis} for rank {rank}')
+            if axis % rank == 0:
+                raise ValueError('Concatenation along the ONNX batch axis is not supported')
+            previous = input_names[0]
+            for index in range(1, len(input_names)):
+                layer = layer_handlers[node.op_type](
+                    node, [previous, input_names[index]], [input_shapes[0], input_shapes[index]], onnx_model.graph
+                )
+                if index < len(input_names) - 1:
+                    base = f'onnx_concat_{node_index}_{index}'
+                    name = base
+                    suffix = 0
+                    while name in occupied_names:
+                        suffix += 1
+                        name = f'{base}_{suffix}'
+                    occupied_names.add(name)
+                    layer['name'] = name
+                    layer['outputs'] = [name]
+                    previous = name
+                sanitize_layer_name(layer)
+                print(f'Layer name: {layer["name"]}, layer type: {layer["class_name"]}')
+                layer_list.append(layer)
+            continue
 
         # Process the layer
         layer = layer_handlers[node.op_type](node, input_names, input_shapes, onnx_model.graph)
