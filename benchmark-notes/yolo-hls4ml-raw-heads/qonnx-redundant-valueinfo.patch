@@ -1,0 +1,96 @@
+diff --git a/src/qonnx/core/modelwrapper.py b/src/qonnx/core/modelwrapper.py
+index 3981f23..9beee84 100644
+--- a/src/qonnx/core/modelwrapper.py
++++ b/src/qonnx/core/modelwrapper.py
+@@ -94,6 +94,13 @@ class ModelWrapper:
+                 )
+             else:
+                 self._model_proto: ModelProto = cast(ModelProto, onnx_model_proto)
++        # ONNX extractors can repeat identical graph port metadata in value_info.
++        # Preserve conflicting entries so the existing ambiguity check rejects them.
++        graph = self._model_proto.graph
++        ports = {value.name: value for value in list(graph.input) + list(graph.output)}
++        for value in list(graph.value_info):
++            if value.name in ports and value == ports[value.name]:
++                graph.value_info.remove(value)
+         self.temporary_fix_oldstyle_domain()
+         if fix_missing_initializer_valueinfo:
+             self.check_all_tensor_shapes_specified(fix_missing_init_shape=True)
+diff --git a/tests/test_redundant_valueinfo.py b/tests/test_redundant_valueinfo.py
+new file mode 100644
+index 0000000..1b76d3f
+--- /dev/null
++++ b/tests/test_redundant_valueinfo.py
+@@ -0,0 +1,72 @@
++import pytest
++
++import numpy as np
++import onnx
++from onnx import TensorProto, helper
++
++from qonnx.core.modelwrapper import ModelWrapper
++
++
++def make_model(conflicting=False):
++    x = helper.make_tensor_value_info("x", TensorProto.FLOAT, [1, 3, 2, 2])
++    y = helper.make_tensor_value_info("y", TensorProto.FLOAT, [1, 3, 2, 2])
++    duplicate_x = helper.make_tensor_value_info("x", TensorProto.FLOAT, [1, 4, 2, 2] if conflicting else [1, 3, 2, 2])
++    duplicate_y = helper.make_tensor_value_info("y", TensorProto.FLOAT, [1, 3, 2, 2])
++    graph = helper.make_graph(
++        [helper.make_node("Identity", ["x"], ["y"])],
++        "duplicate_port_metadata",
++        [x],
++        [y],
++        value_info=[duplicate_x, duplicate_y],
++    )
++    return helper.make_model(graph, opset_imports=[helper.make_opsetid("", 17)])
++
++
++def test_redundant_port_valueinfo_is_normalized():
++    model = make_model()
++    onnx.checker.check_model(model)
++    wrapped = ModelWrapper(model, make_deepcopy=True)
++    assert wrapped.get_tensor_shape("x") == [1, 3, 2, 2]
++    assert wrapped.get_tensor_shape("y") == [1, 3, 2, 2]
++    assert wrapped.get_tensor_valueinfo("x").name == "x"
++    assert wrapped.get_tensor_valueinfo("y").name == "y"
++    assert len(model.graph.value_info) == 2
++    assert len(wrapped.graph.value_info) == 0
++    onnx.checker.check_model(wrapped.model)
++
++
++def test_conflicting_port_valueinfo_is_not_silently_discarded():
++    with pytest.raises(AssertionError, match="Multiple ValueInfoProto"):
++        ModelWrapper(make_model(conflicting=True), make_deepcopy=True)
++
++
++def test_channels_last_conversion_with_redundant_port_valueinfo():
++    from onnx import numpy_helper
++
++    from qonnx.core.onnx_exec import execute_onnx
++    from qonnx.transformation.channels_last import ConvertToChannelsLastAndClean
++
++    x = helper.make_tensor_value_info("x", TensorProto.FLOAT, [1, 3, 4, 4])
++    y = helper.make_tensor_value_info("y", TensorProto.FLOAT, [1, 2, 4, 4])
++    weights = np.arange(6, dtype=np.float32).reshape(2, 3, 1, 1) / 10
++    conv = helper.make_node(
++        "Conv",
++        ["x", "w"],
++        ["y"],
++        kernel_shape=[1, 1],
++        strides=[1, 1],
++        pads=[0, 0, 0, 0],
++        dilations=[1, 1],
++        group=1,
++    )
++    graph = helper.make_graph(
++        [conv], "tiny", [x], [y], initializer=[numpy_helper.from_array(weights, "w")], value_info=[x, y]
++    )
++    model = helper.make_model(graph, opset_imports=[helper.make_opsetid("", 17)], ir_version=10)
++    onnx.checker.check_model(model)
++    source = ModelWrapper(model, make_deepcopy=True)
++    converted = source.transform(ConvertToChannelsLastAndClean())
++    data = np.arange(48, dtype=np.float32).reshape(1, 3, 4, 4) / 16
++    expected = execute_onnx(source, {"x": data})["y"]
++    actual = execute_onnx(converted, {"x": data})["y"]
++    np.testing.assert_allclose(actual, expected, rtol=1e-6, atol=1e-6)
