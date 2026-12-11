@@ -1,0 +1,232 @@
+{
+  "state": "first_difference_found",
+  "input": "zidane.jpg",
+  "scope": "Find first Streamline subtransformation changing calibrated ResNet50 output after MoveLinearPastFork",
+  "stages": [
+    {
+      "index": 0,
+      "transform": "ConvertSubToAdd",
+      "transform_and_cleanup_seconds": 1.5098880360019393,
+      "inference_seconds": 6.17882627400104,
+      "versus_previous": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      },
+      "versus_original": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      }
+    },
+    {
+      "index": 1,
+      "transform": "ConvertDivToMul",
+      "transform_and_cleanup_seconds": 1.3964833819991327,
+      "inference_seconds": 6.237564668001141,
+      "versus_previous": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      },
+      "versus_original": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      }
+    },
+    {
+      "index": 2,
+      "transform": "BatchNormToAffine",
+      "transform_and_cleanup_seconds": 1.8658807960018748,
+      "inference_seconds": 6.150458685995545,
+      "versus_previous": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      },
+      "versus_original": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      }
+    },
+    {
+      "index": 3,
+      "transform": "ConvertSignToThres",
+      "transform_and_cleanup_seconds": 1.4102348590022302,
+      "inference_seconds": 6.197355501004495,
+      "versus_previous": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      },
+      "versus_original": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      }
+    },
+    {
+      "index": 4,
+      "transform": "MoveMulPastMaxPool",
+      "transform_and_cleanup_seconds": 1.5346042359960848,
+      "inference_seconds": 6.270776580000529,
+      "versus_previous": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      },
+      "versus_original": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      }
+    },
+    {
+      "index": 5,
+      "transform": "AbsorbScalarBiasIntoMultiThreshold",
+      "transform_and_cleanup_seconds": 1.507316258001083,
+      "inference_seconds": 6.1933987789961975,
+      "versus_previous": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      },
+      "versus_original": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      }
+    },
+    {
+      "index": 6,
+      "transform": "MoveScalarLinearPastInvariants",
+      "transform_and_cleanup_seconds": 2.3568774059967836,
+      "inference_seconds": 6.8085866200053715,
+      "versus_previous": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      },
+      "versus_original": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      }
+    },
+    {
+      "index": 7,
+      "transform": "MoveAddPastMul",
+      "transform_and_cleanup_seconds": 1.496925994004414,
+      "inference_seconds": 6.72141390699835,
+      "versus_previous": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      },
+      "versus_original": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      }
+    },
+    {
+      "index": 8,
+      "transform": "MoveScalarAddPastMatMul",
+      "transform_and_cleanup_seconds": 1.4334643009933643,
+      "inference_seconds": 6.670086865997291,
+      "versus_previous": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      },
+      "versus_original": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      }
+    },
+    {
+      "index": 9,
+      "transform": "MoveAddPastConv",
+      "transform_and_cleanup_seconds": 1.4567374870021013,
+      "inference_seconds": 6.7736121869966155,
+      "versus_previous": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      },
+      "versus_original": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "top1_before": 834,
+        "top1_after": 834
+      }
+    },
+    {
+      "index": 10,
+      "transform": "MoveScalarMulPastMatMul",
+      "transform_and_cleanup_seconds": 2.192801942001097,
+      "inference_seconds": 7.049313142000756,
+      "versus_previous": {
+        "exact_matches": 0,
+        "max_abs_error": 0.07293146848678589,
+        "mean_abs_error": 0.013306880369782448,
+        "top1_before": 834,
+        "top1_after": 834
+      },
+      "versus_original": {
+        "exact_matches": 0,
+        "max_abs_error": 0.07293146848678589,
+        "mean_abs_error": 0.013306880369782448,
+        "top1_before": 834,
+        "top1_after": 834
+      }
+    }
+  ],
+  "initial_inference_seconds": 6.25677348300087,
+  "current_stage": 10,
+  "current_transform": "MoveScalarMulPastMatMul",
+  "note": "Includes cleanup transformations after named transform.",
+  "finished_utc": "2026-12-11T10:24:30Z"
+}
