@@ -1,0 +1,32 @@
+{
+  "state": "completed",
+  "scope": "XSim RTL behavior of a real ResNet50 8-to-4096-bit streaming width converter using actual bus-image intermediate tensor",
+  "node": "StreamingDataWidthConverter_rtl_39",
+  "limits": [
+    "single converter, not stitched pipeline or model",
+    "one real input cannot prove general correctness",
+    "node-level XSim no CPU, transfer or post-route delay",
+    "4 GiB per-process virtual memory limit"
+  ],
+  "input_shape": [
+    1,
+    7,
+    7,
+    512
+  ],
+  "input_width": 8,
+  "output_width": 4096,
+  "datatype": "UINT8",
+  "prepare_seconds": 6.885299646994099,
+  "capture_seconds": 11.616783008998027,
+  "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+  "elements": 25088,
+  "input_min": 0,
+  "input_max": 140,
+  "simulation_seconds": 5.282621400001517,
+  "exact_matches": 25088,
+  "max_abs_error": 0,
+  "cycles_rtlsim": 25091,
+  "elapsed_seconds": 25.610913537995657,
+  "finish_utc": "2026-12-11T11:40:44.742742+00:00"
+}
