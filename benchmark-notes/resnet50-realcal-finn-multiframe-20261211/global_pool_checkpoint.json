@@ -1,0 +1,153 @@
+{
+  "state": "hardware_conversion",
+  "scope": "Convert global average pooling early, move reciprocal across Flatten and MatMul, then attempt FINN HW conversion",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "start_utc": "2026-12-11T10:45:21.332378+00:00",
+  "limitations": [
+    "experimental graph rewrite; floating point reassociation changes values",
+    "three samples are not a correctness or accuracy proof",
+    "partial builder step only, no synthesis or FPGA performance"
+  ],
+  "transform_seconds": 2.632120676993509,
+  "model_sha256": "4b0673e38a4896a7ac574db02869df8d91dc8126b5697bae26f41bbf0c2ef2df",
+  "tail": [
+    {
+      "op": "Transpose",
+      "name": "",
+      "inputs": [
+        {
+          "name": "MultiThreshold_49_out0",
+          "dtype": "UINT8"
+        }
+      ]
+    },
+    {
+      "op": "GlobalAccPool",
+      "name": "GlobalAccPool_GlobalAveragePool_0",
+      "inputs": [
+        {
+          "name": "AciSb8",
+          "dtype": "UINT8"
+        }
+      ]
+    },
+    {
+      "op": "Transpose",
+      "name": "",
+      "inputs": [
+        {
+          "name": "ivySq6",
+          "dtype": "UINT14"
+        }
+      ]
+    },
+    {
+      "op": "Flatten",
+      "name": "Flatten_0",
+      "inputs": [
+        {
+          "name": "Vyp2a3",
+          "dtype": "UINT14"
+        }
+      ]
+    },
+    {
+      "op": "MatMul",
+      "name": "MatMul_53",
+      "inputs": [
+        {
+          "name": "GlobalAveragePool_0_out0",
+          "dtype": "UINT14"
+        },
+        {
+          "name": "MatMul_53_param0",
+          "dtype": "INT8"
+        }
+      ]
+    },
+    {
+      "op": "Mul",
+      "name": "",
+      "inputs": [
+        {
+          "name": "Flatten_0_out0",
+          "dtype": "INT32"
+        },
+        {
+          "name": "LBL3gq",
+          "dtype": "FLOAT32"
+        }
+      ]
+    },
+    {
+      "op": "Mul",
+      "name": "Mul_35",
+      "inputs": [
+        {
+          "name": "MatMul_53_out0",
+          "dtype": "FLOAT32"
+        },
+        {
+          "name": "Mul_35_param0",
+          "dtype": "FLOAT32"
+        }
+      ]
+    },
+    {
+      "op": "Add",
+      "name": "Add_36",
+      "inputs": [
+        {
+          "name": "Mul_35_out0",
+          "dtype": "FLOAT32"
+        },
+        {
+          "name": "Add_36_param0",
+          "dtype": "FLOAT32"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "name": "bus.jpg",
+      "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+      "exact_matches": 98,
+      "max_abs_error": 0.000003814697265625,
+      "mean_abs_error": 1.377265448354592e-7,
+      "top1_before": 654,
+      "top1_after": 654,
+      "inference_seconds": [
+        6.2370280739996815,
+        6.260340082000766
+      ]
+    },
+    {
+      "name": "zidane.jpg",
+      "input_sha256": "2606421caa30455d8d6603a7c52229d128043775092cc9bb4eba7e8cdf4a4e7a",
+      "exact_matches": 90,
+      "max_abs_error": 0.00000286102294921875,
+      "mean_abs_error": 1.6590021800766408e-7,
+      "top1_before": 834,
+      "top1_after": 834,
+      "inference_seconds": [
+        6.238153179998335,
+        6.327783061999071
+      ]
+    },
+    {
+      "name": "cloudsen_patch_2_u8_resized",
+      "input_sha256": "556931c98c7a61009213a10d5cc9472bed571816eee3a7111398c44fcd2ff6eb",
+      "exact_matches": 153,
+      "max_abs_error": 0.000001430511474609375,
+      "mean_abs_error": 1.3885228611343337e-7,
+      "top1_before": 80,
+      "top1_after": 80,
+      "inference_seconds": [
+        6.1903647990038735,
+        6.230440683997585
+      ]
+    }
+  ],
+  "current_case": "cloudsen_patch_2_u8_resized"
+}
