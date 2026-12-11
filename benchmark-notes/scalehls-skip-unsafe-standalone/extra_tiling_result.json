@@ -1,0 +1,76 @@
+{
+  "state": "completed",
+  "scope": "Experimental standalone pass skips rejected bands; check numerical semantics and later tiling",
+  "limitations": [
+    "not a DSE pipeline fix",
+    "not RTL or FPGA",
+    "existing upstream FileCheck still expects transformation"
+  ],
+  "build": {
+    "state": "completed",
+    "scope": "experimental standalone pass skips preflight-rejected bands; DSE behavior unchanged",
+    "limitations": [
+      "not yet a complete DSE solution",
+      "clean project source build with prebuilt MLIR dependencies",
+      "semantic verification required"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 274.04416540500097,
+    "scalehls-skip-opt_sha256": "8001416afa9f671dd21154d31925d2d61d6087bf9c2ed73fdf3ea19c35da8944",
+    "scalehls-skip-translate_sha256": "8df1f6cb0f68a1952a1b828ce859eb4f484b5163ade6daf01518709b74f4ba4c"
+  },
+  "cases": {
+    "upstream_initialized_plus_tiling": {
+      "steps": {
+        "pass": {
+          "exit_code": 0,
+          "wall_seconds": 0.00653584000247065
+        },
+        "tile": {
+          "exit_code": 0,
+          "wall_seconds": 0.005731364006351214
+        },
+        "translate": {
+          "exit_code": 0,
+          "wall_seconds": 0.003097541004535742
+        },
+        "compile": {
+          "exit_code": 0,
+          "wall_seconds": 3.606977873998403
+        },
+        "run": {
+          "exit_code": 0,
+          "wall_seconds": 0.002060537000943441
+        }
+      },
+      "run_output": "mismatches=0/1024 maxerr=0\n",
+      "pass_report": "/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_initialized_upstream_test_20261211/input.mlir:45:9: remark: guard rejected non-arithmetic or effectful boundary operation\n        affine.store %zero_init, %buf[0] : memref<2xf32>\n        ^\n/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_initialized_upstream_test_20261211/input.mlir:45:9: note: see current operation: affine.store %cst, %alloc[0] : memref<2xf32>\n"
+    },
+    "upstream_like_plus_tiling": {
+      "steps": {
+        "pass": {
+          "exit_code": 0,
+          "wall_seconds": 0.005900406998989638
+        },
+        "tile": {
+          "exit_code": 0,
+          "wall_seconds": 0.005276521005725954
+        },
+        "translate": {
+          "exit_code": 0,
+          "wall_seconds": 0.0026661499941837974
+        },
+        "compile": {
+          "exit_code": 0,
+          "wall_seconds": 4.126855474001786
+        },
+        "run": {
+          "exit_code": 0,
+          "wall_seconds": 0.001929857004142832
+        }
+      },
+      "run_output": "mismatches=0/64\n",
+      "pass_report": "/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_upstream_like_semantics_20261211/input.mlir:5:18: remark: guard rejected non-arithmetic or effectful boundary operation\n        %saved = affine.load %a[%i, %j] : memref<8x8xi32>\n                 ^\n/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_upstream_like_semantics_20261211/input.mlir:5:18: note: see current operation: %0 = affine.load %arg0[%arg3, %arg4] : memref<8x8xi32>\n"
+    }
+  }
+}
