@@ -1,0 +1,292 @@
+{
+  "scope": "same four exploratory CloudSEN12-derived 32x32 patches (indices 4..7), approximate preprocessing and training overlap unknown, CPU quantizer or host HLS C simulation only; not hardware",
+  "calibration": "Real-calibrated models used first 4 validation patches; synthetic-calibrated models used synthetic inputs; HLS fixed point",
+  "class_pixel_counts": [
+    2618,
+    35,
+    1196,
+    247
+  ],
+  "results": {
+    "FP32": {
+      "pixels": 4096,
+      "correct": 2706,
+      "pixel_accuracy": 0.66064453125,
+      "fp32_agreement": 1.0,
+      "iou": [
+        0.5878308697146786,
+        0.20567375886524822,
+        0.4423185143500281,
+        0.2746585735963581
+      ],
+      "mean_iou_present_classes": 0.37762042913157823,
+      "confusion_rows_label_cols_prediction": [
+        [
+          1710,
+          30,
+          564,
+          314
+        ],
+        [
+          1,
+          29,
+          3,
+          2
+        ],
+        [
+          239,
+          75,
+          786,
+          96
+        ],
+        [
+          51,
+          1,
+          14,
+          181
+        ]
+      ],
+      "max_abs_score_error": 0.0
+    },
+    "hls_fixed16": {
+      "pixels": 4096,
+      "correct": 2537,
+      "pixel_accuracy": 0.619384765625,
+      "fp32_agreement": 0.860595703125,
+      "iou": [
+        0.5109695682944091,
+        0.22666666666666666,
+        0.428639391056137,
+        0.2684049079754601
+      ],
+      "mean_iou_present_classes": 0.35867013349816823,
+      "confusion_rows_label_cols_prediction": [
+        [
+          1444,
+          16,
+          859,
+          299
+        ],
+        [
+          1,
+          17,
+          15,
+          2
+        ],
+        [
+          167,
+          24,
+          901,
+          104
+        ],
+        [
+          40,
+          0,
+          32,
+          175
+        ]
+      ],
+      "max_abs_score_error": 1.5581183220386505
+    },
+    "hls_partial_fixed24": {
+      "pixels": 4096,
+      "correct": 2704,
+      "pixel_accuracy": 0.66015625,
+      "fp32_agreement": 0.99853515625,
+      "iou": [
+        0.5870013755158184,
+        0.2,
+        0.44269662921348313,
+        0.27424242424242423
+      ],
+      "mean_iou_present_classes": 0.37598510724293144,
+      "confusion_rows_label_cols_prediction": [
+        [
+          1707,
+          30,
+          566,
+          315
+        ],
+        [
+          1,
+          28,
+          4,
+          2
+        ],
+        [
+          238,
+          74,
+          788,
+          96
+        ],
+        [
+          51,
+          1,
+          14,
+          181
+        ]
+      ],
+      "max_abs_score_error": 0.01534232671356206
+    },
+    "VitisAI_fakequant_realcal": {
+      "pixels": 4096,
+      "correct": 2843,
+      "pixel_accuracy": 0.694091796875,
+      "fp32_agreement": 0.859130859375,
+      "iou": [
+        0.6486397902327106,
+        0.18633540372670807,
+        0.420584498094028,
+        0.30550621669627
+      ],
+      "mean_iou_present_classes": 0.39026647718742913,
+      "confusion_rows_label_cols_prediction": [
+        [
+          1979,
+          34,
+          364,
+          241
+        ],
+        [
+          1,
+          30,
+          2,
+          2
+        ],
+        [
+          371,
+          90,
+          662,
+          73
+        ],
+        [
+          61,
+          2,
+          12,
+          172
+        ]
+      ],
+      "max_abs_score_error": 1.700790524482727
+    },
+    "FINN_fakequant_syntheticcal": {
+      "pixels": 4096,
+      "correct": 2734,
+      "pixel_accuracy": 0.66748046875,
+      "fp32_agreement": 0.959228515625,
+      "iou": [
+        0.6026648445507345,
+        0.18633540372670807,
+        0.4359122401847575,
+        0.28996865203761757
+      ],
+      "mean_iou_present_classes": 0.3787202851249545,
+      "confusion_rows_label_cols_prediction": [
+        [
+          1764,
+          31,
+          520,
+          303
+        ],
+        [
+          1,
+          30,
+          2,
+          2
+        ],
+        [
+          261,
+          94,
+          755,
+          86
+        ],
+        [
+          47,
+          1,
+          14,
+          185
+        ]
+      ],
+      "max_abs_score_error": 0.7050583362579346
+    },
+    "FINN_fakequant_realcal": {
+      "pixels": 4096,
+      "correct": 2569,
+      "pixel_accuracy": 0.627197265625,
+      "fp32_agreement": 0.81982421875,
+      "iou": [
+        0.5290138839444642,
+        0.26732673267326734,
+        0.44641192917054984,
+        0.1728395061728395
+      ],
+      "mean_iou_present_classes": 0.35389801299028023,
+      "confusion_rows_label_cols_prediction": [
+        [
+          1486,
+          16,
+          851,
+          265
+        ],
+        [
+          0,
+          27,
+          6,
+          2
+        ],
+        [
+          135,
+          50,
+          958,
+          53
+        ],
+        [
+          56,
+          0,
+          93,
+          98
+        ]
+      ],
+      "max_abs_score_error": 3.576385021209717
+    },
+    "VitisAI_fakequant_syntheticcal": {
+      "pixels": 4096,
+      "correct": 2818,
+      "pixel_accuracy": 0.68798828125,
+      "fp32_agreement": 0.8095703125,
+      "iou": [
+        0.6592125984251969,
+        0.17318435754189945,
+        0.3473613894455578,
+        0.3326959847036329
+      ],
+      "mean_iou_present_classes": 0.37811358252907173,
+      "confusion_rows_label_cols_prediction": [
+        [
+          2093,
+          22,
+          292,
+          211
+        ],
+        [
+          2,
+          31,
+          0,
+          2
+        ],
+        [
+          491,
+          122,
+          520,
+          63
+        ],
+        [
+          64,
+          0,
+          9,
+          174
+        ]
+      ],
+      "max_abs_score_error": 2.0559542179107666
+    }
+  }
+}
