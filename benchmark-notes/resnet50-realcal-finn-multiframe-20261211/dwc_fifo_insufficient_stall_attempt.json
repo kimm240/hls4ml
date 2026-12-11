@@ -1,0 +1,35 @@
+{
+  "state": "failed",
+  "scope": "Connected actual FINN ResNet50 8-to-4096 width converter and depth-2 FIFO with downstream backpressure using real intermediate input",
+  "limits": [
+    "two connected nodes only, not complete ResNet50 graph",
+    "one real image; deterministic stall pattern, not all possible schedules",
+    "XSim RTL, not FPGA or post-route timing",
+    "4 GiB per-process virtual memory cap"
+  ],
+  "start_utc": "2026-12-11T11:46:21.952285+00:00",
+  "stages": [
+    {
+      "name": "compile",
+      "seconds": 1.028493375000835,
+      "returncode": 0
+    },
+    {
+      "name": "elaborate",
+      "seconds": 6.358033005002653,
+      "returncode": 0
+    },
+    {
+      "name": "simulate",
+      "seconds": 7.360959421996085,
+      "returncode": 0
+    }
+  ],
+  "capture_seconds": 12.72893165199639,
+  "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+  "intermediate_sha256": "06db3d88f79f870ae17683df36942f7ce8d81e71ca2bde9ebb7fc07118821a95",
+  "error": "RuntimeError('Missing PASS marker; see simulate.log')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_dwc_fifo_backpressure_20261211/run.py\", line 68, in <module>\n    if not match:raise RuntimeError('Missing PASS marker; see simulate.log')\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Missing PASS marker; see simulate.log\n",
+  "elapsed_seconds": 27.767100943994592,
+  "finish_utc": "2026-12-11T11:46:49.719399+00:00"
+}
