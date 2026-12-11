@@ -1,0 +1,32 @@
+{
+  "state": "failed",
+  "start_utc": "2026-12-11T15:27:28.058537+00:00",
+  "scope": "stitch isolated copies of 125 HLS IPs, 75 original RTL and 305 stream adapter RTL nodes for one-image-calibrated ResNet50",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "clock_ns": 10,
+  "limits": [
+    "one-image-calibrated older FINN graph, not matched W6/A7 or W6/A8 variants",
+    "default FIFO depth 2 not validated for deadlock",
+    "CPU transpose and full system interfaces outside partition",
+    "stitch step is not physical synthesis or place-and-route",
+    "analytical BRAM exceeds target capacity",
+    "10 GiB per-process virtual-memory cap may prevent Vivado elaboration",
+    "private copies protect existing artifacts from path rewrites",
+    "successful stitch would still require functional and RTL simulation"
+  ],
+  "link_sha256": "4ed642f854cb8510eaac5f91754e76c067b46b9136e2744369c66cc2f9cd70f9",
+  "synth_sha256": "fada7d367502817fea2bd6d7000daff40db86f1e937071ba883505ba4b949f59",
+  "stream_mismatches": [],
+  "checked_equal_constant_pairs": 124,
+  "copied_nodes": 505,
+  "recovered_ip_identifiers": [
+    {
+      "node": "ElementwiseMul_hls_35",
+      "from_component_xml": "xilinx.com:hls:ElementwiseMul_hls_35:1.0"
+    }
+  ],
+  "error": "UnboundLocalError(\"cannot access local variable 'strm_tmpl' where it is not associated with a value\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/run.py\", line 58, in <module>\n    m=m.transform(CreateStitchedIP(d['target'],d['clock_ns'],ip_name='resnet50_finn',run_synth=False,run_pnr=False))\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/hls4ml-isolated-py312/lib/python3.12/site-packages/qonnx/core/modelwrapper.py\", line 244, in transform\n    (transformed_model, model_was_changed) = transformation.apply(\n                                             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/fpgadataflow/create_stitched_ip.py\", line 571, in apply\n    self.create_cmds += node_inst.code_generation_ipi()\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/custom_op/fpgadataflow/matrixvectoractivation.py\", line 1261, in code_generation_ipi\n    strm_tmpl_name = strm_tmpl[:-2]\n                     ^^^^^^^^^\nUnboundLocalError: cannot access local variable 'strm_tmpl' where it is not associated with a value\n",
+  "wall_seconds": 48.30643532300019,
+  "finish_utc": "2026-12-11T15:28:16.364984+00:00"
+}
