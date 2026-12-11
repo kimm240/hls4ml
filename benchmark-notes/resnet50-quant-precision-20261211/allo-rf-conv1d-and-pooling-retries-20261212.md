@@ -1,0 +1,9 @@
+# Allo RF frontend attempts and square-pooling rewrite
+
+Allo commit `cd4522690c49caea31ca34b6e1776768470902bb` was built using the pinned image and its matching LLVM checkout, with PyTorch 2.15.0+cpu. The original trained small RF ResNet failed in the PyTorch frontend at an unsupported module (the model contains Conv1d). A previously validated Conv2d/rectangular AvgPool equivalent reached the Allo compiler, but failed with `Unsupported global variable K`; the current avgpool2d library takes a scalar square kernel while that model supplies a (1,128) tuple. These were real runs; neither produced usable LLVM execution or HLS C++.
+
+An additional algebraically equivalent model reshapes each 128-value channel to 8x16, uses 8x8 average pooling to form two 64-element averages, and expands each final dense weight into two half-weights. On 220 same-corpus RF inputs, the square-pool version and earlier rectangular-pool PyTorch model matched top-1 220/220, with max absolute logit error 5.72205e-6 over 2,420 values. This is CPU FP32 validation, not equality with the quantized FINN board model, and it changes the internal operation structure and dense parameter representation.
+
+The prior temporary container was removed after the tests, so a reusable isolated Docker runtime image is queued for building, followed by an actual Allo conversion attempt on the square-pool variant. It waits for the full FINN stitch experiment and resource limits. This has not produced Allo codegen or FPGA results yet. Initial container attempts failed on file permissions and missing external time; both failures and corrected retries are preserved. The image build uses network for Python dependencies, while inference runs in an offline container.
+
+Artifacts, timings and logs: benchmark PC `engines/allo-rf-eval-20261211/`, `allo-rf-conv2d-eval-20261211/`, `allo-rf-squarepool-20261212/`, `allo-container-rf-run-20261211/`, and `allo-persistent-runtime-20261212/`. No PR.
