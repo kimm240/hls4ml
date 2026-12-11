@@ -6,7 +6,9 @@ def save(d):
  q=out.with_suffix(".tmp");q.write_text(json.dumps(d,indent=2)+chr(10));os.replace(q,out)
 def mem():return int(next(x.split()[1] for x in Path("/proc/meminfo").read_text().splitlines() if x.startswith("MemAvailable:")))
 manifest=json.loads((project/"benchmark_manifest.json").read_text())
-for name,digest in manifest["files"].items():
+weights=json.loads((project/"weight_hashes.json").read_text())
+all_hashes={**manifest["files"],**weights["files"]}
+for name,digest in all_hashes.items():
  if hashlib.sha256((project/name).read_bytes()).hexdigest()!=digest:
   save({"state":"not_started","reason":"project hash mismatch","file":name});raise SystemExit(1)
 while mem()<24*1024**2:
