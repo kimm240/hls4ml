@@ -1,0 +1,9 @@
+{
+  "state": "mismatch",
+  "scope": "existing float input parsing, cap64 MaxPool microcase C simulation only",
+  "total": 120,
+  "matched": 0,
+  "max_abs_error": 2.3283064365386963e-10,
+  "expected_first": 1.0000000002328306,
+  "actual_first": 1.0
+}
