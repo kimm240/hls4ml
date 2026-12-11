@@ -1,0 +1,10 @@
+{
+  "state": "completed",
+  "scope": "small ReLU generated using patched hls4ml Vitis writer; C/RTL cosim on ZCU104; output stream precision separately modified in generated testbench; no full model",
+  "total": 4,
+  "exact_csim": 4,
+  "exact_rtl": 4,
+  "expected": 1.0000000002328306,
+  "actual_rtl": 1.0000000002328306,
+  "testbench_sha256": "f2a0f311f986da0e13f8163780985bbd1c2a0bccdbad51fc70c1cf08d202c68b"
+}
