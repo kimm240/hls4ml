@@ -1,5 +1,5 @@
 {
-  "scope": "Zero DSP constraint with float multiply and preexisting experimental marker; check non-unsafe failure is not mistaken for fallback; positive control uses DSP budget 256",
+  "scope": "Zero DSP constraint with float multiply and preexisting experimental marker; non-unsafe failure check with positive control",
   "limitations": [
     "small constructed test",
     "does not cover all error classes",
@@ -14,8 +14,9 @@
   "control": {
     "dsp_budget": 256,
     "exit_code": 0,
-    "wall_seconds": 0.015017844001704361,
+    "wall_seconds": 0.014939189000870101,
     "output_present": true,
-    "fallback_seen": false
+    "fallback_seen": false,
+    "hls_estimated_dsp": 24
   }
 }
