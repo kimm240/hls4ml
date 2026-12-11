@@ -1,0 +1,297 @@
+diff --git a/include/scalehls/Transforms/Explorer.h b/include/scalehls/Transforms/Explorer.h
+index e593ba7..00fd8ac 100644
+--- a/include/scalehls/Transforms/Explorer.h
++++ b/include/scalehls/Transforms/Explorer.h
+@@ -177,7 +177,7 @@ public:
+   bool exploreDesignSpace(func::FuncOp func, bool directiveOnly,
+                           StringRef outputRootPath, StringRef csvRootPath);
+ 
+-  void applyDesignSpaceExplore(func::FuncOp func, bool directiveOnly,
++  bool applyDesignSpaceExplore(func::FuncOp func, bool directiveOnly,
+                                StringRef outputRootPath, StringRef csvRootPath);
+ 
+   ScaleHLSEstimator &estimator;
+diff --git a/lib/Transforms/DesignSpaceExplore.cpp b/lib/Transforms/DesignSpaceExplore.cpp
+index 68f7d30..ab08c38 100644
+--- a/lib/Transforms/DesignSpaceExplore.cpp
++++ b/lib/Transforms/DesignSpaceExplore.cpp
+@@ -711,7 +711,10 @@ bool ScaleHLSExplorer::optimizeLoopBands(func::FuncOp func,
+   for (unsigned i = 0; i < targetNum; ++i) {
+     auto &band = targetBands[i];
+     LLVM_DEBUG(llvm::dbgs() << "Loop band " << i << ": ";);
+-    applyAffineLoopPerfection(band);
++    if (!applyAffineLoopPerfection(band)) {
++      func.emitError("unsafe loop perfection: unsupported prefix or suffix dependency");
++      return false;
++    }
+ 
+     // If only explore directive optimizations, disable loop oreder opt.
+     if (!directiveOnly)
+@@ -803,7 +806,7 @@ bool ScaleHLSExplorer::exploreDesignSpace(func::FuncOp func, bool directiveOnly,
+ //===----------------------------------------------------------------------===//
+ 
+ /// This is a temporary approach that does not scale.
+-void ScaleHLSExplorer::applyDesignSpaceExplore(func::FuncOp func,
++bool ScaleHLSExplorer::applyDesignSpaceExplore(func::FuncOp func,
+                                                bool directiveOnly,
+                                                StringRef outputRootPath,
+                                                StringRef csvRootPath) {
+@@ -811,16 +814,17 @@ void ScaleHLSExplorer::applyDesignSpaceExplore(func::FuncOp func,
+ 
+   // Simplify loop nests by unrolling.
+   if (!simplifyLoopNests(func))
+-    return;
++    return false;
+ 
+   // Optimize loop bands by loop perfection, loop order permutation, and loop
+   // rectangularization.
+   if (!optimizeLoopBands(func, directiveOnly))
+-    return;
++    return false;
+ 
+   // Explore the design space through a multiple level approach.
+   if (!exploreDesignSpace(func, directiveOnly, outputRootPath, csvRootPath))
+-    return;
++    return false;
++  return true;
+ }
+ 
+ namespace {
+@@ -894,9 +898,10 @@ struct DesignSpaceExplore : public DesignSpaceExploreBase<DesignSpaceExplore> {
+     // Optimize the top function.
+     // TODO: Support to contain sub-functions.
+     for (auto func : module.getOps<func::FuncOp>()) {
+-      if (hasTopFuncAttr(func))
+-        explorer.applyDesignSpaceExplore(func, directiveOnly, outputPath,
+-                                         csvPath);
++      if (hasTopFuncAttr(func) &&
++          !explorer.applyDesignSpaceExplore(func, directiveOnly, outputPath,
++                                           csvPath))
++        return signalPassFailure();
+     }
+   }
+ };
+diff --git a/lib/Transforms/Directive/QoREstimation.cpp b/lib/Transforms/Directive/QoREstimation.cpp
+index 4ec6c34..a23cb6b 100644
+--- a/lib/Transforms/Directive/QoREstimation.cpp
++++ b/lib/Transforms/Directive/QoREstimation.cpp
+@@ -682,8 +682,17 @@ TimingAttr ScaleHLSEstimator::estimateBlock(Block &block, int64_t begin) {
+             continue;
+           }
+ 
+-          // Now both of the depOp and the current operation must be memory
+-          // load/store operation.
++          // Generic memref accesses can use runtime indices and do not implement
++          // the affine interfaces required by MemRefAccess. Conservatively
++          // serialize such accesses rather than assuming independence or
++          // constructing MemRefAccess and aborting.
++          if (!isa<AffineReadOpInterface, AffineWriteOpInterface>(op) ||
++              !isa<AffineReadOpInterface, AffineWriteOpInterface>(depOp)) {
++            opBegin = max(opBegin, depOpEnd);
++            continue;
++          }
++
++          // Both operations now implement an affine memory access interface.
+           auto opMuxSize = getMaxMuxSize(op);
+           auto depOpMuxSize = getMaxMuxSize(depOp);
+ 
+diff --git a/lib/Transforms/Loop/AffineLoopPerfection.cpp b/lib/Transforms/Loop/AffineLoopPerfection.cpp
+index fb00b01..80acbf0 100644
+--- a/lib/Transforms/Loop/AffineLoopPerfection.cpp
++++ b/lib/Transforms/Loop/AffineLoopPerfection.cpp
+@@ -4,18 +4,79 @@
+ //
+ //===----------------------------------------------------------------------===//
+ 
++#include "mlir/Dialect/Arith/IR/Arith.h"
+ #include "mlir/IR/IntegerSet.h"
++#include "mlir/Interfaces/SideEffectInterfaces.h"
+ #include "scalehls/Transforms/Passes.h"
+ #include "scalehls/Transforms/Utils.h"
+ 
+ using namespace mlir;
+ using namespace scalehls;
+ 
++// Only direct accesses are supported. A local buffer may be read repeatedly
++// when no operation inside the band writes it and no alias or unknown user
++// exists. Constants use the same strict user check.
++static bool isStableDirectRead(Operation &op, AffineForOp outer) {
++  auto load = dyn_cast<AffineLoadOp>(&op);
++  if (!load) return false;
++  auto memref = load.getMemRef();
++  bool constant = static_cast<bool>(memref.getDefiningOp<hls::ConstBufferOp>());
++  bool local = static_cast<bool>(memref.getDefiningOp<hls::BufferOp>());
++  if (!constant && !local) return false;
++  return llvm::all_of(memref.getUsers(), [&](Operation *user) {
++    if (isa<AffineLoadOp>(user)) return true;
++    if (local && isa<AffineStoreOp>(user)) {
++      Operation *scope = user;
++      while (scope && scope->getBlock() != outer->getBlock()) {
++        scope = scope->getParentOp();
++        if (!scope || !isa<AffineForOp>(scope)) return false;
++      }
++      return scope && scope->isBeforeInBlock(outer);
++    }
++    return false;
++  });
++}
++
+ /// Apply loop perfection. Try to sink all operations between loop statements
+ /// into the innermost loop of the input loop band.
+ bool scalehls::applyAffineLoopPerfection(AffineLoopBand &band) {
+   assert(!band.empty() && "no loops provided");
+ 
++  // Conservative preflight: perfection moves prefix/suffix operations into
++  // inner loops, after which tiling may interleave outer iterations.  Reject
++  // non-arithmetic effects and shared prefix values we cannot recompute.
++  // Check the entire band before mutating it so failure leaves it unchanged.
++  for (unsigned i = 1; i < band.size(); ++i) {
++    auto loop = band[i - 1];
++    auto child = band[i];
++    bool prefix = true;
++    for (auto &op : loop.getOps()) {
++      if (&op == child) { prefix = false; continue; }
++      if (isa<AffineYieldOp>(op)) continue;
++      auto iface = dyn_cast<MemoryEffectOpInterface>(&op);
++      SmallVector<MemoryEffects::EffectInstance> effects;
++      if (iface) iface.getEffects(effects);
++      bool safeArithmetic = op.getName().getDialectNamespace() == "arith" &&
++          op.getNumRegions() == 0 && iface && effects.empty();
++      if (!safeArithmetic && !isStableDirectRead(op, band.front())) {
++        op.emitRemark("guard rejected non-arithmetic or effectful boundary operation");
++        return false;
++      }
++      if (prefix) {
++        bool inside = llvm::any_of(op.getUsers(), [&](Operation *user) {
++          return child->isProperAncestor(user);
++        });
++        bool outside = llvm::any_of(op.getUsers(), [&](Operation *user) {
++          return !child->isProperAncestor(user);
++        });
++        if (inside && outside) {
++          op.emitRemark("guard rejected prefix value with mixed child and outside uses");
++          return false;
++        }
++      }
++    }
++  }
++
+   auto innermostLoop = band.back();
+   auto builder = OpBuilder(innermostLoop);
+ 
+@@ -30,6 +91,20 @@ bool scalehls::applyAffineLoopPerfection(AffineLoopBand &band) {
+     for (auto &op : llvm::make_early_inc_range(loop.getOps())) {
+       if (&op == childLoop)
+         break;
++      // Pure, region-free arithmetic can be recomputed in the child loop.
++      // A shared scalar buffer becomes incorrect if tiling interleaves
++      // outer iterations. Never recompute loads or unknown-effect operations.
++      auto effectsInterface = dyn_cast<MemoryEffectOpInterface>(&op);
++      SmallVector<MemoryEffects::EffectInstance> effects;
++      if (effectsInterface)
++        effectsInterface.getEffects(effects);
++      bool safeArithmetic = op.getName().getDialectNamespace() == "arith" &&
++          op.getNumRegions() == 0 && effectsInterface && effects.empty();
++      if ((safeArithmetic || isStableDirectRead(op, band.front())) &&
++          llvm::all_of(op.getUsers(), [&](Operation *user) {
++            return childLoop->isProperAncestor(user);
++          }))
++        continue;
+       for (auto result : op.getResults())
+         if (llvm::any_of(result.getUsers(), [&](Operation *user) {
+               return childLoop->isProperAncestor(user);
+@@ -178,7 +253,10 @@ struct AffineLoopPerfection
+ 
+     // Apply loop order optimization to each loop band.
+     for (auto &band : targetBands)
+-      applyAffineLoopPerfection(band);
++      if (!applyAffineLoopPerfection(band)) {
++        getOperation().emitError("unsafe loop perfection: unsupported prefix or suffix dependency");
++        return signalPassFailure();
++      }
+   }
+ };
+ } // namespace
+diff --git a/lib/Transforms/Loop/MaterializeReduction.cpp b/lib/Transforms/Loop/MaterializeReduction.cpp
+index 1173ee8..16d1d2d 100644
+--- a/lib/Transforms/Loop/MaterializeReduction.cpp
++++ b/lib/Transforms/Loop/MaterializeReduction.cpp
+@@ -32,25 +32,37 @@ struct MaterializeReductionPattern : public OpRewritePattern<AffineForOp> {
+ 
+       // Create a buffer for the iteration value before the loop and set the
+       // initial state.
+-      auto memrefType = MemRefType::get({1}, iterOperand.getType());
+-      auto map = rewriter.getConstantAffineMap(0);
++      // When an enclosing parallel loop is later unrolled, each
++      // iteration must retain its own reduction state after buffer hoisting.
++      // The pass precheck limits this case to static [0, N) step-one loops.
++      auto outer = loop->getParentOfType<AffineForOp>();
++      while (outer && !outer->hasAttr("parallel"))
++        outer = outer->getParentOfType<AffineForOp>();
++      bool privatize = static_cast<bool>(outer);
++      int64_t slots = privatize ? outer.getConstantUpperBound() : 1;
++      auto memrefType = MemRefType::get({slots}, iterOperand.getType());
++      auto map = privatize ? rewriter.getMultiDimIdentityMap(1)
++                           : rewriter.getConstantAffineMap(0);
++      SmallVector<Value, 1> indices;
++      if (privatize)
++        indices.push_back(outer.getInductionVar());
+       rewriter.setInsertionPoint(loop);
+       auto buf = rewriter.create<BufferOp>(loc, memrefType);
+-      rewriter.create<AffineStoreOp>(loc, iterOperand, buf, map, ValueRange());
++      rewriter.create<AffineStoreOp>(loc, iterOperand, buf, map, indices);
+ 
+       // Load the iteration value from the buffer at the begining of loop and
+       // replace all uses.
+       rewriter.setInsertionPointToStart(loop.getBody());
+-      auto partial = rewriter.create<AffineLoadOp>(loc, buf, map, ValueRange());
++      auto partial = rewriter.create<AffineLoadOp>(loc, buf, map, indices);
+       iterArg.replaceAllUsesWith(partial);
+ 
+       // Update the state of the buffer at the end of loop.
+       rewriter.setInsertionPoint(yield);
+-      rewriter.create<AffineStoreOp>(loc, yieldOperand, buf, map, ValueRange());
++      rewriter.create<AffineStoreOp>(loc, yieldOperand, buf, map, indices);
+ 
+       // Load from the buffer after the loop and replace all uses.
+       rewriter.setInsertionPointAfter(loop);
+-      auto result = rewriter.create<AffineLoadOp>(loc, buf, map, ValueRange());
++      auto result = rewriter.create<AffineLoadOp>(loc, buf, map, indices);
+       yieldResult.replaceAllUsesWith(result);
+     }
+ 
+@@ -77,6 +89,34 @@ struct MaterializeReduction
+     : public MaterializeReductionBase<MaterializeReduction> {
+   void runOnOperation() override {
+     auto func = getOperation();
++    // Until indexing is generalized, reject unsupported nested parallel shapes
++    // instead of silently allowing the reduction state to alias across lanes.
++    if (func.walk([&](AffineForOp loop) {
++          if (!loop.getNumIterOperands())
++            return WalkResult::advance();
++          AffineForOp parallel;
++          for (auto parent = loop->getParentOfType<AffineForOp>(); parent;
++               parent = parent->getParentOfType<AffineForOp>()) {
++            if (parent->hasAttr("parallel")) {
++              if (parallel) {
++                loop.emitError("multiple enclosing parallel loops require generalized private reduction buffers");
++                return WalkResult::interrupt();
++              }
++              parallel = parent;
++            }
++          }
++          if (parallel && (!parallel.hasConstantBounds() ||
++                           parallel.getConstantLowerBound() != 0 ||
++                           parallel.getConstantUpperBound() <= 0 ||
++                           parallel.getStep() != 1)) {
++            loop.emitError("unsupported parallel reduction bounds or nesting");
++            return WalkResult::interrupt();
++          }
++          return WalkResult::advance();
++        }).wasInterrupted()) {
++      signalPassFailure();
++      return;
++    }
+     mlir::RewritePatternSet patterns(func.getContext());
+     patterns.add<MaterializeReductionPattern>(func.getContext());
+     (void)applyPatternsAndFoldGreedily(func, std::move(patterns));
