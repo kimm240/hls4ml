@@ -24,6 +24,8 @@ def parse_pool_layer(node, input_names, input_shapes, graph):
     dilations = get_onnx_attribute(node, 'dilations')
     if dilations is None:
         dilations = [1] * len(kernel_shape)
+    if any(dilation != 1 for dilation in dilations):
+        raise ValueError('ONNX pooling with non-unit dilation is not supported')
     layer['dilations'] = dilations
 
     if len(input_shapes[0]) == 3:  # 1D
