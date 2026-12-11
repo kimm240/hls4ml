@@ -1,0 +1,28 @@
+{
+  "state": "mixed_case_completed",
+  "scope": "two sequential safe and unsafe loops, experimental DSE fallback and native C++",
+  "fallback_seen": true,
+  "run_output": "mismatches=0/1024\n",
+  "steps": {
+    "mixed_opt": {
+      "exit_code": 0,
+      "wall_seconds": 0.0069137550017330796
+    },
+    "mixed_translate": {
+      "exit_code": 0,
+      "wall_seconds": 0.0029611350037157536
+    },
+    "mixed_compile": {
+      "exit_code": 0,
+      "wall_seconds": 3.997540824995667
+    },
+    "mixed_run": {
+      "exit_code": 0,
+      "wall_seconds": 0.002043863001745194
+    }
+  },
+  "limitations": [
+    "finite constructed case; not full model or RTL",
+    "proof of numerical output and fallback, not exhaustive structural rollback coverage"
+  ]
+}
