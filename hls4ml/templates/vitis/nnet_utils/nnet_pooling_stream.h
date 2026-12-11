@@ -92,8 +92,53 @@ void compute_pool_buffer_2d(const data_T &in_elem,
     }
 }
 
+// Correctness-first fallback for overlapping or padded MaxPool. Buffers the
+// full input image, so resource cost and throughput can be substantial.
+template <class data_T, class res_T, typename CONFIG_T>
+void max_pooling2d_buffered_cl(hls::stream<data_T> &data, hls::stream<res_T> &res) {
+    assert(data_T::size == CONFIG_T::n_filt && res_T::size == CONFIG_T::n_filt);
+    assert(CONFIG_T::pad_top < CONFIG_T::pool_height && CONFIG_T::pad_bottom < CONFIG_T::pool_height);
+    assert(CONFIG_T::pad_left < CONFIG_T::pool_width && CONFIG_T::pad_right < CONFIG_T::pool_width);
+    data_T image[CONFIG_T::in_height][CONFIG_T::in_width];
+    for (unsigned y = 0; y < CONFIG_T::in_height; y++) {
+        for (unsigned x = 0; x < CONFIG_T::in_width; x++) {
+            image[y][x] = data.read();
+        }
+    }
+    for (unsigned oy = 0; oy < CONFIG_T::out_height; oy++) {
+        for (unsigned ox = 0; ox < CONFIG_T::out_width; ox++) {
+            res_T output;
+            for (unsigned channel = 0; channel < CONFIG_T::n_filt; channel++) {
+                typename data_T::value_type best = 0;
+                bool seen = false;
+                for (unsigned ky = 0; ky < CONFIG_T::pool_height; ky++) {
+                    for (unsigned kx = 0; kx < CONFIG_T::pool_width; kx++) {
+                        const int iy = int(oy * CONFIG_T::stride_height + ky) - int(CONFIG_T::pad_top);
+                        const int ix = int(ox * CONFIG_T::stride_width + kx) - int(CONFIG_T::pad_left);
+                        if (iy >= 0 && iy < int(CONFIG_T::in_height) && ix >= 0 && ix < int(CONFIG_T::in_width)) {
+                            const typename data_T::value_type value = image[iy][ix][channel];
+                            if (!seen || value > best) best = value;
+                            seen = true;
+                        }
+                    }
+                }
+                assert(seen);
+                output[channel] = best;
+            }
+            res.write(output);
+        }
+    }
+}
+
 template <class data_T, class res_T, typename CONFIG_T>
 void pooling2d_cl(hls::stream<data_T> &data, hls::stream<res_T> &res) {
+    #pragma HLS inline recursive
+    if (CONFIG_T::pool_op == nnet::Max &&
+        (CONFIG_T::pad_top || CONFIG_T::pad_bottom || CONFIG_T::pad_left || CONFIG_T::pad_right ||
+         CONFIG_T::pool_height != CONFIG_T::stride_height || CONFIG_T::pool_width != CONFIG_T::stride_width)) {
+        max_pooling2d_buffered_cl<data_T, res_T, CONFIG_T>(data, res);
+        return;
+    }
     assert(CONFIG_T::implementation == conv_implementation::linebuffer &&
            "Only \"linebuffer\" implementation is supported in Vitis HLS.");
 
