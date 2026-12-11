@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "run_id": "yolo-lut8192-same96",
+  "stage": "full96",
+  "host": "user-A300AM4-TI5",
+  "cwd": "/home/user/ai-toolchain-benchmark-20261208/upstream/yolov5",
+  "argv": [
+    "bash",
+    "-c",
+    "ulimit -c 0; ulimit -s 65536; ulimit -v 10485760; exec nice -n 10 \"$@\"",
+    "bounded",
+    "/home/user/ai-toolchain-benchmark-20261208/.venv/bin/python",
+    "/home/user/ai-toolchain-benchmark-20261208/yolo/yolov5n_raw_heads_hls4ml_20261211/evaluate_lut8192_same96.py",
+    "--limit",
+    "96"
+  ],
+  "scope": "one commanded stage; excludes preparation before wrapper starts",
+  "state": "completed",
+  "wrapper_pid": 826425,
+  "start_utc": "2026-12-11T06:09:04.530942+00:00",
+  "child_pid": 826426,
+  "child_start_utc": "2026-12-11T06:09:04.531373+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-11T09:56:18.248203+00:00",
+  "wall_seconds": 13633.717230451,
+  "child_user_cpu_seconds": 13630.716257,
+  "child_system_cpu_seconds": 1.103901
+}
