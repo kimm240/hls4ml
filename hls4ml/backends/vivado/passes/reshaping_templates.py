@@ -1,3 +1,5 @@
+import math
+
 from hls4ml.backends.template import FunctionCallTemplate, LayerConfigTemplate
 from hls4ml.model.layers import Cropping1D, Cropping2D, Resize, Transpose, ZeroPadding1D, ZeroPadding2D
 from hls4ml.model.types import XnorPrecisionType
@@ -128,6 +130,38 @@ const unsigned* const {config_name}::perm_strides = {config_name}_perm_strides;
 transpose_function_template = 'nnet::transpose<{input_t}, {output_t}, {config_name}>({input}, {output});'
 
 
+def _static_transpose_indices(shape, perm):
+    """Return exact C-order input indices for a static transpose."""
+    shape = tuple(int(x) for x in shape)
+    perm = tuple(int(x) for x in perm)
+    if not shape or any(x <= 0 for x in shape) or sorted(perm) != list(range(len(shape))):
+        raise ValueError('StaticTranspose requires positive static dimensions and a complete permutation')
+    count = math.prod(shape)
+    if count > 65536:
+        raise ValueError('StaticTranspose is limited to 65536 elements to bound generated code size')
+    to_shape = tuple(shape[i] for i in perm)
+    strides = [math.prod(shape[i + 1 :]) for i in range(len(shape))]
+    perm_strides = tuple(strides[i] for i in perm)
+    indices = []
+    for i in range(count):
+        pos = i
+        offset = 0
+        for size, stride in zip(reversed(to_shape), reversed(perm_strides)):
+            pos, digit = divmod(pos, size)
+            offset += digit * stride
+        indices.append(offset)
+    return indices
+
+
+def _static_transpose_enabled(node):
+    enabled = node.model.config.get_layer_config(node).get('StaticTranspose', False)
+    if not isinstance(enabled, bool):
+        raise ValueError('StaticTranspose must be a boolean')
+    if enabled and node.model.config.get_config_value('IOType') != 'io_parallel':
+        raise ValueError('StaticTranspose currently requires io_parallel')
+    return enabled
+
+
 class TransposeConfigTemplate(LayerConfigTemplate):
     def __init__(self):
         super().__init__(Transpose)
@@ -137,7 +171,16 @@ class TransposeConfigTemplate(LayerConfigTemplate):
         perm = tuple(node.get_attr('perm'))
         name = f'config{node.index}'
         conf = transpose_config_gen(name, shape, perm)
-        return transpose_config_template.format(**conf)
+        config = transpose_config_template.format(**conf)
+        if not _static_transpose_enabled(node):
+            return config
+        indices = _static_transpose_indices(shape, perm)
+        assignments = '\n'.join(f'    output[{i}] = input[{idx}];' for i, idx in enumerate(indices))
+        return config + (
+            f'\ntemplate<class input_T, class output_T>\n'
+            f'void static_transpose_{name}(const input_T input[{len(indices)}], output_T output[{len(indices)}]) {{\n'
+            f'    #pragma HLS INLINE\n{assignments}\n}}\n'
+        )
 
 
 class TransposeFunctionTemplate(FunctionCallTemplate):
@@ -148,6 +191,8 @@ class TransposeFunctionTemplate(FunctionCallTemplate):
     def format(self, node):
         params = self._default_function_params(node)
         params['config_name'] = f'config{node.index}'
+        if _static_transpose_enabled(node):
+            return 'static_transpose_{config_name}<{input_t}, {output_t}>({input}, {output});'.format(**params)
         return self.template.format(**params)
 
 
