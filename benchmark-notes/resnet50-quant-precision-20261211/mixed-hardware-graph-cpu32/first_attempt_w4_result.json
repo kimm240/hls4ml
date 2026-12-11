@@ -1,0 +1,17 @@
+{
+  "state": "failed",
+  "started_utc": "2026-12-11T14:38:16.102091+00:00",
+  "scope": "32-input generic FINN hardware graph vs prehardware QONNX and Brevitas on CPU",
+  "bits_internal": 4,
+  "cases": [],
+  "limits": [
+    "CPU graph execution only, no RTL or device",
+    "not labeled classification accuracy",
+    "one CPU transpose remains",
+    "shared host per-sample CPU wall time not device latency"
+  ],
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/mixedpc_32_hardware_cpu_validation_20261211/run.py\", line 18, in <module>\n    assert len(x)==len(meta)==len(ref)==32\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "elapsed_seconds": 0.0882773269986501,
+  "finish_utc": "2026-12-11T14:38:16.190380+00:00"
+}
