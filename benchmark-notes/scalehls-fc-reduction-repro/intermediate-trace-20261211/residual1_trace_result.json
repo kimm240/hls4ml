@@ -1,0 +1,103 @@
+{
+  "state": "completed",
+  "scope": "one RF frame; manually patched first-head threshold base; compare three arrays before first residual, native CPU only",
+  "limitations": [
+    "array mapping inferred by allocation and last-write inspection",
+    "one frame is not a proof of equivalence",
+    "manual generated-code edit is not a compiler fix",
+    "instrumented time is not FPGA performance"
+  ],
+  "input_sha256": "cd4326792161f6974a51176df68c89a4e1ab0a68a1c2bd9371e4a5d966e313c7",
+  "reference_compile_wall_seconds": 0.3855777139979182,
+  "reference_compile_exit": 0,
+  "generated_compile_wall_seconds": 76.30432165699312,
+  "generated_compile_exit": 0,
+  "layers": {
+    "head": {
+      "generated_array": "v7",
+      "total": 1024,
+      "matched": 1024,
+      "mismatched": 0,
+      "max_abs_error": 0,
+      "first_mismatches": []
+    },
+    "a1": {
+      "generated_array": "v6",
+      "total": 1024,
+      "matched": 902,
+      "mismatched": 122,
+      "max_abs_error": 114,
+      "first_mismatches": [
+        {
+          "channel": 0,
+          "position": 8,
+          "reference": 153,
+          "generated": 39
+        },
+        {
+          "channel": 0,
+          "position": 9,
+          "reference": 127,
+          "generated": 13
+        },
+        {
+          "channel": 0,
+          "position": 10,
+          "reference": 122,
+          "generated": 9
+        },
+        {
+          "channel": 0,
+          "position": 11,
+          "reference": 112,
+          "generated": 0
+        },
+        {
+          "channel": 0,
+          "position": 12,
+          "reference": 105,
+          "generated": 0
+        }
+      ]
+    },
+    "b1": {
+      "generated_array": "v5",
+      "total": 1024,
+      "matched": 131,
+      "mismatched": 893,
+      "max_abs_error": 36,
+      "first_mismatches": [
+        {
+          "channel": 0,
+          "position": 7,
+          "reference": 23,
+          "generated": 21
+        },
+        {
+          "channel": 0,
+          "position": 8,
+          "reference": 23,
+          "generated": 24
+        },
+        {
+          "channel": 0,
+          "position": 9,
+          "reference": 23,
+          "generated": 22
+        },
+        {
+          "channel": 0,
+          "position": 10,
+          "reference": 23,
+          "generated": 21
+        },
+        {
+          "channel": 0,
+          "position": 11,
+          "reference": 23,
+          "generated": 21
+        }
+      ]
+    }
+  }
+}
