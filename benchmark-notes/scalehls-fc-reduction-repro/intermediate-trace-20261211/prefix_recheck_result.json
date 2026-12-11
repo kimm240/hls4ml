@@ -1,0 +1,23 @@
+{
+  "scope": "Rerun existing binaries for minimal pure-prefix loop-perfection plus tiling regression; native C++ only",
+  "limitations": [
+    "executables were not rebuilt during this recheck",
+    "not full-model or RTL performance",
+    "guarded full compiler includes additional changes"
+  ],
+  "baseline": {
+    "exit_code": 1,
+    "stdout": "0,4: expected=0 actual=765\n0,5: expected=0 actual=765\n0,6: expected=0 actual=765\n0,7: expected=0 actual=765\n0,8: expected=0 actual=765\n0,9: expected=0 actual=765\n0,10: expected=0 actual=765\n0,11: expected=0 actual=765\nmismatches=744/1024\n",
+    "stderr": "",
+    "wall_seconds": 0.0018443509979988448,
+    "binary_sha256": "18ffda23e81fc55de0b31be24d92d4f4fad9273aa4be9bdef20d4488d8f973f9"
+  },
+  "guarded": {
+    "exit_code": 0,
+    "stdout": "mismatches=0/1024\n",
+    "stderr": "",
+    "wall_seconds": 0.001654305997362826,
+    "binary_sha256": "ce6177242b622849470ba5371516801eab9845a1699ab190cb4d45e132ae8296"
+  },
+  "state": "expected_behavior_observed"
+}
