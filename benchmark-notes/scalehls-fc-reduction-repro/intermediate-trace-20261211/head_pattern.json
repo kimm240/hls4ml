@@ -1,0 +1,33 @@
+{
+  "state": "completed",
+  "scope": "one real input, first head array comparison and generated source inspection; no compiler fix or universal proof",
+  "input_sha256": "cd4326792161f6974a51176df68c89a4e1ab0a68a1c2bd9371e4a5d966e313c7",
+  "generated_source_sha256": "2392a87e2bbda2ff8fb637012ee26e45bbe8bc370f90f259a2b4a78a2bff23a7",
+  "total": 1024,
+  "mismatched": 336,
+  "by_channel": {
+    "0": 112,
+    "4": 112,
+    "6": 112
+  },
+  "by_position_block_16": {
+    "1": 48,
+    "2": 48,
+    "3": 48,
+    "4": 48,
+    "5": 48,
+    "6": 48,
+    "7": 48
+  },
+  "generated_expressions": [
+    "int v18 = ((v12 * 16) == 0) ? v16 : v17;",
+    "int v2072 = ((v12 * 16) == 0) ? v2071 : v18;",
+    "v10[0] = v2072;"
+  ],
+  "hypothesis": "loop-carried threshold base can reuse odd-channel base for even channel after first spatial tile; awaiting manual counterfactual",
+  "limitations": [
+    "head array mapping inferred by allocation and writes, not formal proof",
+    "single input",
+    "manual generated-code patch is not an upstream compiler fix"
+  ]
+}
