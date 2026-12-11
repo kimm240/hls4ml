@@ -1,0 +1,13 @@
+{
+  "state": "completed",
+  "scope": "experimental standalone pass skips preflight-rejected bands; DSE behavior unchanged",
+  "limitations": [
+    "not yet a complete DSE solution",
+    "clean project source build with prebuilt MLIR dependencies",
+    "semantic verification required"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 274.04416540500097,
+  "scalehls-skip-opt_sha256": "8001416afa9f671dd21154d31925d2d61d6087bf9c2ed73fdf3ea19c35da8944",
+  "scalehls-skip-translate_sha256": "8df1f6cb0f68a1952a1b828ce859eb4f484b5163ade6daf01518709b74f4ba4c"
+}
