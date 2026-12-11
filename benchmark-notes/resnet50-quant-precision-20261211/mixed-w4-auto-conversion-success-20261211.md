@@ -1,0 +1,9 @@
+# Mixed W4 ResNet-50 automatic FINN graph conversion
+
+A complete rerun from the same mixed per-channel W4-internal/W8-endpoints A8 QONNX checkpoint passed FINN hardware-operator graph conversion using the combined spatial ReduceMean-to-GlobalAveragePool and multithreshold bias changes. It produced 201 graph nodes: 200 fpgadataflow-domain nodes and one standard-domain initial Transpose that remains outside that hardware graph. The previous conversion had failed with ReduceMean/Reshape/MatMul embedded between hardware nodes. The successful result includes experimental fork and Im2Col streamlining passes.
+
+On three tested input images, the pre-hardware converted graph preserved the Brevitas top-1 but all 1000 scores differed; the largest absolute score difference over those three was 0.29870224. In the earlier original-rewrite 32-image test, 31/32 top-1 values matched. These numerical discrepancies remain under investigation, so graph conversion is not proof of model correctness. The exploratory W4 quantized model matched FP32 top-1 on only 6/32 unlabeled inputs.
+
+Conversion wrapper elapsed 491.36 s under shared load, including initial conversion, streamlining, saved intermediate graph hashes and three CPU checks; the final hardware-operator conversion stage took 205.47 s. These are not agent specification-to-validation development time. They are not FPGA latency, physical synthesis, area or a timing-closure result. Mixed W6 conversion, default-folding analytical resource estimation, and one-input CPU execution of each converted hardware graph are in progress or queued. Default analytical estimates will not prove board fit or performance.
+
+Original artifacts, scripts and per-stage records: benchmark PC `resnet50_comparison/finn/quant4mixedpc_auto_spatial_conversion_20261211/`. No PR.
