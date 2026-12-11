@@ -1,0 +1,5 @@
+# Experimental standalone ScaleHLS loop fallback
+
+The existing experimental guard rejects loop bands it cannot safely perfect and makes the standalone pass fail. This experiment changes only that standalone pass to leave a rejected band unchanged and continue. It is applied on top of the previously recorded combined guard patch; it is not a complete independent upstream patch.
+
+A memory-capped build and numerical tests are in progress. Tests cover the initialized upstream test, the mutable-prefix case, the mutable-prefix case followed by tiling, and a safe pure-prefix case followed by tiling. The results are not yet available. In particular, a successful standalone pass must not be interpreted as evidence that arbitrary later transformations, DSE, full models, RTL or FPGA execution are safe. Existing upstream FileCheck expects a transformed IR and may need an explicitly reviewed compatibility decision. The patch and scripts require the earlier workspace and prebuilt MLIR/LLVM dependencies. No PR has been sent.
