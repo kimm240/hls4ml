@@ -1,0 +1,52 @@
+{
+  "scope": "Deterministic mutable-prefix-load semantic counterexample; native C++, not RTL",
+  "state": "completed",
+  "limitations": [
+    "small constructed example, not full upstream test or model",
+    "baseline includes QoR change though standalone passes used",
+    "candidate has multiple experimental changes"
+  ],
+  "steps": {
+    "original_translate": {
+      "exit_code": 0,
+      "wall_seconds": 0.014371397999639157
+    },
+    "baseline_perfect": {
+      "exit_code": 0,
+      "wall_seconds": 0.0055228220007847995
+    },
+    "baseline_tile": {
+      "exit_code": 0,
+      "wall_seconds": 0.005656216999341268
+    },
+    "baseline_translate": {
+      "exit_code": 0,
+      "wall_seconds": 0.0030332550013554282
+    },
+    "candidate_perfect": {
+      "exit_code": 1,
+      "wall_seconds": 0.005531114002224058
+    },
+    "original_compile": {
+      "exit_code": 0,
+      "wall_seconds": 3.846256615994207
+    },
+    "tiled_compile": {
+      "exit_code": 0,
+      "wall_seconds": 3.8474932460012496
+    },
+    "original_run": {
+      "exit_code": 0,
+      "wall_seconds": 0.0016670389959472232
+    },
+    "tiled_run": {
+      "exit_code": 1,
+      "wall_seconds": 0.0013870819966541603
+    }
+  },
+  "original_run_exit": 0,
+  "tiled_run_exit": 1,
+  "original_run_excerpt": "mismatches=0/1024\n",
+  "tiled_run_excerpt": "0,4 expected=4 got=304\n0,5 expected=5 got=305\n0,6 expected=6 got=306\n0,7 expected=7 got=307\nmismatches=744/1024\n",
+  "candidate_perfect_excerpt": "/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_mutating_prefix_semantics_20261211/input.mlir:4:18: remark: guard rejected non-arithmetic or effectful boundary operation\n      %initial = affine.load %out[%c, 0] : memref<8x128xi32>\n                 ^\n/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_mutating_prefix_semantics_20261211/input.mlir:4:18: note: see current operation: %0 = affine.load %arg0[%arg1, 0] : memref<8x128xi32>\n/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_mutating_prefix_semantics_20261211/input.mlir:2:3: error: unsafe loop perfection: unsupported prefix or suffix dependency\n  func.func @prefix(%out: memref<8x128xi32>) {\n  ^\n/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_mutating_prefix_semantics_20261211/input.mlir:2:3: note: see current operation: \n\"func.func\"() ({\n^bb0(%arg0: memref<8x128xi32>):\n  \"affine.for\"() ({\n  ^bb0(%arg1: index):\n    %0 = \"affine.load\"(%arg0, %arg1) {map = affine_map<(d0) -> (d0, 0)>} : (memref<8x128xi32>, index) -> i32\n    \"affine.for\"() ({\n    ^bb0(%arg2: index):\n      %1 = \"affine.load\"(%arg0, %arg1, %arg2) {map = affine_map<(d0, d1) -> (d0, d1)>} : (memref<8x128xi32>, index, index) -> i32\n      %2 = \"ar"
+}
