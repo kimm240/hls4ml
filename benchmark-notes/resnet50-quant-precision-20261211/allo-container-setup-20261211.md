@@ -1,0 +1,7 @@
+# Allo same-RF-model setup
+
+The pinned image `chhzh123/allo@sha256:0e2bde6dc9e72c287bd31f7d3991c99358c2233197940f0504957a1a02bcec71` downloaded successfully (3416.76 s wall, shared network and machine; image setup time, not model build or agent development time). Its default Python and its conda `allo` environment do not contain the Allo package or PyTorch. The environment does include the prebuilt LLVM/MLIR source at commit `6b09f739c4d085dc39eb9ff220c786bc3aa8c7fb`, exactly the LLVM commit in the selected Allo repository's FPGA Dockerfile. Matching source revision alone does not prove ABI compatibility or a successful build.
+
+Prepared detached Allo checkout `cd4522690c49caea31ca34b6e1776768470902bb` and a resource-guarded container job that installs Python dependencies and CPU PyTorch, builds Allo with two threads, then attempts the existing original RF Conv1d model and an equivalent Conv2d/AvgPool rewrite, in sequence. Only the cloned build worktree and dedicated output directories are writable; the benchmark workspace is mounted read-only. Package installation requires network access. The job is queued behind ongoing FINN retries and memory safeguards. There is no Allo model execution, generated HLS, synthesis, or measured latency result yet.
+
+Scripts, progress and per-stage wall times: benchmark PC `engines/allo-container-rf-run-20261211/`. Image and probe logs: `engines/allo-docker-pull-20261211/`. The models use FP32 weights and are not bit-identical to the low-bit physical board model. Agent development time was not recorded.
