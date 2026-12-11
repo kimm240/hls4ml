@@ -32,3 +32,7 @@ Following the first-head manual edit, one input produced 1,024/1,024 matching he
 ## First residual threshold-base counterfactual
 
 Replacing eight additional first-residual generated C++ threshold-base expressions with their intended channel offsets resulted in 1,024/1,024 matching first-residual first-convolution activations on the same single frame (previously 902/1,024). The next convolution still matches only 352/1,024, with 672 differing, and final outputs still differ. This manual generated-code edit is not a compiler fix; equivalence beyond this input is unproven. Compilation took 75.13 seconds under concurrent load and is not an FPGA performance measurement. See `residual1_manual_base_result.json` and `run_residual1_manual_base.py`.
+
+## Second residual convolution counterfactual
+
+After the previous manual changes, replacing four threshold-base expressions in the second convolution yielded 1,024/1,024 matching values for head, first residual first convolution and first residual second convolution on the same single frame. This remains a manual generated-code counterfactual, not a compiler fix, and does not establish full-model correctness. The first probe invocation failed because the script regex was wrong; that failure is recorded separately. `residual1_conv2_manual_result.json` contains the successful retry and final outputs.
