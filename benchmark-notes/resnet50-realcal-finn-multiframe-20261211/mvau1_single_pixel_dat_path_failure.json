@@ -1,0 +1,37 @@
+{
+  "state": "failed",
+  "start_utc": "2026-12-11T13:01:44.241743+00:00",
+  "scope": "One actual ResNet50 intermediate pixel through synthesized MVAU_hls_1 IP in XSim, compared with generic graph",
+  "limits": [
+    "one pixel and one input only, not full layer or model validation",
+    "IP input weights supplied directly as stream, not connected weight streamer or AXI",
+    "one-image-calibrated graph, not matched-calibration build",
+    "analytical cycles and simulated node cycles exclude surrounding operations, transfers and FPGA timing closure",
+    "shared host and 6 GiB virtual-memory cap"
+  ],
+  "input_name": "bus.jpg",
+  "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+  "ip_path": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_codegen_legal_simd_20261211/work/code_gen_ipgen_MVAU_hls_1_f6cozww4/project_MVAU_hls_1/sol1/impl/ip",
+  "reference_graph_seconds": 17.187277632998303,
+  "full_input_shape": [
+    1,
+    56,
+    56,
+    64
+  ],
+  "full_output_shape": [
+    1,
+    56,
+    56,
+    64
+  ],
+  "input_pixel_sha256": "b073abb2e27e4d0de56a8806e91a6b3cf65c769e3bd81df43652845b3cfd7fcf",
+  "analytical_cycles_single_pixel": 4096,
+  "prepare_seconds": 4.291930529005185,
+  "simdir": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_mvau1_single_pixel_rtlsim_20261211/work/rtlsim_MVAU_hls_1_a223sa54",
+  "copied_dat_files": [],
+  "error": "RuntimeError('basic_string::_M_construct null not valid')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_mvau1_single_pixel_rtlsim_20261211/run.py\", line 48, in <module>\n    inst.execute_node(ctx,hardware.graph);d['rtl_wall_seconds']=time.monotonic()-ts\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/custom_op/fpgadataflow/hls/matrixvectoractivation_hls.py\", line 424, in execute_node\n    sim = self.get_rtlsim()\n          ^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/custom_op/fpgadataflow/hwcustomop.py\", line 190, in get_rtlsim\n    sim = finnxsi.load_sim_obj(sim_base, sim_rel, tracefile)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/xsi/__init__.py\", line 116, in wrapper\n    return getattr(_adapter_module, name)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/finn_xsi/finn_xsi/adapter.py\", line 166, in load_sim_obj\n    sim = SimEngine(\n          ^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/finn_xsi/finn_xsi/sim_engine.py\", line 30, in __init__\n    top = xsi.Design(xsi.Kernel(kernel), design, wdb, xsim_dir)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: basic_string::_M_construct null not valid\n",
+  "wall_seconds": 24.180024401000992,
+  "finish_utc": "2026-12-11T13:02:08.421783+00:00"
+}
