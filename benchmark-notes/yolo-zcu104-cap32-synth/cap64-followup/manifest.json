@@ -338,5 +338,6 @@
     "project.tcl": "9da8aec48e485ffb2c9d0c99377d197128e17c7e68fef80f1a101430fca6bd07",
     "vivado_synth.tcl": "d6bb2f738e302d84312560c353c41f3559f8890f9ed7da269745067b73c5e152"
   },
-  "prepare_wall_seconds": 0.17909984599828022
+  "prepare_wall_seconds": 0.17909984599828022,
+  "reference_archive_sha256_at_preflight": "f776f6d03390922dceb91d23bd0f8939c1753e602f8fd347f9bf98a510e13529"
 }
