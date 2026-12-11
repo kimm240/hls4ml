@@ -1,0 +1,408 @@
+{
+  "state": "failed",
+  "scope": "FINN per-node IP-generation preparation on optimized 200-node ResNet50 partition",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "clock_ns": 10,
+  "start_utc": "2026-12-11T11:08:18.960622+00:00",
+  "nodes": [
+    {
+      "index": 0,
+      "name": "Thresholding_rtl_0",
+      "op_type": "Thresholding_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.005285465995257255
+    },
+    {
+      "index": 1,
+      "name": "FMPadding_rtl_0",
+      "op_type": "FMPadding_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.000637917997664772
+    },
+    {
+      "index": 2,
+      "name": "ConvolutionInputGenerator_rtl_0",
+      "op_type": "ConvolutionInputGenerator_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.001172759999462869
+    },
+    {
+      "index": 3,
+      "name": "MVAU_hls_0",
+      "op_type": "MVAU_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.2386740150031983
+    },
+    {
+      "index": 4,
+      "name": "Pool_hls_0",
+      "op_type": "Pool_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.0006089029993745498
+    },
+    {
+      "index": 5,
+      "name": "DuplicateStreams_hls_0",
+      "op_type": "DuplicateStreams_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.0003280509990872815
+    },
+    {
+      "index": 6,
+      "name": "MVAU_rtl_0",
+      "op_type": "MVAU_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.2927297339992947
+    },
+    {
+      "index": 7,
+      "name": "MVAU_hls_1",
+      "op_type": "MVAU_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.1441156580040115
+    },
+    {
+      "index": 8,
+      "name": "ElementwiseMul_hls_0",
+      "op_type": "ElementwiseMul_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.0020500419996096753
+    },
+    {
+      "index": 9,
+      "name": "FMPadding_rtl_1",
+      "op_type": "FMPadding_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.00034989300183951855
+    },
+    {
+      "index": 10,
+      "name": "ConvolutionInputGenerator_rtl_1",
+      "op_type": "ConvolutionInputGenerator_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.0011035589996026829
+    },
+    {
+      "index": 11,
+      "name": "ElementwiseAdd_hls_0",
+      "op_type": "ElementwiseAdd_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.0020168880000710487
+    },
+    {
+      "index": 12,
+      "name": "MVAU_hls_2",
+      "op_type": "MVAU_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.7030228090006858
+    },
+    {
+      "index": 13,
+      "name": "MVAU_rtl_1",
+      "op_type": "MVAU_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.2886025100015104
+    },
+    {
+      "index": 14,
+      "name": "ElementwiseMul_hls_1",
+      "op_type": "ElementwiseMul_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.001944550996995531
+    },
+    {
+      "index": 15,
+      "name": "ElementwiseAdd_hls_1",
+      "op_type": "ElementwiseAdd_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.002075900003546849
+    },
+    {
+      "index": 16,
+      "name": "ElementwiseAdd_hls_2",
+      "op_type": "ElementwiseAdd_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.0012491250017774291
+    },
+    {
+      "index": 17,
+      "name": "Thresholding_rtl_1",
+      "op_type": "Thresholding_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.004204110002319794
+    },
+    {
+      "index": 18,
+      "name": "DuplicateStreams_hls_1",
+      "op_type": "DuplicateStreams_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.00032396300230175257
+    },
+    {
+      "index": 19,
+      "name": "ElementwiseMul_hls_2",
+      "op_type": "ElementwiseMul_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.0013362099998630583
+    },
+    {
+      "index": 20,
+      "name": "MVAU_hls_3",
+      "op_type": "MVAU_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.35024213299766416
+    },
+    {
+      "index": 21,
+      "name": "FMPadding_rtl_2",
+      "op_type": "FMPadding_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.0004248350014677271
+    },
+    {
+      "index": 22,
+      "name": "ConvolutionInputGenerator_rtl_2",
+      "op_type": "ConvolutionInputGenerator_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.0007645570003660396
+    },
+    {
+      "index": 23,
+      "name": "MVAU_hls_4",
+      "op_type": "MVAU_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.6902267820041743
+    },
+    {
+      "index": 24,
+      "name": "MVAU_rtl_2",
+      "op_type": "MVAU_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.2817172240029322
+    },
+    {
+      "index": 25,
+      "name": "ElementwiseMul_hls_3",
+      "op_type": "ElementwiseMul_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.001962877002370078
+    },
+    {
+      "index": 26,
+      "name": "ElementwiseAdd_hls_3",
+      "op_type": "ElementwiseAdd_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.001824403996579349
+    },
+    {
+      "index": 27,
+      "name": "ElementwiseAdd_hls_4",
+      "op_type": "ElementwiseAdd_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.0012104220004403032
+    },
+    {
+      "index": 28,
+      "name": "Thresholding_rtl_2",
+      "op_type": "Thresholding_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.004312254997785203
+    },
+    {
+      "index": 29,
+      "name": "DuplicateStreams_hls_2",
+      "op_type": "DuplicateStreams_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.00034514399885665625
+    },
+    {
+      "index": 30,
+      "name": "ElementwiseMul_hls_4",
+      "op_type": "ElementwiseMul_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.0015310390008380637
+    },
+    {
+      "index": 31,
+      "name": "MVAU_hls_5",
+      "op_type": "MVAU_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.3635606359966914
+    },
+    {
+      "index": 32,
+      "name": "FMPadding_rtl_3",
+      "op_type": "FMPadding_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.00038509900332428515
+    },
+    {
+      "index": 33,
+      "name": "ConvolutionInputGenerator_rtl_3",
+      "op_type": "ConvolutionInputGenerator_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.00073776700446615
+    },
+    {
+      "index": 34,
+      "name": "MVAU_hls_6",
+      "op_type": "MVAU_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.7423963330002152
+    },
+    {
+      "index": 35,
+      "name": "MVAU_rtl_3",
+      "op_type": "MVAU_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.2884375319990795
+    },
+    {
+      "index": 36,
+      "name": "ElementwiseMul_hls_5",
+      "op_type": "ElementwiseMul_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.002141874996596016
+    },
+    {
+      "index": 37,
+      "name": "ElementwiseAdd_hls_5",
+      "op_type": "ElementwiseAdd_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.001851355998951476
+    },
+    {
+      "index": 38,
+      "name": "ElementwiseAdd_hls_6",
+      "op_type": "ElementwiseAdd_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.001226141997904051
+    },
+    {
+      "index": 39,
+      "name": "Thresholding_rtl_3",
+      "op_type": "Thresholding_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.004939402999298181
+    },
+    {
+      "index": 40,
+      "name": "DuplicateStreams_hls_3",
+      "op_type": "DuplicateStreams_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.00040819300193106756
+    },
+    {
+      "index": 41,
+      "name": "ConvolutionInputGenerator_rtl_4",
+      "op_type": "ConvolutionInputGenerator_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.0010061149951070547
+    },
+    {
+      "index": 42,
+      "name": "MVAU_hls_7",
+      "op_type": "MVAU_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.716722122997453
+    },
+    {
+      "index": 43,
+      "name": "MVAU_rtl_4",
+      "op_type": "MVAU_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 2.3567090689975885
+    },
+    {
+      "index": 44,
+      "name": "FMPadding_rtl_4",
+      "op_type": "FMPadding_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.0003704609989654273
+    },
+    {
+      "index": 45,
+      "name": "ConvolutionInputGenerator_rtl_5",
+      "op_type": "ConvolutionInputGenerator_rtl",
+      "kind": "RTL",
+      "status": "completed",
+      "seconds": 0.0007456410021404736
+    },
+    {
+      "index": 46,
+      "name": "ElementwiseMul_hls_6",
+      "op_type": "ElementwiseMul_hls",
+      "kind": "HLS",
+      "status": "completed",
+      "seconds": 0.0013952320005046204
+    },
+    {
+      "index": 47,
+      "name": "MVAU_hls_8",
+      "op_type": "MVAU_hls",
+      "kind": "HLS",
+      "status": "failed",
+      "seconds": 2.7739949739989243,
+      "error": "AssertionError('HLS synthesis of MatrixVectorActivation requires: SIMD >= MW / 1024. This is not fulfilled with: SIMD=1 and MW=1152 for node: MVAU_hls_8.')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_codegen_20261211/run.py\", line 23, in <module>\n    if kind!='other':_codegen_single_node(n,m,d['target'],d['clock_ns'])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/fpgadataflow/prepare_ip.py\", line 54, in _codegen_single_node\n    inst.code_generation_ipgen(model, fpgapart, clk)\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/custom_op/fpgadataflow/hls/matrixvectoractivation_hls.py\", line 144, in code_generation_ipgen\n    super().code_generation_ipgen(model, fpgapart, clk)\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/custom_op/fpgadataflow/hlsbackend.py\", line 157, in code_generation_ipgen\n    self.defines(\"ipgen\")\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/custom_op/fpgadataflow/hls/matrixvectoractivation_hls.py\", line 186, in defines\n    assert condition, msg\n           ^^^^^^^^^\nAssertionError: HLS synthesis of MatrixVectorActivation requires: SIMD >= MW / 1024. This is not fulfilled with: SIMD=1 and MW=1152 for node: MVAU_hls_8.\n"
+    }
+  ],
+  "limits": [
+    "Generates HLS C++ and RTL templates per operator only; no HLS synthesis, stitched top-level, simulation or board bitstream",
+    "default folding exceeds target BRAM estimates",
+    "on shared machine with memory limit",
+    "CPU preprocessing transpose not included"
+  ],
+  "input_sha256": "1770ec3aecb6737f5753353db39950588a84fa43913fedb2186f193af673bd1a",
+  "total_nodes": 200,
+  "current_index": 47,
+  "current_name": "MVAU_hls_8",
+  "current_type": "MVAU_hls",
+  "elapsed_seconds": 13.616658308004844,
+  "finish_utc": "2026-12-11T11:08:32.577304+00:00"
+}
