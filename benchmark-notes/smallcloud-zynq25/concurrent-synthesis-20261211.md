@@ -1,0 +1,5 @@
+# SmallCloudNet full-model synthesis started
+
+On 2026-12-11 at 02:04:11 UTC, the serial convolution / compact broadcast / memory-interface variant began Vitis HLS synthesis targeting xc7z020clg400-1 at 40 ns. The earlier queue had waited for the unmodified RF HLS job to finish; it was replaced by a queue that starts when at least 44 GiB are available. An independent process-tree memory monitor was attached. Other RF builds were still running, so build time will include concurrent host contention and is not directly comparable to isolated wall times.
+
+The prerequisite C simulation verified one synthetic 32×32 image against the previous HLS variant; it is not a full real-image validation of this variant. Synthesis is **running**, and no RTL correctness, final resources, latency, place-and-route, or board execution is claimed. The queue records elapsed wall time and tool/report status once complete. Restarting the host may interrupt the process; a status file alone is not proof that it remains live.
