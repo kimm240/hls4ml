@@ -1,6 +1,6 @@
 {
   "state": "completed",
-  "created_utc": "2026-12-11T13:12:08.517688+00:00",
+  "created_utc": "2026-12-11T13:44:50.790275+00:00",
   "scope": "full-model hls4ml fixed32 CPU Csim scores versus FP32 ONNX same completed COCO inputs",
   "cases": [
     {
@@ -80,6 +80,32 @@
       "max_abs_error": 0.006096419999999991,
       "mean_abs_error": 0.0011347344348600018,
       "worst_output_index": 94
+    },
+    {
+      "name": "000000000034.jpg",
+      "input_sha256": "4b7fae4dfde218b1736612e8fc9263f6d9e0270422b462a91f5c3ca595eeeb9c",
+      "ref_file_sha256": "240c378f1a8ac676152f9aa735768215b70ad8c730510589de8959af40319041",
+      "csim_file_sha256": "4d2507105d483d2e05542ed8f44fb7db64cb8724a171195f637c9af68bbf2422",
+      "ref_top5": [
+        340,
+        9,
+        351,
+        516,
+        709
+      ],
+      "csim_top5": [
+        340,
+        9,
+        351,
+        516,
+        709
+      ],
+      "top5_exact_order": true,
+      "top5_set_equal": true,
+      "reference_top1_minus_top2": 5.953297441,
+      "max_abs_error": 0.002175508999999992,
+      "mean_abs_error": 0.00030350061982209985,
+      "worst_output_index": 401
     }
   ],
   "limits": [
@@ -87,6 +113,6 @@
     "few images and no ImageNet labels, no accuracy claim",
     "text output precision can affect numeric comparisons",
     "fixed32 applies to 57 typedefs only",
-    "running experiment, incremental snapshot"
+    "snapshot of completed cases; verify source state separately"
   ]
 }
