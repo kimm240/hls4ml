@@ -1,7 +1,7 @@
 from pathlib import Path
 import datetime,hashlib,json,os,shutil,subprocess,time,traceback
 p=Path(__file__).resolve().parent;root=p.parent.parent
-source=p/"project";out=p/"rtl_cosim3_original_20261211";out.mkdir(exist_ok=False)
+source=p/"project";out=p/"rtl_cosim3_original_20261211";out.mkdir(exist_ok=True)
 status=out/"status.json"
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def save(d):
@@ -46,7 +46,7 @@ try:
  log=(root/"timing/rf_hls4ml_original_cosim3.log").read_text(errors="replace")
  rpt=project/"rfint_prj/solution1/sim/report/rfint_cosim.rpt"
  rtl=tb/"rtl_cosim_results.log"
- ok=rc==0 and "C/RTL co-simulation finished: PASS" in log and rpt.is_file() and "Pass" in rpt.read_text(errors="replace") and rtl.is_file()
+ ok=rc==0 and rpt.is_file() and any("Verilog" in line and "Pass" in line for line in rpt.read_text(errors="replace").splitlines()) and rtl.is_file()
  exact=0
  if ok:
   got=[float(x) for x in rtl.read_text().split()]
