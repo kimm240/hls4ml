@@ -14,7 +14,7 @@ try:
  graphfile=p/"raw_heads_channels_last_forkfixed.onnx"
  d["graph_sha256"]=hashlib.sha256(graphfile.read_bytes()).hexdigest()
  model=onnx.load(str(graphfile))
- cfg=hls4ml.utils.config_from_onnx_model(model,granularity="name",backend="Vitis",default_precision="fixed<16,6>")
+ cfg=hls4ml.utils.config_from_onnx_model(model,granularity="name",backend="Vitis",default_precision="fixed<16,6>",default_reuse_factor=4096)
  cfg["Model"]["ReuseFactor"]=4096
  out=p/"verified_hls_graph_stream"
  graph=hls4ml.converters.convert_from_onnx_model(model,hls_config=cfg,backend="Vitis",io_type="io_stream",output_dir=str(out))
