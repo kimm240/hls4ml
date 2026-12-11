@@ -1,0 +1,81 @@
+{
+  "state": "completed",
+  "scope": "Isolate MoveLinearPastFork and subsequent Streamline output differences on two real inputs of calibrated ResNet50 QONNX",
+  "limitations": [
+    "two selected inputs; not complete semantic proof",
+    "zidane and satellite were not used for one-image bus calibration",
+    "satellite image out of ImageNet domain",
+    "CPU QONNX, no FPGA inference"
+  ],
+  "cases": [
+    {
+      "name": "zidane.jpg",
+      "input_sha256": "2606421caa30455d8d6603a7c52229d128043775092cc9bb4eba7e8cdf4a4e7a",
+      "baseline_vs_fork": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "allclose_1e_3": true,
+        "top1_a": 834,
+        "top1_b": 834
+      },
+      "fork_vs_final": {
+        "exact_matches": 0,
+        "max_abs_error": 0.07293146848678589,
+        "mean_abs_error": 0.013306880369782448,
+        "allclose_1e_3": false,
+        "top1_a": 834,
+        "top1_b": 834
+      },
+      "baseline_vs_final": {
+        "exact_matches": 0,
+        "max_abs_error": 0.07293146848678589,
+        "mean_abs_error": 0.013306880369782448,
+        "allclose_1e_3": false,
+        "top1_a": 834,
+        "top1_b": 834
+      },
+      "wall_seconds": [
+        5.951282279995212,
+        6.07719900200027,
+        6.714766204000625
+      ]
+    },
+    {
+      "name": "cloudsen_patch_2_u8_resized",
+      "input_sha256": "556931c98c7a61009213a10d5cc9472bed571816eee3a7111398c44fcd2ff6eb",
+      "baseline_vs_fork": {
+        "exact_matches": 1000,
+        "max_abs_error": 0,
+        "mean_abs_error": 0,
+        "allclose_1e_3": true,
+        "top1_a": 80,
+        "top1_b": 80
+      },
+      "fork_vs_final": {
+        "exact_matches": 0,
+        "max_abs_error": 0.05999398231506348,
+        "mean_abs_error": 0.010374578647315502,
+        "allclose_1e_3": false,
+        "top1_a": 80,
+        "top1_b": 80
+      },
+      "baseline_vs_final": {
+        "exact_matches": 0,
+        "max_abs_error": 0.05999398231506348,
+        "mean_abs_error": 0.010374578647315502,
+        "allclose_1e_3": false,
+        "top1_a": 80,
+        "top1_b": 80
+      },
+      "wall_seconds": [
+        5.984145424001326,
+        6.078041633001703,
+        6.778872978000436
+      ]
+    }
+  ],
+  "fork_transform_seconds": 1.0317666030023247,
+  "fork_only_sha256": "0b71c942bd82546c4ec99b61da634b1629c71a37b357073af7e50c6975b728f5",
+  "case": "cloudsen_patch_2_u8_resized"
+}
