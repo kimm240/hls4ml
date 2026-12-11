@@ -1,0 +1,61 @@
+{
+  "state": "completed",
+  "scope": "Experimental Streamline with first two scalar MatMul reorder candidates excluded after fork rewrite",
+  "limitations": [
+    "three inputs do not prove equivalence",
+    "CPU QONNX only; no FPGA or full FINN conversion",
+    "bus image used for calibration"
+  ],
+  "cases": [
+    {
+      "name": "bus.jpg",
+      "sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+      "exact_matches": 0,
+      "max_abs_error": 0.08324146270751953,
+      "top1_before": 654,
+      "top1_after": 654,
+      "inference_seconds": [
+        5.993030477002321,
+        6.690518427996722
+      ]
+    },
+    {
+      "name": "zidane.jpg",
+      "sha256": "2606421caa30455d8d6603a7c52229d128043775092cc9bb4eba7e8cdf4a4e7a",
+      "exact_matches": 0,
+      "max_abs_error": 0.057480812072753906,
+      "top1_before": 834,
+      "top1_after": 834,
+      "inference_seconds": [
+        5.8389061220004805,
+        6.801474391002557
+      ]
+    },
+    {
+      "name": "cloudsen_patch_2_u8_resized",
+      "sha256": "556931c98c7a61009213a10d5cc9472bed571816eee3a7111398c44fcd2ff6eb",
+      "exact_matches": 1000,
+      "max_abs_error": 0,
+      "top1_before": 80,
+      "top1_after": 80,
+      "inference_seconds": [
+        5.878105742995103,
+        6.714043104002485
+      ]
+    }
+  ],
+  "current_transform": "Absorb1BitMulIntoConv",
+  "transform_seconds": 33.24838951200218,
+  "before": {
+    "integer": 50,
+    "float32": 24,
+    "total": 74
+  },
+  "after": {
+    "integer": 65,
+    "float32": 9,
+    "total": 74
+  },
+  "model_sha256": "bc88213b0de27b22a5fc551ad1f361d8f583b34b6d111d093989d74c078600c8",
+  "current_case": "cloudsen_patch_2_u8_resized"
+}
