@@ -1,0 +1,100 @@
+{
+  "state": "completed",
+  "scope": "one RF frame, generated C++ manually changed at first head and first residual convolution threshold bases; native CPU trace",
+  "limitations": [
+    "not a compiler fix",
+    "one input only",
+    "array mapping inferred",
+    "instrumented run is not FPGA latency"
+  ],
+  "edits": [
+    {
+      "variable": "v4127",
+      "replacement": 0
+    },
+    {
+      "variable": "v6161",
+      "replacement": 255
+    },
+    {
+      "variable": "v8195",
+      "replacement": 510
+    },
+    {
+      "variable": "v10229",
+      "replacement": 765
+    },
+    {
+      "variable": "v12263",
+      "replacement": 1020
+    },
+    {
+      "variable": "v14297",
+      "replacement": 1275
+    },
+    {
+      "variable": "v16331",
+      "replacement": 1530
+    },
+    {
+      "variable": "v18365",
+      "replacement": 1785
+    }
+  ],
+  "input_sha256": "cd4326792161f6974a51176df68c89a4e1ab0a68a1c2bd9371e4a5d966e313c7",
+  "compile_seconds": 75.13198098800058,
+  "compile_exit": 0,
+  "layers": {
+    "head": {
+      "total": 1024,
+      "matched": 1024,
+      "mismatched": 0,
+      "first_mismatches": []
+    },
+    "a1": {
+      "total": 1024,
+      "matched": 1024,
+      "mismatched": 0,
+      "first_mismatches": []
+    },
+    "b1": {
+      "total": 1024,
+      "matched": 352,
+      "mismatched": 672,
+      "first_mismatches": [
+        {
+          "channel": 0,
+          "position": 16,
+          "reference": 23,
+          "generated": -11
+        },
+        {
+          "channel": 0,
+          "position": 17,
+          "reference": 21,
+          "generated": -12
+        },
+        {
+          "channel": 0,
+          "position": 18,
+          "reference": 23,
+          "generated": -11
+        },
+        {
+          "channel": 0,
+          "position": 19,
+          "reference": 22,
+          "generated": -12
+        },
+        {
+          "channel": 0,
+          "position": 20,
+          "reference": 23,
+          "generated": -11
+        }
+      ]
+    }
+  },
+  "reference_output": "5360 2697 16082 1058 7094 4798 1745 2392 1318 4539 2830 \n",
+  "generated_output": "6669 10480 -10134 2165 6687 6948 -6088 670 2069 8294 10953\n"
+}
