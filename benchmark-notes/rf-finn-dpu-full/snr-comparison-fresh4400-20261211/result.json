@@ -1,0 +1,182 @@
+{
+  "state": "completed",
+  "scope": "Descriptive per-SNR accuracy on identical 4400 RadioML2016a examples; FINN on physical board and Vitis AI 1.3 quantizer test mode on CPU",
+  "data_sha256": "3e262a107b56777b443c0977344e2df71b29923429ceb0c8114e4b9d527f30ef",
+  "samples": 4400,
+  "rows": [
+    {
+      "snr_db": -20,
+      "samples": 220,
+      "fp32_correct": 21,
+      "finn_board_correct": 20,
+      "vai_default_fakequant_cpu_correct": 21,
+      "vai_maxrange_fakequant_cpu_correct": 16
+    },
+    {
+      "snr_db": -18,
+      "samples": 220,
+      "fp32_correct": 19,
+      "finn_board_correct": 18,
+      "vai_default_fakequant_cpu_correct": 23,
+      "vai_maxrange_fakequant_cpu_correct": 21
+    },
+    {
+      "snr_db": -16,
+      "samples": 220,
+      "fp32_correct": 25,
+      "finn_board_correct": 27,
+      "vai_default_fakequant_cpu_correct": 25,
+      "vai_maxrange_fakequant_cpu_correct": 28
+    },
+    {
+      "snr_db": -14,
+      "samples": 220,
+      "fp32_correct": 25,
+      "finn_board_correct": 25,
+      "vai_default_fakequant_cpu_correct": 23,
+      "vai_maxrange_fakequant_cpu_correct": 23
+    },
+    {
+      "snr_db": -12,
+      "samples": 220,
+      "fp32_correct": 26,
+      "finn_board_correct": 25,
+      "vai_default_fakequant_cpu_correct": 24,
+      "vai_maxrange_fakequant_cpu_correct": 25
+    },
+    {
+      "snr_db": -10,
+      "samples": 220,
+      "fp32_correct": 36,
+      "finn_board_correct": 39,
+      "vai_default_fakequant_cpu_correct": 31,
+      "vai_maxrange_fakequant_cpu_correct": 34
+    },
+    {
+      "snr_db": -8,
+      "samples": 220,
+      "fp32_correct": 47,
+      "finn_board_correct": 45,
+      "vai_default_fakequant_cpu_correct": 40,
+      "vai_maxrange_fakequant_cpu_correct": 35
+    },
+    {
+      "snr_db": -6,
+      "samples": 220,
+      "fp32_correct": 59,
+      "finn_board_correct": 62,
+      "vai_default_fakequant_cpu_correct": 48,
+      "vai_maxrange_fakequant_cpu_correct": 47
+    },
+    {
+      "snr_db": -4,
+      "samples": 220,
+      "fp32_correct": 77,
+      "finn_board_correct": 70,
+      "vai_default_fakequant_cpu_correct": 50,
+      "vai_maxrange_fakequant_cpu_correct": 54
+    },
+    {
+      "snr_db": -2,
+      "samples": 220,
+      "fp32_correct": 78,
+      "finn_board_correct": 72,
+      "vai_default_fakequant_cpu_correct": 50,
+      "vai_maxrange_fakequant_cpu_correct": 70
+    },
+    {
+      "snr_db": 0,
+      "samples": 220,
+      "fp32_correct": 83,
+      "finn_board_correct": 84,
+      "vai_default_fakequant_cpu_correct": 58,
+      "vai_maxrange_fakequant_cpu_correct": 74
+    },
+    {
+      "snr_db": 2,
+      "samples": 220,
+      "fp32_correct": 83,
+      "finn_board_correct": 81,
+      "vai_default_fakequant_cpu_correct": 57,
+      "vai_maxrange_fakequant_cpu_correct": 75
+    },
+    {
+      "snr_db": 4,
+      "samples": 220,
+      "fp32_correct": 93,
+      "finn_board_correct": 81,
+      "vai_default_fakequant_cpu_correct": 57,
+      "vai_maxrange_fakequant_cpu_correct": 87
+    },
+    {
+      "snr_db": 6,
+      "samples": 220,
+      "fp32_correct": 88,
+      "finn_board_correct": 81,
+      "vai_default_fakequant_cpu_correct": 54,
+      "vai_maxrange_fakequant_cpu_correct": 83
+    },
+    {
+      "snr_db": 8,
+      "samples": 220,
+      "fp32_correct": 83,
+      "finn_board_correct": 80,
+      "vai_default_fakequant_cpu_correct": 59,
+      "vai_maxrange_fakequant_cpu_correct": 84
+    },
+    {
+      "snr_db": 10,
+      "samples": 220,
+      "fp32_correct": 95,
+      "finn_board_correct": 89,
+      "vai_default_fakequant_cpu_correct": 59,
+      "vai_maxrange_fakequant_cpu_correct": 91
+    },
+    {
+      "snr_db": 12,
+      "samples": 220,
+      "fp32_correct": 84,
+      "finn_board_correct": 88,
+      "vai_default_fakequant_cpu_correct": 54,
+      "vai_maxrange_fakequant_cpu_correct": 71
+    },
+    {
+      "snr_db": 14,
+      "samples": 220,
+      "fp32_correct": 97,
+      "finn_board_correct": 91,
+      "vai_default_fakequant_cpu_correct": 62,
+      "vai_maxrange_fakequant_cpu_correct": 89
+    },
+    {
+      "snr_db": 16,
+      "samples": 220,
+      "fp32_correct": 97,
+      "finn_board_correct": 92,
+      "vai_default_fakequant_cpu_correct": 57,
+      "vai_maxrange_fakequant_cpu_correct": 85
+    },
+    {
+      "snr_db": 18,
+      "samples": 220,
+      "fp32_correct": 88,
+      "finn_board_correct": 90,
+      "vai_default_fakequant_cpu_correct": 56,
+      "vai_maxrange_fakequant_cpu_correct": 85
+    }
+  ],
+  "totals": {
+    "fp32_correct": 1304,
+    "finn_board_correct": 1260,
+    "vai_default_fakequant_cpu_correct": 908,
+    "vai_maxrange_fakequant_cpu_correct": 1177
+  },
+  "limitations": [
+    "Vitis AI quantizer test mode CPU simulation, not DPU execution",
+    "Vitis AI uses equivalent Conv2D network with distinct quantization; FINN uses separately quantized integer graph",
+    "examples from the same corpus as training and not a generalization guarantee",
+    "no FPGA speed or resource comparison follows",
+    "aggregate reports cross-checked for SNR sample count and FP32 counts; individual Vitis predictions were not retained"
+  ],
+  "aggregation_wall_seconds": 0.014758052995603066
+}
