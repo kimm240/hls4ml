@@ -1,0 +1,53 @@
+{
+  "state": "completed",
+  "scope": "one RF frame, generated C++ manually changed at first head and both first residual convolution threshold bases; native CPU trace",
+  "limitations": [
+    "not a compiler fix",
+    "one input only",
+    "array mapping inferred",
+    "instrumented run is not FPGA latency"
+  ],
+  "edits": [
+    {
+      "variable": "v20409",
+      "replacement": "v20407"
+    },
+    {
+      "variable": "v24495",
+      "replacement": "v24494"
+    },
+    {
+      "variable": "v28581",
+      "replacement": "v28580"
+    },
+    {
+      "variable": "v32667",
+      "replacement": "v32666"
+    }
+  ],
+  "input_sha256": "cd4326792161f6974a51176df68c89a4e1ab0a68a1c2bd9371e4a5d966e313c7",
+  "compile_seconds": 75.31149260699749,
+  "compile_exit": 0,
+  "layers": {
+    "head": {
+      "total": 1024,
+      "matched": 1024,
+      "mismatched": 0,
+      "first_mismatches": []
+    },
+    "a1": {
+      "total": 1024,
+      "matched": 1024,
+      "mismatched": 0,
+      "first_mismatches": []
+    },
+    "b1": {
+      "total": 1024,
+      "matched": 1024,
+      "mismatched": 0,
+      "first_mismatches": []
+    }
+  },
+  "reference_output": "5360 2697 16082 1058 7094 4798 1745 2392 1318 4539 2830 \n",
+  "generated_output": "4518 -2588 8424 1033 5971 5086 -201 2089 2691 5427 47\n"
+}
