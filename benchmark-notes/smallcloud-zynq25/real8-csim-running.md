@@ -1,0 +1,3 @@
+# Eight-image host C simulation started
+
+On 2026-12-11 at 02:05:35 UTC the looped serial/compact SmallCloudNet variant started host HLS C simulation on eight exploratory CloudSEN12-derived 32×32 image patches. The job records elapsed time, all-output equality with an earlier HLS C simulation, pixel-wise argmax agreement and maximum score error against FP32. A memory process-tree guard monitors the job. The job is still running; no result is claimed. This is C simulation, not RTL cosimulation or FPGA execution, and the images are not a representative accuracy benchmark. It uses the existing dataset and generated project in the remote benchmark workspace.
