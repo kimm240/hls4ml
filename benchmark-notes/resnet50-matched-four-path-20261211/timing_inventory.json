@@ -1,13 +1,13 @@
 {
-  "created_utc": "2026-12-11T13:12:01.082074+00:00",
+  "created_utc": "2026-12-11T13:44:41.871006+00:00",
   "scope": "Timing inventory, not a controlled speed ranking",
   "source_sha256": {
     "brevitas": "c8c47fc05652ed644a3919afd33215e78be553d67e8f8a879c90f73c8eebd162",
     "vitis_ai": "7989abb3e7b9b93592537d97c4e4b76d9b477d03f69a91039d21c6af152a3d63",
     "finn_conversion": "8c2cdaf5a5703740b478eb3d9bfc1ec073548e75af4fdaafc62ba0ca5c485e91",
     "finn_codegen_other_calibration": "65f220347d8a8738eb16757a06df30a3ace2ed12abc5274bec3e3b7e030a8d1c",
-    "finn_serial_other_calibration": "583cc93570fb6e5cd2f2fd9faae9283596f2b4f8610f9a9cf23681e076dd3fa3",
-    "hls4ml": "8b2b240e786260e4ad589b925d75a19583b4d6888a9ff82e04c66c0d8cbf4f28"
+    "finn_serial_other_calibration": "e068179895c2a12a773eb1d44ec172726331911d0cacc22706f7f05e2cd2da9c",
+    "hls4ml": "4a8e3a3c8625336dab60c0bf2d48fb6452ccc2fb7a2bc402184833702f528960"
   },
   "fp32_torch_cpu": {
     "single_thread": true,
@@ -41,7 +41,7 @@
   "finn": {
     "matched_calibration_conversion_from_checkpoint_s": 404.97790433299815,
     "different_calibration_codegen_s": 365.5544551530038,
-    "different_calibration_serial_hls_nodes_recorded": 79,
+    "different_calibration_serial_hls_nodes_recorded": 87,
     "different_calibration_serial_hls_state": "synthesizing",
     "note": "conversion resumes from tidy_up checkpoint; codegen and serial HLS use different calibration, do not add them into a single build time"
   },
@@ -58,6 +58,10 @@
       {
         "name": "000000000030.jpg",
         "seconds": 1634.9141296719972
+      },
+      {
+        "name": "000000000034.jpg",
+        "seconds": 1706.742949227002
       }
     ],
     "note": "prebuilt HLS C simulation on CPU, excludes build and not hardware latency"
