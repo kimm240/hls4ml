@@ -1,0 +1,12 @@
+{
+  "state": "waiting_resources",
+  "start_utc": "2026-12-11T13:09:37.755923+00:00",
+  "scope": "One full 56x56 ResNet50 intermediate feature map through synthesized MVAU_hls_1 IP in XSim, compared with generic graph",
+  "limits": [
+    "one full layer and one input only, not full model validation",
+    "IP input weights supplied directly as stream, not connected weight streamer or AXI",
+    "one-image-calibrated graph, not matched-calibration build",
+    "analytical cycles and simulated node cycles exclude surrounding operations, transfers and FPGA timing closure",
+    "shared host and 6 GiB virtual-memory cap"
+  ]
+}
