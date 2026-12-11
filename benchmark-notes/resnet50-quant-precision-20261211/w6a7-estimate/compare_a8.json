@@ -1,0 +1,61 @@
+{
+  "state": "completed",
+  "created_utc": "2026-12-11T15:05:16.589386+00:00",
+  "scope": "FINN default folding analytical W6A8 vs W6A7 estimates",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "clock_target_ns": 10,
+  "limitations": [
+    "analytical only, no actual RTL or device measurement",
+    "input transpose/system interconnect omitted",
+    "accuracy screen used same 32 unlabeled evaluation images",
+    "different activation quantization changes model output"
+  ],
+  "variants": {
+    "w6a8": {
+      "resources": {
+        "BRAM_18K": 20072.0,
+        "LUT": 88315.0,
+        "URAM": 0.0,
+        "DSP": 21.0
+      },
+      "bram18_by_family": {
+        "Thresholding": 7521,
+        "FMPadding": 0,
+        "ConvolutionInputGenerator": 0,
+        "MVAU": 12453,
+        "Pool": 0,
+        "DuplicateStreams": 0,
+        "ElementwiseMul": 57,
+        "ElementwiseAdd": 41,
+        "GlobalAccPool": 0
+      },
+      "critical_path_cycles": 3758317705,
+      "resource_sha256": "ebdc2641c0696264dfab9d7a4a26aaa8732489152b2af835df83e1f6f1d55b19",
+      "network_sha256": "01ac4bdb048e175dd1bfb713ad1c5360463f806ee028ce62e20b892a0104dd63"
+    },
+    "w6a7": {
+      "resources": {
+        "BRAM_18K": 16296.0,
+        "LUT": 79403.0,
+        "URAM": 0.0,
+        "DSP": 21.0
+      },
+      "bram18_by_family": {
+        "Thresholding": 3745,
+        "FMPadding": 0,
+        "ConvolutionInputGenerator": 0,
+        "MVAU": 12453,
+        "Pool": 0,
+        "DuplicateStreams": 0,
+        "ElementwiseMul": 57,
+        "ElementwiseAdd": 41,
+        "GlobalAccPool": 0
+      },
+      "critical_path_cycles": 3758317705,
+      "resource_sha256": "26ad50fa8b76962c4bad2b8536f1715064fbb1503443f78bfeee3ae70aa7d1a9",
+      "network_sha256": "01ac4bdb048e175dd1bfb713ad1c5360463f806ee028ce62e20b892a0104dd63"
+    }
+  },
+  "bram18_delta": -3776.0,
+  "bram18_reduction_percent": 18.81227580709446
+}
