@@ -21,3 +21,7 @@ A SHA-256 comparison found 297 byte-identical firmware files and one changed fil
 ## Additional inputs queued
 
 The remaining three fixed24 CPU simulations were queued sequentially using the fixed32 experiment's identical input and reference files. The first launch exited with signal 11 after 0.57 s under the default stack limit; the process was restarted with unlimited stack, matching the earlier successful Csim, and a 6 GiB child address-space limit. The retry was observed live on image 2; no result is claimed yet. It waits for future fixed32 inputs and available memory. See `fixed24_additional_run.py` and `fixed24_stack_failure.json`.
+
+## Second shared input
+
+The second fixed24 input completed in 1,757.04 s of shared-host prebuilt C simulation; its input file is byte-identical to the fixed32 case. Both have FP32-matching top-1 353. The FP32 and fixed32 top-5 ordering is [353, 352, 340, 368, 374], while fixed24 is [353, 352, 133, 82, 86]. Fixed24 maximum and mean absolute score errors against FP32 were 1.00963 and 0.13976; fixed32's were 0.00560034 and 0.00131536. The two simulated score vectors differed by up to 1.00439, mean 0.13855. This remains a two-image unlabeled CPU numerical study, not an accuracy, hardware or performance conclusion; later fixed24 cases are running. See `fixed24-second-case-snapshot.json`.
