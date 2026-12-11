@@ -1,0 +1,1063 @@
+{
+  "state": "completed",
+  "scope": "Compare candidate graph with optimized FINN partition mapped from HLS/RTL subclasses to generic Python behavioral operators",
+  "limits": [
+    "generic Python behavior ignores generated RTL implementation and may not model finite-width overflow",
+    "mapping specialized op classes back to generic is diagnostic only, not an official FINN simulator",
+    "three images cannot prove general equivalence",
+    "compares with rewritten candidate, not FP32 or labels",
+    "input Transpose reproduced on CPU"
+  ],
+  "cases": [
+    {
+      "name": "bus.jpg",
+      "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+      "exact_matches": 1000,
+      "total_scores": 1000,
+      "max_abs_difference": 0,
+      "mean_abs_difference": 0,
+      "top1_candidate": 654,
+      "top1_optimized_generic": 654,
+      "seconds": [
+        6.3390491280006245,
+        5.4932709189961315
+      ]
+    },
+    {
+      "name": "zidane.jpg",
+      "input_sha256": "2606421caa30455d8d6603a7c52229d128043775092cc9bb4eba7e8cdf4a4e7a",
+      "exact_matches": 1000,
+      "total_scores": 1000,
+      "max_abs_difference": 0,
+      "mean_abs_difference": 0,
+      "top1_candidate": 834,
+      "top1_optimized_generic": 834,
+      "seconds": [
+        6.25706398699549,
+        5.467926714998612
+      ]
+    },
+    {
+      "name": "cloudsen_patch_2_u8_resized",
+      "input_sha256": "556931c98c7a61009213a10d5cc9472bed571816eee3a7111398c44fcd2ff6eb",
+      "exact_matches": 1000,
+      "total_scores": 1000,
+      "max_abs_difference": 0,
+      "mean_abs_difference": 0,
+      "top1_candidate": 80,
+      "top1_optimized_generic": 80,
+      "seconds": [
+        6.239081883999461,
+        5.465045532000659
+      ]
+    }
+  ],
+  "start_utc": "2026-12-11T11:04:53.008654+00:00",
+  "source_sha256": "4b0673e38a4896a7ac574db02869df8d91dc8126b5697bae26f41bbf0c2ef2df",
+  "optimized_sha256": "1770ec3aecb6737f5753353db39950588a84fa43913fedb2186f193af673bd1a",
+  "remapped_nodes": 200,
+  "mapping": [
+    {
+      "name": "Thresholding_rtl_0",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "FMPadding_rtl_0",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_0",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_0",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "Pool_hls_0",
+      "from": "Pool_hls",
+      "to": "Pool"
+    },
+    {
+      "name": "DuplicateStreams_hls_0",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "MVAU_rtl_0",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_hls_1",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_0",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "FMPadding_rtl_1",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_1",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "ElementwiseAdd_hls_0",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "MVAU_hls_2",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_1",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_1",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_1",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_2",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_1",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_1",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ElementwiseMul_hls_2",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_3",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_2",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_2",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_4",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_2",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_3",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_3",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_4",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_2",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_2",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ElementwiseMul_hls_4",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_5",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_3",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_3",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_6",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_3",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_5",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_5",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_6",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_3",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_3",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_4",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_7",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_4",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_4",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_5",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "ElementwiseMul_hls_6",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_8",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_7",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_rtl_5",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseAdd_hls_7",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseMul_hls_8",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_8",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_9",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_4",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_4",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ElementwiseMul_hls_9",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_9",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_5",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_6",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_10",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_6",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_10",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_10",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_11",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_5",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_5",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ElementwiseMul_hls_11",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_11",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_6",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_7",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_12",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_7",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_12",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_12",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_13",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_6",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_6",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ElementwiseMul_hls_13",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_13",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_7",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_8",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_14",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_8",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_14",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_14",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_15",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_7",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_7",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_9",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_15",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_9",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_8",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_10",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "ElementwiseMul_hls_15",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_16",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_16",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_rtl_10",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseAdd_hls_16",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseMul_hls_17",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_17",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_18",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_8",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_8",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ElementwiseMul_hls_18",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_17",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_9",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_11",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_18",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_11",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_19",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_19",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_20",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_9",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_9",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ElementwiseMul_hls_20",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_19",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_10",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_12",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_20",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_12",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_21",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_21",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_22",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_10",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_10",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ElementwiseMul_hls_22",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_21",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_11",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_13",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_22",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_13",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_23",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_23",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_24",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_11",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_11",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ElementwiseMul_hls_24",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_23",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_12",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_14",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_24",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_14",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_25",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_25",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_26",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_12",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_12",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ElementwiseMul_hls_26",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_25",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_13",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_15",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_26",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_15",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_27",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_27",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_28",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_13",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_13",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_16",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_27",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_16",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_14",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_17",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "ElementwiseMul_hls_28",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_28",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_29",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_rtl_17",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseAdd_hls_29",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseMul_hls_30",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_30",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_31",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_14",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_14",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ElementwiseMul_hls_31",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_29",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_15",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_18",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_30",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_18",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_32",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_32",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_33",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_15",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "DuplicateStreams_hls_15",
+      "from": "DuplicateStreams_hls",
+      "to": "DuplicateStreams"
+    },
+    {
+      "name": "ElementwiseMul_hls_33",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "MVAU_hls_31",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "FMPadding_rtl_16",
+      "from": "FMPadding_rtl",
+      "to": "FMPadding"
+    },
+    {
+      "name": "ConvolutionInputGenerator_rtl_19",
+      "from": "ConvolutionInputGenerator_rtl",
+      "to": "ConvolutionInputGenerator"
+    },
+    {
+      "name": "MVAU_hls_32",
+      "from": "MVAU_hls",
+      "to": "MVAU"
+    },
+    {
+      "name": "MVAU_rtl_19",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_34",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_34",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "ElementwiseAdd_hls_35",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    },
+    {
+      "name": "Thresholding_rtl_16",
+      "from": "Thresholding_rtl",
+      "to": "Thresholding"
+    },
+    {
+      "name": "GlobalAccPool_hls_0",
+      "from": "GlobalAccPool_hls",
+      "to": "GlobalAccPool"
+    },
+    {
+      "name": "MVAU_rtl_20",
+      "from": "MVAU_rtl",
+      "to": "MVAU"
+    },
+    {
+      "name": "ElementwiseMul_hls_35",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseMul_hls_36",
+      "from": "ElementwiseMul_hls",
+      "to": "ElementwiseMul"
+    },
+    {
+      "name": "ElementwiseAdd_hls_36",
+      "from": "ElementwiseAdd_hls",
+      "to": "ElementwiseAdd"
+    }
+  ],
+  "current_case": "cloudsen_patch_2_u8_resized",
+  "finish_utc": "2026-12-11T11:05:30.229204+00:00"
+}
