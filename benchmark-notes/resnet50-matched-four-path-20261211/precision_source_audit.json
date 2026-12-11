@@ -1,0 +1,307 @@
+{
+  "state": "completed",
+  "created_utc": "2026-12-11T12:54:08.041740+00:00",
+  "scope": "Byte comparison of two generated firmware source trees, excluding built Csim binaries",
+  "files_equal": 297,
+  "files_changed": [
+    "defines.h"
+  ],
+  "only_fixed24": [],
+  "only_fixed32": [],
+  "changed_typedef_count": 57,
+  "changed_typedefs": [
+    {
+      "name": "MaxPool_0_accum_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "globalaveragepool_0_accum_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "input_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer110_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer112_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer113_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer116_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer118_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer121_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer123_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer125_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer128_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer130_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer132_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer135_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer138_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer140_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer143_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer145_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer147_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer150_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer152_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer154_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer157_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer159_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer161_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer164_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer167_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer169_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer172_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer174_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer176_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer179_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer181_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer183_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer186_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer188_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer190_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer193_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer195_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer197_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer200_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer202_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer204_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer207_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer210_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer212_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer215_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer217_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer219_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer222_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer224_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer226_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer229_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer230_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "layer231_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    },
+    {
+      "name": "model_default_t",
+      "fixed24": "24,12",
+      "fixed32": "32,12"
+    }
+  ],
+  "fixed24_defines_sha256": "5c2d34f1228fc54ed77b44009cbce69343d84c7d5226122091a4ee7a01ecd03e",
+  "fixed32_defines_sha256": "b1763a93d5aeee7e21054d7d555e4da93b36b5f19c3e9ec54ac97dd2322b4fe9",
+  "wall_seconds": 1.4988021870012744,
+  "limits": [
+    "Only firmware files compared; build environment and generated binaries may differ",
+    "Exact causal contribution of individual type changes not measured",
+    "Single-input C simulation comparison, no accuracy or FPGA latency claim"
+  ]
+}
