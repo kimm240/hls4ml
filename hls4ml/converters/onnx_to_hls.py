@@ -183,6 +183,35 @@ def parse_onnx_model(onnx_model):
         input_layers (list):  The input layers
         output_layers (list):  The output layers
     """
+    # ONNX node names are optional. Keep tensor names untouched and assign
+    # deterministic, collision-free layer names on a copy of the input model.
+    if any(not node.name for node in onnx_model.graph.node):
+        from copy import deepcopy
+
+        onnx_model = deepcopy(onnx_model)
+        graph = onnx_model.graph
+        occupied = {
+            replace_char_inconsitency(name)
+            for name in (
+                [node.name for node in graph.node if node.name]
+                + [value.name for value in graph.input]
+                + [value.name for value in graph.initializer]
+                + [name for node in graph.node for name in list(node.input) + list(node.output)]
+            )
+            if name
+        }
+        for index, node in enumerate(graph.node):
+            if node.name:
+                continue
+            base = f'onnx_unnamed_{index}'
+            name = base
+            suffix = 0
+            while name in occupied:
+                suffix += 1
+                name = f'{base}_{suffix}'
+            node.name = name
+            occupied.add(name)
+
     # This is a list of dictionaries to hold all the layer info we need to generate HLS
     layer_list = []
 
