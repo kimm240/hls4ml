@@ -1,0 +1,148 @@
+{
+  "state": "completed",
+  "created_utc": "2026-12-11T12:44:51.928586+00:00",
+  "scope": "Audit all 4400 physical board timing records per path",
+  "assumptions": [
+    "PMU CPU 650 MHz and FPGA 25 MHz configured but not independently calibrated",
+    "CPU/FPGA phases may have counter-start/end offsets; subtracting cycles is a nominal residual, not precisely measured overhead",
+    "per-frame AXI input, polling and output; excludes preprocessing, postprocessing and JTAG",
+    "memory/cache/MMU disabled; design interfaces differ",
+    "direct HLS has no wrapper counter; zero is not zero hardware latency",
+    "matching individual check reports to integer reference is not a substitute for full numerical accuracy"
+  ],
+  "results": {
+    "FINN": {
+      "batches": 35,
+      "samples": 4400,
+      "ordered_check_files_sha256": "79946345320783f216eab9ea8e2db1958adaf65f5d4764b823032cb3a2391032",
+      "input_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 99868,
+        "median_cycles": 99873.0,
+        "p95_cycles": 99876,
+        "max_cycles": 99892
+      },
+      "poll_and_compute_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 939849,
+        "median_cycles": 939852.0,
+        "p95_cycles": 939852,
+        "max_cycles": 939852
+      },
+      "output_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 3762,
+        "median_cycles": 3789.0,
+        "p95_cycles": 3789,
+        "max_cycles": 3789
+      },
+      "total_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 1043485,
+        "median_cycles": 1043514.0,
+        "p95_cycles": 1043514,
+        "max_cycles": 1043533
+      },
+      "fpga_wrapper_cycles": {
+        "n": 4400,
+        "min_cycles": 36129,
+        "median_cycles": 36129.0,
+        "p95_cycles": 36129,
+        "max_cycles": 36129
+      },
+      "total_median_nominal_ms_at_650mhz": 1.605406153846154,
+      "poll_phase_less_nominal_wrapper_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 495,
+        "median_cycles": 498.0,
+        "p95_cycles": 498,
+        "max_cycles": 498
+      },
+      "wrapper_to_cpu_cycle_ratio_assumed": 26
+    },
+    "direct_HLS": {
+      "batches": 35,
+      "samples": 4400,
+      "ordered_check_files_sha256": "2066196d29c5eb2e6d516c679c39157b1e5d4c679521dae3728cc88702cc4ac0",
+      "input_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 31677,
+        "median_cycles": 31683.0,
+        "p95_cycles": 31683,
+        "max_cycles": 31701
+      },
+      "poll_and_compute_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 545148,
+        "median_cycles": 545151.0,
+        "p95_cycles": 545151,
+        "max_cycles": 545151
+      },
+      "output_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 3783,
+        "median_cycles": 3783.0,
+        "p95_cycles": 3783,
+        "max_cycles": 3783
+      },
+      "total_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 580608,
+        "median_cycles": 580617.0,
+        "p95_cycles": 580617,
+        "max_cycles": 580635
+      },
+      "fpga_wrapper_cycles": null,
+      "total_median_nominal_ms_at_650mhz": 0.8932569230769231
+    },
+    "direct_RTL": {
+      "batches": 35,
+      "samples": 4400,
+      "ordered_check_files_sha256": "56e2a593c10a4c198f06ed0c93f2943ab7cf6ecb726328f29035cf179f685781",
+      "input_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 99868,
+        "median_cycles": 99873.0,
+        "p95_cycles": 99876,
+        "max_cycles": 99892
+      },
+      "poll_and_compute_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 5165577,
+        "median_cycles": 5165580.0,
+        "p95_cycles": 5165580,
+        "max_cycles": 5165580
+      },
+      "output_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 3762,
+        "median_cycles": 3789.0,
+        "p95_cycles": 3789,
+        "max_cycles": 3789
+      },
+      "total_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 5269210,
+        "median_cycles": 5269242.0,
+        "p95_cycles": 5269242,
+        "max_cycles": 5269258
+      },
+      "fpga_wrapper_cycles": {
+        "n": 4400,
+        "min_cycles": 198658,
+        "median_cycles": 198658.0,
+        "p95_cycles": 198658,
+        "max_cycles": 198658
+      },
+      "total_median_nominal_ms_at_650mhz": 8.106526153846154,
+      "poll_phase_less_nominal_wrapper_cpu_cycles": {
+        "n": 4400,
+        "min_cycles": 469,
+        "median_cycles": 472.0,
+        "p95_cycles": 472,
+        "max_cycles": 472
+      },
+      "wrapper_to_cpu_cycle_ratio_assumed": 26
+    }
+  }
+}
