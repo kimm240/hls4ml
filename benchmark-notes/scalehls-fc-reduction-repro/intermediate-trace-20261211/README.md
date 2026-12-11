@@ -28,3 +28,7 @@ With only the two inspected generated C++ expressions replaced by their per-chan
 ## First residual block trace
 
 Following the first-head manual edit, one input produced 1,024/1,024 matching head activations, 902/1,024 in the first residual convolution and 131/1,024 in the next convolution. The first residual convolution mismatch starts at spatial position 8 for channel 0. Generated code shows an analogous cross-tile chain of threshold bases; a second manual counterfactual is under test. This is a diagnostic hypothesis based on one input and inferred array mappings, not a compiler fix. See `residual1_trace_result.json` and `run_residual1_trace.py`.
+
+## First residual threshold-base counterfactual
+
+Replacing eight additional first-residual generated C++ threshold-base expressions with their intended channel offsets resulted in 1,024/1,024 matching first-residual first-convolution activations on the same single frame (previously 902/1,024). The next convolution still matches only 352/1,024, with 672 differing, and final outputs still differ. This manual generated-code edit is not a compiler fix; equivalence beyond this input is unproven. Compilation took 75.13 seconds under concurrent load and is not an FPGA performance measurement. See `residual1_manual_base_result.json` and `run_residual1_manual_base.py`.
