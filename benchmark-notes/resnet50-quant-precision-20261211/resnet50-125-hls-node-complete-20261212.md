@@ -1,0 +1,7 @@
+# FINN ResNet-50: all 125 standalone HLS nodes synthesized
+
+For the earlier one-image-calibrated FINN ResNet-50 graph, 125/125 standalone HLS nodes now have Vitis HLS 2024.2 reports and packaged IP: 124 synthesized in this run, one pre-existing IP reused, zero reported failures. The wrapper elapsed 13,528.62 seconds on the shared host; sum of individual recorded node times is 13,225.72 seconds, including zero for the reused IP. These are build times, not agent development time or inference latency.
+
+The sum of the 125 HLS reports is 533,279 LUT, 458,252 FF, 185 DSP and 4,132 BRAM18. The corresponding sum of FINN analytical rows is 18,213 LUT, 0 DSP and 8,318 BRAM18. The very different accounting boundaries and estimator omissions prevent treating this as a direct precise accuracy calculation. These are standalone HLS pre-place-and-route estimates. They are not a synthesized or routed whole design; there are another 75 RTL-template operators and full stitching, clock-domain, FIFO, AXI and CPU integration are not validated. They also belong to the older one-image-calibrated graph rather than the later matched W4/W6 32-image runs.
+
+Target xczu7ev-ffvc1156-2-e, requested period 10 ns, manual SIMD legalizations applied. Per-node timings, XML hashes and analysis script: benchmark PC `resnet50_comparison/finn/realcal_hls_ip_snapshot_125_20261212/`; full synthesis history `realcal_full_hls_ipgen_serial_20261211/`. No FPGA inference or PR.
