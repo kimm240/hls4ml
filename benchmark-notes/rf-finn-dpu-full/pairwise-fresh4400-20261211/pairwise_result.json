@@ -1,0 +1,396 @@
+{
+  "state": "completed",
+  "scope": "Per-example top-1 comparison for same 4400 RF inputs: FINN physical-board outputs vs Vitis AI 1.3 test-mode quantized CPU simulation",
+  "data_sha256": "3e262a107b56777b443c0977344e2df71b29923429ceb0c8114e4b9d527f30ef",
+  "samples": 4400,
+  "limitations": [
+    "Vitis AI predictions are CPU fake-quant test mode, not DPU execution",
+    "Vitis AI equivalent Conv2D model uses different quantization from FINN",
+    "same corpus as training; no generalization claim",
+    "comparisons are classification not exact score matches",
+    "host timing is not FPGA latency"
+  ],
+  "default": {
+    "prediction_sha256": "6f9e1b4fe4bfd1121458ead197b5415c573b54034507f52f001a129e044cead5",
+    "prior_aggregate_exact": true,
+    "prediction_agreement": 2369,
+    "finn_only_correct": 566,
+    "vai_only_correct": 214,
+    "both_correct": 694,
+    "neither_correct": 2926,
+    "per_snr": [
+      {
+        "snr_db": -20,
+        "samples": 220,
+        "prediction_agreement": 182,
+        "finn_only_correct": 3,
+        "vai_only_correct": 4,
+        "both_correct": 17,
+        "neither_correct": 196
+      },
+      {
+        "snr_db": -18,
+        "samples": 220,
+        "prediction_agreement": 169,
+        "finn_only_correct": 4,
+        "vai_only_correct": 9,
+        "both_correct": 14,
+        "neither_correct": 193
+      },
+      {
+        "snr_db": -16,
+        "samples": 220,
+        "prediction_agreement": 173,
+        "finn_only_correct": 6,
+        "vai_only_correct": 4,
+        "both_correct": 21,
+        "neither_correct": 189
+      },
+      {
+        "snr_db": -14,
+        "samples": 220,
+        "prediction_agreement": 166,
+        "finn_only_correct": 4,
+        "vai_only_correct": 2,
+        "both_correct": 21,
+        "neither_correct": 193
+      },
+      {
+        "snr_db": -12,
+        "samples": 220,
+        "prediction_agreement": 155,
+        "finn_only_correct": 6,
+        "vai_only_correct": 5,
+        "both_correct": 19,
+        "neither_correct": 190
+      },
+      {
+        "snr_db": -10,
+        "samples": 220,
+        "prediction_agreement": 145,
+        "finn_only_correct": 13,
+        "vai_only_correct": 5,
+        "both_correct": 26,
+        "neither_correct": 176
+      },
+      {
+        "snr_db": -8,
+        "samples": 220,
+        "prediction_agreement": 138,
+        "finn_only_correct": 12,
+        "vai_only_correct": 7,
+        "both_correct": 33,
+        "neither_correct": 168
+      },
+      {
+        "snr_db": -6,
+        "samples": 220,
+        "prediction_agreement": 129,
+        "finn_only_correct": 19,
+        "vai_only_correct": 5,
+        "both_correct": 43,
+        "neither_correct": 153
+      },
+      {
+        "snr_db": -4,
+        "samples": 220,
+        "prediction_agreement": 108,
+        "finn_only_correct": 28,
+        "vai_only_correct": 8,
+        "both_correct": 42,
+        "neither_correct": 142
+      },
+      {
+        "snr_db": -2,
+        "samples": 220,
+        "prediction_agreement": 86,
+        "finn_only_correct": 37,
+        "vai_only_correct": 15,
+        "both_correct": 35,
+        "neither_correct": 133
+      },
+      {
+        "snr_db": 0,
+        "samples": 220,
+        "prediction_agreement": 98,
+        "finn_only_correct": 38,
+        "vai_only_correct": 12,
+        "both_correct": 46,
+        "neither_correct": 124
+      },
+      {
+        "snr_db": 2,
+        "samples": 220,
+        "prediction_agreement": 108,
+        "finn_only_correct": 33,
+        "vai_only_correct": 9,
+        "both_correct": 48,
+        "neither_correct": 130
+      },
+      {
+        "snr_db": 4,
+        "samples": 220,
+        "prediction_agreement": 84,
+        "finn_only_correct": 39,
+        "vai_only_correct": 15,
+        "both_correct": 42,
+        "neither_correct": 124
+      },
+      {
+        "snr_db": 6,
+        "samples": 220,
+        "prediction_agreement": 95,
+        "finn_only_correct": 42,
+        "vai_only_correct": 15,
+        "both_correct": 39,
+        "neither_correct": 124
+      },
+      {
+        "snr_db": 8,
+        "samples": 220,
+        "prediction_agreement": 87,
+        "finn_only_correct": 39,
+        "vai_only_correct": 18,
+        "both_correct": 41,
+        "neither_correct": 122
+      },
+      {
+        "snr_db": 10,
+        "samples": 220,
+        "prediction_agreement": 92,
+        "finn_only_correct": 43,
+        "vai_only_correct": 13,
+        "both_correct": 46,
+        "neither_correct": 118
+      },
+      {
+        "snr_db": 12,
+        "samples": 220,
+        "prediction_agreement": 87,
+        "finn_only_correct": 51,
+        "vai_only_correct": 17,
+        "both_correct": 37,
+        "neither_correct": 115
+      },
+      {
+        "snr_db": 14,
+        "samples": 220,
+        "prediction_agreement": 85,
+        "finn_only_correct": 50,
+        "vai_only_correct": 21,
+        "both_correct": 41,
+        "neither_correct": 108
+      },
+      {
+        "snr_db": 16,
+        "samples": 220,
+        "prediction_agreement": 90,
+        "finn_only_correct": 50,
+        "vai_only_correct": 15,
+        "both_correct": 42,
+        "neither_correct": 113
+      },
+      {
+        "snr_db": 18,
+        "samples": 220,
+        "prediction_agreement": 92,
+        "finn_only_correct": 49,
+        "vai_only_correct": 15,
+        "both_correct": 41,
+        "neither_correct": 115
+      }
+    ]
+  },
+  "maxrange": {
+    "prediction_sha256": "c627d5b31a8edd9e81be8ad96f248c0c31d3d6cc6186b02b0656f01600d85715",
+    "prior_aggregate_exact": true,
+    "prediction_agreement": 2874,
+    "finn_only_correct": 359,
+    "vai_only_correct": 276,
+    "both_correct": 901,
+    "neither_correct": 2864,
+    "per_snr": [
+      {
+        "snr_db": -20,
+        "samples": 220,
+        "prediction_agreement": 142,
+        "finn_only_correct": 10,
+        "vai_only_correct": 6,
+        "both_correct": 10,
+        "neither_correct": 194
+      },
+      {
+        "snr_db": -18,
+        "samples": 220,
+        "prediction_agreement": 138,
+        "finn_only_correct": 8,
+        "vai_only_correct": 11,
+        "both_correct": 10,
+        "neither_correct": 191
+      },
+      {
+        "snr_db": -16,
+        "samples": 220,
+        "prediction_agreement": 133,
+        "finn_only_correct": 7,
+        "vai_only_correct": 8,
+        "both_correct": 20,
+        "neither_correct": 185
+      },
+      {
+        "snr_db": -14,
+        "samples": 220,
+        "prediction_agreement": 144,
+        "finn_only_correct": 6,
+        "vai_only_correct": 4,
+        "both_correct": 19,
+        "neither_correct": 191
+      },
+      {
+        "snr_db": -12,
+        "samples": 220,
+        "prediction_agreement": 140,
+        "finn_only_correct": 8,
+        "vai_only_correct": 8,
+        "both_correct": 17,
+        "neither_correct": 187
+      },
+      {
+        "snr_db": -10,
+        "samples": 220,
+        "prediction_agreement": 138,
+        "finn_only_correct": 13,
+        "vai_only_correct": 8,
+        "both_correct": 26,
+        "neither_correct": 173
+      },
+      {
+        "snr_db": -8,
+        "samples": 220,
+        "prediction_agreement": 141,
+        "finn_only_correct": 17,
+        "vai_only_correct": 7,
+        "both_correct": 28,
+        "neither_correct": 168
+      },
+      {
+        "snr_db": -6,
+        "samples": 220,
+        "prediction_agreement": 143,
+        "finn_only_correct": 19,
+        "vai_only_correct": 4,
+        "both_correct": 43,
+        "neither_correct": 154
+      },
+      {
+        "snr_db": -4,
+        "samples": 220,
+        "prediction_agreement": 141,
+        "finn_only_correct": 25,
+        "vai_only_correct": 9,
+        "both_correct": 45,
+        "neither_correct": 141
+      },
+      {
+        "snr_db": -2,
+        "samples": 220,
+        "prediction_agreement": 136,
+        "finn_only_correct": 21,
+        "vai_only_correct": 19,
+        "both_correct": 51,
+        "neither_correct": 129
+      },
+      {
+        "snr_db": 0,
+        "samples": 220,
+        "prediction_agreement": 148,
+        "finn_only_correct": 25,
+        "vai_only_correct": 15,
+        "both_correct": 59,
+        "neither_correct": 121
+      },
+      {
+        "snr_db": 2,
+        "samples": 220,
+        "prediction_agreement": 145,
+        "finn_only_correct": 27,
+        "vai_only_correct": 21,
+        "both_correct": 54,
+        "neither_correct": 118
+      },
+      {
+        "snr_db": 4,
+        "samples": 220,
+        "prediction_agreement": 141,
+        "finn_only_correct": 19,
+        "vai_only_correct": 25,
+        "both_correct": 62,
+        "neither_correct": 114
+      },
+      {
+        "snr_db": 6,
+        "samples": 220,
+        "prediction_agreement": 145,
+        "finn_only_correct": 21,
+        "vai_only_correct": 23,
+        "both_correct": 60,
+        "neither_correct": 116
+      },
+      {
+        "snr_db": 8,
+        "samples": 220,
+        "prediction_agreement": 153,
+        "finn_only_correct": 16,
+        "vai_only_correct": 20,
+        "both_correct": 64,
+        "neither_correct": 120
+      },
+      {
+        "snr_db": 10,
+        "samples": 220,
+        "prediction_agreement": 157,
+        "finn_only_correct": 18,
+        "vai_only_correct": 20,
+        "both_correct": 71,
+        "neither_correct": 111
+      },
+      {
+        "snr_db": 12,
+        "samples": 220,
+        "prediction_agreement": 143,
+        "finn_only_correct": 32,
+        "vai_only_correct": 15,
+        "both_correct": 56,
+        "neither_correct": 117
+      },
+      {
+        "snr_db": 14,
+        "samples": 220,
+        "prediction_agreement": 145,
+        "finn_only_correct": 21,
+        "vai_only_correct": 19,
+        "both_correct": 70,
+        "neither_correct": 110
+      },
+      {
+        "snr_db": 16,
+        "samples": 220,
+        "prediction_agreement": 145,
+        "finn_only_correct": 26,
+        "vai_only_correct": 19,
+        "both_correct": 66,
+        "neither_correct": 109
+      },
+      {
+        "snr_db": 18,
+        "samples": 220,
+        "prediction_agreement": 156,
+        "finn_only_correct": 20,
+        "vai_only_correct": 15,
+        "both_correct": 70,
+        "neither_correct": 115
+      }
+    ]
+  },
+  "analysis_wall_seconds": 0.025487646002147812
+}
