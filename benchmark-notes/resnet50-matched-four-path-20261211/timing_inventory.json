@@ -1,0 +1,64 @@
+{
+  "created_utc": "2026-12-11T12:41:09.979554+00:00",
+  "scope": "Timing inventory, not a controlled speed ranking",
+  "source_sha256": {
+    "brevitas": "c8c47fc05652ed644a3919afd33215e78be553d67e8f8a879c90f73c8eebd162",
+    "vitis_ai": "7989abb3e7b9b93592537d97c4e4b76d9b477d03f69a91039d21c6af152a3d63",
+    "finn_conversion": "8c2cdaf5a5703740b478eb3d9bfc1ec073548e75af4fdaafc62ba0ca5c485e91",
+    "finn_codegen_other_calibration": "65f220347d8a8738eb16757a06df30a3ace2ed12abc5274bec3e3b7e030a8d1c",
+    "finn_serial_other_calibration": "b345eddfa33d48364897c9eb46566189edbfdec556fda30f5d64b6e22b071f0b",
+    "hls4ml": "8170627a78e25d98f8fd54f6d367cd067b6b5b9a9614e43b19ba8405834702db"
+  },
+  "fp32_torch_cpu": {
+    "single_thread": true,
+    "timed_region": "model forward plus conversion of output tensor to NumPy; excludes preprocessing, model loading, postprocessing and transfer",
+    "batch": 1,
+    "samples": {
+      "n": 32,
+      "minimum_s": 0.10227847700298298,
+      "median_s": 0.10827578349926625,
+      "mean_s": 0.10893306115644918,
+      "maximum_s": 0.11875690000306349
+    },
+    "warmup": "not explicitly performed; includes first inference",
+    "host": "shared, no isolation"
+  },
+  "brevitas_host_fakequant": {
+    "samples": {
+      "n": 32,
+      "minimum_s": 0.29487868899741443,
+      "median_s": 0.3120501579978736,
+      "mean_s": 0.31899852793799255,
+      "maximum_s": 0.39332768399617635
+    },
+    "note": "CPU emulation; not FINN hardware latency"
+  },
+  "vitis_ai": {
+    "whole_record_wall_s": 63.075311526001315,
+    "compiler_command_s": 6.7149351769985515,
+    "note": "record includes calibration, evaluation, export and compile; compiler command alone creates xmodel, not DPU hardware or DPU latency"
+  },
+  "finn": {
+    "matched_calibration_conversion_from_checkpoint_s": 404.97790433299815,
+    "different_calibration_codegen_s": 365.5544551530038,
+    "different_calibration_serial_hls_nodes_recorded": 65,
+    "different_calibration_serial_hls_state": "synthesizing",
+    "note": "conversion resumes from tidy_up checkpoint; codegen and serial HLS use different calibration, do not add them into a single build time"
+  },
+  "hls4ml": {
+    "csim_cases": [
+      {
+        "name": "000000000009.jpg",
+        "seconds": 1537.1764183359992
+      }
+    ],
+    "note": "prebuilt HLS C simulation on CPU, excludes build and not hardware latency"
+  },
+  "limits": [
+    "No agent development time was recorded for these historical steps",
+    "Durations have different scope and host load; they are not end-to-end comparable",
+    "No power or cycle-accurate full-model DPU latency",
+    "No preprocessing, AXI or board latency",
+    "Individual CPU runs interleaved with fake-quant processing on shared host"
+  ]
+}
