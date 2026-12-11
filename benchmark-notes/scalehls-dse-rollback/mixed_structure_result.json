@@ -1,0 +1,12 @@
+{
+  "scope": "Compare one mixed-loop IR before DSE and after pipeline, removing function attributes and known timing/partition/parallel annotations",
+  "matches_after_annotation_removal": true,
+  "pre_sha256": "a4d5606004f2a3961e5b473821d485f3c8068d20ea04917d4dc8309470a114ae",
+  "post_sha256": "8722ce01904d0f407756a1500ac97927d598c2f2e96ce1a03daa683cde8b5e0b",
+  "limitations": [
+    "syntactic comparison for one example, not general proof",
+    "removed attributes can affect hardware implementation and are not compared",
+    "pre-DSE includes frontend preprocessing and materialization",
+    "does not prove prior candidate bands were actually modified before guard rejected"
+  ]
+}
