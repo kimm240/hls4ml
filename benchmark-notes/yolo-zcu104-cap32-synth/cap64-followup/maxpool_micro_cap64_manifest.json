@@ -1,0 +1,10 @@
+{
+  "scope": "microcase only: 4x5x3, 5x5 pooling, stride 1, padding 2, two inputs; ap_fixed<64,32>; same pooling header as full YOLO candidate; not full model",
+  "part": "xczu7ev-ffvc1156-2-e",
+  "target_clock_ns": 10,
+  "pool_header_sha256": "eaba110216f352bd6f98568eb4747a5c4389b2ec9599c5616da4479336175ff7",
+  "defines_sha256": "2598d193e16e66fdf3e02a1e7bc23d5342c2d8ed9df4c9248e563c4e7c911acc",
+  "input_sha256": "4506ef9964c5398dbdd8b7a72ae0000a8fbd1c874e2d232dd5185b9e34a783a0",
+  "expected_sha256": "5d1184966164e18c70c42873c8ab3c88174cef395101a411166665a1d7a9a288",
+  "prepare_wall_seconds": 0.007881904999521794
+}
