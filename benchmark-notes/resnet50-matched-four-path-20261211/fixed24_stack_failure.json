@@ -1,0 +1,19 @@
+{
+  "state": "failed",
+  "scope": "fixed24 Csim on the remaining shared COCO images",
+  "start_utc": "2026-12-11T12:55:27.320967+00:00",
+  "cases": [],
+  "limits": [
+    "CPU C simulation from prebuilt binary, no FPGA latency",
+    "4 COCO images lack ImageNet labels",
+    "shared host with memory guard and 6 GiB child virtual memory limit",
+    "FP32 input/reference taken from fixed32 run; per-case Csim wall excludes preparation and builds"
+  ],
+  "csim_executable_sha256": "d850f1aed2032e67d0c4525744fc131cadc758c7af7c2408072ec2dc2cea4a00",
+  "current_index": 1,
+  "current_file": "000000000025.jpg",
+  "error": "RuntimeError('C simulation exited -11')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/hls4ml_coco4_fixed24_additional_20261211/run.py\", line 44, in <module>\n    if r.returncode:raise RuntimeError('C simulation exited '+str(r.returncode))\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: C simulation exited -11\n",
+  "wall_seconds": 0.568616894997831,
+  "finish_utc": "2026-12-11T12:55:27.889603+00:00"
+}
