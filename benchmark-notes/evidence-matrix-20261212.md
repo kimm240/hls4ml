@@ -30,6 +30,29 @@ The FPGA resource counts are whole routed systems; architectures, buffering and 
 
 Sources: remote `yolo/yolov5n_raw_heads_hls4ml_20261211/lut8192_same96_eval/result_96_audited.json`, `resnet50_comparison/finn/mixedpc_32_hardware_cpu_validation_20261211/{w4,w6}_result.json`, `resnet50_comparison/finn/realcal_hls_ip_snapshot_125_20261212/result.json`, and `CURRENT_COMPARISON.md`. The full YOLO host C simulation wrapper took 13633.72 seconds under shared load; this is not hardware inference latency.
 
+## Satellite vision and additional RF model
+
+### EuroSAT ResNet-18: same checkpoint, 200 held-out samples
+
+The 200 class-balanced test images are distinct from the 100 calibration images, but this stratified subset is not a full-dataset generalization measurement. The rows use different quantization schemes; the fake-quant rows execute on a CPU.
+
+| Path | Correct / 200 | Evidence and limits |
+|---|---:|---|
+| FP32 ONNX CPU | 190 | CPU inference |
+| Brevitas per-tensor W8 fake quant | 155 | CPU fake quant; FINN estimate, no full RTL result |
+| Brevitas per-channel W8 fake quant | 190 | CPU fake quant; FINN low-PE analytical estimate exceeds target BRAM, no full RTL result |
+| Vitis AI fake quant | 176 | CPU fake quant; compiled xmodel has DPU and CPU partitions, no DPU inference |
+| hls4ml | no 200-image result | 3-image diagnostics, precision and pooling modifications differ; no full FPGA result |
+| Direct HLS, RTL, ScaleHLS | not measured | full-model route not demonstrated |
+
+Source: remote `models/eurosat_resnet18/ACCURACY_COMPARISON.md`, `models/eurosat_resnet18/dataset_evaluation.json` and `CURRENT_COMPARISON.md`. These rows do not establish CPU versus FPGA timing.
+
+### RadioML VGG10: FINN ZCU104
+
+A different VGG10 model's FINN out-of-context implementation reported 27,300 LUT, 26,661 FF, 6 DSP, 19 RAMB36 + 5 RAMB18 and 1 URAM after route. WNS was +3.559 ns under the internal 10 ns constraint; OOC external port timing and board operation are unverified. One synthetic input produced 1,655,970 RTL simulation cycles, nominally 16.5597 ms at 100 MHz, excluding CPU/transfer time. This timing is for that sample and design and is not a steady-state throughput measurement.
+
+Three public IQ-like inputs with provisional scaling and uncertain provenance matched QONNX output classes 3/3; full logits and labeled dataset accuracy were not established. This is distinct from the small RF ResNet's physical-board results. Remote sources: `radioml_vgg10/finn_4d_public_iq3_rtlsim_20261211/result.json`, `radioml_vgg10/ooc_synth/` and `CURRENT_COMPARISON.md`.
+
 ## Work in progress and missing measurements
 
 The older FINN ResNet-50 design completed Vivado IP stitching with 125 HLS IPs, 75 RTL operators and 305 stream adapters (1805.02 s). Whole-partition RTL simulation compilation is running; no correctness, physical fit, timing or performance is established. FIFO depth is unverified, CPU transpose is outside the partition and analytical BRAM demand exceeds the target. The Allo square-pool RF trial completed as above. An external-weight single-node HLS synthesis completed, but RTL simulation failed on a missing XSim runtime library; a corrected retry is queued.
