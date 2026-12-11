@@ -1,0 +1,370 @@
+{
+  "state": "completed",
+  "scope": "Insert FINN stream-width converters into manual SIMD ResNet50 partition and check generic Python behavior",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "start_utc": "2026-12-11T11:32:59.190306+00:00",
+  "limits": [
+    "no FIFO sizing, stitched top-level, generated converter RTL simulation or timing closure",
+    "generic Python mapping does not model all finite-width effects or prove RTL equivalence",
+    "three images cannot prove correctness",
+    "CPU preprocessing transpose is outside partition"
+  ],
+  "source_sha256": "04886616766717fd82278f91e26ff7ecb766ca941df81b5fd0bd4475ecc4e83d",
+  "insert_seconds": 1.3506994759954978,
+  "node_count": 244,
+  "dwcs": [
+    {
+      "name": "StreamingDataWidthConverter_rtl_0",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 24,
+      "datatype": "INT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_1",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 24,
+      "out_width_bits": 8,
+      "datatype": "INT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_2",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 512,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_3",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 512,
+      "out_width_bits": 8,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_4",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 512,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_5",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 512,
+      "out_width_bits": 8,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_6",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 512,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_7",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 512,
+      "out_width_bits": 8,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_8",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 512,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_9",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 512,
+      "out_width_bits": 8,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_10",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 2048,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_11",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 1024,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_12",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 2048,
+      "out_width_bits": 8,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_13",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 1024,
+      "out_width_bits": 16,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_14",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 1024,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_15",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 1024,
+      "out_width_bits": 16,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_16",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 1024,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_17",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 1024,
+      "out_width_bits": 16,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_18",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 1024,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_19",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 1024,
+      "out_width_bits": 16,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_20",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 4096,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_21",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 2048,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_22",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 4096,
+      "out_width_bits": 8,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_23",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 2048,
+      "out_width_bits": 24,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_24",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 2048,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_25",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 2048,
+      "out_width_bits": 24,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_26",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 2048,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_27",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 2048,
+      "out_width_bits": 24,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_28",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 2048,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_29",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 2048,
+      "out_width_bits": 24,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_30",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 2048,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_31",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 2048,
+      "out_width_bits": 24,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_32",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 2048,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_33",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 2048,
+      "out_width_bits": 24,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_34",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 8192,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_35",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 4096,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_36",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8192,
+      "out_width_bits": 8,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_37",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 4096,
+      "out_width_bits": 48,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_38",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 16,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_39",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 4096,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_40",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 4096,
+      "out_width_bits": 48,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_41",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 16,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_42",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 8,
+      "out_width_bits": 4096,
+      "datatype": "UINT8"
+    },
+    {
+      "name": "StreamingDataWidthConverter_rtl_43",
+      "op_type": "StreamingDataWidthConverter_rtl",
+      "in_width_bits": 4096,
+      "out_width_bits": 48,
+      "datatype": "UINT8"
+    }
+  ],
+  "dwc_count": 44,
+  "cases": [
+    {
+      "name": "bus.jpg",
+      "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+      "scores": 1000,
+      "exact_matches": 1000,
+      "max_abs_difference": 0,
+      "top1_reference": 654,
+      "top1_with_dwcs": 654,
+      "seconds": [
+        6.577148771000793,
+        6.980555833004473
+      ]
+    },
+    {
+      "name": "zidane.jpg",
+      "input_sha256": "2606421caa30455d8d6603a7c52229d128043775092cc9bb4eba7e8cdf4a4e7a",
+      "scores": 1000,
+      "exact_matches": 1000,
+      "max_abs_difference": 0,
+      "top1_reference": 834,
+      "top1_with_dwcs": 834,
+      "seconds": [
+        6.552994489997218,
+        6.976218185001926
+      ]
+    },
+    {
+      "name": "cloudsen_patch_2_u8_resized",
+      "input_sha256": "556931c98c7a61009213a10d5cc9472bed571816eee3a7111398c44fcd2ff6eb",
+      "scores": 1000,
+      "exact_matches": 1000,
+      "max_abs_difference": 0,
+      "top1_reference": 80,
+      "top1_with_dwcs": 80,
+      "seconds": [
+        6.720950488001108,
+        7.052884149998135
+      ]
+    }
+  ],
+  "current_case": "cloudsen_patch_2_u8_resized",
+  "elapsed_seconds": 42.95435330899636,
+  "finish_utc": "2026-12-11T11:33:42.144675+00:00"
+}
