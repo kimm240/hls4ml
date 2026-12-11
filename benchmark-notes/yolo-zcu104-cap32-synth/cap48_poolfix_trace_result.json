@@ -1,0 +1,10 @@
+{
+  "state": "failed",
+  "scope": "one real image, selected HLS C-simulation intermediate layers vs FP32 ONNX Runtime; no FPGA performance claim",
+  "precision": "default fixed<24,10>, maximum fixed<48,24>",
+  "phase": "compile_and_simulate",
+  "reason": "SIGSEGV during trace execution; cause not yet determined",
+  "signal": 11,
+  "wall_seconds": 108.945654328,
+  "reconciled_from": "timed_stage terminal record"
+}
