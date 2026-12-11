@@ -47,3 +47,23 @@ guard when it resumes control. ScaleHLS and the other HLS jobs remained
 paused when checked. Paging, pauses and shared contention invalidate a
 clean elapsed-time comparison; the original guard's pause counter is not
 a complete account. Never treat this recovery as agent coding time.
+
+## Targeted cgroup reclaim, 2026-12-11 05:22 UTC
+
+The stopped RF static-transpose job was the only process group in
+/user.slice/user-1000.slice/session-256.scope. After verifying its stopped
+state, process start identity and cgroup, the kernel memory.reclaim
+interface was invoked on that scope only. One 2 GiB request and then a
+bounded sequence of 1 GiB requests were recorded in
+reclaim_static_cgroup_20261211.json and
+reclaim_static_cgroup_series_20261211.json. The sequence checked swap
+reserve and stopped when the original RF synthesis resumed.
+
+A third temporary 8 GiB swap file was enabled at
+/home/user/ai-toolchain-benchmark-20261208/timing/recovery-swap-third-20261211.swap.
+It is not in fstab. Live jobs may depend on any of the three temporary swap
+files; do not remove them or swap them off until jobs have ended and RAM is
+sufficient. Consult the event records for actual before/after available
+memory and swap; requested reclaim bytes are not claimed as bytes freed.
+The original RF guard's pause accounting remains incomplete during
+external priority control, and timing remains affected by pauses and paging.
