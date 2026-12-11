@@ -1,0 +1,62 @@
+{
+  "state": "completed",
+  "scope": "One-image-calibrated 8-bit ResNet50 QONNX, fork rewrite and three image inputs; CPU only",
+  "limitations": [
+    "calibration uses augmentations of bus.jpg; bus is not held out",
+    "two arbitrary photographs and one satellite ROI, not dataset accuracy",
+    "no full FINN hardware conversion or FPGA inference",
+    "three inputs cannot prove general equivalence"
+  ],
+  "cases": [
+    {
+      "name": "bus.jpg",
+      "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+      "outputs": 1000,
+      "exact_matches": 0,
+      "max_abs_error": 0.1066446304321289,
+      "fp32_top1": 654,
+      "calibrated_top1": 654,
+      "rewritten_top1": 654,
+      "baseline_seconds": 5.8626784329972,
+      "rewrite_seconds": 6.715051501996641
+    },
+    {
+      "name": "zidane.jpg",
+      "input_sha256": "2606421caa30455d8d6603a7c52229d128043775092cc9bb4eba7e8cdf4a4e7a",
+      "outputs": 1000,
+      "exact_matches": 0,
+      "max_abs_error": 0.07293146848678589,
+      "fp32_top1": 834,
+      "calibrated_top1": 834,
+      "rewritten_top1": 834,
+      "baseline_seconds": 5.876377360000333,
+      "rewrite_seconds": 6.682029269999475
+    },
+    {
+      "name": "cloudsen_patch_2_u8_resized",
+      "input_sha256": "556931c98c7a61009213a10d5cc9472bed571816eee3a7111398c44fcd2ff6eb",
+      "outputs": 1000,
+      "exact_matches": 0,
+      "max_abs_error": 0.05999398231506348,
+      "fp32_top1": 80,
+      "calibrated_top1": 80,
+      "rewritten_top1": 80,
+      "baseline_seconds": 5.8565865170021425,
+      "rewrite_seconds": 6.701873916004843
+    }
+  ],
+  "input_model_sha256": "c974af76cc1512b442da8475b20a0039a80e893f6092bb5a7ede744e0d3f4538",
+  "before": {
+    "integer": 50,
+    "float32": 24,
+    "total": 74
+  },
+  "rewrite_wall_seconds": 32.07257177699648,
+  "after": {
+    "integer": 67,
+    "float32": 7,
+    "total": 74
+  },
+  "rewritten_model_sha256": "f2743da34cca340bffced31d5c84f8ddf63eec2897faebf0b3a59fc2ab345049",
+  "case": "cloudsen_patch_2_u8_resized"
+}
