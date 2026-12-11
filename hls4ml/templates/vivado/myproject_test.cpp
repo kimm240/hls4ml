@@ -47,7 +47,7 @@ int main(int argc, char **argv) {
                 std::cout << "Processing input " << e << std::endl;
             char *cstr = const_cast<char *>(iline.c_str());
             char *current;
-            std::vector<float> in;
+            std::vector<double> in;
             current = strtok(cstr, " ");
             while (current != NULL) {
                 in.push_back(atof(current));
