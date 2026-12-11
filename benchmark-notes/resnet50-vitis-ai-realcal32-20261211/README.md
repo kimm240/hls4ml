@@ -42,3 +42,5 @@ This single-input table neither measures classification accuracy nor compares id
 ## Calibration sensitivity on the same evaluation inputs
 
 The earlier Vitis AI configuration calibrated on one synthetic tensor was reloaded using copies of its quantization and bias-correction files. Its original synthetic smoke input reproduced the previous top-1 index 21. On the same 32 real evaluation images, synthetic calibration matched FP32 top-1 on 25/32, versus 28/32 for 32-real-image calibration; the two quantized predictions agreed on 26/32. This is a small unlabeled agreement study, not a general accuracy ranking or DPU execution. See `run_synthetic_calibration_eval32.py` and `synthetic_calibration_eval32_result.json`.
+
+A fixed<24,12> hls4ml Csim comparison on the same first COCO image is running alongside the fixed<32,12> series; it reuses a different prebuilt binary and the same recorded input and FP32 reference. Its result is pending. See `run_hls4ml_fixed24_same_image.py`; neither CPU Csim time measures FPGA latency.
