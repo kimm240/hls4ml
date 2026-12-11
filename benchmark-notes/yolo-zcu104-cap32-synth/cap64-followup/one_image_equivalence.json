@@ -1,0 +1,28 @@
+{
+  "state": "completed",
+  "scope": "one real image; full YOLO raw heads, scalar-buffer versus previously saved original-buffer cap64 LUT8192 host HLS C sim; no RTL, FPGA, decode, NMS, or held-out accuracy",
+  "csim_wall_seconds": 146.75436499100033,
+  "heads": [
+    {
+      "head": 0,
+      "values": 1632000,
+      "exact_values": 1632000,
+      "max_abs": 0.0
+    },
+    {
+      "head": 1,
+      "values": 408000,
+      "exact_values": 408000,
+      "max_abs": 0.0
+    },
+    {
+      "head": 2,
+      "values": 102000,
+      "exact_values": 102000,
+      "max_abs": 0.0
+    }
+  ],
+  "input_sha256": "bd7d2651190b3972076e320cd839d9780d21e90e47e77320bf38f2ad3331dcba",
+  "library_sha256": "6d8c585a9f25426e91a4315440ec32a26617aac9c3bbb35284522baeb3f58d84",
+  "baseline_output_sha256": "e54a43d6a764ffcc270099936f60d84ec267a16dbbcd07b0a276d5615ddfe635"
+}
