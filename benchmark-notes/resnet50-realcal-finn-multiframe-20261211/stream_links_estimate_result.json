@@ -1,0 +1,26 @@
+{
+  "state": "completed",
+  "scope": "Estimate generated ResNet50 partition including inserted width converters and placeholder FIFOs",
+  "limits": [
+    "analytical estimate only; no HLS synthesis or cycle-accurate simulation",
+    "includes depth-2 placeholder FIFOs and width converters, but excludes memory controllers and CPU Transpose",
+    "manual folding and FIFO deadlock, behavior and timing not validated",
+    "target does not fit before or after this estimate"
+  ],
+  "start_utc": "2026-12-11T11:37:31.872651+00:00",
+  "seconds": 1.002266857001814,
+  "resources": {
+    "BRAM_18K": 20647,
+    "LUT": 419415,
+    "URAM": 0,
+    "DSP": 21
+  },
+  "performance": {
+    "critical_path_cycles": 2737637513,
+    "max_cycles": 118013952,
+    "max_cycles_node_name": "MVAU_hls_0",
+    "estimated_throughput_fps": 0.8473574378731085,
+    "estimated_latency_ns": 27376375130
+  },
+  "finish_utc": "2026-12-11T11:37:33.165755+00:00"
+}
