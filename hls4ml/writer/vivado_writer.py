@@ -614,7 +614,7 @@ class VivadoWriter(Writer):
                 offset = 0
                 for inp in model_inputs:
                     newline += '      ' + inp.definition_cpp() + ';\n'
-                    newline += '      nnet::copy_data<float, {}, {}, {}>(in, {});\n'.format(
+                    newline += '      nnet::copy_data<double, {}, {}, {}>(in, {});\n'.format(
                         inp.type.name, offset, inp.size_cpp(), inp.name
                     )
                     offset += inp.size()
