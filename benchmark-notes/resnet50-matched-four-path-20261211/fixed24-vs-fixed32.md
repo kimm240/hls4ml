@@ -25,3 +25,7 @@ The remaining three fixed24 CPU simulations were queued sequentially using the f
 ## Second shared input
 
 The second fixed24 input completed in 1,757.04 s of shared-host prebuilt C simulation; its input file is byte-identical to the fixed32 case. Both have FP32-matching top-1 353. The FP32 and fixed32 top-5 ordering is [353, 352, 340, 368, 374], while fixed24 is [353, 352, 133, 82, 86]. Fixed24 maximum and mean absolute score errors against FP32 were 1.00963 and 0.13976; fixed32's were 0.00560034 and 0.00131536. The two simulated score vectors differed by up to 1.00439, mean 0.13855. This remains a two-image unlabeled CPU numerical study, not an accuracy, hardware or performance conclusion; later fixed24 cases are running. See `fixed24-second-case-snapshot.json`.
+
+## Three-image paired audit
+
+The third shared image completed. Across all three completed fixed24/fixed32 pairs, both top-1 predictions agree with FP32, but fixed24's top-5 ordering differs on all three. For image 000000000030.jpg, FP32/fixed32 top-5 is [883, 716, 94, 738, 708], while fixed24 is [883, 94, 716, 738, 448]. Fixed24 max absolute score error was 0.98915 and fixed32 error was 0.00609642. Byte-identical input/reference files and output hashes were checked for all pairs in `paired_precision_audit.py` / `.json`. The fourth fixed24 case remains in progress. Three unlabeled CPU C simulations do not establish accuracy, FPGA latency or resource use.
