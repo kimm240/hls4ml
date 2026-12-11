@@ -61,3 +61,9 @@ int main() {
 | 100 | 202 | 203 |
 
 The original retains the pre-loop value for the final addition; transformed code reloads it each inner iteration, so the final iteration uses an already modified value. This is a defined, initialized example. Local raw artifacts, stderr, binaries and results are in `engines/scalehls-mutable-prefix-repro-20261212/`. This note is stored in the existing hls4ml benchmark fork as evidence, not as a ScaleHLS upstream PR.
+
+## Skip-unsafe experiment
+
+A separate previously built experimental standalone pass skips the rejected band instead of failing the entire pass. On this reproducer the pass, C++ emission, native compilation and execution all succeeded, and all four outputs matched the original. The existing upstream loop-perfection input also exited zero with the standalone pass. Its original FileCheck expects the old transformed IR, so exit zero does not mean that check passes. This is not a full DSE fix or broad semantic validation.
+
+Skip optimizer SHA-256: `8001416afa9f671dd21154d31925d2d61d6087bf9c2ed73fdf3ea19c35da8944`. Local commands and outputs are retained in `engines/scalehls-mutable-prefix-repro-20261212/result.json`; experimental source and patch are in `engines/scalehls-skip-unsafe-20261211/`.
