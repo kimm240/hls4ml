@@ -1,0 +1,83 @@
+{
+  "state": "passed",
+  "scope": "Audit clean-source compiler build and full RF verification independently of wrapper exit status",
+  "limitations": [
+    "prebuilt LLVM/MLIR dependencies",
+    "finite native test only, no RTL or FPGA claim"
+  ],
+  "queue_start_ticks": "3515365",
+  "updated_utc": "2026-12-11T09:03:24.812028+00:00",
+  "build_result": {
+    "state": "completed",
+    "scope": "Clean isolated source archive + recorded worktree patch; build current experimental ScaleHLS opt and translator in memory-capped container",
+    "limits": "3 GiB container memory and swap total, two CPUs, one build job",
+    "limitations": [
+      "compiled compiler still needs full RF equivalence recheck",
+      "patch bundles several experimental changes"
+    ],
+    "base_commit": "b69f334c9c122fad3759fcf388d3f039689b6fc0",
+    "patch_sha256": "f093c03aa4ca346cc93d6506a5ca85df62111eb2063881c4de9ca4b8bf7ad709",
+    "start_utc": "2026-12-11T08:56:06Z",
+    "build_wall_seconds": 277.6044178480006,
+    "exit_code": 0,
+    "optimizer_sha256": "b57262da6ca6c43b0c0c03ffcfb3f90cb098ae09131e027699491a8ed014f38f",
+    "translator_sha256": "8df1f6cb0f68a1952a1b828ce859eb4f484b5163ade6daf01518709b74f4ba4c"
+  },
+  "queue_state": "finished",
+  "queue_exit": 0,
+  "rf_result": {
+    "status": "finished",
+    "scope": "full RF with guard plus FC loop interchange, same RF model and weights; native correctness must pass before synthesis",
+    "opt_seconds": 121.95440973999939,
+    "opt_exit": 0,
+    "dce_seconds": 0.07341052099945955,
+    "dce_exit": 0,
+    "translate_seconds": 0.06812996799999382,
+    "translate_exit": 0,
+    "verifier_exit": 0,
+    "verification": {
+      "status": "completed",
+      "scope": "ScaleHLS whole RF generated C++, not RTL or FPGA",
+      "compile_exit": 0,
+      "compile_seconds": 24.324496118999377,
+      "real220": {
+        "matched": 2420,
+        "total": 2420,
+        "max_abs_error": 0,
+        "wall_seconds": 0.7413113850052468
+      },
+      "synthetic32": {
+        "matched": 352,
+        "total": 352,
+        "max_abs_error": 0,
+        "wall_seconds": 0.11376083199866116
+      }
+    }
+  },
+  "generated_cpp_sha256": "c53e6829a2ff5392d4ce2ba604232bc549fd2cec612589bc5903e23bc364f163",
+  "timing": {
+    "schema_version": 1,
+    "run_id": "scalehls-clean-source-rf",
+    "stage": "compiler-and-native",
+    "host": "user-A300AM4-TI5",
+    "cwd": "/home/user/ai-toolchain-benchmark-20261208",
+    "argv": [
+      "bash",
+      "-c",
+      "ulimit -v 8388608; exec nice -n 15 python3 \"$1\"",
+      "bounded",
+      "/home/user/ai-toolchain-benchmark-20261208/rf/run_scalehls_clean_source_rf_20261211.py"
+    ],
+    "scope": "one commanded stage; excludes preparation before wrapper starts",
+    "state": "completed",
+    "wrapper_pid": 870354,
+    "start_utc": "2026-12-11T09:00:51.511246+00:00",
+    "child_pid": 870355,
+    "child_start_utc": "2026-12-11T09:00:51.511771+00:00",
+    "exit_code": 0,
+    "end_utc": "2026-12-11T09:03:18.925626+00:00",
+    "wall_seconds": 147.414342177,
+    "child_user_cpu_seconds": 147.503432,
+    "child_system_cpu_seconds": 0.8601519999999999
+  }
+}
