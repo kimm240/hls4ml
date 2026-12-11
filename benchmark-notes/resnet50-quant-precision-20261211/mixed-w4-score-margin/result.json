@@ -1,0 +1,94 @@
+{
+  "state": "completed",
+  "start_utc": "2026-12-11T14:49:41.711527+00:00",
+  "scope": "inspect top scores for the one W4 top-1 mismatch on CPU",
+  "limits": [
+    "one exploratory input",
+    "no labels or FPGA execution",
+    "small logit margin does not prove numerical root cause"
+  ],
+  "input_sha256": "876902644e2ed8bb4c9d0286096a265b427aafbf365d715995f5e41b6a75c106",
+  "brevitas": {
+    "top5": [
+      {
+        "class": 706,
+        "score": 8.495558738708496
+      },
+      {
+        "class": 791,
+        "score": 8.49238395690918
+      },
+      {
+        "class": 412,
+        "score": 7.9809794425964355
+      },
+      {
+        "class": 612,
+        "score": 7.9437432289123535
+      },
+      {
+        "class": 704,
+        "score": 7.244260787963867
+      }
+    ],
+    "top1_top2_margin": 0.0031747817993164062,
+    "score_706": 8.495558738708496,
+    "score_791": 8.49238395690918
+  },
+  "exported_qonnx": {
+    "top5": [
+      {
+        "class": 791,
+        "score": 8.491521835327148
+      },
+      {
+        "class": 706,
+        "score": 8.488811492919922
+      },
+      {
+        "class": 412,
+        "score": 7.945024013519287
+      },
+      {
+        "class": 612,
+        "score": 7.931515693664551
+      },
+      {
+        "class": 704,
+        "score": 7.239559173583984
+      }
+    ],
+    "top1_top2_margin": 0.0027103424072265625,
+    "score_706": 8.488811492919922,
+    "score_791": 8.491521835327148
+  },
+  "finn_rewritten": {
+    "top5": [
+      {
+        "class": 791,
+        "score": 8.52051830291748
+      },
+      {
+        "class": 706,
+        "score": 8.498268127441406
+      },
+      {
+        "class": 412,
+        "score": 7.969980239868164
+      },
+      {
+        "class": 612,
+        "score": 7.936073303222656
+      },
+      {
+        "class": 704,
+        "score": 7.342136859893799
+      }
+    ],
+    "top1_top2_margin": 0.02225017547607422,
+    "score_706": 8.498268127441406,
+    "score_791": 8.52051830291748
+  },
+  "wall_seconds": 11.568972121000115,
+  "finish_utc": "2026-12-11T14:49:53.280513+00:00"
+}
