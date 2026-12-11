@@ -18,4 +18,9 @@ A follow-up `run_multitrace.py` is compiling to compare five source arrays (`hea
 
 For the same real input, the inspected mapping gave matching counts out of 1,024: head 688, final reused a 542, final reused b 114, r1 412, r2 453. The first convolution head already differs. Its 336 mismatches are exactly channels 0, 4 and 6 at positions 16–127 (112 each); the first spatial tile matched. Inspection found generated threshold-base expressions carrying a value between even/odd channel work across spatial tiles (`head_pattern.json`). That is a plausible explanation for this pattern, not yet a proven compiler root cause; the names were mapped by allocation/last-write inspection and only one input was traced.
 
-A manual counterfactual (`run_manual_threshold_probe.py`) changes just two generated C++ threshold-base expressions and compares the five arrays again. This is a diagnostic edit of one generated file, not a compiler patch. At writing the instrumented compile is running; its result and broader 220-frame verification are pending. No RTL or FPGA claim is made.
+A manual counterfactual (`run_manual_threshold_probe.py`) changes just two generated C++ threshold-base expressions and compares the five arrays again. This is a diagnostic edit of one generated file, not a compiler patch. The counterfactual completed; see below. Broader verification and a compiler fix are pending. No RTL or FPGA claim is made.
+
+
+## Manual two-expression counterfactual
+
+With only the two inspected generated C++ expressions replaced by their per-channel base values, the first-head trace improved from 688/1,024 to 1,024/1,024 equal activations on the selected frame. However, later arrays still differed (a 542/1,024, b 66/1,024, r1 400/1,024, r2 449/1,024) and 0/11 final outputs matched. This supports the first-head threshold-base hypothesis for that input while demonstrating additional errors remain. The edit is a one-off change to generated code, not a valid general compiler fix, and the array mapping remains based on inspection. See `manual_threshold_probe_result.json`.
