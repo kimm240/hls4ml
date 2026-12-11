@@ -1,0 +1,344 @@
+{
+  "state": "completed",
+  "created_utc": "2026-12-11T14:57:35.580914+00:00",
+  "scope": "same 32 unlabeled evaluation inputs, FP32 vs exploratory Brevitas CPU fake quantization",
+  "limits": [
+    "not ground truth task accuracy",
+    "selected on this same small sample",
+    "not HLS RTL FPGA results",
+    "each quantizer is separately calibrated on same other 32 images",
+    "internal weights per-channel with first/final W8"
+  ],
+  "variants": {
+    "W6A8": {
+      "predictions": [
+        937,
+        353,
+        883,
+        340,
+        879,
+        265,
+        560,
+        839,
+        409,
+        705,
+        290,
+        665,
+        208,
+        562,
+        892,
+        404,
+        671,
+        827,
+        960,
+        829,
+        975,
+        964,
+        749,
+        967,
+        894,
+        290,
+        651,
+        923,
+        16,
+        290,
+        417,
+        672
+      ],
+      "top1_equal_fp32": 25,
+      "output_file_sha256": "8a9d49c450c98802b18667f716e048696317aa67e8b20876a0ba4b6f8627f9d5",
+      "wrapper_seconds": 34.29112614199403,
+      "qonnx_sha256": "27b30929409d723a53a1ac1dce3243ff79e18fc8cc17ac25e044b1f8e6a65bd9",
+      "top1_equal_w6a8": 32,
+      "both_match_fp32_with_w6a8": 25
+    },
+    "W6A7": {
+      "predictions": [
+        937,
+        353,
+        883,
+        340,
+        879,
+        265,
+        560,
+        839,
+        409,
+        705,
+        290,
+        665,
+        208,
+        562,
+        892,
+        404,
+        671,
+        827,
+        960,
+        829,
+        975,
+        964,
+        749,
+        967,
+        894,
+        288,
+        651,
+        964,
+        16,
+        290,
+        417,
+        672
+      ],
+      "top1_equal_fp32": 25,
+      "output_file_sha256": "ee39a5ac257a513daa063674395bbcdcd41823041cc3b1b974a3758a94846928",
+      "wrapper_seconds": 30.315268328005914,
+      "qonnx_sha256": "e011dce2d99e3b2518264a981524ff5b503efda2f3d867802e03d9b4ece0d985",
+      "top1_equal_w6a8": 30,
+      "both_match_fp32_with_w6a8": 24
+    },
+    "W6A6": {
+      "predictions": [
+        962,
+        353,
+        883,
+        340,
+        879,
+        265,
+        560,
+        839,
+        409,
+        705,
+        290,
+        665,
+        208,
+        562,
+        892,
+        404,
+        671,
+        827,
+        960,
+        829,
+        525,
+        964,
+        749,
+        967,
+        894,
+        290,
+        651,
+        964,
+        16,
+        290,
+        417,
+        672
+      ],
+      "top1_equal_fp32": 22,
+      "output_file_sha256": "df6c891ea202604a84c886ce470a1537dea3c51da4ad036f5ac81af13a4e6f12",
+      "wrapper_seconds": 31.010858578003536,
+      "qonnx_sha256": "28ef917073ffd6ef225fe6e27410c6131a9129e5dd53dd9d77067b115e31f317",
+      "top1_equal_w6a8": 29,
+      "both_match_fp32_with_w6a8": 22
+    },
+    "W4A6": {
+      "predictions": [
+        790,
+        353,
+        851,
+        340,
+        879,
+        669,
+        851,
+        274,
+        904,
+        781,
+        288,
+        791,
+        459,
+        562,
+        892,
+        895,
+        870,
+        651,
+        923,
+        724,
+        727,
+        611,
+        669,
+        706,
+        520,
+        290,
+        729,
+        712,
+        12,
+        290,
+        664,
+        904
+      ],
+      "top1_equal_fp32": 5,
+      "output_file_sha256": "6e6f4f822fb1f7df0a9c819bece7a92978f6db48a20b7fa687cdf420e486c7bb",
+      "wrapper_seconds": 30.996832853998058,
+      "qonnx_sha256": "763be5e0310ace42648422496760f02bfa44867ebd0586623473d947ed24e0fd",
+      "top1_equal_w6a8": 7,
+      "both_match_fp32_with_w6a8": 5
+    }
+  },
+  "cases": [
+    {
+      "name": "000000000009.jpg",
+      "input_sha256": "c88c5e046000c9a76eae0d75977d89ade5404fd8b7c15b3253a10349ec0535a6",
+      "fp32_top1": 937
+    },
+    {
+      "name": "000000000025.jpg",
+      "input_sha256": "347fd1e554824209c49d3767787619ae8fef31487d291bf93f3805d901570b70",
+      "fp32_top1": 353
+    },
+    {
+      "name": "000000000030.jpg",
+      "input_sha256": "3e97c9e186501521f8ed9c49ee24179432b9beef855ee36c603ce4f4c07b2920",
+      "fp32_top1": 883
+    },
+    {
+      "name": "000000000034.jpg",
+      "input_sha256": "4b7fae4dfde218b1736612e8fc9263f6d9e0270422b462a91f5c3ca595eeeb9c",
+      "fp32_top1": 340
+    },
+    {
+      "name": "000000000036.jpg",
+      "input_sha256": "97836b1765771f40023c2e215e439d2436c185084b468c345a2e19662f526008",
+      "fp32_top1": 879
+    },
+    {
+      "name": "000000000042.jpg",
+      "input_sha256": "550695f6dd52fce6869300db3ce4289182a9aabb02d41f99d01e1c7bf2068c1d",
+      "fp32_top1": 265
+    },
+    {
+      "name": "000000000049.jpg",
+      "input_sha256": "a323741866941153c4a7ca0a2ce676c92032ab2bbd9eabe6b67ab754eae5cbdf",
+      "fp32_top1": 560
+    },
+    {
+      "name": "000000000061.jpg",
+      "input_sha256": "f360915b25db0751a3c0534a81718bb6cdfc27fe443693e8fde0e46e6899f017",
+      "fp32_top1": 839
+    },
+    {
+      "name": "000000000064.jpg",
+      "input_sha256": "e591dec2f65d536a7f503d91cfa2a423facf58f528be5a1ba004ee6d1ca12558",
+      "fp32_top1": 409
+    },
+    {
+      "name": "000000000071.jpg",
+      "input_sha256": "2a843f4b76a2e9e5b252a4d04c50f86f4a0c818c3fefdbd38f81dfc42b825d18",
+      "fp32_top1": 705
+    },
+    {
+      "name": "000000000072.jpg",
+      "input_sha256": "e93f9a52bf842e30c0c86a40f65e3d73f16d72c84172f1edff5cecd6db1fa77c",
+      "fp32_top1": 290
+    },
+    {
+      "name": "000000000073.jpg",
+      "input_sha256": "876902644e2ed8bb4c9d0286096a265b427aafbf365d715995f5e41b6a75c106",
+      "fp32_top1": 665
+    },
+    {
+      "name": "000000000074.jpg",
+      "input_sha256": "9677d6af32bb3b7484938e307f442a5a801801f0bf9ffe4c50cdc31867655155",
+      "fp32_top1": 208
+    },
+    {
+      "name": "000000000077.jpg",
+      "input_sha256": "6924e1213720cbd90fabb9abf5c7199e3f87454392dba22e1e7c1accfadc0a2f",
+      "fp32_top1": 562
+    },
+    {
+      "name": "000000000078.jpg",
+      "input_sha256": "ac2a3c040ebeddb5324811abb589e5e79df603af4fcbcd6795b2796849d1dab1",
+      "fp32_top1": 892
+    },
+    {
+      "name": "000000000081.jpg",
+      "input_sha256": "43ae731821e208116094d4f4585623ac75584fd35d34534f616bbbc9ea0aee87",
+      "fp32_top1": 404
+    },
+    {
+      "name": "000000000086.jpg",
+      "input_sha256": "bb79224c16da8d554fb584b5c4e8f9ba230374d2a2a4113dc849d16dbfed41fa",
+      "fp32_top1": 444
+    },
+    {
+      "name": "000000000089.jpg",
+      "input_sha256": "ab76fe77b06bb39c5c440798434b63252ce9c6523bb1be5cf4b8ba1273a9e8bf",
+      "fp32_top1": 827
+    },
+    {
+      "name": "000000000092.jpg",
+      "input_sha256": "25c68b98da60e99869d65831cb71ab56971e372fde26931a41c1dbcaacc03ca3",
+      "fp32_top1": 960
+    },
+    {
+      "name": "000000000094.jpg",
+      "input_sha256": "129645e07a939fc1d83204d60360975d05713bf52d2da214cf4156158d4bc01e",
+      "fp32_top1": 829
+    },
+    {
+      "name": "000000000109.jpg",
+      "input_sha256": "bbfe4b174a6cb384b6d258785d759294ff1368f79853aa7c60365f3f50ed2a22",
+      "fp32_top1": 975
+    },
+    {
+      "name": "000000000110.jpg",
+      "input_sha256": "65dad61e8c1bfa73e863d9d92eb3e2130fc398bf03895780237c8ffb25b3b14c",
+      "fp32_top1": 963
+    },
+    {
+      "name": "000000000113.jpg",
+      "input_sha256": "b6b0b7ea9ac16cae4131572f7bd1ef73d51029ade605c35ceff550d0ec4038f1",
+      "fp32_top1": 749
+    },
+    {
+      "name": "000000000127.jpg",
+      "input_sha256": "2feb78a3955d298d8d8bd39d50a860951c52231583daac01863bc5985d57c631",
+      "fp32_top1": 967
+    },
+    {
+      "name": "000000000133.jpg",
+      "input_sha256": "3fbbdda5afe1d15287c9e3a2d627562c2cf4769aa6fc7b3544bf4e1c294c57d6",
+      "fp32_top1": 493
+    },
+    {
+      "name": "000000000136.jpg",
+      "input_sha256": "8a39898703240df0ffaf21efa7e0905b33e4ae20a52db200a5a5d81f26d2aa0d",
+      "fp32_top1": 288
+    },
+    {
+      "name": "000000000138.jpg",
+      "input_sha256": "fe59b60d72bb81168728150c2b676b9dc263e75daa5889967819b6cfa821df1d",
+      "fp32_top1": 827
+    },
+    {
+      "name": "000000000142.jpg",
+      "input_sha256": "147fa4be6ca39619fb524f0c0548fd70a511d772012f96880b7a45b24a05eba1",
+      "fp32_top1": 923
+    },
+    {
+      "name": "000000000143.jpg",
+      "input_sha256": "f027e039adef902e169d27c1f2fb8d0a91b8aca5dba16f73e0c6aec9566ae857",
+      "fp32_top1": 16
+    },
+    {
+      "name": "000000000144.jpg",
+      "input_sha256": "9b7a3ef286e9536c8add3775b35068fb221cf164615152d40ac1a6dcb047c173",
+      "fp32_top1": 293
+    },
+    {
+      "name": "000000000149.jpg",
+      "input_sha256": "9ed314d731209c71d81f637a5011c6e89d9e858e39e8df6628fd60b5408542d9",
+      "fp32_top1": 701
+    },
+    {
+      "name": "000000000151.jpg",
+      "input_sha256": "707dd38075fa57270acb5c9ed4110708d214a6a3143c99be2df2f9fb70cd5eb5",
+      "fp32_top1": 672
+    }
+  ]
+}
