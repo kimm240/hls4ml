@@ -1,0 +1,60 @@
+{
+  "state": "completed",
+  "scope": "one real image; generated full YOLOv5n backbone and three raw heads in host HLS C simulation; CPU decode/NMS excluded; not FPGA performance",
+  "precision": "max fixed<48,24>, default fixed<24,10>",
+  "rtol": 0.001,
+  "atol": 0.001,
+  "library_sha256": "3d5e65420bf38472717aba0fa51ebf5abe30c7bb39563de6300b1f4df34777cc",
+  "input_shape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "execution_wall_seconds": 99.55551774000196,
+  "heads": [
+    {
+      "name": "head0",
+      "shape": [
+        1,
+        255,
+        80,
+        80
+      ],
+      "values": 1632000,
+      "finite": true,
+      "max_abs": 0.5088772773742676,
+      "mean_abs": 0.045125145465135574,
+      "allclose_1e-3": false
+    },
+    {
+      "name": "head1",
+      "shape": [
+        1,
+        255,
+        40,
+        40
+      ],
+      "values": 408000,
+      "finite": true,
+      "max_abs": 0.4302206039428711,
+      "mean_abs": 0.052080556750297546,
+      "allclose_1e-3": false
+    },
+    {
+      "name": "head2",
+      "shape": [
+        1,
+        255,
+        20,
+        20
+      ],
+      "values": 102000,
+      "finite": true,
+      "max_abs": 0.5210161209106445,
+      "mean_abs": 0.08441471308469772,
+      "allclose_1e-3": false
+    }
+  ],
+  "all_heads_allclose": false
+}
