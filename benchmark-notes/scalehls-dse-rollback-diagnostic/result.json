@@ -1,0 +1,63 @@
+{
+  "state": "completed",
+  "scope": "Instrument per-band mutation in DSE before unsafe fallback",
+  "limitations": [
+    "diagnostic compiler emits extra log output",
+    "constructed example only; not RTL or FPGA",
+    "pre/post IR comparison excludes hardware metadata"
+  ],
+  "runner_exit": 0,
+  "wall_seconds": 4.309679244994186,
+  "test": {
+    "state": "passed",
+    "scope": "Imperfect safe prefix band followed by unsafe mutable-load band; standalone optimization, full DSE rollback and native comparison",
+    "limitations": [
+      "one constructed case, not RTL or FPGA",
+      "standalone first-band mutation is not direct proof DSE mutated it before rejection",
+      "known hardware metadata excluded from text comparison"
+    ],
+    "steps": {
+      "pre": {
+        "exit_code": 0,
+        "wall_seconds": 0.006729275999532547
+      },
+      "standalone": {
+        "exit_code": 0,
+        "wall_seconds": 0.005553073999180924
+      },
+      "full_dse": {
+        "exit_code": 0,
+        "wall_seconds": 0.006323524998151697
+      },
+      "translate": {
+        "exit_code": 0,
+        "wall_seconds": 0.0029034100007265806
+      },
+      "compile": {
+        "exit_code": 0,
+        "wall_seconds": 4.260204141995928
+      },
+      "execute": {
+        "exit_code": 0,
+        "wall_seconds": 0.0017720140021992847
+      }
+    },
+    "fallback_seen": true,
+    "pre_post_normalized_match": true,
+    "standalone_changed_normalized_ir": true,
+    "run_output": "mismatches=0/1024\n"
+  },
+  "events": [
+    {
+      "index": 0,
+      "applied": 1,
+      "changed": 1
+    },
+    {
+      "index": 1,
+      "applied": 0,
+      "changed": 0
+    }
+  ],
+  "changed_before_rejection": true
+}
