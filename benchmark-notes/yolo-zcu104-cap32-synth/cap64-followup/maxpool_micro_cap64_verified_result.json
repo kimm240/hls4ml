@@ -1,0 +1,17 @@
+{
+  "state": "completed",
+  "scope": "2 frames, 4x5x3, 5x5 stride1 pad2 maxpool ap_fixed<64,32>, same header as full YOLO candidate; not full model or routed results",
+  "expected_values": 120,
+  "exact_csim": 120,
+  "exact_rtl": 120,
+  "report_sha256": "4d961df43e70b8a30433530edaa0a9dfcde2417e8fdc05ba72660f79c1af9c31",
+  "estimated_latency_cycles": "95",
+  "estimated_clock_ns": "7.121",
+  "estimated_resources": {
+    "LUT": "7460",
+    "FF": "7727",
+    "DSP": "0",
+    "BRAM_18K": "0"
+  },
+  "rtl_cosim_latency": "NA in tool report"
+}
