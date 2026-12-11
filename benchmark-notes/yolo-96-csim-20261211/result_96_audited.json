@@ -1,0 +1,615 @@
+{
+  "state": "completed",
+  "scope": "96 COCO128 train-subset images; original FP32 ONNX CPU versus generated HLS C simulation with CPU decode and NMS; no FPGA performance or held-out accuracy",
+  "precision": "default fixed<32,12>, max fixed<64,32>, sigmoid table 8192 fixed<24,2>",
+  "processed_hls": 96,
+  "hls_cache_hits": 1,
+  "frame_timings": [
+    {
+      "input_sha256": "dd3c4df3b899c80990429090e5e6faef548d95e5b6f2fb8043f973db9d954ea9",
+      "hls_csim_seconds": 137.87272343299992,
+      "cpu_decode_seconds": 0.008918172999983653
+    },
+    {
+      "input_sha256": "6f2b4dba1483677cae9f98adedd2d7cbedda408c045e880ccf7bbbfad8456ab8",
+      "hls_csim_seconds": 137.9183732849997,
+      "cpu_decode_seconds": 0.009153297000011662
+    },
+    {
+      "input_sha256": "9a2716a694d14aee915e7e238b5e73a525ac0c8ad82e4feaf6bdc242cb6eabab",
+      "hls_csim_seconds": 139.42311739700017,
+      "cpu_decode_seconds": 0.0032564909997745417
+    },
+    {
+      "input_sha256": "9c6335e5512ec90fed6879892c44cbfcec6a89d694fb51f2d9445d3e72cb0bc8",
+      "hls_csim_seconds": 138.17298361400026,
+      "cpu_decode_seconds": 0.0032277840000460856
+    },
+    {
+      "input_sha256": "3d2359f7d0e4ced0e5128c35257bf12e8e1acc81b2f4e0dfaeb75e991b1273fa",
+      "hls_csim_seconds": 140.08665991300222,
+      "cpu_decode_seconds": 0.003248232002079021
+    },
+    {
+      "input_sha256": "ce917584540da129991b6b202ed74134193dfc2313cc63abc9d8cf1bff0c6f35",
+      "hls_csim_seconds": 139.89872732299773,
+      "cpu_decode_seconds": 0.003238252000301145
+    },
+    {
+      "input_sha256": "3f7f00411114afc4f4c2e60cc5ede098d99e63fe4c1b078ccc247523fd21e8f8",
+      "hls_csim_seconds": 138.66996100100005,
+      "cpu_decode_seconds": 0.0032424989985884167
+    },
+    {
+      "input_sha256": "45f2d5256155e5e7bb2b745bada095facb859877baab092faba3c891be5edbb1",
+      "hls_csim_seconds": 139.89423733399963,
+      "cpu_decode_seconds": 0.003470843999821227
+    },
+    {
+      "input_sha256": "36c7d7ec9d9978c5b2705f4c3597a81ebab7f884614d1a4063c11ab4f372b3cd",
+      "hls_csim_seconds": 141.533614639,
+      "cpu_decode_seconds": 0.003761972999200225
+    },
+    {
+      "input_sha256": "ca5e8f303b95e76ef5e93bd134576140ab78b085ffe9ed87b7cd9ddbd6e849f7",
+      "hls_csim_seconds": 140.55843366000045,
+      "cpu_decode_seconds": 0.0032729400008975063
+    },
+    {
+      "input_sha256": "41df8f566fbb5f317827d439b47769731f425425a9ee61ab412dd1995f42121f",
+      "hls_csim_seconds": 141.11499657800232,
+      "cpu_decode_seconds": 0.003356069999426836
+    },
+    {
+      "input_sha256": "db5d11c5757481ff41d46e788f10ae559e9ed437cf24e28d5025e2e57a98250e",
+      "hls_csim_seconds": 140.9794331910016,
+      "cpu_decode_seconds": 0.003237680000893306
+    },
+    {
+      "input_sha256": "b573ab3aabaf7874edd988110b3279ec016fe872944bee5c1a8dac3fce56907a",
+      "hls_csim_seconds": 139.1400476130002,
+      "cpu_decode_seconds": 0.0032297039979312103
+    },
+    {
+      "input_sha256": "4d348bce55f48bfa8f83f93418a8a78e393a4472d93951390890c5d620de818a",
+      "hls_csim_seconds": 142.21872976899976,
+      "cpu_decode_seconds": 0.0034196190026705153
+    },
+    {
+      "input_sha256": "81f70b3071fdf16ccd3892fb55ddc4ba26d78d85448e661062f1450785782bb9",
+      "hls_csim_seconds": 140.3744849299983,
+      "cpu_decode_seconds": 0.00354039200101397
+    },
+    {
+      "input_sha256": "756dfcf5b237dd03a1b56d2aaca6a447579f47857b2a70b726b0d83aa0421e78",
+      "hls_csim_seconds": 139.55132919699827,
+      "cpu_decode_seconds": 0.00324634599746787
+    },
+    {
+      "input_sha256": "7bef414ef422f01796077c273bc38b22475559a44fd7cd2ca450a79c29158157",
+      "hls_csim_seconds": 141.41764428200258,
+      "cpu_decode_seconds": 0.003448394996667048
+    },
+    {
+      "input_sha256": "53ff24e6f30b11cbe85649d757dc3613ae979e6c98370e380a0c41ea4b28bd60",
+      "hls_csim_seconds": 142.13928564800153,
+      "cpu_decode_seconds": 0.003251223999541253
+    },
+    {
+      "input_sha256": "7ffb718a7242cefec12973799984f1c81a6016620542e0def6bddfdbc20192b9",
+      "hls_csim_seconds": 141.96552646599957,
+      "cpu_decode_seconds": 0.003515652999340091
+    },
+    {
+      "input_sha256": "4c5b08844f3a4c3db5c854f51f0635b20d2287329dce7c3b2a5ab75924531305",
+      "hls_csim_seconds": 142.69575672299834,
+      "cpu_decode_seconds": 0.0032525970018468797
+    },
+    {
+      "input_sha256": "bd2717232db2e1a6795d410a84606bebc621954ff16ea1d7c8b2ecd9b79694d2",
+      "hls_csim_seconds": 142.0780553959994,
+      "cpu_decode_seconds": 0.0034747850004350767
+    },
+    {
+      "input_sha256": "7613e5a51d56198a404af8ed6029c5ea9a199b72620ea5da8971331111be9041",
+      "hls_csim_seconds": 140.8491766219995,
+      "cpu_decode_seconds": 0.0032564190005359706
+    },
+    {
+      "input_sha256": "32fe0218267bed02bdc21725e27bac8cc67f62d59e42c5fa9e26a4ca831a956a",
+      "hls_csim_seconds": 140.46276780699918,
+      "cpu_decode_seconds": 0.003308797000499908
+    },
+    {
+      "input_sha256": "378c256c960a830a1913beacbb7f878144b4ea5e717d172639c6535ffbd4efb6",
+      "hls_csim_seconds": 139.35760152399962,
+      "cpu_decode_seconds": 0.004379179001261946
+    },
+    {
+      "input_sha256": "592541a07c3bfcfe0ab99e6d1fd11f695e3c4edc4133305030348f0248df8a9c",
+      "hls_csim_seconds": 140.91902789899905,
+      "cpu_decode_seconds": 0.004723825000837678
+    },
+    {
+      "input_sha256": "781e45ce6198665a11f443c3fa094ccc0b73e767abe48984106a2da1be0b3117",
+      "hls_csim_seconds": 145.44632193600046,
+      "cpu_decode_seconds": 0.003267913998570293
+    },
+    {
+      "input_sha256": "ba9f8ff66df769e8ac303d1142fd69903ae472527f00e76d443fb52ec8f64c9b",
+      "hls_csim_seconds": 141.36054420099754,
+      "cpu_decode_seconds": 0.0032932679969235323
+    },
+    {
+      "input_sha256": "66c6843b74cb86e0851f6ed74fa44387da1bcfd218421e5b030c140ebf5d37b0",
+      "hls_csim_seconds": 143.8955648359988,
+      "cpu_decode_seconds": 0.0032709120023355354
+    },
+    {
+      "input_sha256": "4301689f613b5ee1230fa5409e1b6a6c235a0b40671009020092c7c5fbbc6d96",
+      "hls_csim_seconds": 142.00441151300038,
+      "cpu_decode_seconds": 0.0032604289990558755
+    },
+    {
+      "input_sha256": "d37860408df7ccf3fceb4d5b4576bd50e27ff42bc1b8086ba9c94a6e8978dc72",
+      "hls_csim_seconds": 140.04218735199902,
+      "cpu_decode_seconds": 0.0032941220015345607
+    },
+    {
+      "input_sha256": "a0ab71c99036b9e74d54aa6251fd1ed854a25370985097ac36580f540e9ad175",
+      "hls_csim_seconds": 141.96449275099803,
+      "cpu_decode_seconds": 0.003517941000609426
+    },
+    {
+      "input_sha256": "fd96aa7b48d0c89a34d5338128738edba23e43e16873229e875a33301ea2ae98",
+      "hls_csim_seconds": 140.94367654400048,
+      "cpu_decode_seconds": 0.0032760940011939965
+    },
+    {
+      "input_sha256": "4e4f49a893c045b61e82cc48955fcb5e3d101d057f9a4199b7a6b206d3bbb0ab",
+      "hls_csim_seconds": 141.13064964599835,
+      "cpu_decode_seconds": 0.0033997210011875723
+    },
+    {
+      "input_sha256": "7a4f80ed7f66f04f9e77dad8c3f80b71838e7efe278fd2070ef69b96620b0498",
+      "hls_csim_seconds": 146.0425156780002,
+      "cpu_decode_seconds": 0.003588553998270072
+    },
+    {
+      "input_sha256": "9e112fef496464bd01d4bf33b0d2a71a449e67c1a2b1b484b72aefc6ef4778af",
+      "hls_csim_seconds": 142.1560044479993,
+      "cpu_decode_seconds": 0.0032957699986582156
+    },
+    {
+      "input_sha256": "4db470aa92b89784e042205f31842188a6ce44c4a2e468254ef1ba9ec0111c28",
+      "hls_csim_seconds": 141.2771182159995,
+      "cpu_decode_seconds": 0.0033370989985996857
+    },
+    {
+      "input_sha256": "cf42e38ff680886a1e5c3b3715329c8b310e0d4922437250cb4260e683bce687",
+      "hls_csim_seconds": 142.6063439589998,
+      "cpu_decode_seconds": 0.0037306369995349087
+    },
+    {
+      "input_sha256": "278cf6c1e42e64fb1250fa69f0c38cf42f9d997c099c0a939b5dc0a43da40243",
+      "hls_csim_seconds": 141.87526538800012,
+      "cpu_decode_seconds": 0.0032820529995660763
+    },
+    {
+      "input_sha256": "f592c16eda831c6de5fb31ac6148a97825c34b43173ee18c35186927cd480e35",
+      "hls_csim_seconds": 140.7766843620011,
+      "cpu_decode_seconds": 0.0032808300020406023
+    },
+    {
+      "input_sha256": "98f8bcdfce16373423482bcb8a638b74120be66200dbaddad3be24187adb31fc",
+      "hls_csim_seconds": 143.09471174299688,
+      "cpu_decode_seconds": 0.0033036940003512427
+    },
+    {
+      "input_sha256": "66700f1d62389a84528d1433c59c128673a27a3048463848a2ae0053d50f0b6d",
+      "hls_csim_seconds": 142.4035591259999,
+      "cpu_decode_seconds": 0.0035395779996179044
+    },
+    {
+      "input_sha256": "74b3b461b67d9c544e4adf246475f1d32e4ba17d44b497b0644f50eecf21eac0",
+      "hls_csim_seconds": 141.82625630799885,
+      "cpu_decode_seconds": 0.0032616120006423444
+    },
+    {
+      "input_sha256": "fdd8fe48ac2f7a169b0434e2af1bcd3b272a4df405560c127fac215b914f519d",
+      "hls_csim_seconds": 141.35121231899757,
+      "cpu_decode_seconds": 0.0032373960020777304
+    },
+    {
+      "input_sha256": "fe01caff4b121d35e2726cc53ccf60acd5c8a720a01bee2fcddb29a4a6e390ff",
+      "hls_csim_seconds": 143.02819668300071,
+      "cpu_decode_seconds": 0.003446254999289522
+    },
+    {
+      "input_sha256": "328ed15527cc6f4790651d359d7825fae185bd1e8a2c9788a8604d105b14c3ec",
+      "hls_csim_seconds": 145.3723655950016,
+      "cpu_decode_seconds": 0.0033246079983655363
+    },
+    {
+      "input_sha256": "781cb6e42ccf9a4c5167d94499345e034979c53bb9b1a642429da5a60bf87073",
+      "hls_csim_seconds": 142.28838015699876,
+      "cpu_decode_seconds": 0.003415784001845168
+    },
+    {
+      "input_sha256": "faee2d3f4a05321a5a71b49c41bfe86c11a9ede8d2e8795553ea4230d5470569",
+      "hls_csim_seconds": 146.05061318799926,
+      "cpu_decode_seconds": 0.003284274000179721
+    },
+    {
+      "input_sha256": "70d912622521a9b6251a60cf88ba97925dd26a19650d51880fedd324a7d890fb",
+      "hls_csim_seconds": 146.8645311399996,
+      "cpu_decode_seconds": 0.003559164997568587
+    },
+    {
+      "input_sha256": "1e0ae65b1da7d26113c6f27cdc591a11c4d6c6599f7b7fd26da93d4e64d02afe",
+      "hls_csim_seconds": 148.94696691799982,
+      "cpu_decode_seconds": 0.0036187659970892128
+    },
+    {
+      "input_sha256": "191b4d06cf2e024f9538b0f13968a84fd2e7f49f7f2b59a3bd4f29034f5128ac",
+      "hls_csim_seconds": 150.0706864519998,
+      "cpu_decode_seconds": 0.0034759770023811143
+    },
+    {
+      "input_sha256": "1629d69a64e1d4f63a179cb97be82b214149dacfec21fa3a6aec5fbb6269b68b",
+      "hls_csim_seconds": 150.01890736299902,
+      "cpu_decode_seconds": 0.0035296590031066444
+    },
+    {
+      "input_sha256": "e825691a7f350b747b097ff4321905f266f6c751bf441b7eb43f8c04934fa42c",
+      "hls_csim_seconds": 150.52722454299874,
+      "cpu_decode_seconds": 0.003472217002126854
+    },
+    {
+      "input_sha256": "4b28c7aad20c4cfcd374dc787e1092c8415a853ef8c040be2af65442de49726e",
+      "hls_csim_seconds": 150.63926396899842,
+      "cpu_decode_seconds": 0.003646173998276936
+    },
+    {
+      "input_sha256": "fcf080a2e0ce0735148a244b4b2b002456b7f959c06d34bde62d17ebe6ba4cc9",
+      "hls_csim_seconds": 150.97895796999728,
+      "cpu_decode_seconds": 0.0036820659952354617
+    },
+    {
+      "input_sha256": "d4d1fd8a18e04f1dac103bdeb52dc95c9c71916998481d43c776f5e7a7b4a2ea",
+      "hls_csim_seconds": 151.14528092300316,
+      "cpu_decode_seconds": 0.003903924000042025
+    },
+    {
+      "input_sha256": "2c20fd18bf49a0a1873103409c3e589c58a4a73896dfb4a74ce08cc3044ef539",
+      "hls_csim_seconds": 151.4872914009975,
+      "cpu_decode_seconds": 0.003690838006150443
+    },
+    {
+      "input_sha256": "76e3c20859bf0cc8d30f31dd2566a176ec606c65a0783d6665fa864015a392a1",
+      "hls_csim_seconds": 152.17175999499887,
+      "cpu_decode_seconds": 0.003942340998037253
+    },
+    {
+      "input_sha256": "de93ca93e9c4ec3494f6cff2f854e1173e714703be2169122409a4bbe8c2a09a",
+      "hls_csim_seconds": 146.6710869959934,
+      "cpu_decode_seconds": 0.0037369339988799766
+    },
+    {
+      "input_sha256": "844e81f65f64a67a33e584400bdab209ed6e7a76ec039aa235b3ab7b62035c57",
+      "hls_csim_seconds": 146.69193844599795,
+      "cpu_decode_seconds": 0.0041903089950210415
+    },
+    {
+      "input_sha256": "f634a6007b1666a3e3a52c57f29a16aebda662f15eca1afc04ec53d42fcb1d3a",
+      "hls_csim_seconds": 146.84050354999636,
+      "cpu_decode_seconds": 0.0033235829978366382
+    },
+    {
+      "input_sha256": "c23f7c35e716a95249ad513848806b4adeb0abe96edf6f5169f5495c41e02d73",
+      "hls_csim_seconds": 143.08264146400325,
+      "cpu_decode_seconds": 0.003565785002138
+    },
+    {
+      "input_sha256": "b6aed2ca967419486e040e76910d78f40cd8fe46bf588f60479a5cfc097fdbe6",
+      "hls_csim_seconds": 143.57004540899652,
+      "cpu_decode_seconds": 0.0033997530044871382
+    },
+    {
+      "input_sha256": "820400bed668ab2d75177bca259745254bd5d16c034d04a223284fbb73f1bb15",
+      "hls_csim_seconds": 140.0697254370025,
+      "cpu_decode_seconds": 0.0034544260051916353
+    },
+    {
+      "input_sha256": "304a11fc8a62ac4caa0f19880c8e1747de79415090d23c2d6293691bd8c9f7ca",
+      "hls_csim_seconds": 142.38727774799918,
+      "cpu_decode_seconds": 0.004077117002452724
+    },
+    {
+      "input_sha256": "3ad554fa9ccc5b7eb680d34010abc518258059a3e9c5862b907f0dccafe119c2",
+      "hls_csim_seconds": 142.27189100100077,
+      "cpu_decode_seconds": 0.0035867499973392114
+    },
+    {
+      "input_sha256": "6b1b0209241cf74d28b1acbc1ad62ba5f8e8e8be8eca4d191940e5dcbcde3610",
+      "hls_csim_seconds": 143.3595140299949,
+      "cpu_decode_seconds": 0.003562705998774618
+    },
+    {
+      "input_sha256": "d8380a29064c03974ba2d56c97da13de9567462feb5c6941e8d8cb8467be80f1",
+      "hls_csim_seconds": 140.308413949002,
+      "cpu_decode_seconds": 0.0032435670000268146
+    },
+    {
+      "input_sha256": "4e617ae3da8be5682d460281b87b28ffb6e5ca02a982d36b0759d9b16436578a",
+      "hls_csim_seconds": 142.27016796800308,
+      "cpu_decode_seconds": 0.0033842379998532124
+    },
+    {
+      "input_sha256": "a4cd99347eb0d2af6333d29c812df2dabbeea3a9fd61c93e836cd3f74be49b67",
+      "hls_csim_seconds": 144.04273947299953,
+      "cpu_decode_seconds": 0.003268751999712549
+    },
+    {
+      "input_sha256": "d74917396693a770ce3faa9f45a4cc9291eb359dfdce73cd600387c5292b461e",
+      "hls_csim_seconds": 139.91628346099606,
+      "cpu_decode_seconds": 0.003260933001001831
+    },
+    {
+      "input_sha256": "a5ebfba5617f20f20b234ac66dcfcd1a37f87a425e395abd146c6db5e9973305",
+      "hls_csim_seconds": 145.03553152100358,
+      "cpu_decode_seconds": 0.0036510270001599565
+    },
+    {
+      "input_sha256": "ce0e29f5938e6a40d4f3ebcb11a81e2bb2b4eea7b788d8c4ddd50cc818425798",
+      "hls_csim_seconds": 145.18399664500612,
+      "cpu_decode_seconds": 0.003350769002281595
+    },
+    {
+      "input_sha256": "3ac0027f128e9bbeea63fb022dd5c250691ba0993ded81efec7031a5ebaa5170",
+      "hls_csim_seconds": 145.9962244060007,
+      "cpu_decode_seconds": 0.0034100019984180108
+    },
+    {
+      "input_sha256": "8b437c2495099d30d33f8c129179d4e15c3a83b23509db9ca5720c06a6c3020a",
+      "hls_csim_seconds": 141.6556274329996,
+      "cpu_decode_seconds": 0.0032368600004701875
+    },
+    {
+      "input_sha256": "41ccd5c57dd1207c598513b2337540f7cdfe6b027877cc68845434c10f6cfabc",
+      "hls_csim_seconds": 140.0232374260013,
+      "cpu_decode_seconds": 0.003266737003286835
+    },
+    {
+      "input_sha256": "53beea371ecc0b47799c8173968cff9e4efdf6b072dec1b920dea53feb93ef18",
+      "hls_csim_seconds": 140.35103664599592,
+      "cpu_decode_seconds": 0.003232945004128851
+    },
+    {
+      "input_sha256": "36c3d3e676d5af2e57f70f23440f4de30e4b8d3192db6ddba61cce709ebeb293",
+      "hls_csim_seconds": 139.89229886999965,
+      "cpu_decode_seconds": 0.0032611289934720844
+    },
+    {
+      "input_sha256": "f8db0874ed7c22840c208633652e89756bd8cbecf69be9b028f534014923418a",
+      "hls_csim_seconds": 139.4638828110037,
+      "cpu_decode_seconds": 0.003261541001847945
+    },
+    {
+      "input_sha256": "05ba9b451c28eac38e700c7730223d5266c06fee2658a2eb63ad4b57018e3d18",
+      "hls_csim_seconds": 139.91605021100258,
+      "cpu_decode_seconds": 0.0032896720003918745
+    },
+    {
+      "input_sha256": "65d4dcd8d7004f3a310f80d266583a0cb244e05f309b91b058cbfd6da053cf2b",
+      "hls_csim_seconds": 139.32225682499848,
+      "cpu_decode_seconds": 0.0032239119973382913
+    },
+    {
+      "input_sha256": "6ad22794c79e07bc1a350bcb79530356988d19ddb1dff001044a8167086ba2f5",
+      "hls_csim_seconds": 139.31378552300157,
+      "cpu_decode_seconds": 0.003621923999162391
+    },
+    {
+      "input_sha256": "ed887c6ef88b239da5b4707557908eb3fed80a4ec71fd9e62d064e30c5bff0ab",
+      "hls_csim_seconds": 139.6155447630008,
+      "cpu_decode_seconds": 0.0036256019957363605
+    },
+    {
+      "input_sha256": "dc7722f9d949736d962cd9bb7d45d1ba998ec660a5f188eae24820cc6a949f37",
+      "hls_csim_seconds": 142.88521179999952,
+      "cpu_decode_seconds": 0.0035893159947590902
+    },
+    {
+      "input_sha256": "672a3676ac6701aef1814e3d1862d2f42ab69e1532e4d4adbd4abc54e46220f7",
+      "hls_csim_seconds": 145.59350959299627,
+      "cpu_decode_seconds": 0.003273720998549834
+    },
+    {
+      "input_sha256": "45de741e6f039cc66e097e58e09d2521f628ec9b6752f32a08da511b98593dff",
+      "hls_csim_seconds": 141.29370633700455,
+      "cpu_decode_seconds": 0.003562628000508994
+    },
+    {
+      "input_sha256": "1eb06bc510d8f077a5500995c2afc501abe714351668187749008f4bdac0688e",
+      "hls_csim_seconds": 145.11214758000278,
+      "cpu_decode_seconds": 0.0036047270041308366
+    },
+    {
+      "input_sha256": "fbbce3c068b9b7a7dbb4b7ba8b0bce5f8bef86c4d8aef65ced4da0f7972f7178",
+      "hls_csim_seconds": 146.8807398439967,
+      "cpu_decode_seconds": 0.003648157995485235
+    },
+    {
+      "input_sha256": "77f145526bd2bc65d80407bf4a60fd655cbb88e7f9966dc3c51fb4ab42960a49",
+      "hls_csim_seconds": 152.90595703000145,
+      "cpu_decode_seconds": 0.0037204510008450598
+    },
+    {
+      "input_sha256": "21bb7188d1fa4db748816e4245afe683f4000f77129b155cf7a063c3162a9da2",
+      "hls_csim_seconds": 148.55564219900407,
+      "cpu_decode_seconds": 0.003360037997481413
+    },
+    {
+      "input_sha256": "ccb5615bf69b5f05e6a7624cd3557af4245b54316402f1e760b45a6c93fdd959",
+      "hls_csim_seconds": 146.82475115299894,
+      "cpu_decode_seconds": 0.003521755999827292
+    },
+    {
+      "input_sha256": "aa18439a48a1e0573aa9b47b74145cce1eaa1e20b2f68975acb2db44af571380",
+      "hls_csim_seconds": 144.273812514999,
+      "cpu_decode_seconds": 0.003573955000319984
+    },
+    {
+      "input_sha256": "5588db7107b17465a46d4411cc57ae5734efb0969f80f179aac4626623557f98",
+      "hls_csim_seconds": 149.38948999300192,
+      "cpu_decode_seconds": 0.004311347001930699
+    },
+    {
+      "input_sha256": "56b1d3d82b6d9b1bb2a88a611d873f6b2bf97fef8799fc928fc1c907173e6bed",
+      "hls_csim_seconds": 151.2020018770054,
+      "cpu_decode_seconds": 0.0035776769946096465
+    },
+    {
+      "input_sha256": "5796c7abc979c8afb68720647c8aa990b53078a9b70d10389a0ca524d7ed9b49",
+      "hls_csim_seconds": 149.2684135870004,
+      "cpu_decode_seconds": 0.003469241004495416
+    },
+    {
+      "input_sha256": "f181116e7fa2d97f6b68ddfb52b96bb1f4e1026e1886298282e83febe861276a",
+      "hls_csim_seconds": 150.36964132499998,
+      "cpu_decode_seconds": 0.0036325859982753173
+    }
+  ],
+  "evaluation_images": [
+    "000000000025.jpg",
+    "000000000030.jpg",
+    "000000000034.jpg",
+    "000000000042.jpg",
+    "000000000049.jpg",
+    "000000000061.jpg",
+    "000000000071.jpg",
+    "000000000072.jpg",
+    "000000000073.jpg",
+    "000000000077.jpg",
+    "000000000078.jpg",
+    "000000000081.jpg",
+    "000000000089.jpg",
+    "000000000092.jpg",
+    "000000000094.jpg",
+    "000000000110.jpg",
+    "000000000113.jpg",
+    "000000000127.jpg",
+    "000000000136.jpg",
+    "000000000138.jpg",
+    "000000000142.jpg",
+    "000000000144.jpg",
+    "000000000149.jpg",
+    "000000000151.jpg",
+    "000000000164.jpg",
+    "000000000165.jpg",
+    "000000000192.jpg",
+    "000000000196.jpg",
+    "000000000201.jpg",
+    "000000000208.jpg",
+    "000000000247.jpg",
+    "000000000250.jpg",
+    "000000000257.jpg",
+    "000000000263.jpg",
+    "000000000283.jpg",
+    "000000000294.jpg",
+    "000000000308.jpg",
+    "000000000309.jpg",
+    "000000000312.jpg",
+    "000000000321.jpg",
+    "000000000322.jpg",
+    "000000000326.jpg",
+    "000000000332.jpg",
+    "000000000338.jpg",
+    "000000000349.jpg",
+    "000000000359.jpg",
+    "000000000360.jpg",
+    "000000000368.jpg",
+    "000000000382.jpg",
+    "000000000384.jpg",
+    "000000000387.jpg",
+    "000000000394.jpg",
+    "000000000395.jpg",
+    "000000000397.jpg",
+    "000000000404.jpg",
+    "000000000415.jpg",
+    "000000000419.jpg",
+    "000000000431.jpg",
+    "000000000436.jpg",
+    "000000000438.jpg",
+    "000000000446.jpg",
+    "000000000450.jpg",
+    "000000000459.jpg",
+    "000000000472.jpg",
+    "000000000474.jpg",
+    "000000000486.jpg",
+    "000000000490.jpg",
+    "000000000491.jpg",
+    "000000000502.jpg",
+    "000000000510.jpg",
+    "000000000514.jpg",
+    "000000000520.jpg",
+    "000000000531.jpg",
+    "000000000532.jpg",
+    "000000000536.jpg",
+    "000000000542.jpg",
+    "000000000544.jpg",
+    "000000000560.jpg",
+    "000000000564.jpg",
+    "000000000569.jpg",
+    "000000000572.jpg",
+    "000000000581.jpg",
+    "000000000584.jpg",
+    "000000000589.jpg",
+    "000000000595.jpg",
+    "000000000597.jpg",
+    "000000000599.jpg",
+    "000000000612.jpg",
+    "000000000620.jpg",
+    "000000000623.jpg",
+    "000000000626.jpg",
+    "000000000629.jpg",
+    "000000000634.jpg",
+    "000000000641.jpg",
+    "000000000643.jpg",
+    "000000000650.jpg"
+  ],
+  "library_sha256": "2ad074b44f1863c5f102be231574eb957378648aeac66ba3599990cc30648aec",
+  "phase": "done",
+  "fp32_onnx": {
+    "precision": 0.6821682363206096,
+    "recall": 0.48102463395627626,
+    "map50": 0.5587249003983086,
+    "map50_95": 0.36203221170851696,
+    "reported_preprocess_inference_nms_ms": [
+      0.5337074398994446,
+      60.29587984085083,
+      5.000357826550801
+    ],
+    "wall_seconds": 6.7035972560006485
+  },
+  "hls_csim": {
+    "precision": 0.7038092557993901,
+    "recall": 0.47961594468772534,
+    "map50": 0.5585732359293842,
+    "map50_95": 0.3623242576206481,
+    "wall_seconds": 13623.710928476,
+    "mixed_cached_live_profile_omitted": true,
+    "wall_seconds_scope": "full evaluation including cached and newly computed frames, not per-frame performance"
+  },
+  "hls_csim_timing": {
+    "scope": "actual uncached HLS host C-simulation calls, excludes preprocessing, decode and NMS; loaded host; not FPGA latency",
+    "distinct_input_count": 96,
+    "median_seconds": 142.1476450480004,
+    "min_seconds": 136.99213395900006,
+    "max_seconds": 152.90595703000145,
+    "cache_hits_in_full_evaluation": 1,
+    "complete_96_frame_timing": true
+  },
+  "audit_note": "mAP is for 96 training-subset images, not held-out accuracy; never interpret a mixed cached/live profiler as 96 inference timings"
+}
