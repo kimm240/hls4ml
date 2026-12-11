@@ -1,0 +1,17 @@
+--- a/lib/Transforms/Loop/AffineLoopPerfection.cpp
++++ b/lib/Transforms/Loop/AffineLoopPerfection.cpp
+@@ -252,11 +252,10 @@
+     getLoopBands(getOperation().front(), targetBands);
+ 
+     // Apply loop order optimization to each loop band.
++    // The safety preflight leaves unsupported bands unchanged.
++    // Skip those bands rather than failing this standalone pass.
+     for (auto &band : targetBands)
+-      if (!applyAffineLoopPerfection(band)) {
+-        getOperation().emitError("unsafe loop perfection: unsupported prefix or suffix dependency");
+-        return signalPassFailure();
+-      }
++      (void)applyAffineLoopPerfection(band);
+   }
+ };
+ } // namespace
