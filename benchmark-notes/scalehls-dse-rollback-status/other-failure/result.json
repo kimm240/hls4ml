@@ -1,0 +1,21 @@
+{
+  "scope": "Zero DSP constraint with float multiply and preexisting experimental marker; check non-unsafe failure is not mistaken for fallback; positive control uses DSP budget 256",
+  "limitations": [
+    "small constructed test",
+    "does not cover all error classes",
+    "no RTL",
+    "zero-budget command exited without a diagnostic; direct cause is consistent with configuration but not proven by error message"
+  ],
+  "state": "completed",
+  "exit_code": 1,
+  "wall_seconds": 0.006500076997326687,
+  "fallback_seen": false,
+  "log_excerpt": "",
+  "control": {
+    "dsp_budget": 256,
+    "exit_code": 0,
+    "wall_seconds": 0.015017844001704361,
+    "output_present": true,
+    "fallback_seen": false
+  }
+}
