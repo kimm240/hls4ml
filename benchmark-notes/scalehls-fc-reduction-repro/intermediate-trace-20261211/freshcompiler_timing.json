@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "scalehls-rf-guarded-fresh",
+  "stage": "compiler-and-native",
+  "host": "user-A300AM4-TI5",
+  "cwd": "/home/user/ai-toolchain-benchmark-20261208",
+  "argv": [
+    "python3",
+    "rf/run_stable_read_fc_freshcompile_20261211.py"
+  ],
+  "scope": "one commanded stage; excludes preparation before wrapper starts",
+  "state": "completed",
+  "wrapper_pid": 867127,
+  "start_utc": "2026-12-11T08:50:05.910268+00:00",
+  "child_pid": 867128,
+  "child_start_utc": "2026-12-11T08:50:05.910714+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-11T08:52:35.438166+00:00",
+  "wall_seconds": 149.527866704,
+  "child_user_cpu_seconds": 149.699862,
+  "child_system_cpu_seconds": 0.8113119999999999
+}
