@@ -1,0 +1,29 @@
+--- a/lib/Transforms/DesignSpaceExplore.cpp
++++ b/lib/Transforms/DesignSpaceExplore.cpp
+@@ -11,6 +11,7 @@
+ #include "mlir/IR/OwningOpRef.h"
+ #include "scalehls/Transforms/Passes.h"
+ #include "llvm/Support/Debug.h"
++#include "llvm/Support/raw_ostream.h"
+ #include "llvm/Support/MemoryBuffer.h"
+ #include "llvm/Support/ToolOutputFile.h"
+ #include <numeric>
+@@ -714,7 +715,17 @@
+   for (unsigned i = 0; i < targetNum; ++i) {
+     auto &band = targetBands[i];
+     LLVM_DEBUG(llvm::dbgs() << "Loop band " << i << ": ";);
+-    if (!applyAffineLoopPerfection(band)) {
++    std::string beforeText, afterText;
++    llvm::raw_string_ostream beforeStream(beforeText);
++    band.front()->print(beforeStream);
++    beforeStream.flush();
++    bool applied = applyAffineLoopPerfection(band);
++    llvm::raw_string_ostream afterStream(afterText);
++    band.front()->print(afterStream);
++    afterStream.flush();
++    llvm::errs() << "DSE_DIAG_BAND index=" << i << " applied=" << applied
++                 << " changed=" << (beforeText != afterText) << "\n";
++    if (!applied) {
+       unsafeLoop = true;
+       return false;
+     }
