@@ -1,0 +1,196 @@
+{
+  "state": "completed",
+  "scope": "same four exploratory 32x32 CloudSEN12+ test ROIs, FP32 vs two hls4ml C-simulation precisions and Vitis AI CPU test mode",
+  "images": 4,
+  "data_sha256": "2d38a1e11cfbc18a90a565ce1213ec0e7f5185b39b596578b02f63a9db3d4a1e",
+  "vitis_ai_output_sha256": "d09e9e7c0510eeadaae0719f994da70555043cbee83bca6a6f79a075cb3f384f",
+  "hls_result_sha256": {
+    "hls_default": "a64f7b6a535eac60d92e7f5e1370b089cf03e5a462194c3b47de0c303a746516",
+    "hls_wide": "5368e2f0c3543537b76feaec5518ca4980b4625e180f44c590d1a11cf59162db"
+  },
+  "results": {
+    "fp32": {
+      "pixel_agreement_vs_fp32_all": 1.0,
+      "label_accuracy_valid": 0.66064453125,
+      "valid_pixels": 4096,
+      "mean_iou_present_union": 0.37762042913157823,
+      "class_iou": [
+        0.5878308697146786,
+        0.20567375886524822,
+        0.4423185143500281,
+        0.2746585735963581
+      ],
+      "confusion_label_rows_prediction_cols": [
+        [
+          1710,
+          30,
+          564,
+          314
+        ],
+        [
+          1,
+          29,
+          3,
+          2
+        ],
+        [
+          239,
+          75,
+          786,
+          96
+        ],
+        [
+          51,
+          1,
+          14,
+          181
+        ]
+      ],
+      "per_image_agreement_vs_fp32": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "vitis_ai_fakequant_syntheticcal": {
+      "pixel_agreement_vs_fp32_all": 0.8095703125,
+      "label_accuracy_valid": 0.68798828125,
+      "valid_pixels": 4096,
+      "mean_iou_present_union": 0.37811358252907173,
+      "class_iou": [
+        0.6592125984251969,
+        0.17318435754189945,
+        0.3473613894455578,
+        0.3326959847036329
+      ],
+      "confusion_label_rows_prediction_cols": [
+        [
+          2093,
+          22,
+          292,
+          211
+        ],
+        [
+          2,
+          31,
+          0,
+          2
+        ],
+        [
+          491,
+          122,
+          520,
+          63
+        ],
+        [
+          64,
+          0,
+          9,
+          174
+        ]
+      ],
+      "per_image_agreement_vs_fp32": [
+        0.6923828125,
+        0.9599609375,
+        0.8046875,
+        0.78125
+      ]
+    },
+    "hls_default": {
+      "pixel_agreement_vs_fp32_all": 0.860595703125,
+      "label_accuracy_valid": 0.619384765625,
+      "valid_pixels": 4096,
+      "mean_iou_present_union": 0.35867013349816823,
+      "class_iou": [
+        0.5109695682944091,
+        0.22666666666666666,
+        0.428639391056137,
+        0.2684049079754601
+      ],
+      "confusion_label_rows_prediction_cols": [
+        [
+          1444,
+          16,
+          859,
+          299
+        ],
+        [
+          1,
+          17,
+          15,
+          2
+        ],
+        [
+          167,
+          24,
+          901,
+          104
+        ],
+        [
+          40,
+          0,
+          32,
+          175
+        ]
+      ],
+      "per_image_agreement_vs_fp32": [
+        0.8662109375,
+        0.919921875,
+        0.74609375,
+        0.91015625
+      ]
+    },
+    "hls_wide": {
+      "pixel_agreement_vs_fp32_all": 0.99853515625,
+      "label_accuracy_valid": 0.66015625,
+      "valid_pixels": 4096,
+      "mean_iou_present_union": 0.37598510724293144,
+      "class_iou": [
+        0.5870013755158184,
+        0.2,
+        0.44269662921348313,
+        0.27424242424242423
+      ],
+      "confusion_label_rows_prediction_cols": [
+        [
+          1707,
+          30,
+          566,
+          315
+        ],
+        [
+          1,
+          28,
+          4,
+          2
+        ],
+        [
+          238,
+          74,
+          788,
+          96
+        ],
+        [
+          51,
+          1,
+          14,
+          181
+        ]
+      ],
+      "per_image_agreement_vs_fp32": [
+        0.998046875,
+        0.9990234375,
+        0.998046875,
+        0.9990234375
+      ]
+    }
+  },
+  "limitations": [
+    "HLS native C simulation, Vitis AI CPU fake-quant; no RTL, board, latency or resource comparison",
+    "only four ROIs and 32x32 preprocessing; original model train/test overlap unknown",
+    "Vitis AI used synthetic calibration; different quantization and precision across paths",
+    "IoU excludes classes with zero label-prediction union, and estimates are not population metrics"
+  ],
+  "analysis_seconds": 0.01981359599449206
+}
