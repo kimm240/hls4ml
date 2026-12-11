@@ -1,5 +1,5 @@
 #!/bin/bash
-set -euo pipefail
+set -eo pipefail
 cd "$(dirname "$0")/project"
 source /tools/Xilinx/Vitis/2024.2/settings64.sh
 ulimit -s unlimited
