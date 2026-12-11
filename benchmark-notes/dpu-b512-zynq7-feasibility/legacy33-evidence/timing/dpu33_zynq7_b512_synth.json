@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "dpu33-zynq7",
+  "stage": "ip-config-synth-audit",
+  "host": "user-A300AM4-TI5",
+  "cwd": "/home/user/ai-toolchain-benchmark-20261208/rf/dpu_synthesis/dpu33_zynq7_b512_20261211",
+  "argv": [
+    "bash",
+    "run.sh"
+  ],
+  "scope": "one commanded stage; excludes preparation before wrapper starts",
+  "state": "failed",
+  "wrapper_pid": 15476,
+  "start_utc": "2026-12-11T01:10:17.470588+00:00",
+  "child_pid": 15477,
+  "child_start_utc": "2026-12-11T01:10:17.471089+00:00",
+  "exit_code": 1,
+  "end_utc": "2026-12-11T01:10:57.137331+00:00",
+  "wall_seconds": 39.666702766,
+  "child_user_cpu_seconds": 35.142026,
+  "child_system_cpu_seconds": 2.493958
+}
