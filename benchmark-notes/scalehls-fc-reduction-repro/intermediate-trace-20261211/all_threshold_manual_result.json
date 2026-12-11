@@ -1,0 +1,158 @@
+{
+  "state": "completed",
+  "scope": "Full RF generated native C++ counterfactual for all 26 inspected threshold-base expressions; 220 real and 32 synthetic input frames",
+  "limitations": [
+    "manual generated-code edit, not a compiler fix",
+    "native C++ not RTL or FPGA",
+    "matching inputs do not prove general equivalence",
+    "instrumented workspace and AMD HLS headers required"
+  ],
+  "edits": [
+    {
+      "variable": "v18",
+      "replacement": "v16",
+      "original": "int v18 = ((v12 * 16) == 0) ? v16 : v17;"
+    },
+    {
+      "variable": "v2072",
+      "replacement": "v2071",
+      "original": "int v2072 = ((v12 * 16) == 0) ? v2071 : v18;"
+    },
+    {
+      "variable": "v4127",
+      "replacement": "(int)0",
+      "original": "int v4127 = ((v4125 * 8) == 0) ? (int)0 : v4126;"
+    },
+    {
+      "variable": "v6161",
+      "replacement": "(int)255",
+      "original": "int v6161 = ((v4125 * 8) == 0) ? (int)255 : v4127;"
+    },
+    {
+      "variable": "v8195",
+      "replacement": "(int)510",
+      "original": "int v8195 = ((v4125 * 8) == 0) ? (int)510 : v6161;"
+    },
+    {
+      "variable": "v10229",
+      "replacement": "(int)765",
+      "original": "int v10229 = ((v4125 * 8) == 0) ? (int)765 : v8195;"
+    },
+    {
+      "variable": "v12263",
+      "replacement": "(int)1020",
+      "original": "int v12263 = ((v4125 * 8) == 0) ? (int)1020 : v10229;"
+    },
+    {
+      "variable": "v14297",
+      "replacement": "(int)1275",
+      "original": "int v14297 = ((v4125 * 8) == 0) ? (int)1275 : v12263;"
+    },
+    {
+      "variable": "v16331",
+      "replacement": "(int)1530",
+      "original": "int v16331 = ((v4125 * 8) == 0) ? (int)1530 : v14297;"
+    },
+    {
+      "variable": "v18365",
+      "replacement": "(int)1785",
+      "original": "int v18365 = ((v4125 * 8) == 0) ? (int)1785 : v16331;"
+    },
+    {
+      "variable": "v20409",
+      "replacement": "v20407",
+      "original": "int v20409 = ((v20403 * 16) == 0) ? v20407 : v20408;"
+    },
+    {
+      "variable": "v24495",
+      "replacement": "v24494",
+      "original": "int v24495 = ((v20403 * 16) == 0) ? v24494 : v20409;"
+    },
+    {
+      "variable": "v28581",
+      "replacement": "v28580",
+      "original": "int v28581 = ((v20403 * 16) == 0) ? v28580 : v24495;"
+    },
+    {
+      "variable": "v32667",
+      "replacement": "v32666",
+      "original": "int v32667 = ((v20403 * 16) == 0) ? v32666 : v28581;"
+    },
+    {
+      "variable": "v39419",
+      "replacement": "v39417",
+      "original": "int v39419 = ((v39413 * 16) == 0) ? v39417 : v39418;"
+    },
+    {
+      "variable": "v43489",
+      "replacement": "v43488",
+      "original": "int v43489 = ((v39413 * 16) == 0) ? v43488 : v39419;"
+    },
+    {
+      "variable": "v47559",
+      "replacement": "v47558",
+      "original": "int v47559 = ((v39413 * 16) == 0) ? v47558 : v43489;"
+    },
+    {
+      "variable": "v51629",
+      "replacement": "v51628",
+      "original": "int v51629 = ((v39413 * 16) == 0) ? v51628 : v47559;"
+    },
+    {
+      "variable": "v55700",
+      "replacement": "(int)0",
+      "original": "int v55700 = ((v55698 * 8) == 0) ? (int)0 : v55699;"
+    },
+    {
+      "variable": "v57742",
+      "replacement": "(int)255",
+      "original": "int v57742 = ((v55698 * 8) == 0) ? (int)255 : v55700;"
+    },
+    {
+      "variable": "v59784",
+      "replacement": "(int)510",
+      "original": "int v59784 = ((v55698 * 8) == 0) ? (int)510 : v57742;"
+    },
+    {
+      "variable": "v61826",
+      "replacement": "(int)765",
+      "original": "int v61826 = ((v55698 * 8) == 0) ? (int)765 : v59784;"
+    },
+    {
+      "variable": "v63868",
+      "replacement": "(int)1020",
+      "original": "int v63868 = ((v55698 * 8) == 0) ? (int)1020 : v61826;"
+    },
+    {
+      "variable": "v65910",
+      "replacement": "(int)1275",
+      "original": "int v65910 = ((v55698 * 8) == 0) ? (int)1275 : v63868;"
+    },
+    {
+      "variable": "v67952",
+      "replacement": "(int)1530",
+      "original": "int v67952 = ((v55698 * 8) == 0) ? (int)1530 : v65910;"
+    },
+    {
+      "variable": "v69994",
+      "replacement": "(int)1785",
+      "original": "int v69994 = ((v55698 * 8) == 0) ? (int)1785 : v67952;"
+    }
+  ],
+  "compile_wall_seconds": 75.22815724799875,
+  "compile_exit": 0,
+  "real220": {
+    "matched": 2420,
+    "total": 2420,
+    "max_abs_error": 0,
+    "wall_seconds": 15.547904776001815,
+    "input_sha256": "6cc309dd2f8b9d8d419e34872f76249c83531caab50ac446d2ea45b26871c562"
+  },
+  "synthetic32": {
+    "matched": 352,
+    "total": 352,
+    "max_abs_error": 0,
+    "wall_seconds": 2.2833950469939737,
+    "input_sha256": "1120456ad4e7f20dfb4554c951062446599c40dbfff733152fc67434e5f18f91"
+  }
+}
