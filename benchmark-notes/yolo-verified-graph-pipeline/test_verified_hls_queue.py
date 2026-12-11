@@ -15,7 +15,7 @@ def prepare(tmp_path, config_state, verification_state):
     timing.mkdir()
     script = p / "queue_verified_hls_graph.py"
     # Avoid waiting for real memory and running the heavy workload in this test.
-    script.write_text(SOURCE.replace("threshold=24*1024*1024", "threshold=0"))
+    script.write_text(SOURCE.replace("threshold=20*1024*1024", "threshold=0"))
     (p / "forkfixed_hls_config_queue.json").write_text(json.dumps({"state": config_state}))
     (p / "channels_last_forkfixed_qonnx_result.json").write_text(json.dumps({"state": verification_state}))
     (timing / "timed_stage.py").write_text("from pathlib import Path; Path(__file__).with_name('started').touch()")
