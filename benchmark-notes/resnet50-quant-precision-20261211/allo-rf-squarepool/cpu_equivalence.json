@@ -1,0 +1,22 @@
+{
+  "state": "completed",
+  "start_utc": "2026-12-11T15:28:52.798889+00:00",
+  "scope": "same trained RF model with 8x8 square pool and algebraically expanded final FC",
+  "limits": [
+    "CPU FP32 only, no Allo conversion or hardware",
+    "algebraic regrouping can change floating-point rounding",
+    "220 same-corpus samples are not a general proof",
+    "equivalent real arithmetic but different operation scheduling and parameter representation"
+  ],
+  "samples": 220,
+  "outputs": 2420,
+  "top1_agreement": 220,
+  "exact_scores": 314,
+  "max_abs_error": 5.7220458984375e-06,
+  "mean_abs_error": 4.771434873873659e-07,
+  "torch_original_correct": 63,
+  "torch_rewrite_correct": 63,
+  "input_sha256": "211a964c7561d9ec0b2e369954396ec8ff0ab04a59c439cef0371b5966cddce4",
+  "wall_seconds": 0.0907215319966781,
+  "finish_utc": "2026-12-11T15:28:52.889627+00:00"
+}
