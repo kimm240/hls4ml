@@ -1,0 +1,60 @@
+{
+  "state": "completed",
+  "start_utc": "2026-12-11T15:17:54.301005+00:00",
+  "scope": "diagnose one first-ReLU discrepancy on one image at individual quantization boundaries",
+  "limits": [
+    "one sample and first activation only",
+    "numerical boundary proximity is not proof of all downstream discrepancy causes",
+    "CPU implementations, not hardware",
+    "original model is reconstructed and recalibrated"
+  ],
+  "reconstruction_max_abs_vs_archived": 0.0,
+  "input_sha256": "876902644e2ed8bb4c9d0286096a265b427aafbf365d715995f5e41b6a75c106",
+  "node": {
+    "onnx_quant": "node__symbolic_2",
+    "onnx_relu": "node_relu",
+    "scale": 0.14940769970417023,
+    "tensor_shape": [
+      1,
+      64,
+      112,
+      112
+    ],
+    "elements": 802816,
+    "num_quant_output_different_gt_1e-5": 2,
+    "max_quant_output_abs_difference": 0.14940786361694336,
+    "max_pre_activation_abs_difference": 1.633167266845703e-05
+  },
+  "examples": [
+    {
+      "index": [
+        0,
+        34,
+        22,
+        99
+      ],
+      "torch_pre_relu_quant": 5.3039727210998535,
+      "onnx_pre_quant": 5.303973197937012,
+      "torch_pre_div_scale": 35.49999586100187,
+      "onnx_pre_div_scale": 35.499999052518504,
+      "torch_quant_output": 5.229269504547119,
+      "onnx_quant_output": 5.3786773681640625
+    },
+    {
+      "index": [
+        0,
+        43,
+        67,
+        58
+      ],
+      "torch_pre_relu_quant": 5.005158424377441,
+      "onnx_pre_quant": 5.005157470703125,
+      "torch_pre_div_scale": 33.50000324138408,
+      "onnx_pre_div_scale": 33.49999685835082,
+      "torch_quant_output": 5.079861640930176,
+      "onnx_quant_output": 4.930454254150391
+    }
+  ],
+  "wall_seconds": 7.962106054998003,
+  "finish_utc": "2026-12-11T15:18:02.263126+00:00"
+}
