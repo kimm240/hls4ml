@@ -1,6 +1,6 @@
 {
   "state": "completed",
-  "created_utc": "2026-12-11T12:46:27.957363+00:00",
+  "created_utc": "2026-12-11T13:12:08.517688+00:00",
   "scope": "full-model hls4ml fixed32 CPU Csim scores versus FP32 ONNX same completed COCO inputs",
   "cases": [
     {
@@ -54,11 +54,37 @@
       "max_abs_error": 0.0056003399999999814,
       "mean_abs_error": 0.0013153622353829992,
       "worst_output_index": 82
+    },
+    {
+      "name": "000000000030.jpg",
+      "input_sha256": "3e97c9e186501521f8ed9c49ee24179432b9beef855ee36c603ce4f4c07b2920",
+      "ref_file_sha256": "8a8bd9e129ffb141fa365846cb67ccb4daa7261e2c3a89a5adba2a87e72e022a",
+      "csim_file_sha256": "d34ebabac69ce256a33d68b4da0ea37a1b1a01b01163498c7e810ab300b96612",
+      "ref_top5": [
+        883,
+        716,
+        94,
+        738,
+        708
+      ],
+      "csim_top5": [
+        883,
+        716,
+        94,
+        738,
+        708
+      ],
+      "top5_exact_order": true,
+      "top5_set_equal": true,
+      "reference_top1_minus_top2": 0.97575521,
+      "max_abs_error": 0.006096419999999991,
+      "mean_abs_error": 0.0011347344348600018,
+      "worst_output_index": 94
     }
   ],
   "limits": [
     "CPU C simulation, not RTL or FPGA",
-    "two images and no ImageNet labels, no accuracy claim",
+    "few images and no ImageNet labels, no accuracy claim",
     "text output precision can affect numeric comparisons",
     "fixed32 applies to 57 typedefs only",
     "running experiment, incremental snapshot"
