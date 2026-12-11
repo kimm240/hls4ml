@@ -1,0 +1,13 @@
+[UNILOG][INFO] Compile mode: dpu
+[UNILOG][INFO] Debug mode: null
+[UNILOG][INFO] Target architecture: DPUCZDX8G_ISA1_B4096
+[UNILOG][INFO] Graph name: ResNet, with op num: 417
+[UNILOG][INFO] Begin to compile...
+[UNILOG][INFO] Total device subgraph number 3, DPU subgraph number 1
+[UNILOG][INFO] Compile done.
+[UNILOG][INFO] The meta json is saved to "/work/resnet50_comparison/vitis_ai_realcal32_20261211/compiled/meta.json"
+[UNILOG][INFO] The compiled xmodel is saved to "/work/resnet50_comparison/vitis_ai_realcal32_20261211/compiled/resnet50_realcal32.xmodel"
+[UNILOG][INFO] The compiled xmodel's md5sum is 42cec938a7ea2eb32c0cc46c0666d4a3, and has been saved to "/work/resnet50_comparison/vitis_ai_realcal32_20261211/compiled/md5sum.txt"
+**************************************************
+* VITIS_AI Compilation - Xilinx Inc.
+**************************************************
