@@ -38,3 +38,7 @@ For the first shared image only (`000000000009.jpg`, identical input hash), the 
 | hls4ml | partially widened fixed<32,12> Csim | 937 | 0.00565 vs FP32 ONNX | 1,537.18 s |
 
 This single-input table neither measures classification accuracy nor compares identical arithmetic precision, and it includes no FPGA execution, placement/routing, or agent development time. Quantized score differences use their indicated baselines. Container limits, implementation overhead, host load and one-off setup differ.
+
+## Calibration sensitivity on the same evaluation inputs
+
+The earlier Vitis AI configuration calibrated on one synthetic tensor was reloaded using copies of its quantization and bias-correction files. Its original synthetic smoke input reproduced the previous top-1 index 21. On the same 32 real evaluation images, synthetic calibration matched FP32 top-1 on 25/32, versus 28/32 for 32-real-image calibration; the two quantized predictions agreed on 26/32. This is a small unlabeled agreement study, not a general accuracy ranking or DPU execution. See `run_synthetic_calibration_eval32.py` and `synthetic_calibration_eval32_result.json`.
