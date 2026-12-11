@@ -8,8 +8,8 @@ def mem():return int(next(x.split()[1] for x in Path("/proc/meminfo").read_text(
 build=json.loads((p/"cap32_queue.json").read_text())
 if build.get("state")!="completed":
  save({"state":"not_started","reason":"cap32 compile not successful"});raise SystemExit(1)
-while mem()<20*1024**2:
- save({"state":"waiting_for_memory","available_kib":mem(),"threshold_kib":20*1024**2})
+while mem()<18*1024**2:
+ save({"state":"waiting_for_memory","available_kib":mem(),"threshold_kib":18*1024**2})
  time.sleep(20)
 save({"state":"running"})
 env=os.environ.copy();env.update(OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1")
