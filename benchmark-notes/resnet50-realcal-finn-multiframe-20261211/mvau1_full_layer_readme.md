@@ -1,0 +1,9 @@
+# FINN ResNet-50 MVAU: full feature map RTL simulation
+
+The standalone, synthesized `MVAU_hls_1` IP was simulated with all 56×56 positions and 64 channels of its actual intermediate input from bus.jpg. Its 200,704 output values **exactly matched** the generic Python execution of the rewritten graph. XSim reported **12,845,064 cycles**; the FINN analytical estimate for this same node and feature map was **12,845,056 cycles**.
+
+The RTL simulation command took 337.95 s on the shared host; simulator preparation took 4.34 s, the Python reference graph took 16.14 s, and total recorded wall time was 360.53 s. These are experiment wall times, not FPGA execution time. The vector archive on the experiment PC was independently reloaded and verified exactly equal: `resnet50_comparison/finn/realcal_mvau1_full_layer_rtlsim_20261211/vectors.npz`, SHA-256 `301427084237c2cc0c4f4ac1be6a3908b6bfa30ed62678f18c149d297d810b75`. It is not included in this branch.
+
+This is **one streaming matrix-vector/activation operator**, not the entire convolution pipeline or ResNet-50. Weights were driven as a direct input stream; the separate weight streamer, AXI, CPU transfers, other nodes, place-and-route and physical FPGA execution are excluded. The result uses one image and the earlier one-image-calibrated FINN graph, not the newer 32-image matched-calibration graph. Generic Python agreement checks functional behavior on this one input; it does not establish model accuracy or general correctness. A requested clock is not a verified hardware clock.
+
+The run used the FINN fork's `fix/hls-rtlsim-initialization-data` branch and isolated simulation I/O. Earlier 14 GiB waiting attempts were replaced before simulation began with the 12 GiB available memory / 10 GiB swap / 20 GiB disk guard documented in the companion notes. `mvau1_full_layer_result.json` and `mvau1_full_layer_rtlsim.py` retain timing, hashes and setup.
