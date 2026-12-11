@@ -1,0 +1,9 @@
+# FINN Requant option: mixed W4/W6 graph and HLS checks
+
+Using `requant_bitwidth_threshold=8` on the mixed W4/A8 and W6/A8 pre-hardware graphs generated 17 Requant nodes in place of standalone Thresholding nodes in each. For each model, four CPU input comparisons between pre-hardware and Requant hardware-operator graphs retained top-1 4/4. Three inputs had nonidentical logits in each model; worst absolute logit differences were 0.22524 for W4 and 0.13782 for W6. These checks do not establish all-input equivalence or RTL behavior. The first three W4 maximum errors were approximately 0.17108, 0.08026 and 0.22523, respectively.
+
+Default FINN resource reports list every Requant_hls node as zero LUT/DSP/BRAM because no operator-specific resource estimation method is implemented. Thus, the apparent decline in total estimated area from default thresholding cannot be treated as a complete estimate or a confirmed saving. The remaining totals are also analytical, not routed resources. A [separate FINN fork branch](https://github.com/kimm240/finn/tree/fix/warn-unmodeled-requant-resource-estimate) adds an explicit warning without inventing values.
+
+Two real Requant_hls nodes from the W6 graph were independently synthesized with Vitis HLS 2024.2 on xczu7ev-ffvc1156-2-e. The 3-channel node reported LUT 1,924 / FF 841 / DSP 5 / BRAM18 0; the 256-channel node reported LUT 1,878 / FF 765 / DSP 5 / BRAM18 2. These are individual pre-place-and-route HLS reports, not full-model usage or latency, and neither was RTL cosimulated. Per-node synth times were 44.19 and 45.83 seconds, and W6 and W4 graph conversion stages took 190.51 and 178.54 seconds respectively on the shared host. None of those values is agent development time.
+
+Artifacts, including the report hashes and four input hashes: benchmark PC `resnet50_comparison/finn/mixedpc_requant_option_20261212/` and `requant_w6_hls_node_probe_20261212/`. No PR.
