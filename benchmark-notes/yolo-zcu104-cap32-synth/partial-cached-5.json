@@ -1,0 +1,37 @@
+{
+  "state": "completed",
+  "scope": "5 COCO128 train-subset images; original FP32 ONNX CPU versus cached HLS C-simulation decoded outputs; no FPGA performance or held-out accuracy; cached inference timing is invalid",
+  "precision": "default fixed<32,12>, max fixed<64,32>, sigmoid table 8192 fixed<24,2>",
+  "processed_hls": 5,
+  "hls_cache_hits": 5,
+  "frame_timings": [],
+  "evaluation_images": [
+    "000000000025.jpg",
+    "000000000030.jpg",
+    "000000000034.jpg",
+    "000000000042.jpg",
+    "000000000049.jpg"
+  ],
+  "library_sha256": "2ad074b44f1863c5f102be231574eb957378648aeac66ba3599990cc30648aec",
+  "phase": "done",
+  "fp32_onnx": {
+    "precision": 0.8234882231532402,
+    "recall": 0.7476915460966335,
+    "map50": 0.8325253623188406,
+    "map50_95": 0.6000595074435572,
+    "reported_preprocess_inference_nms_ms": [
+      1.1377811431884766,
+      67.02241897583008,
+      1.9612789154052737
+    ],
+    "wall_seconds": 0.3734443739995186
+  },
+  "hls_csim": {
+    "precision": 0.82367721878662,
+    "recall": 0.7483311031910969,
+    "map50": 0.8325267291804861,
+    "map50_95": 0.6000605909226221,
+    "cached_evaluation_wall_seconds": 0.11391079000168247,
+    "timing_scope": "cached evaluation only; no inference performance claim"
+  }
+}
