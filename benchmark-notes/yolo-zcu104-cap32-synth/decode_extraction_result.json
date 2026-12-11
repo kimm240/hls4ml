@@ -1,0 +1,19 @@
+{
+  "state": "completed",
+  "scope": "one real image, CPU ONNX raw-head decode extraction vs full original ONNX output; no NMS",
+  "shape": [
+    1,
+    25200,
+    85
+  ],
+  "values": 2142000,
+  "exact": true,
+  "max_abs": 0.0,
+  "mean_abs": 0.0,
+  "source_annotations_removed": [
+    "Split_1_param0",
+    "Split_2_param0"
+  ],
+  "decode_sha256": "e5de34e1d21b5c121565438acd60415728836e27a741ef23003995c468528765",
+  "wall_seconds": 0.1752199170005042
+}
