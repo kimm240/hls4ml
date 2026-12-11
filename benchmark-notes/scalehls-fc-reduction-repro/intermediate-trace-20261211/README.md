@@ -11,4 +11,11 @@ Reproduction requires the original workspace generated ScaleHLS C++, instrumenta
 
 The corrected retry compiled the instrumented generated C++ at `-O0` in 81.76 seconds under concurrent load. For the selected real RF input, 453/1,024 mapped FC-input activations matched and 571 differed; the maximum absolute activation difference was 11. The final 11 outputs also differ. Assuming the inspected `v3` to `r2` mapping is correct, the discrepancy arises by the input to the FC layer, so changing only the final FC cannot resolve this case. This single trace does not identify the first failing operation or prove general behavior. See `first_trace_result.json`.
 
-A follow-up `run_multitrace.py` is compiling to compare five source arrays (`head`, final reused `a` and `b`, `r1`, `r2`) with generated arrays mapped by allocation and last-write inspection. The mapping is a hypothesis to be checked, and final `a`/`b` refer to the second residual block. At writing it was still compiling; no multi-array result is claimed.
+A follow-up `run_multitrace.py` is compiling to compare five source arrays (`head`, final reused `a` and `b`, `r1`, `r2`) with generated arrays mapped by allocation and last-write inspection. The mapping is a hypothesis to be checked, and final `a`/`b` refer to the second residual block. The follow-up completed; see the results below.
+
+
+## Five-array trace and first-head pattern
+
+For the same real input, the inspected mapping gave matching counts out of 1,024: head 688, final reused a 542, final reused b 114, r1 412, r2 453. The first convolution head already differs. Its 336 mismatches are exactly channels 0, 4 and 6 at positions 16–127 (112 each); the first spatial tile matched. Inspection found generated threshold-base expressions carrying a value between even/odd channel work across spatial tiles (`head_pattern.json`). That is a plausible explanation for this pattern, not yet a proven compiler root cause; the names were mapped by allocation/last-write inspection and only one input was traced.
+
+A manual counterfactual (`run_manual_threshold_probe.py`) changes just two generated C++ threshold-base expressions and compares the five arrays again. This is a diagnostic edit of one generated file, not a compiler patch. At writing the instrumented compile is running; its result and broader 220-frame verification are pending. No RTL or FPGA claim is made.
