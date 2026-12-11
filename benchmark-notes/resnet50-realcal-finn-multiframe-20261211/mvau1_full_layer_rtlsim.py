@@ -37,6 +37,7 @@ try:
  d['analytical_cycles_full_layer']=int(inst.get_exp_cycles())
  ctx[node.input[0]]=pixel
  d['state']='preparing_rtlsim';save();tp=time.monotonic();inst.prepare_rtlsim();d['prepare_seconds']=time.monotonic()-tp
+ scratch=p/'io';scratch.mkdir(exist_ok=True);inst.set_nodeattr('code_gen_dir_ipgen',str(scratch))
  inst.set_nodeattr('exec_mode','rtlsim');d['state']='executing';save();ts=time.monotonic()
  inst.execute_node(ctx,hardware.graph);d['rtl_wall_seconds']=time.monotonic()-ts
  got=np.asarray(ctx[node.output[0]]);assert got.shape==expected.shape and np.isfinite(got).all()
