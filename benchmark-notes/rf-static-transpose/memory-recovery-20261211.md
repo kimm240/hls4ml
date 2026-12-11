@@ -99,3 +99,16 @@ memory limit and low CPU priority, so it could run before the RF guard's
 20 GiB resume threshold. The C simulation started; completion and numerical
 results were not yet available at this snapshot. RF pauses and paging make
 all concurrent build timings loaded-host measurements.
+
+
+## SmallCloud cgroup cache reclaim, 2026-12-11 06:26 UTC
+
+A single 1 GiB memory.reclaim request was made to the paused SmallCloud HLS
+session cgroup after verifying PID 71583 and its stopped state. Its separate
+memory guard remained active. Swap-free was checked above 4 GiB before the
+request. MemAvailable rose from 20,403,044 KiB to 21,453,848 KiB while
+SwapCached fell by about 1 GiB and SwapFree stayed unchanged. The record is
+reclaim_smallcloud_resume_rf_20261211.json. The original RF guard resumed
+its existing job after this request; it can pause again if memory drops.
+The concurrent 96-image YOLO host simulation remained active. This does not
+complete synthesis and does not produce an uncontended timing measurement.
