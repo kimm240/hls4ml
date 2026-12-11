@@ -8,7 +8,7 @@ same kind of duplicate metadata created by ONNX extraction in this YOLO
 experiment.
 
 The [patch](qonnx-redundant-valueinfo.patch) removes only value_info entries
-that are byte-for-byte identical to a graph input or output descriptor.
+that are equal as protobuf messages to a graph input or output descriptor.
 Conflicting same-name metadata is left for the existing ambiguity check to
 reject. The fix is experimental and resides in a separate local QONNX
 worktree; it is recorded here because a `kimm240/qonnx` fork was not
