@@ -1,0 +1,187 @@
+{
+  "state": "completed",
+  "scope": "Compare original and patched MVAU LUT estimate against same 55-node partial HLS report snapshot",
+  "limits": [
+    "partial HLS pre-route reports are estimates, not physical utilization",
+    "estimator and HLS may include different memory infrastructure",
+    "not a general error bound or accuracy guarantee",
+    "not full model synthesis"
+  ],
+  "snapshot_hls_nodes": 55,
+  "mvau_hls_nodes": 15,
+  "changed_estimates": 7,
+  "sum_baseline_lut": 6912,
+  "sum_patched_lut": 86574,
+  "sum_hls_lut": 228916,
+  "sum_baseline_abs_error": 222004,
+  "sum_patched_abs_error": 142342,
+  "rows": [
+    {
+      "name": "MVAU_hls_0",
+      "style": "auto",
+      "threshold_depth": 64,
+      "no_activation": 0,
+      "baseline_lut_estimate": 427,
+      "patched_lut_estimate": 11647,
+      "hls_report_lut": 16348,
+      "baseline_abs_error": 15921,
+      "patched_abs_error": 4701
+    },
+    {
+      "name": "MVAU_hls_1",
+      "style": "auto",
+      "threshold_depth": 64,
+      "no_activation": 0,
+      "baseline_lut_estimate": 426,
+      "patched_lut_estimate": 11085,
+      "hls_report_lut": 15334,
+      "baseline_abs_error": 14908,
+      "patched_abs_error": 4249
+    },
+    {
+      "name": "MVAU_hls_2",
+      "style": "auto",
+      "threshold_depth": 64,
+      "no_activation": 0,
+      "baseline_lut_estimate": 427,
+      "patched_lut_estimate": 11647,
+      "hls_report_lut": 18265,
+      "baseline_abs_error": 17838,
+      "patched_abs_error": 6618
+    },
+    {
+      "name": "MVAU_hls_3",
+      "style": "auto",
+      "threshold_depth": 64,
+      "no_activation": 0,
+      "baseline_lut_estimate": 427,
+      "patched_lut_estimate": 11647,
+      "hls_report_lut": 16934,
+      "baseline_abs_error": 16507,
+      "patched_abs_error": 5287
+    },
+    {
+      "name": "MVAU_hls_4",
+      "style": "auto",
+      "threshold_depth": 64,
+      "no_activation": 0,
+      "baseline_lut_estimate": 428,
+      "patched_lut_estimate": 12209,
+      "hls_report_lut": 18775,
+      "baseline_abs_error": 18347,
+      "patched_abs_error": 6566
+    },
+    {
+      "name": "MVAU_hls_5",
+      "style": "auto",
+      "threshold_depth": 64,
+      "no_activation": 0,
+      "baseline_lut_estimate": 428,
+      "patched_lut_estimate": 12209,
+      "hls_report_lut": 17445,
+      "baseline_abs_error": 17017,
+      "patched_abs_error": 5236
+    },
+    {
+      "name": "MVAU_hls_6",
+      "style": "auto",
+      "threshold_depth": 64,
+      "no_activation": 0,
+      "baseline_lut_estimate": 428,
+      "patched_lut_estimate": 12209,
+      "hls_report_lut": 18776,
+      "baseline_abs_error": 18348,
+      "patched_abs_error": 6567
+    },
+    {
+      "name": "MVAU_hls_7",
+      "style": "auto",
+      "threshold_depth": 128,
+      "no_activation": 0,
+      "baseline_lut_estimate": 427,
+      "patched_lut_estimate": 427,
+      "hls_report_lut": 11851,
+      "baseline_abs_error": 11424,
+      "patched_abs_error": 11424
+    },
+    {
+      "name": "MVAU_hls_8",
+      "style": "auto",
+      "threshold_depth": 128,
+      "no_activation": 0,
+      "baseline_lut_estimate": 553,
+      "patched_lut_estimate": 553,
+      "hls_report_lut": 13782,
+      "baseline_abs_error": 13229,
+      "patched_abs_error": 13229
+    },
+    {
+      "name": "MVAU_hls_9",
+      "style": "auto",
+      "threshold_depth": 128,
+      "no_activation": 0,
+      "baseline_lut_estimate": 428,
+      "patched_lut_estimate": 428,
+      "hls_report_lut": 13439,
+      "baseline_abs_error": 13011,
+      "patched_abs_error": 13011
+    },
+    {
+      "name": "MVAU_hls_10",
+      "style": "auto",
+      "threshold_depth": 128,
+      "no_activation": 0,
+      "baseline_lut_estimate": 553,
+      "patched_lut_estimate": 553,
+      "hls_report_lut": 13782,
+      "baseline_abs_error": 13229,
+      "patched_abs_error": 13229
+    },
+    {
+      "name": "MVAU_hls_11",
+      "style": "auto",
+      "threshold_depth": 128,
+      "no_activation": 0,
+      "baseline_lut_estimate": 428,
+      "patched_lut_estimate": 428,
+      "hls_report_lut": 13439,
+      "baseline_abs_error": 13011,
+      "patched_abs_error": 13011
+    },
+    {
+      "name": "MVAU_hls_12",
+      "style": "auto",
+      "threshold_depth": 128,
+      "no_activation": 0,
+      "baseline_lut_estimate": 551,
+      "patched_lut_estimate": 551,
+      "hls_report_lut": 13525,
+      "baseline_abs_error": 12974,
+      "patched_abs_error": 12974
+    },
+    {
+      "name": "MVAU_hls_13",
+      "style": "auto",
+      "threshold_depth": 128,
+      "no_activation": 0,
+      "baseline_lut_estimate": 428,
+      "patched_lut_estimate": 428,
+      "hls_report_lut": 13439,
+      "baseline_abs_error": 13011,
+      "patched_abs_error": 13011
+    },
+    {
+      "name": "MVAU_hls_14",
+      "style": "auto",
+      "threshold_depth": 128,
+      "no_activation": 0,
+      "baseline_lut_estimate": 553,
+      "patched_lut_estimate": 553,
+      "hls_report_lut": 13782,
+      "baseline_abs_error": 13229,
+      "patched_abs_error": 13229
+    }
+  ],
+  "wall_seconds": 1.720597182000347,
+  "finish_utc": "2026-12-11T12:28:32.194310+00:00"
+}
