@@ -1,0 +1,16 @@
+# ResNet-50 Vitis AI calibration and matched CPU comparison
+
+Vitis AI 3.5 calibrated the same torchvision ResNet-50 checkpoint on 32 COCO128 training images and evaluated host fake-quant on 32 different COCO128 images. Inputs are RGB directly resized to 224×224 and ImageNet-normalized; their hashes match the prior FINN CPU comparison. The two image sets have disjoint file hashes. These are not ImageNet-labeled samples, and prediction agreement is not accuracy.
+
+| CPU model comparison on the same 32 evaluation images | Top-1 agreement |
+|---|---:|
+| Vitis AI fake-quant vs FP32 | 28/32 |
+| FINN rewritten QONNX vs FP32 | 27/32 |
+| Vitis AI fake-quant vs FINN QONNX | 26/32 |
+| All three equal | 25/32 |
+
+Vitis used calibration on 32 COCO images; FINN used 16 augmentations of one bus image. Quantizers, calibration, numeric representations and execution engines differ. These samples cannot establish comparative accuracy or FPGA performance. The Vitis result is PyTorch CPU fake-quant, not execution of the compiled xmodel.
+
+Quantization/evaluation/export/compilation process wall time was 63.08 s on a shared host with a 4 GiB / 2 CPU container cap, excluding image preparation and container startup. The compiler completed in 6.71 s, targeting ZCU104 DPUCZDX8G_ISA1_B4096. The compiled graph reports one DPU, one USER and one CPU partition (186, 1 and 1 operations respectively). This is compilation only; no FPGA run, cycle-accurate DPU latency, RTL equivalence or synthesis is established.
+
+Files: `prepare.py` and `inputs.json` record split and hashes; `evaluate.py` and `result.json` record per-image results and times; `compare_finn.py` and `matched_finn_summary.json` compare matched cases; `quant_info.json`, `compiled_meta.json` and `compile.log` record compiler artifacts. Inputs, model weights, bias-correction binary and 26 MB compiled xmodel are on the remote host, not in this branch. Their SHA-256 hashes include bias correction `091ca75013c63807f8169061ccdb9cc87e749bcbf075bd0f55c094fb692f0d32` and compiled xmodel `0fbd8ef7e5f60e75479b537c7d9f5acc0eb30ccb377a3853b0eb21d9262e49f3`. No PR was sent.
