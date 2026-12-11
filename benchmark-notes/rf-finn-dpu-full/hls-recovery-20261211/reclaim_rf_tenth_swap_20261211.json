@@ -1,0 +1,57 @@
+{
+  "scope": "one 8GiB temporary swap and bounded reclaim of stopped original RF HLS session, reserve at least 12GiB swap; stop on resume",
+  "events": [
+    {
+      "requested_bytes": 1073741824,
+      "result": "ok",
+      "before_kib": {
+        "MemAvailable": 16365692,
+        "SwapCached": 87660,
+        "SwapFree": 19064992
+      },
+      "after_kib": {
+        "MemAvailable": 17306148,
+        "SwapCached": 89024,
+        "SwapFree": 18010452
+      }
+    },
+    {
+      "requested_bytes": 1073741824,
+      "result": "ok",
+      "before_kib": {
+        "MemAvailable": 17263360,
+        "SwapCached": 89240,
+        "SwapFree": 18010452
+      },
+      "after_kib": {
+        "MemAvailable": 18315672,
+        "SwapCached": 90632,
+        "SwapFree": 16956244
+      }
+    },
+    {
+      "requested_bytes": 1073741824,
+      "result": "ok",
+      "before_kib": {
+        "MemAvailable": 18318944,
+        "SwapCached": 90692,
+        "SwapFree": 16956244
+      },
+      "after_kib": {
+        "MemAvailable": 19635852,
+        "SwapCached": 91844,
+        "SwapFree": 15902456
+      }
+    }
+  ],
+  "started_utc": "2026-12-11T09:47:13.146111+00:00",
+  "swap_added_bytes": 8589934592,
+  "state": "completed",
+  "final_kib": {
+    "MemAvailable": 19654112,
+    "SwapCached": 91780,
+    "SwapFree": 15902456
+  },
+  "hls_state": "S",
+  "ended_utc": "2026-12-11T09:47:19.950900+00:00"
+}
