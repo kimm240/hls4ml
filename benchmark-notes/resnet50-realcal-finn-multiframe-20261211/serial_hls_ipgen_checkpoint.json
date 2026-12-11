@@ -1,0 +1,53 @@
+{
+  "state": "synthesizing",
+  "scope": "Serial HLS IP synthesis attempt for all 125 HLS nodes of generated calibrated ResNet50 FINN partition",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "clock_ns": 10,
+  "start_utc": "2026-12-11T11:25:41.949013+00:00",
+  "nodes": [
+    {
+      "index": 0,
+      "name": "MVAU_hls_0",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "seconds": 48.488320206000935,
+      "report": {
+        "report_path": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_codegen_legal_simd_20261211/work/code_gen_ipgen_MVAU_hls_0_25wjnvwh/project_MVAU_hls_0/sol1/syn/report/MVAU_hls_0_csynth.xml",
+        "report_sha256": "1a5eb7e5455188134356ee1ffd729b5d647b52c10e47cb94c90aeccb403c60d6",
+        "ip_path": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_codegen_legal_simd_20261211/work/code_gen_ipgen_MVAU_hls_0_25wjnvwh/project_MVAU_hls_0/sol1/impl/ip",
+        "target": "xczu7ev-ffvc1156-2-e",
+        "hls_version": "2024.2",
+        "target_clock_ns": "10.00",
+        "estimated_clock_ns": "7.159",
+        "latency_best_cycles": "4",
+        "latency_worst_cycles": "4",
+        "pipeline_ii": null,
+        "resources": {
+          "BRAM_18K": "0",
+          "DSP": "0",
+          "FF": "6496",
+          "LUT": "16348",
+          "URAM": "0"
+        }
+      }
+    }
+  ],
+  "limits": [
+    "Only 125 HLS nodes, 75 RTL templates require separate elaboration and integration",
+    "not whole-model top-level synthesis, place/route or simulation",
+    "full model exceeds analytical BRAM capacity before synthesis",
+    "no numerical correctness or FPGA latency claim",
+    "6 GiB per-process virtual memory cap may cause failures",
+    "shared host may affect wall times",
+    "waits for 12 GiB available RAM, 20 GiB free disk, and 10 GiB available swap before each HLS run",
+    "manual SIMD folding and stream width adaptation not validated"
+  ],
+  "input_sha256": "04886616766717fd82278f91e26ff7ecb766ca941df81b5fd0bd4475ecc4e83d",
+  "expected_hls_nodes": 125,
+  "current_index": 1,
+  "current_node": "Pool_hls_0",
+  "current_type": "Pool_hls",
+  "available_memory_bytes": 14826635264,
+  "available_swap_bytes": 21084758016,
+  "free_disk_bytes": 213652115456
+}
