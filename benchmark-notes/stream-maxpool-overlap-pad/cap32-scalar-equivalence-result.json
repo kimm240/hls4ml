@@ -1,0 +1,24 @@
+{
+  "state": "completed",
+  "scope": "one image; old vs scalar MaxPool HLS host C simulation outputs; identical cap32 model; no FPGA result",
+  "heads": [
+    {
+      "head": 0,
+      "values": 1632000,
+      "exact_values": 1632000,
+      "max_abs": 0.0
+    },
+    {
+      "head": 1,
+      "values": 408000,
+      "exact_values": 408000,
+      "max_abs": 0.0
+    },
+    {
+      "head": 2,
+      "values": 102000,
+      "exact_values": 102000,
+      "max_abs": 0.0
+    }
+  ]
+}
