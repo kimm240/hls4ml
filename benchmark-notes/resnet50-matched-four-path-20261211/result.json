@@ -1,0 +1,302 @@
+{
+  "state": "completed",
+  "scope": "Same weights and input hashes; same calibration images for FINN and Vitis; host numeric checks, not FPGA benchmark",
+  "source_sha256": {
+    "vitis": "7989abb3e7b9b93592537d97c4e4b76d9b477d03f69a91039d21c6af152a3d63",
+    "finn": "76d1c7c098896efdc7e223d2193f4f5c223fd208b3444ff7266e1f288c8501dd",
+    "brevitas": "c8c47fc05652ed644a3919afd33215e78be553d67e8f8a879c90f73c8eebd162",
+    "hls4ml": "8170627a78e25d98f8fd54f6d367cd067b6b5b9a9614e43b19ba8405834702db"
+  },
+  "limitations": [
+    "COCO images have no ImageNet labels; top-1 agreement is not accuracy",
+    "Vitis and Brevitas use different quantization algorithms even when calibration image set is shared",
+    "Vitis values are CPU fake quant, FINN values are QONNX CPU execution",
+    "hls4ml values are CPU C simulation with modified 32-bit typedefs, not FPGA latency",
+    "Different source process workloads and time windows; no speed or FPGA resource comparison",
+    "hls4ml cases are an incremental snapshot"
+  ],
+  "hls4ml_source_state": "simulating",
+  "created_utc": "2026-12-11T12:39:20.798511+00:00",
+  "summary": {
+    "vitis_host_fakequant": {
+      "n": 32,
+      "top1_equals_fp32": 28
+    },
+    "brevitas_host_fakequant": {
+      "n": 32,
+      "top1_equals_fp32": 25
+    },
+    "finn_rewritten_qonnx": {
+      "n": 32,
+      "top1_equals_fp32": 25
+    },
+    "hls4ml_fixed32_csim": {
+      "n": 1,
+      "top1_equals_fp32": 1
+    },
+    "vitis_equals_finn": {
+      "n": 32,
+      "count": 26
+    }
+  },
+  "rows": [
+    {
+      "name": "000000000009.jpg",
+      "input_sha256": "c88c5e046000c9a76eae0d75977d89ade5404fd8b7c15b3253a10349ec0535a6",
+      "fp32": 937,
+      "vitis_host_fakequant": 937,
+      "brevitas_host_fakequant": 937,
+      "finn_rewritten_qonnx": 937,
+      "hls4ml_fixed32_csim": 937,
+      "hls4ml_max_abs_error_vs_fp32": 0.005649400024414497
+    },
+    {
+      "name": "000000000025.jpg",
+      "input_sha256": "347fd1e554824209c49d3767787619ae8fef31487d291bf93f3805d901570b70",
+      "fp32": 353,
+      "vitis_host_fakequant": 353,
+      "brevitas_host_fakequant": 353,
+      "finn_rewritten_qonnx": 353
+    },
+    {
+      "name": "000000000030.jpg",
+      "input_sha256": "3e97c9e186501521f8ed9c49ee24179432b9beef855ee36c603ce4f4c07b2920",
+      "fp32": 883,
+      "vitis_host_fakequant": 883,
+      "brevitas_host_fakequant": 883,
+      "finn_rewritten_qonnx": 883
+    },
+    {
+      "name": "000000000034.jpg",
+      "input_sha256": "4b7fae4dfde218b1736612e8fc9263f6d9e0270422b462a91f5c3ca595eeeb9c",
+      "fp32": 340,
+      "vitis_host_fakequant": 340,
+      "brevitas_host_fakequant": 340,
+      "finn_rewritten_qonnx": 340
+    },
+    {
+      "name": "000000000036.jpg",
+      "input_sha256": "97836b1765771f40023c2e215e439d2436c185084b468c345a2e19662f526008",
+      "fp32": 879,
+      "vitis_host_fakequant": 879,
+      "brevitas_host_fakequant": 879,
+      "finn_rewritten_qonnx": 879
+    },
+    {
+      "name": "000000000042.jpg",
+      "input_sha256": "550695f6dd52fce6869300db3ce4289182a9aabb02d41f99d01e1c7bf2068c1d",
+      "fp32": 265,
+      "vitis_host_fakequant": 265,
+      "brevitas_host_fakequant": 265,
+      "finn_rewritten_qonnx": 265
+    },
+    {
+      "name": "000000000049.jpg",
+      "input_sha256": "a323741866941153c4a7ca0a2ce676c92032ab2bbd9eabe6b67ab754eae5cbdf",
+      "fp32": 560,
+      "vitis_host_fakequant": 560,
+      "brevitas_host_fakequant": 560,
+      "finn_rewritten_qonnx": 560
+    },
+    {
+      "name": "000000000061.jpg",
+      "input_sha256": "f360915b25db0751a3c0534a81718bb6cdfc27fe443693e8fde0e46e6899f017",
+      "fp32": 839,
+      "vitis_host_fakequant": 839,
+      "brevitas_host_fakequant": 839,
+      "finn_rewritten_qonnx": 839
+    },
+    {
+      "name": "000000000064.jpg",
+      "input_sha256": "e591dec2f65d536a7f503d91cfa2a423facf58f528be5a1ba004ee6d1ca12558",
+      "fp32": 409,
+      "vitis_host_fakequant": 409,
+      "brevitas_host_fakequant": 426,
+      "finn_rewritten_qonnx": 426
+    },
+    {
+      "name": "000000000071.jpg",
+      "input_sha256": "2a843f4b76a2e9e5b252a4d04c50f86f4a0c818c3fefdbd38f81dfc42b825d18",
+      "fp32": 705,
+      "vitis_host_fakequant": 705,
+      "brevitas_host_fakequant": 705,
+      "finn_rewritten_qonnx": 705
+    },
+    {
+      "name": "000000000072.jpg",
+      "input_sha256": "e93f9a52bf842e30c0c86a40f65e3d73f16d72c84172f1edff5cecd6db1fa77c",
+      "fp32": 290,
+      "vitis_host_fakequant": 290,
+      "brevitas_host_fakequant": 290,
+      "finn_rewritten_qonnx": 290
+    },
+    {
+      "name": "000000000073.jpg",
+      "input_sha256": "876902644e2ed8bb4c9d0286096a265b427aafbf365d715995f5e41b6a75c106",
+      "fp32": 665,
+      "vitis_host_fakequant": 665,
+      "brevitas_host_fakequant": 665,
+      "finn_rewritten_qonnx": 665
+    },
+    {
+      "name": "000000000074.jpg",
+      "input_sha256": "9677d6af32bb3b7484938e307f442a5a801801f0bf9ffe4c50cdc31867655155",
+      "fp32": 208,
+      "vitis_host_fakequant": 208,
+      "brevitas_host_fakequant": 208,
+      "finn_rewritten_qonnx": 208
+    },
+    {
+      "name": "000000000077.jpg",
+      "input_sha256": "6924e1213720cbd90fabb9abf5c7199e3f87454392dba22e1e7c1accfadc0a2f",
+      "fp32": 562,
+      "vitis_host_fakequant": 562,
+      "brevitas_host_fakequant": 562,
+      "finn_rewritten_qonnx": 562
+    },
+    {
+      "name": "000000000078.jpg",
+      "input_sha256": "ac2a3c040ebeddb5324811abb589e5e79df603af4fcbcd6795b2796849d1dab1",
+      "fp32": 892,
+      "vitis_host_fakequant": 892,
+      "brevitas_host_fakequant": 892,
+      "finn_rewritten_qonnx": 892
+    },
+    {
+      "name": "000000000081.jpg",
+      "input_sha256": "43ae731821e208116094d4f4585623ac75584fd35d34534f616bbbc9ea0aee87",
+      "fp32": 404,
+      "vitis_host_fakequant": 404,
+      "brevitas_host_fakequant": 404,
+      "finn_rewritten_qonnx": 404
+    },
+    {
+      "name": "000000000086.jpg",
+      "input_sha256": "bb79224c16da8d554fb584b5c4e8f9ba230374d2a2a4113dc849d16dbfed41fa",
+      "fp32": 444,
+      "vitis_host_fakequant": 671,
+      "brevitas_host_fakequant": 444,
+      "finn_rewritten_qonnx": 444
+    },
+    {
+      "name": "000000000089.jpg",
+      "input_sha256": "ab76fe77b06bb39c5c440798434b63252ce9c6523bb1be5cf4b8ba1273a9e8bf",
+      "fp32": 827,
+      "vitis_host_fakequant": 827,
+      "brevitas_host_fakequant": 827,
+      "finn_rewritten_qonnx": 827
+    },
+    {
+      "name": "000000000092.jpg",
+      "input_sha256": "25c68b98da60e99869d65831cb71ab56971e372fde26931a41c1dbcaacc03ca3",
+      "fp32": 960,
+      "vitis_host_fakequant": 960,
+      "brevitas_host_fakequant": 960,
+      "finn_rewritten_qonnx": 960
+    },
+    {
+      "name": "000000000094.jpg",
+      "input_sha256": "129645e07a939fc1d83204d60360975d05713bf52d2da214cf4156158d4bc01e",
+      "fp32": 829,
+      "vitis_host_fakequant": 829,
+      "brevitas_host_fakequant": 829,
+      "finn_rewritten_qonnx": 829
+    },
+    {
+      "name": "000000000109.jpg",
+      "input_sha256": "bbfe4b174a6cb384b6d258785d759294ff1368f79853aa7c60365f3f50ed2a22",
+      "fp32": 975,
+      "vitis_host_fakequant": 525,
+      "brevitas_host_fakequant": 525,
+      "finn_rewritten_qonnx": 525
+    },
+    {
+      "name": "000000000110.jpg",
+      "input_sha256": "65dad61e8c1bfa73e863d9d92eb3e2130fc398bf03895780237c8ffb25b3b14c",
+      "fp32": 963,
+      "vitis_host_fakequant": 964,
+      "brevitas_host_fakequant": 964,
+      "finn_rewritten_qonnx": 964
+    },
+    {
+      "name": "000000000113.jpg",
+      "input_sha256": "b6b0b7ea9ac16cae4131572f7bd1ef73d51029ade605c35ceff550d0ec4038f1",
+      "fp32": 749,
+      "vitis_host_fakequant": 749,
+      "brevitas_host_fakequant": 749,
+      "finn_rewritten_qonnx": 749
+    },
+    {
+      "name": "000000000127.jpg",
+      "input_sha256": "2feb78a3955d298d8d8bd39d50a860951c52231583daac01863bc5985d57c631",
+      "fp32": 967,
+      "vitis_host_fakequant": 967,
+      "brevitas_host_fakequant": 967,
+      "finn_rewritten_qonnx": 967
+    },
+    {
+      "name": "000000000133.jpg",
+      "input_sha256": "3fbbdda5afe1d15287c9e3a2d627562c2cf4769aa6fc7b3544bf4e1c294c57d6",
+      "fp32": 493,
+      "vitis_host_fakequant": 493,
+      "brevitas_host_fakequant": 894,
+      "finn_rewritten_qonnx": 894
+    },
+    {
+      "name": "000000000136.jpg",
+      "input_sha256": "8a39898703240df0ffaf21efa7e0905b33e4ae20a52db200a5a5d81f26d2aa0d",
+      "fp32": 288,
+      "vitis_host_fakequant": 288,
+      "brevitas_host_fakequant": 288,
+      "finn_rewritten_qonnx": 288
+    },
+    {
+      "name": "000000000138.jpg",
+      "input_sha256": "fe59b60d72bb81168728150c2b676b9dc263e75daa5889967819b6cfa821df1d",
+      "fp32": 827,
+      "vitis_host_fakequant": 827,
+      "brevitas_host_fakequant": 827,
+      "finn_rewritten_qonnx": 827
+    },
+    {
+      "name": "000000000142.jpg",
+      "input_sha256": "147fa4be6ca39619fb524f0c0548fd70a511d772012f96880b7a45b24a05eba1",
+      "fp32": 923,
+      "vitis_host_fakequant": 923,
+      "brevitas_host_fakequant": 923,
+      "finn_rewritten_qonnx": 923
+    },
+    {
+      "name": "000000000143.jpg",
+      "input_sha256": "f027e039adef902e169d27c1f2fb8d0a91b8aca5dba16f73e0c6aec9566ae857",
+      "fp32": 16,
+      "vitis_host_fakequant": 16,
+      "brevitas_host_fakequant": 16,
+      "finn_rewritten_qonnx": 16
+    },
+    {
+      "name": "000000000144.jpg",
+      "input_sha256": "9b7a3ef286e9536c8add3775b35068fb221cf164615152d40ac1a6dcb047c173",
+      "fp32": 293,
+      "vitis_host_fakequant": 51,
+      "brevitas_host_fakequant": 290,
+      "finn_rewritten_qonnx": 290
+    },
+    {
+      "name": "000000000149.jpg",
+      "input_sha256": "9ed314d731209c71d81f637a5011c6e89d9e858e39e8df6628fd60b5408542d9",
+      "fp32": 701,
+      "vitis_host_fakequant": 701,
+      "brevitas_host_fakequant": 417,
+      "finn_rewritten_qonnx": 417
+    },
+    {
+      "name": "000000000151.jpg",
+      "input_sha256": "707dd38075fa57270acb5c9ed4110708d214a6a3143c99be2df2f9fb70cd5eb5",
+      "fp32": 672,
+      "vitis_host_fakequant": 672,
+      "brevitas_host_fakequant": 428,
+      "finn_rewritten_qonnx": 428
+    }
+  ]
+}
