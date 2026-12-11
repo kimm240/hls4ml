@@ -1,0 +1,40 @@
+{
+  "state": "completed",
+  "scope": "Connected actual FINN ResNet50 8-to-4096 width converter and depth-2 FIFO with downstream backpressure using real intermediate input",
+  "limits": [
+    "two connected nodes only, not complete ResNet50 graph",
+    "one real image; deterministic stall pattern, not all possible schedules",
+    "XSim RTL, not FPGA or post-route timing",
+    "4 GiB per-process virtual memory cap"
+  ],
+  "start_utc": "2026-12-11T11:47:20.840181+00:00",
+  "stages": [
+    {
+      "name": "compile",
+      "seconds": 1.0027037239997298,
+      "returncode": 0
+    },
+    {
+      "name": "elaborate",
+      "seconds": 6.376274312999158,
+      "returncode": 0
+    },
+    {
+      "name": "simulate",
+      "seconds": 7.383266132004792,
+      "returncode": 0
+    }
+  ],
+  "capture_seconds": 12.843465329999162,
+  "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+  "intermediate_sha256": "06db3d88f79f870ae17683df36942f7ce8d81e71ca2bde9ebb7fc07118821a95",
+  "result": {
+    "elements": 25088,
+    "words": 49,
+    "cycles": 32028,
+    "source_stalls": 6929,
+    "sink_stalls": 9614
+  },
+  "elapsed_seconds": 27.905579453006794,
+  "finish_utc": "2026-12-11T11:47:48.745775+00:00"
+}
