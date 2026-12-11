@@ -1,0 +1,32 @@
+{
+  "state": "completed",
+  "scope": "XSim RTL behavior of a real ResNet50 depth-2 4096-bit FIFO using actual bus-image intermediate tensor",
+  "node": "StreamingFIFO_rtl_231",
+  "limits": [
+    "single FIFO, not stitched pipeline or model",
+    "one real input cannot prove general correctness; no explicit downstream backpressure stress",
+    "node-level XSim no CPU, transfer or post-route delay",
+    "4 GiB per-process virtual memory limit"
+  ],
+  "input_shape": [
+    1,
+    7,
+    7,
+    512
+  ],
+  "input_width": 4096,
+  "output_width": 4096,
+  "datatype": "UINT8",
+  "prepare_seconds": 1.4432963669969467,
+  "capture_seconds": 11.695256462000543,
+  "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+  "elements": 25088,
+  "input_min": 0,
+  "input_max": 140,
+  "simulation_seconds": 0.9524104129959596,
+  "exact_matches": 25088,
+  "max_abs_error": 0,
+  "cycles_rtlsim": 53,
+  "elapsed_seconds": 14.673693693999667,
+  "finish_utc": "2026-12-11T11:43:32.815428+00:00"
+}
