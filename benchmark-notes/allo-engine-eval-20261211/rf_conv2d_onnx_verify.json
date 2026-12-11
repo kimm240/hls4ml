@@ -1,0 +1,30 @@
+{
+  "state": "completed",
+  "start_utc": "2026-12-11T13:34:33.303228+00:00",
+  "scope": "ONNX export and CPU runtime verification of Conv2d rewrite of same RF model",
+  "limits": [
+    "FP32 ONNX CPU execution, not Allo, HLS, RTL or FPGA",
+    "220 held-out same-corpus frames are not a general equivalence proof",
+    "Conv2d and AvgPool graph differs from original Conv1d/mean even though weights and function correspond"
+  ],
+  "export_seconds": 0.06673703200067393,
+  "onnx_sha256": "920a043d53503a9e23265eea77cc58a23ef60b1ab1cd6ab4c7bcb9c95fd48ec8",
+  "operators": {
+    "Conv": 5,
+    "Relu": 5,
+    "Add": 2,
+    "AveragePool": 1,
+    "Constant": 1,
+    "Reshape": 1,
+    "Gemm": 1
+  },
+  "evaluation_seconds": 0.004108729001018219,
+  "samples": 220,
+  "elements": 2420,
+  "top1_agreement": 220,
+  "max_abs_error": 3.814697265625e-06,
+  "mean_abs_error": 3.052905128697603e-07,
+  "input_sha256": "211a964c7561d9ec0b2e369954396ec8ff0ab04a59c439cef0371b5966cddce4",
+  "wall_seconds": 0.09604216399748111,
+  "finish_utc": "2026-12-11T13:34:33.399285+00:00"
+}
