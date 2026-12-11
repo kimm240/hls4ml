@@ -1,0 +1,11 @@
+{
+  "state": "completed",
+  "scope": "64-bit maxpool microcase, two deterministic mixed-sign inputs; C and RTL versus independently generated clipped-padding expected outputs; testbench text precision 17, not full model",
+  "expected_values": 120,
+  "exact_csim": 120,
+  "exact_rtl": 120,
+  "max_csim_diff": 0.0,
+  "max_rtl_diff": 0.0,
+  "rtl_report_sha256": "568a4642b57c1f0f7eb5dec86ecc8e32947113bf9b524b0a441971c562150b44",
+  "prior_default_output_format": "111/120 exact against expected due to limited decimal formatting; 120/120 C-versus-RTL"
+}
