@@ -10,8 +10,9 @@
     "firmware/myproject.cpp": "ac850b100eac1bae760c34af75a1393195c80474fe199dfa259b1f1dfe1133b8",
     "firmware/parameters.h": "41093cecaea33e1c6d58a41271221128fe051fa97fd018fead02d9de2cdf672b",
     "firmware/defines.h": "ffb37565a896ac4ce1b446872f1d413eaa7d10ef8899334a1a20ef8bb74d5483",
-    "firmware/nnet_utils/nnet_pooling_stream.h": "f0203b5bc41834feb23cea2d061f21be439c039de0771ae6464cdb805da8d3ce",
+    "firmware/nnet_utils/nnet_pooling_stream.h": "eaba110216f352bd6f98568eb4747a5c4389b2ec9599c5616da4479336175ff7",
     "project.tcl": "9da8aec48e485ffb2c9d0c99377d197128e17c7e68fef80f1a101430fca6bd07",
     "build_opt.tcl": "45c1b3f450d5873380ee450185856d64bf8875de941b2da101e1bb8bfb74c9b0"
-  }
+  },
+  "microcase_rtl_verification": "5x5 stride1 pad2 4x5x3, two frames, passed separately"
 }
