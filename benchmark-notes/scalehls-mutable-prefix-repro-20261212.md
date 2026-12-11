@@ -1,0 +1,63 @@
+# ScaleHLS loop perfection: mutable prefix reproducer
+
+The experimental guard rejects a mutable prefix read in the existing loop-perfection test. A minimal related case demonstrates why this rejection can be necessary: the baseline pass recomputes a value after the inner loop modifies its backing memory, changing program results. This is a native C++ semantic test, not RTL simulation or hardware synthesis. It does not prove the combined experimental patch is generally correct or establish that every rejected program is unsafe.
+
+## Reproducer
+
+Input `input.mlir`:
+
+```mlir
+module {
+  func.func @prefix(%a: memref<1x1xf32>) {
+    affine.for %i = 0 to 1 {
+      affine.for %j = 0 to 1 {
+        %old = affine.load %a[%i, %j] : memref<1x1xf32>
+        affine.for %k = 0 to 2 {
+          %current = affine.load %a[%i, %j] : memref<1x1xf32>
+          %one = arith.constant 1.0 : f32
+          %next = arith.addf %current, %one : f32
+          affine.store %next, %a[%i, %j] : memref<1x1xf32>
+        }
+        %final = affine.load %a[%i, %j] : memref<1x1xf32>
+        %sum = arith.addf %final, %old : f32
+        affine.store %sum, %a[%i, %j] : memref<1x1xf32>
+      }
+    }
+    return
+  }
+}
+```
+
+MLIR input SHA-256 `fd25fa24f826f2446995177df4ba610cbef0145d0804e4857322a552f09d2f73`. Baseline optimizer was a previously built ScaleHLS optimizer based on commit `b69f334c9c122fad3759fcf388d3f039689b6fc0` (binary SHA-256 `2cca4303d47836ef8b3e43dcbf139b84ebc2e6aa4b45f4e10941de618dcceeaa`). Its source worktree has no diff in `AffineLoopPerfection.cpp`; this does not independently prove binary-to-source provenance. The candidate clean-built experimental optimizer rejects the input with “unsafe loop perfection”.
+
+```sh
+scalehls-qor-opt -scalehls-affine-loop-perfection input.mlir > baseline.mlir
+scalehls-prov-translate -scalehls-emit-hlscpp input.mlir > original.cpp
+scalehls-prov-translate -scalehls-emit-hlscpp baseline.mlir > baseline.cpp
+g++ -O1 -Wno-unknown-pragmas -I /tools/Xilinx/Vitis/2024.2/include original.cpp tb.cpp -o original
+g++ -O1 -Wno-unknown-pragmas -I /tools/Xilinx/Vitis/2024.2/include baseline.cpp tb.cpp -o baseline
+```
+
+Testbench `tb.cpp`:
+
+```cpp
+#include <cstdio>
+void prefix(float a[1][1]);
+int main() {
+  float cases[] = {0.0f, 1.0f, -2.0f, 100.0f};
+  for (float x : cases) {
+    float a[1][1] = {{x}};
+    prefix(a);
+    std::printf("%.1f %.1f\n", x, a[0][0]);
+  }
+}
+```
+
+| Input | Original | Transformed |
+|---:|---:|---:|
+| 0 | 2 | 3 |
+| 1 | 4 | 5 |
+| -2 | -2 | -1 |
+| 100 | 202 | 203 |
+
+The original retains the pre-loop value for the final addition; transformed code reloads it each inner iteration, so the final iteration uses an already modified value. This is a defined, initialized example. Local raw artifacts, stderr, binaries and results are in `engines/scalehls-mutable-prefix-repro-20261212/`. This note is stored in the existing hls4ml benchmark fork as evidence, not as a ScaleHLS upstream PR.
