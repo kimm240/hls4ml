@@ -24,3 +24,7 @@ A manual counterfactual (`run_manual_threshold_probe.py`) changes just two gener
 ## Manual two-expression counterfactual
 
 With only the two inspected generated C++ expressions replaced by their per-channel base values, the first-head trace improved from 688/1,024 to 1,024/1,024 equal activations on the selected frame. However, later arrays still differed (a 542/1,024, b 66/1,024, r1 400/1,024, r2 449/1,024) and 0/11 final outputs matched. This supports the first-head threshold-base hypothesis for that input while demonstrating additional errors remain. The edit is a one-off change to generated code, not a valid general compiler fix, and the array mapping remains based on inspection. See `manual_threshold_probe_result.json`.
+
+## First residual block trace
+
+Following the first-head manual edit, one input produced 1,024/1,024 matching head activations, 902/1,024 in the first residual convolution and 131/1,024 in the next convolution. The first residual convolution mismatch starts at spatial position 8 for channel 0. Generated code shows an analogous cross-tile chain of threshold bases; a second manual counterfactual is under test. This is a diagnostic hypothesis based on one input and inferred array mappings, not a compiler fix. See `residual1_trace_result.json` and `run_residual1_trace.py`.
