@@ -1,0 +1,11 @@
+# Calibrated ResNet-50 QONNX rewrite on three inputs
+
+This graph uses the earlier 8-bit model calibrated with 16 augmentations of bus.jpg. Its original and fork-plus-Streamline rewritten QONNX outputs were run on the same two example photos and a satellite ROI.
+
+| Input | FP32 top-1 | Calibrated top-1 | Rewritten top-1 | Max score difference, original vs rewritten |
+|---|---:|---:|---:|---:|
+| bus.jpg | 654 | 654 | 654 | 0.106645 |
+| zidane.jpg | 834 | 834 | 834 | 0.072931 |
+| satellite ROI | 80 | 80 | 80 | 0.059994 |
+
+All 1,000 score elements differ in each of the three cases. Fork-plus-Streamline reduced MatMul/Im2Col float inputs from 24 to 7 of 74 but is **not bit-exact** on this calibrated graph. The separate stage-isolation test is running. Bus was used for calibration; the satellite input is out-of-domain. Three examples do not establish accuracy or general equivalence. This is QONNX CPU execution, not FPGA inference; FINN full-model conversion remains incomplete. Inputs and source-model hashes, code and host timings are in `result.json`; model/data are not bundled. No PR was sent.
