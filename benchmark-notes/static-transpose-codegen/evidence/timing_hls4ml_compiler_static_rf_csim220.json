@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "run_id": "hls4ml-compiler-static-rf",
+  "stage": "codegen-csim220",
+  "host": "user-A300AM4-TI5",
+  "cwd": "/home/user/ai-toolchain-benchmark-20261208/rf/hls4ml_rf_compiler_static_20261211",
+  "argv": [
+    "bash",
+    "-c",
+    "export PYTHONPATH=/home/user/ai-toolchain-benchmark-20261208/upstream/hls4ml-worktrees/static-transpose-codegen; /home/user/ai-toolchain-benchmark-20261208/hls4ml-isolated-py312/bin/python generate_resource.py && bash run_csim.sh"
+  ],
+  "scope": "one commanded stage; excludes preparation before wrapper starts",
+  "state": "completed",
+  "wrapper_pid": 22059,
+  "start_utc": "2026-12-11T01:35:02.095595+00:00",
+  "child_pid": 22060,
+  "child_start_utc": "2026-12-11T01:35:02.096123+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-11T01:35:49.212474+00:00",
+  "wall_seconds": 47.116839297,
+  "child_user_cpu_seconds": 48.441847,
+  "child_system_cpu_seconds": 1.4257
+}
