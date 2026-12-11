@@ -1,0 +1,66 @@
+{
+  "scope": "Deterministic initialized upstream-like nested-loop semantic comparison; native C++, not RTL",
+  "state": "completed",
+  "limitations": [
+    "adapted initialized integer analogue, not the exact upstream test or model",
+    "baseline includes QoR change though standalone passes used",
+    "candidate has multiple experimental changes"
+  ],
+  "steps": {
+    "original_translate": {
+      "exit_code": 0,
+      "wall_seconds": 0.0028725750016747043
+    },
+    "baseline_perfect": {
+      "exit_code": 0,
+      "wall_seconds": 0.005737364001106471
+    },
+    "perfect_translate": {
+      "exit_code": 0,
+      "wall_seconds": 0.0025897559971781448
+    },
+    "baseline_tile": {
+      "exit_code": 0,
+      "wall_seconds": 0.0072258159998455085
+    },
+    "baseline_translate": {
+      "exit_code": 0,
+      "wall_seconds": 0.002667422995727975
+    },
+    "candidate_perfect": {
+      "exit_code": 1,
+      "wall_seconds": 0.005837083997903392
+    },
+    "original_compile": {
+      "exit_code": 0,
+      "wall_seconds": 3.812584708997747
+    },
+    "perfect_compile": {
+      "exit_code": 0,
+      "wall_seconds": 3.822541610999906
+    },
+    "tiled_compile": {
+      "exit_code": 0,
+      "wall_seconds": 3.803876552003203
+    },
+    "original_run": {
+      "exit_code": 0,
+      "wall_seconds": 0.0017387029947713017
+    },
+    "perfect_run": {
+      "exit_code": 1,
+      "wall_seconds": 0.0016544600002816878
+    },
+    "tiled_run": {
+      "exit_code": 1,
+      "wall_seconds": 0.0017401160002918914
+    }
+  },
+  "original_run_exit": 0,
+  "perfect_run_exit": 1,
+  "tiled_run_exit": 1,
+  "original_run_excerpt": "mismatches=0/64\n",
+  "perfect_run_excerpt": "0,0 expected=25 got=44\n0,1 expected=48 got=88\n0,2 expected=75 got=132\n0,3 expected=96 got=176\nmismatches=64/64\n",
+  "tiled_run_excerpt": "0,0 expected=25 got=242\n0,1 expected=48 got=248\n0,2 expected=75 got=286\n0,3 expected=96 got=296\nmismatches=64/64\n",
+  "candidate_perfect_excerpt": "/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_upstream_like_semantics_20261211/input.mlir:5:18: remark: guard rejected non-arithmetic or effectful boundary operation\n        %saved = affine.load %a[%i, %j] : memref<8x8xi32>\n                 ^\n/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_upstream_like_semantics_20261211/input.mlir:5:18: note: see current operation: %0 = affine.load %arg0[%arg3, %arg4] : memref<8x8xi32>\n/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_upstream_like_semantics_20261211/input.mlir:2:3: error: unsafe loop perfection: unsupported prefix or suffix dependency\n  func.func @prefix(%a: memref<8x8xi32>, %b: memref<8x8xi32>, %c: memref<8x8xi32>) {\n  ^\n/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_upstream_like_semantics_20261211/input.mlir:2:3: note: see current operation: \n\"func.func\"() ({\n^bb0(%arg0: memref<8x8xi32>, %arg1: memref<8x8xi32>, %arg2: memref<8x8xi32>):\n  \"affine.for\"() ({\n  ^bb0(%arg3: index):\n    \"affine.for\"() ({\n    ^bb0(%arg4: index):\n      %0 = \"affine.load\"(%arg0, %arg3, %arg4) {map = affine_map<(d0, d1) -> (d0, d1)>} : (memref<8x8xi32>, index, index) -> i32\n      \"affine.for\"() ({\n      ^bb0(%arg5: index):\n"
+}
