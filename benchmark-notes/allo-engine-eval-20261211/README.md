@@ -11,3 +11,11 @@ No Allo import, model conversion, HLS code, synthesis, latency or resource resul
 `rf_full_model_attempt.py` prepares the same trained FP32 two-block SmallRFResNet checkpoint and existing 220 held-out inputs used by the RF study. It records checkpoint and input hashes, runs the PyTorch reference, attempts Allo's LLVM backend and compares all output scores, then separately attempts Vitis HLS C++ generation even if LLVM conversion fails. Timings and exceptions are saved per stage. Python syntax was checked; the script has not been executed in an Allo environment, and may require fixes when the image is ready.
 
 This model's FP32 graph and weights are related to the same trained model used in the prior FINN/RTL board study, but the latter uses integer quantization; they are not bit-identical deployments. Generated HLS C++ alone would still not prove HLS synthesis or FPGA operation.
+
+## Equivalent Conv2d frontend alternative
+
+The current checkout's `TorchBuilder.build_call_module` lists Conv2d but not Conv1d; its method builder also has no `mean` handler. This static inspection suggests the original RF model may fail conversion, but an actual Allo invocation remains necessary.
+
+As a separately identified alternative, the five Conv1d kernels were reshaped to height-1 Conv2d with the same weights, and time-axis mean became `AvgPool2d((1,128))`; ReLUs are modules and the input has an extra singleton dimension. On the same 220 held-out RF samples, PyTorch FP32 outputs agreed in top-1 for 220/220; maximum absolute logit difference was 3.8147e-6 and mean 4.2185e-7. Original and rewritten models each classified 63/220 correctly on this small same-corpus sample. This is a CPU equivalence test, not an Allo or FPGA result. The first launch could not import PyTorch; a retry with the existing PyTorch path completed.
+
+A static limitation remains: Allo's current average-pool library implementation uses a square scalar kernel and stride, whereas the equivalent model uses a rectangular (1,128) pool. Therefore its conversion is unproven and may require a compiler change. The rewritten attempt and source model are `rf_conv2d_attempt.py` and `rf_rewrite_model.py`; they have only been syntax-checked. Source checkpoint, rewritten weights and dataset are on the experiment PC and are not distributed here.
