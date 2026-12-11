@@ -1,0 +1,26 @@
+{
+  "state": "failed",
+  "start_utc": "2026-12-11T15:24:59.848944+00:00",
+  "scope": "stitch isolated copies of 125 HLS IPs, 75 original RTL and 305 stream adapter RTL nodes for one-image-calibrated ResNet50",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "clock_ns": 10,
+  "limits": [
+    "one-image-calibrated older FINN graph, not matched W6/A7 or W6/A8 variants",
+    "default FIFO depth 2 not validated for deadlock",
+    "CPU transpose and full system interfaces outside partition",
+    "stitch step is not physical synthesis or place-and-route",
+    "analytical BRAM exceeds target capacity",
+    "10 GiB per-process virtual-memory cap may prevent Vivado elaboration",
+    "private copies protect existing artifacts from path rewrites",
+    "successful stitch would still require functional and RTL simulation"
+  ],
+  "link_sha256": "4ed642f854cb8510eaac5f91754e76c067b46b9136e2744369c66cc2f9cd70f9",
+  "synth_sha256": "fada7d367502817fea2bd6d7000daff40db86f1e937071ba883505ba4b949f59",
+  "stream_mismatches": [],
+  "checked_equal_constant_pairs": 124,
+  "copied_nodes": 499,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/run.py\", line 46, in <module>\n    v=source.get_nodeattr('ip_vlnv');assert v;instance.set_nodeattr('ip_vlnv',v)\n                                            ^\nAssertionError\n",
+  "wall_seconds": 58.12790909700561,
+  "finish_utc": "2026-12-11T15:25:57.976865+00:00"
+}
