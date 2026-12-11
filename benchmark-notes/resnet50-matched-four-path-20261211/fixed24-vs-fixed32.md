@@ -17,3 +17,7 @@ This single image has no ImageNet ground-truth label: equal top-1 does not prove
 ## Firmware source audit
 
 A SHA-256 comparison found 297 byte-identical firmware files and one changed file, `defines.h`, with no files unique to either tree. Exactly 57 typedefs changed from `ap_fixed<24,12>` to `ap_fixed<32,12>`: the integer-width parameter remains 12 while fractional width increases from 12 to 20 bits. This makes fractional precision a plausible contributor to the observed difference, but the experiment does not isolate individual typedefs, rounding effects, build environments or other downstream effects. It does not establish one layer as the cause. See `precision_source_audit.py` and `precision_source_audit.json`; source trees and executables are only present on the experiment PC. The audit covers firmware files, not complete build environments.
+
+## Additional inputs queued
+
+The remaining three fixed24 CPU simulations were queued sequentially using the fixed32 experiment's identical input and reference files. The first launch exited with signal 11 after 0.57 s under the default stack limit; the process was restarted with unlimited stack, matching the earlier successful Csim, and a 6 GiB child address-space limit. The retry was observed live on image 2; no result is claimed yet. It waits for future fixed32 inputs and available memory. See `fixed24_additional_run.py` and `fixed24_stack_failure.json`.
