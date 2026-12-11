@@ -67,3 +67,22 @@ sufficient. Consult the event records for actual before/after available
 memory and swap; requested reclaim bytes are not claimed as bytes freed.
 The original RF guard's pause accounting remains incomplete during
 external priority control, and timing remains affected by pauses and paging.
+
+
+## Targeted reclaim to advance verified YOLO, 2026-12-11 05:27 UTC
+
+A second bounded memory.reclaim series targeted the same stopped RF
+static-transpose session while the original RF synthesis was running.
+The sequence stopped when the static job resumed under its existing guard.
+Further bounded reclaim was used after it paused again; see
+reclaim_static_for_yolo_20261211.json for the latest request. An earlier
+invocation of this same filename was overwritten, so do not infer a complete
+event history from it. Both ScaleHLS and the static RF job could resume
+when their independent guards detected sufficient free memory.
+
+The YOLO graph queue's start threshold was adjusted from 24 to 20 GiB while
+the individual graph-generation process retained a 6 GiB virtual-memory
+limit and the FPGA jobs retained their own guards. The verified model graph
+and C++ source were generated; the host compiler is a separate recorded
+stage. These remain loaded-host wall times and are not agent development
+times.
