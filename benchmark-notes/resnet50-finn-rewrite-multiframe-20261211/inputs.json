@@ -1,0 +1,24 @@
+{
+  "names": [
+    "bus.jpg",
+    "zidane.jpg",
+    "cloudsen_patch_2_u8_resized"
+  ],
+  "source_sha256": [
+    "33b198a1d2839bb9ac4c65d61f9e852196793cae9a0781360859425f6022b69c",
+    "356dad2107bb0254e4e4a81bc1d9c7140043e88569d546e5b404b19bffa77d0a",
+    "96d98b66ca06ae71fe3a35dc04f9968a45158d9d33363b9f02de9a0bde318b59"
+  ],
+  "input_sha256": [
+    "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+    "2606421caa30455d8d6603a7c52229d128043775092cc9bb4eba7e8cdf4a4e7a",
+    "556931c98c7a61009213a10d5cc9472bed571816eee3a7111398c44fcd2ff6eb"
+  ],
+  "preprocessing": "RGB resize directly to 224x224, ImageNet mean/std; satellite uses uint8 rounded 32x32 ROI; no accuracy claim",
+  "shape": [
+    3,
+    3,
+    224,
+    224
+  ]
+}
