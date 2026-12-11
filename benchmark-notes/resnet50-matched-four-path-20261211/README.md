@@ -7,7 +7,7 @@ Snapshot from 2026-12-11. The script checks the evaluation input hashes, FP32 to
 | Vitis AI host fake quant | 32 images | 28/32 |
 | Brevitas host fake quant | 32 images | 25/32 |
 | FINN rewritten QONNX | 32 images | 25/32 |
-| hls4ml fixed32 C simulation | 2 completed images | 2/2 |
+| hls4ml fixed32 C simulation | 3 completed images | 3/3 |
 
 Vitis and FINN agree on 26/32. These COCO images have no ImageNet classification labels, so this is not an accuracy measurement. These are CPU computations, not DPU or FPGA executions. hls4ml changes 57 typedefs, and the Vitis and FINN quantizers differ. The hls4ml run was still executing when the snapshot was taken; regenerate the summary for later results. No latency, physical resources or development-time comparison follows from this table.
 
@@ -20,3 +20,5 @@ FP32 PyTorch CPU, batch 1 and one thread, on the same 32 inputs took a median 10
 The Vitis AI experiment recorded 63.08 s for calibration, evaluation, export and compilation together; its xmodel compiler command alone took 6.71 s. FINN conversion after a saved checkpoint took 404.98 s. Separate codegen and serial IP synthesis used different calibration; no combined FINN total can be inferred. The first two hls4ml C simulations took 1537.18 and 1592.40 s on CPU and reused a prebuilt binary. Historical agent development start times were not captured. See timing_inventory.json for sample statistics, source hashes and limits.
 
 The first two hls4ml outputs also match the FP32 top-five class ordering. Max absolute score errors are 0.0056494 and 0.00560034 respectively, evaluated from text files; see hls4ml_score_audit.json for hashes. Two unlabeled images are insufficient for an accuracy conclusion. The remaining cases are running.
+
+The third completed hls4ml Csim image also matches FP32 top-5 order (883, 716, 94, 738, 708); maximum absolute score error 0.00609642. The prebuilt Csim took 1634.91 s on the shared CPU. Three unlabeled examples do not establish accuracy; the fourth image is still running.
