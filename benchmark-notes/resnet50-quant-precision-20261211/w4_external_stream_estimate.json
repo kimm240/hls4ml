@@ -1,0 +1,573 @@
+{
+  "state": "completed",
+  "scope": "Hypothetical analytical W4A4 external MVAU weight streaming",
+  "start_utc": "2026-12-11T14:03:15.754298+00:00",
+  "limits": [
+    "analysis-only graph attribute change; no generated external-stream model or controller",
+    "weight traffic assumes full matrix streamed once per input vector; lower bound without port padding, protocol and DDR inefficiency",
+    "no FIFOs, stream converters, weight DMA, memory arbitration, timing or integration included",
+    "FINN resource estimates have known omissions and are not synthesis or physical fit",
+    "W4A4 fake quant agreed with FP32 top1 on 0/32 unlabeled images",
+    "default folding, no optimization; one cannot infer measured FPGA speed"
+  ],
+  "source_sha256": "feb8709787d70b13d42fa321f2d1fc71f6c7be205416fb0d6b7d9a43259ca42b",
+  "baseline": {
+    "BRAM_18K": 6766.0,
+    "LUT": 51868.0,
+    "URAM": 0.0,
+    "DSP": 21.0
+  },
+  "external_estimate": {
+    "BRAM_18K": 539.0,
+    "LUT": 51868.0,
+    "URAM": 0.0,
+    "DSP": 21.0
+  },
+  "nodes": [
+    {
+      "name": "MVAU_hls_0",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 147,
+      "MH": 64,
+      "weight_bits": 4,
+      "input_vectors": 12544,
+      "ideal_weight_bits_per_inference": 472055808
+    },
+    {
+      "name": "MVAU_rtl_0",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 64,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 3136,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_1",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 64,
+      "MH": 64,
+      "weight_bits": 4,
+      "input_vectors": 3136,
+      "ideal_weight_bits_per_inference": 51380224
+    },
+    {
+      "name": "MVAU_hls_2",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 576,
+      "MH": 64,
+      "weight_bits": 4,
+      "input_vectors": 3136,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_1",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 64,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 3136,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_3",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 64,
+      "weight_bits": 4,
+      "input_vectors": 3136,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_4",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 576,
+      "MH": 64,
+      "weight_bits": 4,
+      "input_vectors": 3136,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_2",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 64,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 3136,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_5",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 64,
+      "weight_bits": 4,
+      "input_vectors": 3136,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_6",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 576,
+      "MH": 64,
+      "weight_bits": 4,
+      "input_vectors": 3136,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_3",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 64,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 3136,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_7",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 128,
+      "weight_bits": 4,
+      "input_vectors": 3136,
+      "ideal_weight_bits_per_inference": 411041792
+    },
+    {
+      "name": "MVAU_rtl_4",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 512,
+      "weight_bits": 4,
+      "input_vectors": 784,
+      "ideal_weight_bits_per_inference": 411041792
+    },
+    {
+      "name": "MVAU_hls_8",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 1152,
+      "MH": 128,
+      "weight_bits": 4,
+      "input_vectors": 784,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_5",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 128,
+      "MH": 512,
+      "weight_bits": 4,
+      "input_vectors": 784,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_9",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 128,
+      "weight_bits": 4,
+      "input_vectors": 784,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_10",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 1152,
+      "MH": 128,
+      "weight_bits": 4,
+      "input_vectors": 784,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_6",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 128,
+      "MH": 512,
+      "weight_bits": 4,
+      "input_vectors": 784,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_11",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 128,
+      "weight_bits": 4,
+      "input_vectors": 784,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_12",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 1152,
+      "MH": 128,
+      "weight_bits": 4,
+      "input_vectors": 784,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_7",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 128,
+      "MH": 512,
+      "weight_bits": 4,
+      "input_vectors": 784,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_13",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 128,
+      "weight_bits": 4,
+      "input_vectors": 784,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_14",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 1152,
+      "MH": 128,
+      "weight_bits": 4,
+      "input_vectors": 784,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_8",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 128,
+      "MH": 512,
+      "weight_bits": 4,
+      "input_vectors": 784,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_15",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 784,
+      "ideal_weight_bits_per_inference": 411041792
+    },
+    {
+      "name": "MVAU_rtl_9",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 1024,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 411041792
+    },
+    {
+      "name": "MVAU_hls_16",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 2304,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_10",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 1024,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_17",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_18",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 2304,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_11",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 1024,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_19",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_20",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 2304,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_12",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 1024,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_21",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_22",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 2304,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_13",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 1024,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_23",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_24",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 2304,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_14",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 1024,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_25",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_26",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 2304,
+      "MH": 256,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_15",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 1024,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_27",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 512,
+      "weight_bits": 4,
+      "input_vectors": 196,
+      "ideal_weight_bits_per_inference": 411041792
+    },
+    {
+      "name": "MVAU_rtl_16",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 2048,
+      "weight_bits": 4,
+      "input_vectors": 49,
+      "ideal_weight_bits_per_inference": 411041792
+    },
+    {
+      "name": "MVAU_hls_28",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 4608,
+      "MH": 512,
+      "weight_bits": 4,
+      "input_vectors": 49,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_17",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 2048,
+      "weight_bits": 4,
+      "input_vectors": 49,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_29",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 2048,
+      "MH": 512,
+      "weight_bits": 4,
+      "input_vectors": 49,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_30",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 4608,
+      "MH": 512,
+      "weight_bits": 4,
+      "input_vectors": 49,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_18",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 2048,
+      "weight_bits": 4,
+      "input_vectors": 49,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_31",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 2048,
+      "MH": 512,
+      "weight_bits": 4,
+      "input_vectors": 49,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_hls_32",
+      "type": "MVAU_hls",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 4608,
+      "MH": 512,
+      "weight_bits": 4,
+      "input_vectors": 49,
+      "ideal_weight_bits_per_inference": 462422016
+    },
+    {
+      "name": "MVAU_rtl_19",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 2048,
+      "weight_bits": 4,
+      "input_vectors": 49,
+      "ideal_weight_bits_per_inference": 205520896
+    },
+    {
+      "name": "MVAU_rtl_20",
+      "type": "MVAU_rtl",
+      "prior_mem_mode": "internal_decoupled",
+      "MW": 2048,
+      "MH": 1000,
+      "weight_bits": 4,
+      "input_vectors": 1,
+      "ideal_weight_bits_per_inference": 8192000
+    }
+  ],
+  "changed_nodes": 54,
+  "ideal_stream_bits_per_inference": 16356737024,
+  "ideal_stream_bytes_per_inference": 2044592128,
+  "wall_seconds": 2.1182545949995983,
+  "finish_utc": "2026-12-11T14:03:17.872567+00:00"
+}
