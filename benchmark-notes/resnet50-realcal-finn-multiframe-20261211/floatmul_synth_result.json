@@ -1,0 +1,23 @@
+{
+  "state": "completed",
+  "scope": "Synthesize one generated final-layer elementwise multiplication IP from calibrated ResNet50 FINN partition",
+  "node": "ElementwiseMul_hls_35",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "clock_ns": 10,
+  "start_utc": "2026-12-11T11:18:25.044560+00:00",
+  "limits": [
+    "one actual model operator, not whole ResNet50 synthesis",
+    "not a routed design or FPGA measurement",
+    "not functional or RTL simulation",
+    "shared host and per-process 6 GiB virtual-memory cap"
+  ],
+  "node_type": "ElementwiseMul_hls",
+  "code_directory": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_codegen_legal_simd_20261211/work/code_gen_ipgen_ElementwiseMul_hls_35_00819mh6",
+  "lhs_dtype": "INT27",
+  "rhs_dtype": "FLOAT32",
+  "output_dtype": "FLOAT32",
+  "ipgen_path": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_codegen_legal_simd_20261211/work/code_gen_ipgen_ElementwiseMul_hls_35_00819mh6/project_ElementwiseMul_hls_35",
+  "ip_path": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_codegen_legal_simd_20261211/work/code_gen_ipgen_ElementwiseMul_hls_35_00819mh6/project_ElementwiseMul_hls_35/sol1/impl/ip",
+  "elapsed_seconds": 42.03798375900078,
+  "finish_utc": "2026-12-11T11:19:07.082710+00:00"
+}
