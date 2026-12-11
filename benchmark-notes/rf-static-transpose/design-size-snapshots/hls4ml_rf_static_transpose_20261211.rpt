@@ -1,0 +1,113 @@
+================================================================
+== Design Size Report
+================================================================
+
+* C-Synthesis has not completed!
+
+* Total Instructions per Compilation Phase
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Phase         | Step                        | Instructions | Description                                                                            |
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+| Compile/Link  |                             | 111,158 *    | After all functions are compiled and linked into a single design                       |
+|               |                             |              |                                                                                        |
+| Unroll/Inline |                             |              | After user unroll and inline pragmas are applied                                       |
+|               | (1) unroll                  | 327,688 *    | user unroll pragmas are applied                                                        |
+|               | (2) simplification          | 155,361 *    | simplification of applied user unroll pragmas                                          |
+|               | (3) inline                  | 134,906 *    | user inline pragmas are applied                                                        |
+|               | (4) simplification          | 134,406 *    | simplification of applied user inline pragmas                                          |
+|               |                             |              |                                                                                        |
+| Array/Struct  |                             |              | After user array partition and struct aggregate/disaggregate pragmas are applied       |
+|               | (1) array partition         | 189,555 *    | user array partition pragmas are applied                                               |
+|               | (2) simplification          | 158,622 *    | simplification of applied user array partition & struct aggregate/disaggregate pragmas |
+|               | (3) aggregate/disaggregate  | 158,622 *    | user struct aggregate/disaggregate pragmas are applied                                 |
+|               |                             |              |                                                                                        |
+| Performance   |                             | pending      | After transformations are applied to meet performance pragma targets                   |
+| HW Transforms |                             |              | After hardware transfomations                                                          |
++---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
+    * - Exceeded design size warning message threshold
+
+* Instructions per Function for each Compilation Phase
++----------------------------------------+---------------------------+--------------+---------------+--------------+
+| Function                               | Location                  | Compile/Link | Unroll/Inline | Array/Struct |
++----------------------------------------+---------------------------+--------------+---------------+--------------+
+| + rfint                                | rfint.cpp:9259            | 111,158 *    | 134,406 *     | 158,622 *    |
+|  + conv_2d_cl<ap_int<32>, ap_fi...     | nnet_conv2d.h:42          |  4,945       |  2,079        |  3,424       |
+|   + conv_2d_resource_cl<ap_int<3...    | nnet_conv2d_resource.h:10 |  4,943       |               |              |
+|      fill_buffer                       | nnet_code_gen.h:28        |  4,305       |               |              |
+|    + init<ap_int<32>, config48_mu...   | nnet_mult.h:137           |     76       |               |              |
+|       init<ap_fixed<68, 68, AP_TRN...  | nnet_mult.h:113           |     71       |               |              |
+|    + product_after_init<ap_int<32...   | nnet_mult.h:143           |     91       |               |              |
+|       product                          | nnet_mult.h:70            |     83       |               |              |
+|      cast<ap_int<32>, ap_fixed<68...   | nnet_mult.h:149           |      3       |               |              |
+|    static_transpose_config19           | rfint.cpp:7               |  4,097       |               |              |
+|    multithreshold<ap_fixed<68, ...     | nnet_multithreshold.h:10  |    153       |     36        |  5,156       |
+|    static_transpose_config21           | rfint.cpp:1035            |  4,097       |               |              |
+|    multithreshold<ap_int<32>, a...     | nnet_multithreshold.h:10  |     80       |     32        |  5,152       |
+|  + conv_2d_cl<ap_int<32>, ap_fi...     | nnet_conv2d.h:42          | 16,705       |  7,622        |  5,682       |
+|   + conv_2d_resource_cl<ap_int<3...    | nnet_conv2d_resource.h:10 | 16,703       |               |              |
+|      fill_buffer                       | nnet_code_gen.h:550       | 16,065       |               |              |
+|    + init<ap_int<32>, config49_mu...   | nnet_mult.h:137           |     76       |               |              |
+|       init<ap_fixed<70, 70, AP_TRN...  | nnet_mult.h:113           |     71       |               |              |
+|    + product_after_init<ap_int<32...   | nnet_mult.h:143           |     91       |               |              |
+|       product                          | nnet_mult.h:70            |     83       |               |              |
+|      cast<ap_int<32>, ap_fixed<70...   | nnet_mult.h:149           |      3       |               |              |
+|    static_transpose_config24           | rfint.cpp:2063            |  4,097       |               |              |
+|    multithreshold<ap_fixed<70, ...     | nnet_multithreshold.h:10  |    153       |     36        |  5,156       |
+|    static_transpose_config26           | rfint.cpp:3091            |  4,097       |               |              |
+|  + conv_2d_cl<ap_int<32>, ap_fi...     | nnet_conv2d.h:42          | 16,705       |  7,622        |  5,682       |
+|   + conv_2d_resource_cl<ap_int<3...    | nnet_conv2d_resource.h:10 | 16,703       |               |              |
+|      fill_buffer                       | nnet_code_gen.h:1072      | 16,065       |               |              |
+|    + init<ap_int<32>, config50_mu...   | nnet_mult.h:137           |     76       |               |              |
+|       init<ap_fixed<70, 70, AP_TRN...  | nnet_mult.h:113           |     71       |               |              |
+|    + product_after_init<ap_int<32...   | nnet_mult.h:143           |     91       |               |              |
+|       product                          | nnet_mult.h:70            |     83       |               |              |
+|      cast<ap_int<32>, ap_fixed<70...   | nnet_mult.h:149           |      3       |               |              |
+|    static_transpose_config28           | rfint.cpp:4119            |  4,097       |               |              |
+|    multithreshold<ap_fixed<70, ...     | nnet_multithreshold.h:10  |    153       |     37        |  5,157       |
+|    add<ap_int<32>, ap_int<32>, ...     | nnet_merge.h:38           |    208       |  9,214        |  6,145       |
+|    multithreshold<ap_fixed<33, ...     | nnet_multithreshold.h:10  |    152       |     33        |  5,153       |
+|    static_transpose_config32           | rfint.cpp:5147            |  4,097       |               |              |
+|    multithreshold<ap_int<32>, a...     | nnet_multithreshold.h:10  |     80       |     32        |  5,152       |
+|  + conv_2d_cl<ap_int<32>, ap_fi...     | nnet_conv2d.h:42          | 16,705       |  7,622        |  5,682       |
+|   + conv_2d_resource_cl<ap_int<3...    | nnet_conv2d_resource.h:10 | 16,703       |               |              |
+|      fill_buffer                       | nnet_code_gen.h:1594      | 16,065       |               |              |
+|    + init<ap_int<32>, config51_mu...   | nnet_mult.h:137           |     76       |               |              |
+|       init<ap_fixed<70, 70, AP_TRN...  | nnet_mult.h:113           |     71       |               |              |
+|    + product_after_init<ap_int<32...   | nnet_mult.h:143           |     91       |               |              |
+|       product                          | nnet_mult.h:70            |     83       |               |              |
+|      cast<ap_int<32>, ap_fixed<70...   | nnet_mult.h:149           |      3       |               |              |
+|    static_transpose_config35           | rfint.cpp:6175            |  4,097       |               |              |
+|    multithreshold<ap_fixed<70, ...     | nnet_multithreshold.h:10  |    153       |     36        |  5,156       |
+|    static_transpose_config37           | rfint.cpp:7203            |  4,097       |               |              |
+|  + conv_2d_cl<ap_int<32>, ap_fi...     | nnet_conv2d.h:42          | 16,705       |  7,622        |  5,682       |
+|   + conv_2d_resource_cl<ap_int<3...    | nnet_conv2d_resource.h:10 | 16,703       |               |              |
+|      fill_buffer                       | nnet_code_gen.h:2116      | 16,065       |               |              |
+|    + init<ap_int<32>, config52_mu...   | nnet_mult.h:137           |     76       |               |              |
+|       init<ap_fixed<70, 70, AP_TRN...  | nnet_mult.h:113           |     71       |               |              |
+|    + product_after_init<ap_int<32...   | nnet_mult.h:143           |     91       |               |              |
+|       product                          | nnet_mult.h:70            |     83       |               |              |
+|      cast<ap_int<32>, ap_fixed<70...   | nnet_mult.h:149           |      3       |               |              |
+|    static_transpose_config39           | rfint.cpp:8231            |  4,097       |               |              |
+|    multithreshold<ap_fixed<70, ...     | nnet_multithreshold.h:10  |    153       |     37        |  5,157       |
+|    add<ap_int<32>, ap_int<32>, ...     | nnet_merge.h:38           |    208       |  9,214        |  6,145       |
+|    multithreshold<ap_fixed<33, ...     | nnet_multithreshold.h:10  |    152       |     33        |  5,153       |
+|  + dense<ap_int<32>, ap_fixed<7...     | nnet_dense.h:41           |    588       |               |              |
+|   + dense                              | nnet_dense.h:61           |    586       |               |              |
+|    + dense_resource_rf_leq_nin<ap...   | nnet_dense_resource.h:13  |    584       |               |              |
+|     + init<ap_int<32>, config47>       | nnet_mult.h:137           |     76       |               |              |
+|        init<ap_fixed<75, 75, AP_TRN... | nnet_mult.h:113           |     71       |               |              |
+|     + product_after_init<ap_int<32...  | nnet_mult.h:143           |     91       |               |              |
+|        product                         | nnet_mult.h:70            |     83       |               |              |
+|       cast<ap_int<32>, ap_fixed<75...  | nnet_mult.h:149           |      3       |               |              |
+|    dense_resource_rf_leq_nin<ap...     | nnet_dense_resource.h:13  |              | 46,150        | 29,723       |
++----------------------------------------+---------------------------+--------------+---------------+--------------+
+    * - Exceeded design size warning message threshold
+
+* Design Size Message Settings
++---------------------------------------------+--------+------------------------------------------------------------------+
+| Message Setting                             | Value  | Description                                                      |
++---------------------------------------------+--------+------------------------------------------------------------------+
+| config_compile -design_size_maximum_warning | 100000 | Show a warning when total design instructions exceeds this value |
++---------------------------------------------+--------+------------------------------------------------------------------+
+
+
