@@ -1,0 +1,19 @@
+{
+  "state": "completed",
+  "scope": "two small 5x5 padded overlapping MaxPool transactions; exact RTL-output comparison to independent NumPy expectations",
+  "expected_shape": [
+    2,
+    60
+  ],
+  "reports": [
+    {
+      "path": "tb_data/rtl_cosim_results.log",
+      "shape": [
+        2,
+        60
+      ],
+      "matches_expected": true,
+      "max_abs": 0.0
+    }
+  ]
+}
