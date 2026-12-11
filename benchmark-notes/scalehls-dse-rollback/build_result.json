@@ -1,0 +1,13 @@
+{
+  "state": "completed",
+  "scope": "experimental rollback of full DSE function when guard rejects a band",
+  "limitations": [
+    "experimental rollback; unverified semantics and coverage",
+    "clean project source build with prebuilt MLIR dependencies",
+    "semantic verification required"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 276.9938763600003,
+  "scalehls-rollback-opt_sha256": "5342e7494722af697b7be1c0e6a502b64c4b1c9fd9795ca2c88ff5b1104454ea",
+  "scalehls-rollback-translate_sha256": "8df1f6cb0f68a1952a1b828ce859eb4f484b5163ade6daf01518709b74f4ba4c"
+}
