@@ -86,3 +86,16 @@ limit and the FPGA jobs retained their own guards. The verified model graph
 and C++ source were generated; the host compiler is a separate recorded
 stage. These remain loaded-host wall times and are not agent development
 times.
+
+
+## One-image YOLO C simulation started, 2026-12-11 05:36 UTC
+
+With both large RF synthesis jobs paused under their guards, reclaim was
+requested in bounded 1 GiB increments from the stopped static-transpose
+cgroup, with process identity checks and a swap reserve. The record is
+reclaim_static_for_csim_20261211.json. The capped-precision YOLO C
+simulation queue was set to start at 18 GiB available with a 6 GiB virtual
+memory limit and low CPU priority, so it could run before the RF guard's
+20 GiB resume threshold. The C simulation started; completion and numerical
+results were not yet available at this snapshot. RF pauses and paging make
+all concurrent build timings loaded-host measurements.
