@@ -1,0 +1,20 @@
+{
+  "state": "passed",
+  "scope": "New clean-source ScaleHLS generated native C++ vs physical FINN board output on same 4400 RF inputs",
+  "limitations": [
+    "ScaleHLS native C++, not ScaleHLS RTL or FPGA",
+    "separate executions",
+    "native wall time is not FPGA latency",
+    "dataset accuracy not generalization"
+  ],
+  "input_sha256": "5529bd7aef5bf7154636b662076cf30ea030aa8d319ade201723e8c331634452",
+  "fixture_sha256": "9d6d19dede952466c8e1bc1303fefc97bbb9f7cc7f557d3213d31acbd066afe4",
+  "binary_sha256": "3379f6802a6796db984cec8a231435e9453190372cdcc0f7a5748dc3792fd8b5",
+  "samples": 4400,
+  "matched_outputs": 48400,
+  "total_outputs": 48400,
+  "max_abs_error": 0,
+  "native_process_wall_seconds": 17.84324968400324,
+  "board_qonnx_all4400_checked": true,
+  "exit_code": 0
+}
