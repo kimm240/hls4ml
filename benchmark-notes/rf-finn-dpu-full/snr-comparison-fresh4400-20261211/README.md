@@ -26,4 +26,4 @@ Same 4,400 RadioML2016a samples. FINN is physical-board integer inference; Vitis
 | 18 | 220 | 88 | 90 | 56 | 85 |
 | Total | 4400 | 1304 | 1260 | 908 | 1177 |
 
-Each SNR has 220 examples; data are from the same corpus as the training set. The Vitis AI per-SNR reports were produced separately; their individual predictions were not saved, so pairwise agreement with FINN cannot be computed here. See result.json for data hash and constraints.
+Each SNR has 220 examples; data are from the same corpus as the training set. The original Vitis AI per-SNR reports did not retain individual predictions. Both modes were subsequently rerun and reproduced those aggregate results; see the sibling `pairwise-fresh4400-20261211` report for per-input agreement. See result.json for data hash and constraints.
