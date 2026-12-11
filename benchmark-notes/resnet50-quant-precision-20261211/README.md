@@ -1,0 +1,15 @@
+# ResNet-50 lower-bit quantization: matched-input CPU study
+
+All three attempts start from the same pretrained checkpoint, use the same 32 calibration images and the same disjoint 32 held-out images (hashes checked). They run Brevitas host fake-quantization. The images lack ImageNet labels, so this measures agreement with the FP32 model, not classification accuracy.
+
+| Weight / activation precision | FP32 top-1 agreement | Distinct predicted classes | Maximum logit error vs FP32 |
+| --- | ---: | ---: | ---: |
+| 8 / 8 | 25/32 | 30 | 2.2571 |
+| 4 / 8 | 0/32 | 4 | 20.1354 |
+| 4 / 4 | 0/32 | 3 | 20.7180 |
+
+The two naive 4-bit-weight post-training configurations concentrated predictions in a few classes. This does not establish that 4-bit weights are inherently unusable: calibration choices, per-channel quantization, retraining or other configurations have not been evaluated. It does establish that these particular configurations fail to preserve FP32 top-1 on this sample. The weights and calibration inputs were matched, but quantization precision differs.
+
+Both 4-bit variants successfully exported QONNX on retry. The first W4A4 attempt completed CPU evaluation but failed QONNX export because `onnxoptimizer` was absent; the package was linked from an existing environment and the retry completed. The first launch also had a shell quoting error in its available-memory guard, causing it to run without that initial guard; the retry used corrected memory and swap checks. The failure snapshot is preserved in `w4a4_failed_export.json`.
+
+W4A4 FINN graph conversion is running as a **feasibility and diagnostic experiment despite its poor numerical agreement**. A mixed version keeping the first and final weights at 8 bits, internal weights at 4 bits, and activations at 8 bits is queued after it; there is no mixed result yet. None of these numbers are FPGA resource use, FPGA latency, or post-route timing. Source inputs, model files and full individual run outputs remain on the experiment PC; the summary includes their hashes and per-image predictions.
