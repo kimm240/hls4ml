@@ -1,0 +1,48 @@
+{
+  "state": "completed",
+  "scope": "FINN partition, specialization and analytical estimate for experimentally rewritten calibrated ResNet50",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "clock_ns": 10,
+  "folding": "default, no target FPS",
+  "start_utc": "2026-12-11T10:50:55.063131+00:00",
+  "stages": [
+    {
+      "name": "step_create_dataflow_partition",
+      "status": "completed",
+      "seconds": 0.8106169879974914,
+      "nodes": 200
+    },
+    {
+      "name": "step_minimize_bit_width_datatype_only",
+      "status": "completed",
+      "seconds": 22.439563559004455,
+      "nodes": 200
+    },
+    {
+      "name": "step_specialize_layers",
+      "status": "completed",
+      "seconds": 0.6791556440002751,
+      "nodes": 200
+    },
+    {
+      "name": "step_loop_rolling",
+      "status": "completed",
+      "seconds": 0.000011342002835590392,
+      "nodes": 200
+    },
+    {
+      "name": "phase_optimize_hardware",
+      "status": "completed",
+      "seconds": 37.90978636399814,
+      "nodes": 200
+    }
+  ],
+  "limitations": [
+    "Analytical estimates only, not RTL simulation, synthesis, timing closure or board measurement",
+    "default folding is not optimized",
+    "partition may omit CPU preprocessing or postprocessing",
+    "three-image graph comparisons do not prove correctness"
+  ],
+  "current_stage": "phase_optimize_hardware",
+  "finish_utc": "2026-12-11T10:51:57.854876+00:00"
+}
