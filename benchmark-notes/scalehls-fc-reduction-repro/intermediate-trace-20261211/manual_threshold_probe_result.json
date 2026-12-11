@@ -1,0 +1,202 @@
+{
+  "state": "completed",
+  "scope": "manual post-generated C++ patch of two first-convolution threshold-base expressions; one RF frame, five native array traces; no compiler fix, RTL or FPGA",
+  "hypothesis": "even/odd channel threshold base incorrectly carried across spatial tiles",
+  "limitations": [
+    "the two edited lines are generated-code specific, not a general compiler fix",
+    "array mapping inferred from allocation and last writes",
+    "single sample cannot establish correctness"
+  ],
+  "input_sha256": "cd4326792161f6974a51176df68c89a4e1ab0a68a1c2bd9371e4a5d966e313c7",
+  "compile_exit": 0,
+  "compile_wall_seconds": 77.43199520599592,
+  "layers": {
+    "head": {
+      "total": 1024,
+      "matched": 1024,
+      "mismatched": 0,
+      "max_abs_error": 0,
+      "first_mismatches": []
+    },
+    "a": {
+      "total": 1024,
+      "matched": 542,
+      "mismatched": 482,
+      "max_abs_error": 26,
+      "first_mismatches": [
+        {
+          "channel": 2,
+          "position": 6,
+          "reference": 20,
+          "generated": 21
+        },
+        {
+          "channel": 2,
+          "position": 7,
+          "reference": 16,
+          "generated": 18
+        },
+        {
+          "channel": 2,
+          "position": 8,
+          "reference": 15,
+          "generated": 20
+        },
+        {
+          "channel": 2,
+          "position": 9,
+          "reference": 18,
+          "generated": 25
+        },
+        {
+          "channel": 2,
+          "position": 10,
+          "reference": 19,
+          "generated": 27
+        }
+      ]
+    },
+    "b": {
+      "total": 1024,
+      "matched": 66,
+      "mismatched": 958,
+      "max_abs_error": 17,
+      "first_mismatches": [
+        {
+          "channel": 0,
+          "position": 6,
+          "reference": 2,
+          "generated": 3
+        },
+        {
+          "channel": 0,
+          "position": 7,
+          "reference": 1,
+          "generated": 3
+        },
+        {
+          "channel": 0,
+          "position": 8,
+          "reference": 1,
+          "generated": 3
+        },
+        {
+          "channel": 0,
+          "position": 9,
+          "reference": 2,
+          "generated": 4
+        },
+        {
+          "channel": 0,
+          "position": 10,
+          "reference": 2,
+          "generated": 5
+        }
+      ]
+    },
+    "r1": {
+      "total": 1024,
+      "matched": 400,
+      "mismatched": 624,
+      "max_abs_error": 36,
+      "first_mismatches": [
+        {
+          "channel": 0,
+          "position": 7,
+          "reference": 36,
+          "generated": 34
+        },
+        {
+          "channel": 0,
+          "position": 8,
+          "reference": 38,
+          "generated": 39
+        },
+        {
+          "channel": 0,
+          "position": 9,
+          "reference": 38,
+          "generated": 37
+        },
+        {
+          "channel": 0,
+          "position": 10,
+          "reference": 39,
+          "generated": 37
+        },
+        {
+          "channel": 0,
+          "position": 11,
+          "reference": 38,
+          "generated": 36
+        }
+      ]
+    },
+    "r2": {
+      "total": 1024,
+      "matched": 449,
+      "mismatched": 575,
+      "max_abs_error": 8,
+      "first_mismatches": [
+        {
+          "channel": 0,
+          "position": 6,
+          "reference": 3,
+          "generated": 4
+        },
+        {
+          "channel": 0,
+          "position": 7,
+          "reference": 2,
+          "generated": 4
+        },
+        {
+          "channel": 0,
+          "position": 8,
+          "reference": 2,
+          "generated": 4
+        },
+        {
+          "channel": 0,
+          "position": 9,
+          "reference": 3,
+          "generated": 5
+        },
+        {
+          "channel": 0,
+          "position": 10,
+          "reference": 3,
+          "generated": 6
+        }
+      ]
+    }
+  },
+  "output_matched": 0,
+  "output_total": 11,
+  "reference_output": [
+    5360,
+    2697,
+    16082,
+    1058,
+    7094,
+    4798,
+    1745,
+    2392,
+    1318,
+    4539,
+    2830
+  ],
+  "generated_output": [
+    8672,
+    -15835,
+    -27009,
+    -1001,
+    19500,
+    22255,
+    -18571,
+    -466,
+    3819,
+    14544,
+    -2406
+  ]
+}
