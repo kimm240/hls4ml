@@ -1,0 +1,29 @@
+{
+  "state": "passed",
+  "scope": "Experimental DSE rollback mixed-loop example, Vitis HLS C simulation, synthesis and C/RTL co-simulation on xc7z020clg400-1 40ns",
+  "limitations": [
+    "single small constructed kernel, not full RF model",
+    "HLS reports are estimates, no physical board or post-route timing",
+    "one C/RTL transaction",
+    "concurrent workload affects wall time"
+  ],
+  "stages": {
+    "csim": {
+      "exit_code": 0,
+      "wall_seconds": 16.33564614399802
+    },
+    "csynth": {
+      "exit_code": 0,
+      "wall_seconds": 46.81894687600288
+    },
+    "cosim": {
+      "exit_code": 0,
+      "wall_seconds": 35.24810319700191
+    }
+  },
+  "design_sha256": "cada202c83a4cabedd835bf898a3d474d4d4fc611061d2e1b1f78fc74dd130a6",
+  "cosim_reports": [
+    "prefix/hls/sim/report/prefix_cosim.rpt"
+  ],
+  "cosim_pass": true
+}
