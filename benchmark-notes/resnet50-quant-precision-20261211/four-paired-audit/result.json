@@ -1,0 +1,150 @@
+{
+  "state": "completed",
+  "created_utc": "2026-12-11T14:26:00.784870+00:00",
+  "scope": "completed fixed24 and fixed32 ResNet50 Csim cases vs FP32 on identical inputs",
+  "cases": [
+    {
+      "name": "000000000009.jpg",
+      "input_sha256": "c88c5e046000c9a76eae0d75977d89ade5404fd8b7c15b3253a10349ec0535a6",
+      "outputs": 1000,
+      "fp32_top5": [
+        937,
+        962,
+        943,
+        790,
+        948
+      ],
+      "fixed24_top5": [
+        937,
+        962,
+        943,
+        790,
+        935
+      ],
+      "fixed24_max_abs_error": 0.72815192,
+      "fixed24_mean_abs_error": 0.08145580393306198,
+      "fixed24_top1_agree": true,
+      "fixed32_top5": [
+        937,
+        962,
+        943,
+        790,
+        948
+      ],
+      "fixed32_max_abs_error": 0.005649400000000249,
+      "fixed32_mean_abs_error": 0.0006943675305579979,
+      "fixed32_top1_agree": true,
+      "fixed24_output_sha256": "25a10220a590b134451c99c16c88b348e300ea15cc4b10ecb37aa1aaf6b6e0fb",
+      "fixed32_output_sha256": "4ab926c29e5a758581805e37ce8c7a62b3481da6d4f48cbc88c76684f5c3bc1e"
+    },
+    {
+      "name": "000000000025.jpg",
+      "input_sha256": "347fd1e554824209c49d3767787619ae8fef31487d291bf93f3805d901570b70",
+      "outputs": 1000,
+      "fp32_top5": [
+        353,
+        352,
+        340,
+        368,
+        374
+      ],
+      "fixed24_top5": [
+        353,
+        352,
+        133,
+        82,
+        86
+      ],
+      "fixed24_max_abs_error": 1.0096273900000003,
+      "fixed24_mean_abs_error": 0.139759651197143,
+      "fixed24_top1_agree": true,
+      "fixed32_top5": [
+        353,
+        352,
+        340,
+        368,
+        374
+      ],
+      "fixed32_max_abs_error": 0.0056003399999999814,
+      "fixed32_mean_abs_error": 0.0013153622353829992,
+      "fixed32_top1_agree": true,
+      "fixed24_output_sha256": "e9cb26b0b8a3b7aec9199057e0a1f02bd1863fb37d231f556135fef7f2a3206a",
+      "fixed32_output_sha256": "f53b5b7cf4b63cd936e3524ffe8aad97949d1555a90ba0f737491e6ce5c49703"
+    },
+    {
+      "name": "000000000030.jpg",
+      "input_sha256": "3e97c9e186501521f8ed9c49ee24179432b9beef855ee36c603ce4f4c07b2920",
+      "outputs": 1000,
+      "fp32_top5": [
+        883,
+        716,
+        94,
+        738,
+        708
+      ],
+      "fixed24_top5": [
+        883,
+        94,
+        716,
+        738,
+        448
+      ],
+      "fixed24_max_abs_error": 0.9891546099999999,
+      "fixed24_mean_abs_error": 0.16112343389884,
+      "fixed24_top1_agree": true,
+      "fixed32_top5": [
+        883,
+        716,
+        94,
+        738,
+        708
+      ],
+      "fixed32_max_abs_error": 0.006096419999999991,
+      "fixed32_mean_abs_error": 0.0011347344348600018,
+      "fixed32_top1_agree": true,
+      "fixed24_output_sha256": "e968c5b77b27b4eed82d9b29217b1a598e24af7a009fe6a901e0b143698ef44f",
+      "fixed32_output_sha256": "d34ebabac69ce256a33d68b4da0ea37a1b1a01b01163498c7e810ab300b96612"
+    },
+    {
+      "name": "000000000034.jpg",
+      "input_sha256": "4b7fae4dfde218b1736612e8fc9263f6d9e0270422b462a91f5c3ca595eeeb9c",
+      "outputs": 1000,
+      "fp32_top5": [
+        340,
+        9,
+        351,
+        516,
+        709
+      ],
+      "fixed24_top5": [
+        340,
+        9,
+        351,
+        516,
+        181
+      ],
+      "fixed24_max_abs_error": 0.268053767,
+      "fixed24_mean_abs_error": 0.0367900943642901,
+      "fixed24_top1_agree": true,
+      "fixed32_top5": [
+        340,
+        9,
+        351,
+        516,
+        709
+      ],
+      "fixed32_max_abs_error": 0.002175508999999992,
+      "fixed32_mean_abs_error": 0.00030350061982209985,
+      "fixed32_top1_agree": true,
+      "fixed24_output_sha256": "a88f422322cd915ffd2c48690e8a52a4df4c4120359cdc7634f2e426c2494e77",
+      "fixed32_output_sha256": "4d2507105d483d2e05542ed8f44fb7db64cb8724a171195f637c9af68bbf2422"
+    }
+  ],
+  "limits": [
+    "CPU C simulation not RTL or FPGA execution",
+    "few COCO images without ImageNet labels; top1 agreement is not accuracy",
+    "57 selected typedefs differ, not uniform model precision",
+    "text outputs have limited decimal precision",
+    "shared host prebuilt Csim timing is not FPGA latency"
+  ]
+}
