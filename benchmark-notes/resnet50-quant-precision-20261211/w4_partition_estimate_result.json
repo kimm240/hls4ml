@@ -1,0 +1,49 @@
+{
+  "state": "completed",
+  "scope": "FINN partition, specialization and analytical estimate for experimentally rewritten 4-bit ResNet50",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "clock_ns": 10,
+  "folding": "default, no target FPS",
+  "start_utc": "2026-12-11T13:56:40.172557+00:00",
+  "stages": [
+    {
+      "name": "step_create_dataflow_partition",
+      "status": "completed",
+      "seconds": 1.129458319999685,
+      "nodes": 201
+    },
+    {
+      "name": "step_minimize_bit_width_datatype_only",
+      "status": "completed",
+      "seconds": 29.040780944997096,
+      "nodes": 201
+    },
+    {
+      "name": "step_specialize_layers",
+      "status": "completed",
+      "seconds": 0.9756821940027294,
+      "nodes": 201
+    },
+    {
+      "name": "step_loop_rolling",
+      "status": "completed",
+      "seconds": 1.3427001249510795e-05,
+      "nodes": 201
+    },
+    {
+      "name": "phase_optimize_hardware",
+      "status": "completed",
+      "seconds": 41.80538361600338,
+      "nodes": 201
+    }
+  ],
+  "limitations": [
+    "Analytical estimates only, not RTL simulation, synthesis, timing closure or board measurement",
+    "default folding is not optimized",
+    "partition may omit CPU preprocessing or postprocessing",
+    "three-image graph comparisons do not prove correctness",
+    "4-bit fake quant agreed with FP32 on 0/32 unlabeled inputs; feasibility only"
+  ],
+  "current_stage": "phase_optimize_hardware",
+  "finish_utc": "2026-12-11T13:57:54.474433+00:00"
+}
