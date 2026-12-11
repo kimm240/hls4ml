@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "dpu33-zynq7",
+  "stage": "fetch-official-ip",
+  "host": "user-A300AM4-TI5",
+  "cwd": "/home/user/ai-toolchain-benchmark-20261208",
+  "argv": [
+    "python3",
+    "/tmp/fetch_dpu33.py"
+  ],
+  "scope": "one commanded stage; excludes preparation before wrapper starts",
+  "state": "completed",
+  "wrapper_pid": 15138,
+  "start_utc": "2026-12-11T01:09:06.434073+00:00",
+  "child_pid": 15139,
+  "child_start_utc": "2026-12-11T01:09:06.434588+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-11T01:09:19.227253+00:00",
+  "wall_seconds": 12.793146626,
+  "child_user_cpu_seconds": 0.174899,
+  "child_system_cpu_seconds": 0.08116799999999999
+}
