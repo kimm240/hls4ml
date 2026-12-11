@@ -1,0 +1,39 @@
+{
+  "state": "passed",
+  "scope": "Imperfect safe prefix band followed by unsafe mutable-load band; standalone optimization, full DSE rollback and native comparison",
+  "limitations": [
+    "one constructed case, not RTL or FPGA",
+    "standalone first-band mutation is not direct proof DSE mutated it before rejection",
+    "known hardware metadata excluded from text comparison"
+  ],
+  "steps": {
+    "pre": {
+      "exit_code": 0,
+      "wall_seconds": 0.007114649000868667
+    },
+    "standalone": {
+      "exit_code": 0,
+      "wall_seconds": 0.00612985100451624
+    },
+    "full_dse": {
+      "exit_code": 0,
+      "wall_seconds": 0.006709011999191716
+    },
+    "translate": {
+      "exit_code": 0,
+      "wall_seconds": 0.0030593249975936487
+    },
+    "compile": {
+      "exit_code": 0,
+      "wall_seconds": 4.176752075996774
+    },
+    "execute": {
+      "exit_code": 0,
+      "wall_seconds": 0.0019941330028814264
+    }
+  },
+  "fallback_seen": true,
+  "pre_post_normalized_match": true,
+  "standalone_changed_normalized_ir": true,
+  "run_output": "mismatches=0/1024\n"
+}
