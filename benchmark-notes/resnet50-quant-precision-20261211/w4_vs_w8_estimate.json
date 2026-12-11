@@ -1,0 +1,118 @@
+{
+  "state": "completed",
+  "created_utc": "2026-12-11T13:59:41.548440+00:00",
+  "scope": "FINN analytical W4A4 vs W8A8 graph estimates, same calibration inputs and target",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "clock_target_ns": 10,
+  "folding": "default, no FPS target",
+  "results": {
+    "w4a4": {
+      "layers": 201,
+      "resource_total": {
+        "BRAM_18K": 6766.0,
+        "LUT": 51868.0,
+        "URAM": 0.0,
+        "DSP": 21.0
+      },
+      "analytical_network": {
+        "critical_path_cycles": 3758318705,
+        "max_cycles": 118013952,
+        "max_cycles_node_name": "MVAU_hls_0",
+        "estimated_throughput_fps": 0.8473574378731085,
+        "estimated_latency_ns": 37583187050
+      },
+      "resource_report_sha256": "336ef1a8e9a59992875e26ec8bd0d1876a1fc683b64598970873315efa9b3ab2",
+      "performance_report_sha256": "e7d85decd97abed9de8a32bef932eba5678765d1b6941bb6acf1ca4f64d7f278",
+      "partition_stages": [
+        {
+          "name": "step_create_dataflow_partition",
+          "status": "completed",
+          "seconds": 1.129458319999685,
+          "nodes": 201
+        },
+        {
+          "name": "step_minimize_bit_width_datatype_only",
+          "status": "completed",
+          "seconds": 29.040780944997096,
+          "nodes": 201
+        },
+        {
+          "name": "step_specialize_layers",
+          "status": "completed",
+          "seconds": 0.9756821940027294,
+          "nodes": 201
+        },
+        {
+          "name": "step_loop_rolling",
+          "status": "completed",
+          "seconds": 1.3427001249510795e-05,
+          "nodes": 201
+        },
+        {
+          "name": "phase_optimize_hardware",
+          "status": "completed",
+          "seconds": 41.80538361600338,
+          "nodes": 201
+        }
+      ]
+    },
+    "w8a8": {
+      "layers": 200,
+      "resource_total": {
+        "BRAM_18K": 20071.0,
+        "LUT": 88732.0,
+        "URAM": 0.0,
+        "DSP": 21.0
+      },
+      "analytical_network": {
+        "critical_path_cycles": 3758317705,
+        "max_cycles": 118013952,
+        "max_cycles_node_name": "MVAU_hls_0",
+        "estimated_throughput_fps": 0.8473574378731085,
+        "estimated_latency_ns": 37583177050
+      },
+      "resource_report_sha256": "323fe3f649f23be2b5f751b8d459d7c75fe0cf117ba621b00876bba931efc438",
+      "performance_report_sha256": "01ac4bdb048e175dd1bfb713ad1c5360463f806ee028ce62e20b892a0104dd63",
+      "partition_stages": [
+        {
+          "name": "step_create_dataflow_partition",
+          "status": "completed",
+          "seconds": 1.0026339830001234,
+          "nodes": 200
+        },
+        {
+          "name": "step_minimize_bit_width_datatype_only",
+          "status": "completed",
+          "seconds": 26.368092263997823,
+          "nodes": 200
+        },
+        {
+          "name": "step_specialize_layers",
+          "status": "completed",
+          "seconds": 0.8207454260045779,
+          "nodes": 200
+        },
+        {
+          "name": "step_loop_rolling",
+          "status": "completed",
+          "seconds": 1.1682997865136713e-05,
+          "nodes": 200
+        },
+        {
+          "name": "phase_optimize_hardware",
+          "status": "completed",
+          "seconds": 45.283614738000324,
+          "nodes": 200
+        }
+      ]
+    }
+  },
+  "limits": [
+    "analytical estimates, not HLS synthesis, connected RTL, place-and-route or measured FPGA execution",
+    "resource estimator omits some operations and may differ in accounting boundaries; compare with HLS reports carefully",
+    "no FIFOs, stream-width adapters or complete system interconnect included",
+    "FP32 agreement W4A4 0/32 and W8A8 25/32 on unlabeled COCO images, not accuracy",
+    "experimental graph rewrites may change outputs and received limited functional checks",
+    "analytical latency and throughput are model estimates, not measured time"
+  ]
+}
