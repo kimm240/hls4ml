@@ -1,0 +1,43 @@
+{
+  "state": "completed",
+  "scope": "1 COCO128 train-subset images; original FP32 ONNX CPU versus generated HLS C simulation with CPU decode and NMS; no FPGA performance or held-out accuracy",
+  "precision": "default fixed<32,12>, max fixed<64,32>, sigmoid table 8192 fixed<24,2>",
+  "processed_hls": 1,
+  "hls_cache_hits": 0,
+  "frame_timings": [
+    {
+      "input_sha256": "a0e445ebf8178e05f0e07850ff5875b83a9d2030966ffcdad7367442267598ea",
+      "hls_csim_seconds": 136.99213395900006,
+      "cpu_decode_seconds": 0.008853661998728057
+    }
+  ],
+  "evaluation_images": [
+    "000000000025.jpg"
+  ],
+  "library_sha256": "2ad074b44f1863c5f102be231574eb957378648aeac66ba3599990cc30648aec",
+  "phase": "done",
+  "fp32_onnx": {
+    "precision": 1.0,
+    "recall": 0.9774690897616081,
+    "map50": 0.995,
+    "map50_95": 0.6470666666666667,
+    "reported_preprocess_inference_nms_ms": [
+      3.960132598876953,
+      72.76582717895508,
+      8.227348327636719
+    ],
+    "wall_seconds": 0.10748784699899261
+  },
+  "hls_csim": {
+    "precision": 1.0,
+    "recall": 0.9777369745645137,
+    "map50": 0.995,
+    "map50_95": 0.6470666666666667,
+    "reported_preprocess_inference_nms_ms": [
+      1.5919208526611328,
+      137022.80068397522,
+      0.7350444793701172
+    ],
+    "wall_seconds": 137.02977494199877
+  }
+}
