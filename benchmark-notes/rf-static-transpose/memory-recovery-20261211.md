@@ -112,3 +112,20 @@ reclaim_smallcloud_resume_rf_20261211.json. The original RF guard resumed
 its existing job after this request; it can pause again if memory drops.
 The concurrent 96-image YOLO host simulation remained active. This does not
 complete synthesis and does not produce an uncontended timing measurement.
+
+
+## Additional SmallCloud cache reclaim and RF priority, 2026-12-11 06:32 UTC
+
+Two 1 GiB reclaim requests to the paused SmallCloud session, followed by a
+bounded 512 MiB request, are recorded in
+reclaim_smallcloud_cache_series_20261211.json and
+reclaim_smallcloud_last512_20261211.json. The SmallCloud compiler identity
+and stopped state and swap reserve were checked. The last request decreased
+SwapCached to approximately 20 MiB and SwapFree to 4,708,348 KiB.
+
+The original RF guard remained in its paused state below its normal 20 GiB
+resume threshold. A separately recorded priority controller resumed the
+same existing process group above 18 GiB, with 14/18 GiB pause/resume
+hysteresis; see prioritize_rf_after_smallcloud_cache_20261211.json.
+The controller yields to the original guard when it regains control.
+No synthesis completion or clean uncontended build-time claim follows.
