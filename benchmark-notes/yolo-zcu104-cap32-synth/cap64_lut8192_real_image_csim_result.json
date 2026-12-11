@@ -1,0 +1,62 @@
+{
+  "state": "completed",
+  "scope": "one real image; generated full YOLOv5n backbone and three raw heads in host HLS C simulation; CPU decode/NMS excluded; not FPGA performance",
+  "precision": "max fixed<64,32>, default fixed<32,12>, sigmoid table 8192 fixed<24,2>",
+  "rtol": 0.001,
+  "atol": 0.001,
+  "library_sha256": "2ad074b44f1863c5f102be231574eb957378648aeac66ba3599990cc30648aec",
+  "input_shape": [
+    1,
+    3,
+    640,
+    640
+  ],
+  "execution_wall_seconds": 137.73798719700062,
+  "outputs_file": "/home/user/ai-toolchain-benchmark-20261208/yolo/yolov5n_raw_heads_hls4ml_20261211/cap64_lut8192_outputs_one.npz",
+  "outputs_sha256": "e54a43d6a764ffcc270099936f60d84ec267a16dbbcd07b0a276d5615ddfe635",
+  "heads": [
+    {
+      "name": "head0",
+      "shape": [
+        1,
+        255,
+        80,
+        80
+      ],
+      "values": 1632000,
+      "finite": true,
+      "max_abs": 0.03399372100830078,
+      "mean_abs": 0.003572627669200301,
+      "allclose_1e-3": false
+    },
+    {
+      "name": "head1",
+      "shape": [
+        1,
+        255,
+        40,
+        40
+      ],
+      "values": 408000,
+      "finite": true,
+      "max_abs": 0.03290987014770508,
+      "mean_abs": 0.0037417190615087748,
+      "allclose_1e-3": false
+    },
+    {
+      "name": "head2",
+      "shape": [
+        1,
+        255,
+        20,
+        20
+      ],
+      "values": 102000,
+      "finite": true,
+      "max_abs": 0.038928985595703125,
+      "mean_abs": 0.004315171856433153,
+      "allclose_1e-3": false
+    }
+  ],
+  "all_heads_allclose": false
+}
