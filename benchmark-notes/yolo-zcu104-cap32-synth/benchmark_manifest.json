@@ -1,0 +1,17 @@
+{
+  "scope": "full YOLOv5n raw-head HLS synthesis attempt; cap32 numerical mismatch known; no postprocess",
+  "model_sha256": "78da3ddab3b3c620f9da06f9be8f23b37dfd95f45bbd26ecac6a5c09e998d1e0",
+  "part": "xczu7ev-ffvc1156-2-e",
+  "target_clock_ns": 10,
+  "vitis_hls": "2024.2",
+  "io_type": "io_stream",
+  "maximum_precision": "fixed<32,16>",
+  "files": {
+    "firmware/myproject.cpp": "ac850b100eac1bae760c34af75a1393195c80474fe199dfa259b1f1dfe1133b8",
+    "firmware/parameters.h": "41093cecaea33e1c6d58a41271221128fe051fa97fd018fead02d9de2cdf672b",
+    "firmware/defines.h": "ffb37565a896ac4ce1b446872f1d413eaa7d10ef8899334a1a20ef8bb74d5483",
+    "firmware/nnet_utils/nnet_pooling_stream.h": "f0203b5bc41834feb23cea2d061f21be439c039de0771ae6464cdb805da8d3ce",
+    "project.tcl": "9da8aec48e485ffb2c9d0c99377d197128e17c7e68fef80f1a101430fca6bd07",
+    "build_opt.tcl": "45c1b3f450d5873380ee450185856d64bf8875de941b2da101e1bb8bfb74c9b0"
+  }
+}
