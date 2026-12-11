@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <map>
 #include <math.h>
@@ -36,6 +37,7 @@ int main(int argc, char **argv) {
     std::string RESULTS_LOG = "tb_data/csim_results.log";
 #endif
     std::ofstream fout(RESULTS_LOG);
+    fout << std::setprecision(17);
 
     std::string iline;
     std::string pline;
