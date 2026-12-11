@@ -1,0 +1,48 @@
+{
+  "state": "completed",
+  "scope": "ResNet-50 streamlined QONNX vs fork-rewritten QONNX on three real-image inputs, native CPU only",
+  "limitations": [
+    "same pretrained model and 8-bit quantized graph, no independent FPGA execution",
+    "two example photos plus one exploratory satellite ROI, not dataset accuracy",
+    "bit-exact selected outputs do not prove equivalence for all inputs",
+    "does not imply full FINN conversion succeeds"
+  ],
+  "cases": [
+    {
+      "name": "bus.jpg",
+      "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+      "total_outputs": 1000,
+      "exact_matches": 1000,
+      "max_abs_error": 0.0,
+      "baseline_top1": 111,
+      "rewritten_top1": 111,
+      "baseline_seconds": 5.975552498995967,
+      "rewritten_seconds": 6.703972455994517
+    },
+    {
+      "name": "zidane.jpg",
+      "input_sha256": "2606421caa30455d8d6603a7c52229d128043775092cc9bb4eba7e8cdf4a4e7a",
+      "total_outputs": 1000,
+      "exact_matches": 1000,
+      "max_abs_error": 0.0,
+      "baseline_top1": 111,
+      "rewritten_top1": 111,
+      "baseline_seconds": 5.741687755995372,
+      "rewritten_seconds": 6.775749571999768
+    },
+    {
+      "name": "cloudsen_patch_2_u8_resized",
+      "input_sha256": "556931c98c7a61009213a10d5cc9472bed571816eee3a7111398c44fcd2ff6eb",
+      "total_outputs": 1000,
+      "exact_matches": 1000,
+      "max_abs_error": 0.0,
+      "baseline_top1": 111,
+      "rewritten_top1": 111,
+      "baseline_seconds": 5.8914552759961225,
+      "rewritten_seconds": 6.75293482500274
+    }
+  ],
+  "baseline_model_sha256": "c0f728d5e4e9a45af72c751840ca1737e00874cb5f96ce3277dcb96c98b5e259",
+  "rewritten_model_sha256": "f11b750c01d2d4fdbcd8b1d3607b6e7c9d42eb64e4fd88cb489f16b34f78b480",
+  "case": "cloudsen_patch_2_u8_resized"
+}
