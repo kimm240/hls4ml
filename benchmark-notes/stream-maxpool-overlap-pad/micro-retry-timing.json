@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "run_id": "maxpool-micro-zcu104-retry",
+  "stage": "csim-synth-cosim",
+  "host": "user-A300AM4-TI5",
+  "cwd": "/home/user/ai-toolchain-benchmark-20261208/yolo/maxpool_micro_5x5_zcu104_retry_20261211",
+  "argv": [
+    "bash",
+    "-c",
+    "ulimit -c 0; ulimit -v 6291456; exec nice -n 10 \"$@\"",
+    "bounded",
+    "/tools/Xilinx/Vitis_HLS/2024.2/bin/vitis_hls",
+    "-f",
+    "build_prj.tcl"
+  ],
+  "scope": "one commanded stage; excludes preparation before wrapper starts",
+  "state": "completed",
+  "wrapper_pid": 827848,
+  "start_utc": "2026-12-11T06:15:03.274660+00:00",
+  "child_pid": 827849,
+  "child_start_utc": "2026-12-11T06:15:03.275107+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-11T06:15:53.487854+00:00",
+  "wall_seconds": 50.213161699,
+  "child_user_cpu_seconds": 40.987848,
+  "child_system_cpu_seconds": 5.999269
+}
