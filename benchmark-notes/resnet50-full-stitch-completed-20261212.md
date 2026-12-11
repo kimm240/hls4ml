@@ -1,0 +1,13 @@
+# FINN older ResNet-50 stitched-IP construction
+
+The one-image-calibrated older FINN ResNet-50 graph reached a complete Vivado stitched-IP wrapper on `xczu7ev-ffvc1156-2-e` with a requested 10 ns clock. This graph is distinct from the later W6/A8 and W4/A8 comparisons.
+
+- 125 standalone HLS IPs, 75 original RTL operators, 261 FIFO and 44 width-converter RTL adapters: 505 nodes.
+- 124 corresponding constant input pairs matched between linked and synthesized graphs. FINN stream compatibility analysis reported zero mismatches.
+- Isolated copies of complete code-generation parents were used; one reused IP identifier was recovered from its `component.xml`.
+- Vivado stitch step: 1805.02 seconds; whole wrapper including staging: 1866.30 seconds on a shared host.
+- Output: `resnet50_finn_wrapper.v` and stitched model metadata in remote `resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/`.
+
+This is IP stitching and packaging only: no top-level synthesis, implementation, placed/routed resource count, measured FPGA latency, or RTL functional verdict. Earlier analytical BRAM demand exceeded the device. FIFO depths of 2 are not validated for deadlock; CPU input transpose and system interfaces are outside the partition. Copies may reference original weight files, so this is not yet a portable archive. Wall times are neither agent development time nor inference latency.
+
+A one-input whole-partition RTL/XSim correctness probe comparing to the matching QONNX candidate is queued behind other resource-intensive jobs. Its watchdog is 5 billion no-output cycles; this is a safety bound, not an expected latency. It may take a very long time or fail due to resources, simulation build issues, deadlock or non-equivalence. The queue does not establish a simulation result. See `resnet50_comparison/finn/realcal_full_stitched_rtlsim_20261212/`.
