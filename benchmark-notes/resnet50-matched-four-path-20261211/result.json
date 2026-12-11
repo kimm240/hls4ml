@@ -5,7 +5,7 @@
     "vitis": "7989abb3e7b9b93592537d97c4e4b76d9b477d03f69a91039d21c6af152a3d63",
     "finn": "76d1c7c098896efdc7e223d2193f4f5c223fd208b3444ff7266e1f288c8501dd",
     "brevitas": "c8c47fc05652ed644a3919afd33215e78be553d67e8f8a879c90f73c8eebd162",
-    "hls4ml": "8170627a78e25d98f8fd54f6d367cd067b6b5b9a9614e43b19ba8405834702db"
+    "hls4ml": "a8c5906d5116de7c5de552e179bd4a4c4b5519a9635ca9d6ad0c0efd0a3fa767"
   },
   "limitations": [
     "COCO images have no ImageNet labels; top-1 agreement is not accuracy",
@@ -16,7 +16,7 @@
     "hls4ml cases are an incremental snapshot"
   ],
   "hls4ml_source_state": "simulating",
-  "created_utc": "2026-12-11T12:39:20.798511+00:00",
+  "created_utc": "2026-12-11T12:46:02.225257+00:00",
   "summary": {
     "vitis_host_fakequant": {
       "n": 32,
@@ -31,8 +31,8 @@
       "top1_equals_fp32": 25
     },
     "hls4ml_fixed32_csim": {
-      "n": 1,
-      "top1_equals_fp32": 1
+      "n": 2,
+      "top1_equals_fp32": 2
     },
     "vitis_equals_finn": {
       "n": 32,
@@ -56,7 +56,9 @@
       "fp32": 353,
       "vitis_host_fakequant": 353,
       "brevitas_host_fakequant": 353,
-      "finn_rewritten_qonnx": 353
+      "finn_rewritten_qonnx": 353,
+      "hls4ml_fixed32_csim": 353,
+      "hls4ml_max_abs_error_vs_fp32": 0.005600344390868983
     },
     {
       "name": "000000000030.jpg",
