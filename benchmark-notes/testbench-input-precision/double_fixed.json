@@ -1,0 +1,10 @@
+{
+  "state": "completed",
+  "scope": "double-input parsing, 64-bit MaxPool microcase; generated C and RTL against expected; output formatter setprecision(17); no full model",
+  "expected_values": 120,
+  "exact_csim": 120,
+  "exact_rtl": 120,
+  "max_abs_error": 0.0,
+  "rtl_report_sha256": "7e5704c92249f5f0cfb2f2168f7c9266830fb828a9fe85580c44497b50ef2768",
+  "limits": "double does not exactly represent all ap_fixed<64,32> values, especially at large magnitudes"
+}
