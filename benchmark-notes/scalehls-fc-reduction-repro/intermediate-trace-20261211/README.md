@@ -1,0 +1,7 @@
+# Full RF ScaleHLS classifier-input trace
+
+The previously tested FC-interchanged RF source matched its reference, but ScaleHLS-generated native C++ failed 2,420/2,420 output comparisons on 220 real inputs. This diagnostic instruments the generated `v3[8][128]` array immediately before the FC layer and the source `r2[8][128]` array at the corresponding point, then compares 1,024 integer activations for one identical input. The array mapping is based on source inspection. If they already differ, the mismatch precedes the classifier; agreement for this input would instead direct attention to the classifier or output handling. One case does not prove equivalence for all inputs.
+
+The first invocation failed due to a trace-harness Python syntax error and is separately recorded in `timing/scalehls_fc_interchange_trace_20261211.json`. The corrected retry is compiling the instrumented generated code with `-O0`, a 6 GiB virtual-memory cap, and low priority; it was still running when this note was written. No trace result, RTL, FPGA latency or development-time claim is available yet.
+
+Reproduction requires the original workspace generated ScaleHLS C++, instrumentable reference/weights, test input, GCC and AMD HLS headers. Paths are fixed to that workspace and these large artifacts/tools are not bundled. Instrumentation changes native execution and its timings must not be used as FPGA performance. No PR was sent.
