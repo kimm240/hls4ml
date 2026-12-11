@@ -1,0 +1,151 @@
+{
+  "source": "Xilinx/Vitis-AI tag v1.3",
+  "git_tree": "eeafe77e2112cdd91531d5d39cd42a3e0a444ff6",
+  "files": [
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/bd/bd.tcl",
+      "git_blob": "13e991e6fd2a38d3984f98e1c4eb3b1a75005d66",
+      "sha256": "9a75a652cf46e85165919ea67d756a08842fb1b7e7d5e64fb2d7be72a747c6fd",
+      "size": 4739
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/component.xml",
+      "git_blob": "c34688dbbe4fd9312b296b480f83167ca1827b61",
+      "sha256": "55317485f1e2e5560a8d99e5e2abbdf8b2fb64d9544e22dd924d1e285830872e",
+      "size": 1124896
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/doc/DPUCZDX8G_v3_3_0_changelog.txt",
+      "git_blob": "44c8f7781f52237c6efd09946b60aa339472b0f9",
+      "sha256": "8d73de4b96fbf84e04262df54a2db2007b1eae63b3af05e8ab0e36119c9dd960",
+      "size": 2005
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/gui/DPUCZDX8G_v3_3.gtcl",
+      "git_blob": "9923437db3f6b8e7f2aa7fe56c68201e25296875",
+      "sha256": "6aadd6810d772505625c97f729b189a198a856726e319d45171ea3a05d6b2ab9",
+      "size": 9459
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/hdl/DPUCZDX8G_v3_3_0_vl_dpu.sv",
+      "git_blob": "7a4a3c5a9316e70ad06ce02e8ca9bdc953e95fc3",
+      "sha256": "31633a396ddf2d7bfc5806ff942862ab4684956258b1f47a9b7d05d0f5ad170d",
+      "size": 1492805
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/hdl/DPUCZDX8G_v3_3_0_vl_sfm.sv",
+      "git_blob": "c94613b4ac1b51c40e025cbbca048d23bf7ce127",
+      "sha256": "2a1c7a3c0fc980f58f7a9803273ff3f97097a4b1429ff3053937096333ca4b8b",
+      "size": 79744
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/hdl/DPUCZDX8G_v3_3_0_vl_top.sv",
+      "git_blob": "b0382a4414b8b73e419d94380fe7e41b45b51478",
+      "sha256": "c2425e21583089115a859ea9af929611aaf77b6d60b6841bff2e31f1c9a8bf9e",
+      "size": 413272
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/inc/arch_def.vh",
+      "git_blob": "bb1b309e01f59b2a26a0dea609a27889809379c2",
+      "sha256": "1ba7c8f4ef48d8c318166323bd81125edface1f76b0c58069ab3e9fa6376c9c6",
+      "size": 3986
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/inc/arch_para.vh",
+      "git_blob": "b8139d2bf7f1b9cc8ddcd7e7192cff3af6b756c1",
+      "sha256": "9a4a65945393d6c56d663b4944c768107e7b7c3ee7e13354526b366268ebdf19",
+      "size": 5973
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/inc/function.vh",
+      "git_blob": "e07b40c1a5dea4326883de6e67048b490c5d153d",
+      "sha256": "646f50f4104046bfcd23e970a9a8abdae27de1882eebb60a55503aa7893a088e",
+      "size": 4136
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/ttcl/fingerprint_json.ttcl",
+      "git_blob": "7ad484cd4f734360aeacab478c8abb240d208d43",
+      "sha256": "cab7c4ef9753358c5e7a4b30bbfe6ec63331eeb5956e59747bd20db45a56c862",
+      "size": 1633
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/ttcl/timing_clocks_xdc.ttcl",
+      "git_blob": "70b11a4ef871b78ff746df4b45f0d3957ac2f0a7",
+      "sha256": "03561f5aa8edc383f9679abb8676c77f5a314f935dd27fee018cd8d114c22c01",
+      "size": 2555
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/ttcl/timing_impl_clocks_xdc.ttcl",
+      "git_blob": "0b4750d38e462dc0aaad1c5923445c1f954e4154",
+      "sha256": "3ebf235dea494734010e05691507ec0314af28be6d45d4dbd14c2d5e77c15ec7",
+      "size": 1801
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/xci/sfm/fp_acc/fp_acc.xci",
+      "git_blob": "e886a80bdcc6caf533ce816c1290b857cee4cdfc",
+      "sha256": "c75bbc38f5555efc40bb0ddb74edd2283a174daf153ff0d4b62c958824c1bab3",
+      "size": 47400
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/xci/sfm/fp_add/fp_add.xci",
+      "git_blob": "c31ca7df56a760fb4011fdf6d5f0b5ee4d965c13",
+      "sha256": "d2e89a971f4759eee12b567674551bc03e3d3ed40327941321a02878fb5dc7d3",
+      "size": 47903
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/xci/sfm/fp_convert/fp_convert.xci",
+      "git_blob": "d5f6a2f2e4529378ac7775f064389daaf7784d6c",
+      "sha256": "0c69c566038609f007010a97cca0bc4946cba7e3d250be0b06467728facc020d",
+      "size": 45572
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/xci/sfm/fp_div/fp_div.xci",
+      "git_blob": "43dcb699595dd6acb32e7b38a03589f54c4cafb0",
+      "sha256": "e39cc0f4d81bfee8ca7adba161dabd4050934c293d1f4f08430c92e8525e4839",
+      "size": 48836
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/xci/sfm/fp_exp/fp_exp.xci",
+      "git_blob": "291dc41723cd1bc907e0e527cffbb82c3411bed1",
+      "sha256": "3493b59b6d3f397596988b9d271b43c25de42ea5a174ec9c1de26698454f1231",
+      "size": 45227
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/DPUCZDX8G_v3_3_0/xgui/DPUCZDX8G_v3_3.tcl",
+      "git_blob": "8dfdb5781934cda1f6b971a763ab3b6e3f8e7de6",
+      "sha256": "41127d227e472a833a69105dc86aa2cb6ffd2e6ec249f5c7687e0632d3b78adc",
+      "size": 104963
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/Vitis/dpu/bd/bd.tcl",
+      "git_blob": "abfe87028bbc5c90937fb0f974efad538620bc26",
+      "sha256": "3782559ae0d0f8af866a8445877629fdf5c0ff7f714af818ab5e65a727a54bbd",
+      "size": 1945
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/Vitis/dpu/hdl/DPUCZDX8G.v",
+      "git_blob": "d8468dec81e61860d748abaf25e192f6dd27c997",
+      "sha256": "b6a0356f4a6ee498ccd069bc437bfe33a108dc1a5a74fc177d4f25d618e29de0",
+      "size": 125652
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/Vitis/dpu/inc/arch_def.vh",
+      "git_blob": "161139007238ab094a18bf3287a9b2c3188f35e9",
+      "sha256": "2aa72ac56262237394e3b48332b32bd28ed873a42f9ea07951bb2600122f0091",
+      "size": 7249
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/Vitis/dpu/xdc/timing_clocks.xdc",
+      "git_blob": "899ccc2686c5966b96e31194340cbd2673c87835",
+      "sha256": "b98803f7cee8f40da30b6819f405973ae4f49dd47708c75679ed740eb2a2f88f",
+      "size": 443
+    },
+    {
+      "path": "dsa/DPU-TRD/dpu_ip/Vitis/sfm/hdl/sfm_xrt_top.v",
+      "git_blob": "c38835845901c1de57800dfd22a26f4759b5f86d",
+      "sha256": "5a494ec9f52b6d98ebdf8850b1424b176f785b3fc1536ae59b3ecd4a9f0e8e0d",
+      "size": 39432
+    }
+  ],
+  "elapsed_seconds": 12.74282487399978
+}
