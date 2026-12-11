@@ -1,0 +1,82 @@
+{
+  "state": "completed",
+  "scope": "8 exploratory CloudSEN12-derived ROIs; approximate preprocessing, training overlap unknown; host C simulation only",
+  "baseline_exact": true,
+  "pixel_agreement": 0.910400390625,
+  "fp32": {
+    "correct": 6512,
+    "valid_pixels": 8192,
+    "pixel_accuracy": 0.794921875,
+    "mean_iou_present_classes": 0.41029269192618323,
+    "per_class_iou": [
+      0.7895271250362634,
+      0.15352697095435686,
+      0.4204724409448819,
+      0.2776442307692308
+    ],
+    "confusion_rows_label_cols_prediction": [
+      [
+        5443,
+        40,
+        583,
+        341
+      ],
+      [
+        45,
+        37,
+        41,
+        2
+      ],
+      [
+        295,
+        75,
+        801,
+        96
+      ],
+      [
+        147,
+        1,
+        14,
+        231
+      ]
+    ]
+  },
+  "hls": {
+    "correct": 6294,
+    "valid_pixels": 8192,
+    "pixel_accuracy": 0.768310546875,
+    "mean_iou_present_classes": 0.39116010070345164,
+    "per_class_iou": [
+      0.7542636808542192,
+      0.11794871794871795,
+      0.4089539388721481,
+      0.28347406513872137
+    ],
+    "confusion_rows_label_cols_prediction": [
+      [
+        5086,
+        46,
+        946,
+        329
+      ],
+      [
+        22,
+        23,
+        77,
+        3
+      ],
+      [
+        189,
+        24,
+        950,
+        104
+      ],
+      [
+        125,
+        0,
+        33,
+        235
+      ]
+    ]
+  }
+}
