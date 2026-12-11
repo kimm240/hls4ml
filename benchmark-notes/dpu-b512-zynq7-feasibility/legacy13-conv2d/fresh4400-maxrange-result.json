@@ -1,0 +1,151 @@
+{
+  "samples": 4400,
+  "mode": "maxrange",
+  "fp32_correct": 1304,
+  "quant_correct": 1177,
+  "agreement": 2834,
+  "max_abs_error": 8.770158767700195,
+  "per_snr": [
+    {
+      "snr_db": -20,
+      "samples": 220,
+      "fp32_correct": 21,
+      "quant_correct": 16,
+      "agreement": 122
+    },
+    {
+      "snr_db": -18,
+      "samples": 220,
+      "fp32_correct": 19,
+      "quant_correct": 21,
+      "agreement": 126
+    },
+    {
+      "snr_db": -16,
+      "samples": 220,
+      "fp32_correct": 25,
+      "quant_correct": 28,
+      "agreement": 112
+    },
+    {
+      "snr_db": -14,
+      "samples": 220,
+      "fp32_correct": 25,
+      "quant_correct": 23,
+      "agreement": 121
+    },
+    {
+      "snr_db": -12,
+      "samples": 220,
+      "fp32_correct": 26,
+      "quant_correct": 25,
+      "agreement": 125
+    },
+    {
+      "snr_db": -10,
+      "samples": 220,
+      "fp32_correct": 36,
+      "quant_correct": 34,
+      "agreement": 133
+    },
+    {
+      "snr_db": -8,
+      "samples": 220,
+      "fp32_correct": 47,
+      "quant_correct": 35,
+      "agreement": 129
+    },
+    {
+      "snr_db": -6,
+      "samples": 220,
+      "fp32_correct": 59,
+      "quant_correct": 47,
+      "agreement": 140
+    },
+    {
+      "snr_db": -4,
+      "samples": 220,
+      "fp32_correct": 77,
+      "quant_correct": 54,
+      "agreement": 146
+    },
+    {
+      "snr_db": -2,
+      "samples": 220,
+      "fp32_correct": 78,
+      "quant_correct": 70,
+      "agreement": 149
+    },
+    {
+      "snr_db": 0,
+      "samples": 220,
+      "fp32_correct": 83,
+      "quant_correct": 74,
+      "agreement": 140
+    },
+    {
+      "snr_db": 2,
+      "samples": 220,
+      "fp32_correct": 83,
+      "quant_correct": 75,
+      "agreement": 152
+    },
+    {
+      "snr_db": 4,
+      "samples": 220,
+      "fp32_correct": 93,
+      "quant_correct": 87,
+      "agreement": 145
+    },
+    {
+      "snr_db": 6,
+      "samples": 220,
+      "fp32_correct": 88,
+      "quant_correct": 83,
+      "agreement": 158
+    },
+    {
+      "snr_db": 8,
+      "samples": 220,
+      "fp32_correct": 83,
+      "quant_correct": 84,
+      "agreement": 159
+    },
+    {
+      "snr_db": 10,
+      "samples": 220,
+      "fp32_correct": 95,
+      "quant_correct": 91,
+      "agreement": 157
+    },
+    {
+      "snr_db": 12,
+      "samples": 220,
+      "fp32_correct": 84,
+      "quant_correct": 71,
+      "agreement": 151
+    },
+    {
+      "snr_db": 14,
+      "samples": 220,
+      "fp32_correct": 97,
+      "quant_correct": 89,
+      "agreement": 155
+    },
+    {
+      "snr_db": 16,
+      "samples": 220,
+      "fp32_correct": 97,
+      "quant_correct": 85,
+      "agreement": 155
+    },
+    {
+      "snr_db": 18,
+      "samples": 220,
+      "fp32_correct": 88,
+      "quant_correct": 85,
+      "agreement": 159
+    }
+  ],
+  "quant_host_loop_seconds": 2.975890271998651
+}
