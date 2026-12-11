@@ -1,0 +1,46 @@
+{
+  "state": "passed",
+  "scope": "Input-dependent mutable prefix loop, experimental DSE rollback, 3 different inputs; xc7z020clg400-1 40ns C/RTL cosimulation",
+  "limitations": [
+    "small constructed kernel, not full RF model",
+    "HLS resource estimates and RTL sim only; no board or routed timing",
+    "three chosen transactions are not exhaustive",
+    "concurrent workload affects wall time"
+  ],
+  "stages": {
+    "dse": {
+      "exit_code": 0,
+      "wall_seconds": 0.006507803998829331
+    },
+    "translate": {
+      "exit_code": 0,
+      "wall_seconds": 0.002860540000256151
+    },
+    "native_compile": {
+      "exit_code": 0,
+      "wall_seconds": 4.019440760996076
+    },
+    "native_run": {
+      "exit_code": 0,
+      "wall_seconds": 0.0019136830014758743
+    },
+    "csim": {
+      "exit_code": 0,
+      "wall_seconds": 15.8854951980029
+    },
+    "csynth": {
+      "exit_code": 0,
+      "wall_seconds": 43.81054833700182
+    },
+    "cosim": {
+      "exit_code": 0,
+      "wall_seconds": 32.77478774399788
+    }
+  },
+  "fallback_seen": true,
+  "design_sha256": "969f3a3d18dd50d2359354cfabe110374040345f56f1bed9ff085f2602e3d36b",
+  "cosim_reports": [
+    "prefix/hls/sim/report/prefix_cosim.rpt"
+  ],
+  "cosim_pass": true
+}
