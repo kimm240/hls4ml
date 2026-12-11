@@ -1,0 +1,12 @@
+{
+  "state": "failed",
+  "scope": "one RF frame, generated C++ manually changed at first head and both first residual convolution threshold bases; native CPU trace",
+  "limitations": [
+    "not a compiler fix",
+    "one input only",
+    "array mapping inferred",
+    "instrumented run is not FPGA latency"
+  ],
+  "error": "AssertionError(('v20409', 0))",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_fc_residual1_conv2_manual_20261211/run_probe.py\", line 17, in <module>\n    assert n==1,(var,n)\nAssertionError: ('v20409', 0)\n"
+}
