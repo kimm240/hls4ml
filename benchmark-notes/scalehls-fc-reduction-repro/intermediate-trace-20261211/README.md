@@ -5,3 +5,10 @@ The previously tested FC-interchanged RF source matched its reference, but Scale
 The first invocation failed due to a trace-harness Python syntax error and is separately recorded in `timing/scalehls_fc_interchange_trace_20261211.json`. The corrected retry is compiling the instrumented generated code with `-O0`, a 6 GiB virtual-memory cap, and low priority; it was still running when this note was written. No trace result, RTL, FPGA latency or development-time claim is available yet.
 
 Reproduction requires the original workspace generated ScaleHLS C++, instrumentable reference/weights, test input, GCC and AMD HLS headers. Paths are fixed to that workspace and these large artifacts/tools are not bundled. Instrumentation changes native execution and its timings must not be used as FPGA performance. No PR was sent.
+
+
+## First trace result
+
+The corrected retry compiled the instrumented generated C++ at `-O0` in 81.76 seconds under concurrent load. For the selected real RF input, 453/1,024 mapped FC-input activations matched and 571 differed; the maximum absolute activation difference was 11. The final 11 outputs also differ. Assuming the inspected `v3` to `r2` mapping is correct, the discrepancy arises by the input to the FC layer, so changing only the final FC cannot resolve this case. This single trace does not identify the first failing operation or prove general behavior. See `first_trace_result.json`.
+
+A follow-up `run_multitrace.py` is compiling to compare five source arrays (`head`, final reused `a` and `b`, `r1`, `r2`) with generated arrays mapped by allocation and last-write inspection. The mapping is a hypothesis to be checked, and final `a`/`b` refer to the second residual block. At writing it was still compiling; no multi-array result is claimed.
