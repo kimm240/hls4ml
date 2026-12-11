@@ -1,0 +1,72 @@
+commit 57b75e8ada5fc6ed5ce7ae528bd544c44c50cb2c
+Author:     Benchmark <benchmark@localhost>
+AuthorDate: Fri Dec 11 14:09:16 2026 +0900
+Commit:     Benchmark <benchmark@localhost>
+CommitDate: Fri Dec 11 14:09:16 2026 +0900
+
+    Preserve graph outputs when moving transposes
+
+diff --git a/src/qonnx/transformation/channels_last.py b/src/qonnx/transformation/channels_last.py
+index 85b1ae3..0057407 100644
+--- a/src/qonnx/transformation/channels_last.py
++++ b/src/qonnx/transformation/channels_last.py
+@@ -446,7 +446,11 @@ class MoveChanFirstDownstream(Transformation):
+                     # Moving a transpose rewires its output tensor in place.
+                     # It is only safe when exactly one node consumes it; fork
+                     # handling can duplicate it before a subsequent pass.
+-                    if successors is None or len(successors) != 1:
++                    if (
++                        successors is None
++                        or len(successors) != 1
++                        or any(output.name == node.output[0] for output in graph.output)
++                    ):
+                         continue
+                     successor = successors[0]
+                     transpose_node = node
+diff --git a/tests/transformation/test_channels_last_fork_guard.py b/tests/transformation/test_channels_last_fork_guard.py
+index aef4b9c..829b31f 100644
+--- a/tests/transformation/test_channels_last_fork_guard.py
++++ b/tests/transformation/test_channels_last_fork_guard.py
+@@ -29,3 +29,42 @@ def test_transpose_fork_preserves_silu_inputs():
+     transformed = model.transform(MoveChanFirstDownstream())
+     actual = execute_onnx(transformed, {"x": data})["y"]
+     np.testing.assert_allclose(actual, expected, rtol=1e-6, atol=1e-6)
++
++
++
++def make_transpose_model(nodes, outputs):
++    x = helper.make_tensor_value_info("x", TensorProto.FLOAT, [1, 3, 4, 2])
++    shapes = {"nchw": [1, 2, 3, 4], "y": [1, 2, 3, 4]}
++    graph_outputs = [helper.make_tensor_value_info(name, TensorProto.FLOAT, shapes[name]) for name in outputs]
++    value_info = [helper.make_tensor_value_info("identity", TensorProto.FLOAT, [1, 3, 4, 2])]
++    if "nchw" not in outputs:
++        value_info.append(helper.make_tensor_value_info("nchw", TensorProto.FLOAT, shapes["nchw"]))
++    graph = helper.make_graph(nodes, "transpose_boundary", [x], graph_outputs, value_info=value_info)
++    return ModelWrapper(helper.make_model(graph, opset_imports=[helper.make_opsetid("", 13)]))
++
++
++def test_graph_output_consumed_by_sigmoid_preserves_both_results():
++    nodes = [
++        helper.make_node("Identity", ["x"], ["identity"]),
++        helper.make_node("Transpose", ["identity"], ["nchw"], perm=[0, 3, 1, 2]),
++        helper.make_node("Sigmoid", ["nchw"], ["y"]),
++    ]
++    model = make_transpose_model(nodes, ["nchw", "y"])
++    data = np.random.default_rng(2).normal(size=(1, 3, 4, 2)).astype(np.float32)
++    expected = execute_onnx(model, {"x": data})
++    actual = execute_onnx(model.transform(MoveChanFirstDownstream()), {"x": data})
++    for name in expected:
++        np.testing.assert_allclose(actual[name], expected[name], rtol=1e-6, atol=1e-6)
++
++
++def test_same_transpose_tensor_used_twice_in_one_node():
++    nodes = [
++        helper.make_node("Identity", ["x"], ["identity"]),
++        helper.make_node("Transpose", ["identity"], ["nchw"], perm=[0, 3, 1, 2]),
++        helper.make_node("Mul", ["nchw", "nchw"], ["y"]),
++    ]
++    model = make_transpose_model(nodes, ["y"])
++    data = np.random.default_rng(3).normal(size=(1, 3, 4, 2)).astype(np.float32)
++    expected = execute_onnx(model, {"x": data})["y"]
++    actual = execute_onnx(model.transform(MoveChanFirstDownstream()), {"x": data})["y"]
++    np.testing.assert_allclose(actual, expected, rtol=1e-6, atol=1e-6)
