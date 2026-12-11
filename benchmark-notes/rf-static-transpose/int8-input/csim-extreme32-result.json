@@ -1,0 +1,10 @@
+{
+  "state": "completed",
+  "scope": "hls4ml static transpose with INT8 input; 32 synthetic inputs including extremes; host C sim only",
+  "exit_code": 0,
+  "samples": 32,
+  "total": 352,
+  "matched": 352,
+  "max_abs_error": 0.0,
+  "wall_seconds": 22.33539783299966
+}
