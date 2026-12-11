@@ -1,0 +1,36 @@
+{
+  "scope": "isolated corrected Vitis HLS stream MaxPool microcase only, not full YOLO",
+  "part": "xczu7ev-ffvc1156-2-e",
+  "clock_period_ns": 10,
+  "frames": 2,
+  "shape_nhwc": [
+    1,
+    4,
+    5,
+    3
+  ],
+  "kernel": [
+    5,
+    5
+  ],
+  "stride": [
+    1,
+    1
+  ],
+  "padding": [
+    2,
+    2,
+    2,
+    2
+  ],
+  "precision": "fixed<24,12>",
+  "files": {
+    "firmware/nnet_utils/nnet_pooling_stream.h": "eaba110216f352bd6f98568eb4747a5c4389b2ec9599c5616da4479336175ff7",
+    "firmware/myproject.cpp": "17d7f8e5b40dffafbbbc9bc8fd452e215b38659ae787ec23c1ca08a6559846d5",
+    "firmware/parameters.h": "398091ae683ac49b78db62cdd663e9076fb883f436412c900dc1f26214e90506",
+    "project.tcl": "9da8aec48e485ffb2c9d0c99377d197128e17c7e68fef80f1a101430fca6bd07",
+    "build_opt.tcl": "4be0b05d319377c79ac6e8553a6e2a4dd226d3465c6e73e32f11130b71755f8d",
+    "tb_data/tb_input_features.dat": "4506ef9964c5398dbdd8b7a72ae0000a8fbd1c874e2d232dd5185b9e34a783a0",
+    "tb_data/tb_output_predictions.dat": "5d1184966164e18c70c42873c8ab3c88174cef395101a411166665a1d7a9a288"
+  }
+}
