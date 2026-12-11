@@ -1,0 +1,87 @@
+{
+  "state": "completed",
+  "scope": "one real image, selected HLS C-simulation intermediate layers vs FP32 ONNX Runtime; no FPGA performance claim",
+  "precision": "default fixed<16,6>, maximum fixed<32,16>",
+  "phase": "compile_and_simulate",
+  "compile_and_simulate_wall_seconds": 58.773909305000416,
+  "layers": [
+    {
+      "layer": "Conv2D_Conv_0",
+      "onnx_tensor": "Conv_0_out0",
+      "shape_nhwc": [
+        1,
+        320,
+        320,
+        16
+      ],
+      "max_abs": 0.09691309928894043,
+      "mean_abs": 0.02344716526567936,
+      "finite": true
+    },
+    {
+      "layer": "Sigmoid_0",
+      "onnx_tensor": "Sigmoid_0_out0",
+      "shape_nhwc": [
+        1,
+        320,
+        320,
+        16
+      ],
+      "max_abs": 0.026432693004608154,
+      "mean_abs": 0.0025731497444212437,
+      "finite": true
+    },
+    {
+      "layer": "Mul_0",
+      "onnx_tensor": "Mul_0_out0",
+      "shape_nhwc": [
+        1,
+        320,
+        320,
+        16
+      ],
+      "max_abs": 0.0995016098022461,
+      "mean_abs": 0.021406719461083412,
+      "finite": true
+    },
+    {
+      "layer": "Conv2D_Conv_10",
+      "onnx_tensor": "Conv_10_out0",
+      "shape_nhwc": [
+        1,
+        80,
+        80,
+        32
+      ],
+      "max_abs": 0.6274466514587402,
+      "mean_abs": 0.08783943951129913,
+      "finite": true
+    },
+    {
+      "layer": "Conv2D_Conv_30",
+      "onnx_tensor": "Conv_30_out0",
+      "shape_nhwc": [
+        1,
+        20,
+        20,
+        256
+      ],
+      "max_abs": 2.3751494884490967,
+      "mean_abs": 0.2343529462814331,
+      "finite": true
+    },
+    {
+      "layer": "Conv2D_Conv_59",
+      "onnx_tensor": "Conv_59_out0",
+      "shape_nhwc": [
+        1,
+        20,
+        20,
+        255
+      ],
+      "max_abs": 8.585880279541016,
+      "mean_abs": 0.9480735063552856,
+      "finite": true
+    }
+  ]
+}
