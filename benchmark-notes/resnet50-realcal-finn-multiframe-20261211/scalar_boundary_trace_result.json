@@ -1,0 +1,414 @@
+{
+  "state": "completed",
+  "scope": "Compare corresponding boundary tensors around scalar multiply and MatMul reorder before cleanup on zidane.jpg",
+  "limits": [
+    "one image",
+    "QONNX CPU execution",
+    "tensor differences do not establish root cause",
+    "not FPGA inference"
+  ],
+  "prepare_seconds": 16.100037532996794,
+  "candidate_pairs": [
+    {
+      "mul_name": "Mul_0",
+      "matmul_name": "MatMul_2",
+      "input": "Transpose_2_out0",
+      "weight": "Mul_0_param0",
+      "scale": 0.1537294089794159,
+      "middle": "Mul_0_out0",
+      "boundary": "MatMul_2_out0"
+    },
+    {
+      "mul_name": "Mul_1",
+      "matmul_name": "MatMul_1",
+      "input": "Transpose_3_out0",
+      "weight": "Mul_1_param0",
+      "scale": 0.1537294089794159,
+      "middle": "Mul_1_out0",
+      "boundary": "MatMul_1_out0"
+    },
+    {
+      "mul_name": "Mul_5",
+      "matmul_name": "MatMul_5",
+      "input": "Transpose_6_out0",
+      "weight": "Mul_5_param0",
+      "scale": 0.0678766667842865,
+      "middle": "Mul_5_out0",
+      "boundary": "MatMul_5_out0"
+    },
+    {
+      "mul_name": "Mul_8",
+      "matmul_name": "MatMul_8",
+      "input": "Transpose_8_out0",
+      "weight": "Mul_8_param0",
+      "scale": 0.05835065245628357,
+      "middle": "Mul_8_out0",
+      "boundary": "MatMul_8_out0"
+    },
+    {
+      "mul_name": "Mul_11",
+      "matmul_name": "MatMul_11",
+      "input": "Transpose_11_out0",
+      "weight": "Mul_11_param0",
+      "scale": 0.055382538586854935,
+      "middle": "Mul_11_out0",
+      "boundary": "MatMul_11_out0"
+    },
+    {
+      "mul_name": "Mul_15",
+      "matmul_name": "MatMul_15",
+      "input": "Transpose_14_out0",
+      "weight": "Mul_15_param0",
+      "scale": 0.07178841531276703,
+      "middle": "Mul_15_out0",
+      "boundary": "MatMul_15_out0"
+    },
+    {
+      "mul_name": "Mul_18",
+      "matmul_name": "MatMul_18",
+      "input": "Transpose_16_out0",
+      "weight": "Mul_18_param0",
+      "scale": 0.048696573823690414,
+      "middle": "Mul_18_out0",
+      "boundary": "MatMul_18_out0"
+    },
+    {
+      "mul_name": "Mul_21",
+      "matmul_name": "MatMul_21",
+      "input": "Transpose_18_out0",
+      "weight": "Mul_21_param0",
+      "scale": 0.054401446133852005,
+      "middle": "Mul_21_out0",
+      "boundary": "MatMul_21_out0"
+    },
+    {
+      "mul_name": "Mul_24",
+      "matmul_name": "MatMul_24",
+      "input": "Transpose_21_out0",
+      "weight": "Mul_24_param0",
+      "scale": 0.06043491140007973,
+      "middle": "Mul_24_out0",
+      "boundary": "MatMul_24_out0"
+    },
+    {
+      "mul_name": "Mul_28",
+      "matmul_name": "MatMul_28",
+      "input": "Transpose_24_out0",
+      "weight": "Mul_28_param0",
+      "scale": 0.06701567023992538,
+      "middle": "Mul_28_out0",
+      "boundary": "MatMul_28_out0"
+    },
+    {
+      "mul_name": "Mul_31",
+      "matmul_name": "MatMul_31",
+      "input": "Transpose_26_out0",
+      "weight": "Mul_31_param0",
+      "scale": 0.05001918971538544,
+      "middle": "Mul_31_out0",
+      "boundary": "MatMul_31_out0"
+    },
+    {
+      "mul_name": "Mul_34",
+      "matmul_name": "MatMul_34",
+      "input": "Transpose_28_out0",
+      "weight": "Mul_34_param0",
+      "scale": 0.05647258087992668,
+      "middle": "Mul_34_out0",
+      "boundary": "MatMul_34_out0"
+    },
+    {
+      "mul_name": "Mul_37",
+      "matmul_name": "MatMul_37",
+      "input": "Transpose_30_out0",
+      "weight": "Mul_37_param0",
+      "scale": 0.05108184739947319,
+      "middle": "Mul_37_out0",
+      "boundary": "MatMul_37_out0"
+    },
+    {
+      "mul_name": "Mul_40",
+      "matmul_name": "MatMul_40",
+      "input": "Transpose_32_out0",
+      "weight": "Mul_40_param0",
+      "scale": 0.04645461589097977,
+      "middle": "Mul_40_out0",
+      "boundary": "MatMul_40_out0"
+    },
+    {
+      "mul_name": "Mul_43",
+      "matmul_name": "MatMul_43",
+      "input": "Transpose_35_out0",
+      "weight": "Mul_43_param0",
+      "scale": 0.055890120565891266,
+      "middle": "Mul_43_out0",
+      "boundary": "MatMul_43_out0"
+    },
+    {
+      "mul_name": "Mul_47",
+      "matmul_name": "MatMul_47",
+      "input": "Transpose_38_out0",
+      "weight": "Mul_47_param0",
+      "scale": 0.06182408332824707,
+      "middle": "Mul_47_out0",
+      "boundary": "MatMul_47_out0"
+    },
+    {
+      "mul_name": "Mul_50",
+      "matmul_name": "MatMul_50",
+      "input": "Transpose_40_out0",
+      "weight": "Mul_50_param0",
+      "scale": 0.05620822682976723,
+      "middle": "Mul_50_out0",
+      "boundary": "MatMul_50_out0"
+    }
+  ],
+  "before_seconds": 6.735433241003193,
+  "after_seconds": 6.788605888999882,
+  "comparisons": [
+    {
+      "boundary": "MatMul_2_out0",
+      "shape": [
+        1,
+        56,
+        56,
+        256
+      ],
+      "elements": 802816,
+      "changed": 635532,
+      "max_abs": 0.001953125,
+      "mean_abs": 0.00006203188968356699,
+      "reference_max_abs": 8872.9541015625
+    },
+    {
+      "boundary": "MatMul_1_out0",
+      "shape": [
+        1,
+        56,
+        56,
+        64
+      ],
+      "elements": 200704,
+      "changed": 155657,
+      "max_abs": 0.00244140625,
+      "mean_abs": 0.00009493648394709453,
+      "reference_max_abs": 8014.8359375
+    },
+    {
+      "boundary": "MatMul_5_out0",
+      "shape": [
+        1,
+        56,
+        56,
+        64
+      ],
+      "elements": 200704,
+      "changed": 168855,
+      "max_abs": 6.04107666015625,
+      "mean_abs": 0.0009254511096514761,
+      "reference_max_abs": 2513.947509765625
+    },
+    {
+      "boundary": "MatMul_8_out0",
+      "shape": [
+        1,
+        56,
+        56,
+        64
+      ],
+      "elements": 200704,
+      "changed": 172422,
+      "max_abs": 25.907684326171875,
+      "mean_abs": 0.05771578103303909,
+      "reference_max_abs": 4196.17041015625
+    },
+    {
+      "boundary": "MatMul_11_out0",
+      "shape": [
+        1,
+        56,
+        56,
+        128
+      ],
+      "elements": 401408,
+      "changed": 334797,
+      "max_abs": 27.026779174804688,
+      "mean_abs": 0.13458983600139618,
+      "reference_max_abs": 2834.4228515625
+    },
+    {
+      "boundary": "MatMul_15_out0",
+      "shape": [
+        1,
+        28,
+        28,
+        128
+      ],
+      "elements": 100352,
+      "changed": 77389,
+      "max_abs": 46.303314208984375,
+      "mean_abs": 0.4390189051628113,
+      "reference_max_abs": 4364.52001953125
+    },
+    {
+      "boundary": "MatMul_18_out0",
+      "shape": [
+        1,
+        28,
+        28,
+        128
+      ],
+      "elements": 100352,
+      "changed": 83657,
+      "max_abs": 52.93310546875,
+      "mean_abs": 0.8000546097755432,
+      "reference_max_abs": 2733.825439453125
+    },
+    {
+      "boundary": "MatMul_21_out0",
+      "shape": [
+        1,
+        28,
+        28,
+        128
+      ],
+      "elements": 100352,
+      "changed": 84265,
+      "max_abs": 63.867225646972656,
+      "mean_abs": 1.5054091215133667,
+      "reference_max_abs": 3981.478515625
+    },
+    {
+      "boundary": "MatMul_24_out0",
+      "shape": [
+        1,
+        28,
+        28,
+        256
+      ],
+      "elements": 200704,
+      "changed": 173446,
+      "max_abs": 57.41314697265625,
+      "mean_abs": 1.8306121826171875,
+      "reference_max_abs": 3409.9794921875
+    },
+    {
+      "boundary": "MatMul_28_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "elements": 50176,
+      "changed": 47645,
+      "max_abs": 37.93090057373047,
+      "mean_abs": 2.2899930477142334,
+      "reference_max_abs": 3084.930908203125
+    },
+    {
+      "boundary": "MatMul_31_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "elements": 50176,
+      "changed": 48729,
+      "max_abs": 42.9666748046875,
+      "mean_abs": 3.1603281497955322,
+      "reference_max_abs": 2041.283447265625
+    },
+    {
+      "boundary": "MatMul_34_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "elements": 50176,
+      "changed": 49437,
+      "max_abs": 49.3005256652832,
+      "mean_abs": 4.97585916519165,
+      "reference_max_abs": 2410.8154296875
+    },
+    {
+      "boundary": "MatMul_37_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "elements": 50176,
+      "changed": 49706,
+      "max_abs": 53.73808670043945,
+      "mean_abs": 5.476629734039307,
+      "reference_max_abs": 2528.19384765625
+    },
+    {
+      "boundary": "MatMul_40_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        256
+      ],
+      "elements": 50176,
+      "changed": 49955,
+      "max_abs": 67.962890625,
+      "mean_abs": 6.698699474334717,
+      "reference_max_abs": 2613.765869140625
+    },
+    {
+      "boundary": "MatMul_43_out0",
+      "shape": [
+        1,
+        14,
+        14,
+        512
+      ],
+      "elements": 100352,
+      "changed": 100209,
+      "max_abs": 38.955474853515625,
+      "mean_abs": 4.30374002456665,
+      "reference_max_abs": 1605.331787109375
+    },
+    {
+      "boundary": "MatMul_47_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        512
+      ],
+      "elements": 25088,
+      "changed": 25074,
+      "max_abs": 82.4117431640625,
+      "mean_abs": 9.204947471618652,
+      "reference_max_abs": 3437.913818359375
+    },
+    {
+      "boundary": "MatMul_50_out0",
+      "shape": [
+        1,
+        7,
+        7,
+        512
+      ],
+      "elements": 25088,
+      "changed": 25069,
+      "max_abs": 91.45077514648438,
+      "mean_abs": 6.463484287261963,
+      "reference_max_abs": 2191.89599609375
+    }
+  ],
+  "output": {
+    "changed": 1000,
+    "max_abs": 0.07293146848678589,
+    "top1_before": 834,
+    "top1_after": 834
+  }
+}
