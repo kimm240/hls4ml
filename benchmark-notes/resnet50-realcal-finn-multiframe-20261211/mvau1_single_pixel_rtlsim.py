@@ -37,6 +37,13 @@ try:
  inst.set_nodeattr('numInputVectors',[1,1,1]);d['analytical_cycles_single_pixel']=int(inst.get_exp_cycles())
  ctx[node.input[0]]=pixel
  d['state']='preparing_rtlsim';save();tp=time.monotonic();inst.prepare_rtlsim();d['prepare_seconds']=time.monotonic()-tp
+ simdir=Path(inst.get_nodeattr('rtlsim_so')).parents[2]
+ datadir=Path(inst.get_nodeattr('ip_path')).parent/'verilog'
+ copied=[]
+ for f in datadir.glob('*.dat'):
+  shutil.copy2(f,simdir/f.name);copied.append(f.name)
+ d['simdir']=str(simdir);d['copied_dat_files']=copied
+ os.chdir(simdir)
  inst.set_nodeattr('exec_mode','rtlsim');d['state']='executing';save();ts=time.monotonic()
  inst.execute_node(ctx,hardware.graph);d['rtl_wall_seconds']=time.monotonic()-ts
  got=np.asarray(ctx[node.output[0]]);assert got.shape==expected.shape and np.isfinite(got).all()
