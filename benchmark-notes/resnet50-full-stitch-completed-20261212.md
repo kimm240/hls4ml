@@ -15,3 +15,7 @@ A one-input whole-partition RTL/XSim correctness probe comparing to the matching
 ## Simulation source preflight
 
 A post-stitch file-existence scan found all 1,697 entries in `all_verilog_srcs.txt` (1,658 Verilog and 39 SystemVerilog), the wrapper, and all 54 absolute .dat/.mem/.hex references found in copied memstream wrappers. These weights still refer to paths on the experiment PC; the artifact is not self-contained. This scan is limited to that generated source list and quoted absolute references in memstream wrappers. It does not check every transitive include, compile or simulate the design. Raw result: `resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/simulation_source_preflight.json`.
+
+## Whole-design XSim elaboration
+
+XSim elaborated the complete stitched RTL and emitted a 166 MiB `xsimk.so` shared library. This establishes elaboration, not a functional simulation result, device fit, or timing. The initial runtime environment omitted the Vivado shared-library path. While preparing a fix, an active launcher file was edited and inadvertently started duplicate elaboration; that duplicate was stopped, while the original completed library and logs were retained. A separate job is queued with the corrected `LD_LIBRARY_PATH` and the existing compiled library. Whether XSim can initialize and complete a single inference, and whether it agrees with QONNX, remains unverified.
