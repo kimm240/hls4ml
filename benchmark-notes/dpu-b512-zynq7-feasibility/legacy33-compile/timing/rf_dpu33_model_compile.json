@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "run_id": "rf-dpu33",
+  "stage": "model-compile",
+  "host": "76874eaed729",
+  "cwd": "/work",
+  "argv": [
+    "bash",
+    "/work/rf/compile_rf_dpu33.sh"
+  ],
+  "scope": "one commanded stage; excludes preparation before wrapper starts",
+  "state": "completed",
+  "wrapper_pid": 1,
+  "start_utc": "2026-12-11T01:15:15.196366+00:00",
+  "child_pid": 7,
+  "child_start_utc": "2026-12-11T01:15:15.198582+00:00",
+  "exit_code": 0,
+  "end_utc": "2026-12-11T01:15:15.542707+00:00",
+  "wall_seconds": 0.346307091,
+  "child_user_cpu_seconds": 0.089488,
+  "child_system_cpu_seconds": 0.06740499999999999
+}
