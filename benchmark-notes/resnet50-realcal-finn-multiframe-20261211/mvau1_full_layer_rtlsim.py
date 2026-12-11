@@ -13,9 +13,13 @@ def available():
  for line in Path('/proc/meminfo').read_text().splitlines():
   if line.startswith('MemAvailable:'):return int(line.split()[1])*1024
  return 0
+def swapfree():
+ for line in Path('/proc/meminfo').read_text().splitlines():
+  if line.startswith('SwapFree:'):return int(line.split()[1])*1024
+ return 0
 t=time.monotonic();save()
 try:
- while available()<14*1024**3 or shutil.disk_usage(p).free<20*1024**3:
+ while available()<12*1024**3 or swapfree()<10*1024**3 or shutil.disk_usage(p).free<20*1024**3:
   d['state']='waiting_resources';save();time.sleep(20)
  hardware=ModelWrapper(str(root/'realcal_full_hls_ipgen_serial_20261211/checkpoint.onnx'))
  generic=ModelWrapper(str(root/'realcal_optimized_generic_validation_20261211/genericized.onnx'))
