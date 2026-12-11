@@ -1,0 +1,7 @@
+# Looped SmallCloudNet: eight real-image host C simulations
+
+The looped serial-convolution / compact-broadcast HLS variant completed C simulation for eight exploratory 32×32 CloudSEN12-derived patches. All 32,768 printed scores matched the previously simulated HLS variant when parsed from text; this is equality at the precision of the printed results, not a bitwise internal-value claim. FPGA HLS synthesis uses a copy of the same `smallcloud.cpp` source SHA-256 `30ba1c31ce996c6bebf3253f8ea45f25f23310b0b5a1bcbb81811acb91f3228e`, although complete generated-tree identity is not established here.
+
+Against 8,192 available labels: FP32 was correct on 6,512 pixels (79.49%) with mean IoU 41.03%; this HLS C simulation was correct on 6,294 (76.83%) with mean IoU 39.12%. HLS and FP32 pixel argmax agreed on 91.04% of pixels; the maximum absolute score difference was 1.5581. These eight samples are exploratory, class-imbalanced, use approximate preprocessing and have unknown overlap with model training; they are not a representative dataset benchmark.
+
+The host C-simulation command took 2,067.632 s, with other synthesis and simulation processes active. This is not FPGA inference latency or agent development time. The corresponding whole-model Zynq-7 synthesis was still running at this report; no RTL cosimulation, synthesis resources, timing closure or board execution is implied. JSON files preserve class IoU and confusion matrices.
