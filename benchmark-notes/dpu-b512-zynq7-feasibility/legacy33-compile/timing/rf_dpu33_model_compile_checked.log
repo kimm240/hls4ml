@@ -1,0 +1,11 @@
+[UNILOG][WARNING] The operator named SmallRFResNet__SmallRFResNet_521, type: aten::mean, is not defined in XIR. XIR creates the definition of this operator automatically. You should specify the shape and the data_type of the output tensor of this operation by set_attr("shape", std::vector<int>) and set_attr("data_type", std::string)
+[UNILOG][INFO] Compile mode: dpu
+[UNILOG][INFO] Debug mode: null
+[UNILOG][FATAL][XCOM_INVALID_TARGET][Invalid DPU target] Compiler backend cannot support DPUCZDX8G_ISA0. (valid list: DPUCADF8H_ISA0 DPUCAHX8H_ISA2 DPUCAHX8L_ISA0 DPUCV2DX8G_ISA1 DPUCVDX8G_ISA3 DPUCVDX8H_ISA1 DPUCZDI4G_ISA0 DPUCZDX8G_ISA1 IPU_PHX_ISA0)
+*** Check failure stack trace: ***
+This program has crashed!
+Aborted (core dumped)
+**************************************************
+* VITIS_AI Compilation - Xilinx Inc.
+**************************************************
+MODEL_COMPILE_VALIDATION_FAILED process_rc=0
