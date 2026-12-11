@@ -1,0 +1,120 @@
+{
+  "state": "completed",
+  "scope": "Experimental standalone pass skips rejected bands; check numerical semantics and later tiling",
+  "limitations": [
+    "not a DSE pipeline fix",
+    "not RTL or FPGA",
+    "existing upstream FileCheck still expects transformation"
+  ],
+  "build": {
+    "state": "completed",
+    "scope": "experimental standalone pass skips preflight-rejected bands; DSE behavior unchanged",
+    "limitations": [
+      "not yet a complete DSE solution",
+      "clean project source build with prebuilt MLIR dependencies",
+      "semantic verification required"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 274.04416540500097,
+    "scalehls-skip-opt_sha256": "8001416afa9f671dd21154d31925d2d61d6087bf9c2ed73fdf3ea19c35da8944",
+    "scalehls-skip-translate_sha256": "8df1f6cb0f68a1952a1b828ce859eb4f484b5163ade6daf01518709b74f4ba4c"
+  },
+  "cases": {
+    "upstream_initialized": {
+      "steps": {
+        "pass": {
+          "exit_code": 0,
+          "wall_seconds": 0.006858212000224739
+        },
+        "translate": {
+          "exit_code": 0,
+          "wall_seconds": 0.0029674379984498955
+        },
+        "compile": {
+          "exit_code": 0,
+          "wall_seconds": 3.600270360999275
+        },
+        "run": {
+          "exit_code": 0,
+          "wall_seconds": 0.002092749004077632
+        }
+      },
+      "run_output": "mismatches=0/1024 maxerr=0\n",
+      "pass_report": "/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_initialized_upstream_test_20261211/input.mlir:45:9: remark: guard rejected non-arithmetic or effectful boundary operation\n        affine.store %zero_init, %buf[0] : memref<2xf32>\n        ^\n/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_initialized_upstream_test_20261211/input.mlir:45:9: note: see current operation: affine.store %cst, %alloc[0] : memref<2xf32>\n"
+    },
+    "mutable_prefix": {
+      "steps": {
+        "pass": {
+          "exit_code": 0,
+          "wall_seconds": 0.0059009579999838024
+        },
+        "translate": {
+          "exit_code": 0,
+          "wall_seconds": 0.0025955820019589737
+        },
+        "compile": {
+          "exit_code": 0,
+          "wall_seconds": 4.099298296998313
+        },
+        "run": {
+          "exit_code": 0,
+          "wall_seconds": 0.001760649000061676
+        }
+      },
+      "run_output": "mismatches=0/1024\n",
+      "pass_report": "/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_mutating_prefix_semantics_20261211/input.mlir:4:18: remark: guard rejected non-arithmetic or effectful boundary operation\n      %initial = affine.load %out[%c, 0] : memref<8x128xi32>\n                 ^\n/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_mutating_prefix_semantics_20261211/input.mlir:4:18: note: see current operation: %0 = affine.load %arg0[%arg1, 0] : memref<8x128xi32>\n"
+    },
+    "mutable_prefix_plus_tiling": {
+      "steps": {
+        "pass": {
+          "exit_code": 0,
+          "wall_seconds": 0.00595213400083594
+        },
+        "tile": {
+          "exit_code": 0,
+          "wall_seconds": 0.005644266995659564
+        },
+        "translate": {
+          "exit_code": 0,
+          "wall_seconds": 0.0027470790009829216
+        },
+        "compile": {
+          "exit_code": 0,
+          "wall_seconds": 3.989089951995993
+        },
+        "run": {
+          "exit_code": 0,
+          "wall_seconds": 0.0016221129990299232
+        }
+      },
+      "run_output": "mismatches=0/1024\n",
+      "pass_report": "/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_mutating_prefix_semantics_20261211/input.mlir:4:18: remark: guard rejected non-arithmetic or effectful boundary operation\n      %initial = affine.load %out[%c, 0] : memref<8x128xi32>\n                 ^\n/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_mutating_prefix_semantics_20261211/input.mlir:4:18: note: see current operation: %0 = affine.load %arg0[%arg1, 0] : memref<8x128xi32>\n"
+    },
+    "pure_prefix_plus_tiling": {
+      "steps": {
+        "pass": {
+          "exit_code": 0,
+          "wall_seconds": 0.005742043002101127
+        },
+        "tile": {
+          "exit_code": 0,
+          "wall_seconds": 0.005254699004581198
+        },
+        "translate": {
+          "exit_code": 0,
+          "wall_seconds": 0.0029043660033494234
+        },
+        "compile": {
+          "exit_code": 0,
+          "wall_seconds": 3.9587503410002682
+        },
+        "run": {
+          "exit_code": 0,
+          "wall_seconds": 0.0017231800011359155
+        }
+      },
+      "run_output": "mismatches=0/1024\n",
+      "pass_report": ""
+    }
+  }
+}
