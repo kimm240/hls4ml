@@ -16,3 +16,8 @@ An interim analysis of the first five completed images reports FP32 ONNX mAP50 0
 ## Interim 14-image accuracy check (2026-12-11)
 
 The first 14 cached outputs from the ongoing 96-image COCO128 training-subset evaluation were compared with the same FP32 ONNX model and image inputs. FP32 mAP50 / mAP50-95 were 0.783785 / 0.529849; HLS C simulation with fixed<32,12> default, fixed<64,32> maximum and sigmoid LUT 8192 fixed<24,2> gave 0.782092 / 0.530036. CPU performed decode and NMS. All 14 HLS outputs were cached; the cached evaluation is not an inference latency measurement. This small, non-held-out subset is interim and cannot establish generalization, FPGA correctness, or hardware latency. The full 96-image evaluation remains running. The accuracy evaluation wrapper took 4.903 s on a loaded host, including cached-output evaluation and FP32 inference; it is not model deployment or development time.
+
+
+## Interim 25-image accuracy check (2026-12-11)
+
+For the first 25 COCO128 training-subset images in the same ordered 96-image evaluation, FP32 ONNX mAP50 / mAP50-95 were 0.588959 / 0.357300; HLS C simulation using the cap64 LUT8192 configuration gave 0.588177 / 0.357870. Both used CPU decode and NMS, and all 25 HLS outputs were cached. The analysis wrapper took 6.182 seconds on a loaded host; this is cached evaluation time, not HLS or FPGA inference latency. These interim train-subset figures cannot establish generalization, RTL correctness, FPGA performance or the final 96-image result. Detailed counts and selected image filenames are in `partial_cached_25.json`.
