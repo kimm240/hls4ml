@@ -12,7 +12,7 @@ def hashes():
  return all(hashlib.sha256((proj/n).read_bytes()).hexdigest()==h for n,h in manifest["source_files"].items())
 try:
  assert hashes()
- while mem()<18*1024**2:save({"state":"waiting_memory_for_compile","available_kib":mem()});time.sleep(30)
+ while mem()<13*1024**2:save({"state":"waiting_memory_for_compile","available_kib":mem()});time.sleep(30)
  save({"state":"running","stage":"host_compile"});rc=run("host_compile",proj,["bash","build_lib.sh"],6291456)
  if rc:raise RuntimeError(f"host compile exit {rc}")
  save({"state":"running","stage":"one_image_equivalence"});rc=run("one_image_equivalence",proj,[str(root/".venv/bin/python"),str(p/"validate_cap64_scalar_zcu104.py")],6291456)
