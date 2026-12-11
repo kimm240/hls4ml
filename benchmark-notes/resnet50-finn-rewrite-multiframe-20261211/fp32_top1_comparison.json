@@ -1,0 +1,37 @@
+{
+  "state": "completed",
+  "scope": "Three selected inputs, FP32 ONNX versus original and rewritten 8-bit QONNX top-1; CPU only, not accuracy study",
+  "fp32_model_sha256": "eafde2eb39a89dc9a6f2863e7fb7c7c46950af928791dddc2c2d74e7b30e5879",
+  "cases": [
+    {
+      "name": "bus.jpg",
+      "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+      "fp32_top1": 654,
+      "quantized_top1": 111,
+      "same_top1": false,
+      "fp32_run_seconds": 0.07265974300389644
+    },
+    {
+      "name": "zidane.jpg",
+      "input_sha256": "2606421caa30455d8d6603a7c52229d128043775092cc9bb4eba7e8cdf4a4e7a",
+      "fp32_top1": 834,
+      "quantized_top1": 111,
+      "same_top1": false,
+      "fp32_run_seconds": 0.06963580399315106
+    },
+    {
+      "name": "cloudsen_patch_2_u8_resized",
+      "input_sha256": "556931c98c7a61009213a10d5cc9472bed571816eee3a7111398c44fcd2ff6eb",
+      "fp32_top1": 80,
+      "quantized_top1": 111,
+      "same_top1": false,
+      "fp32_run_seconds": 0.06963794700277504
+    }
+  ],
+  "limitations": [
+    "different numerical precision",
+    "three arbitrary images, no ground-truth validation",
+    "one satellite patch is out-of-domain for ImageNet",
+    "not FPGA performance"
+  ]
+}
