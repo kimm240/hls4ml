@@ -1,0 +1,1601 @@
+{
+  "state": "completed",
+  "scope": "Snapshot of individually synthesized HLS nodes in full FINN ResNet50; compare with earlier per-node analytical estimates",
+  "snapshot_utc": "2026-12-11T13:10:33.934652+00:00",
+  "source_status": "synthesizing",
+  "currently_synthesizing": "ElementwiseMul_hls_22",
+  "expected_hls_nodes": 125,
+  "successful_nodes": 78,
+  "failed_nodes": 0,
+  "node_types": {
+    "MVAU_hls": 21,
+    "Pool_hls": 1,
+    "DuplicateStreams_hls": 11,
+    "ElementwiseMul_hls": 22,
+    "ElementwiseAdd_hls": 23
+  },
+  "hls_report_resource_sums": {
+    "LUT": 346292,
+    "FF": 210388,
+    "DSP": 112,
+    "BRAM_18K": 2198,
+    "URAM": 0
+  },
+  "finn_analytical_resource_sums": {
+    "LUT": 10226,
+    "DSP": 0,
+    "BRAM_18K": 1992,
+    "URAM": 0
+  },
+  "hls_node_wall_seconds_sum": 5974.482416006045,
+  "hls_node_wall_seconds_median": 44.42193497449989,
+  "nodes": [
+    {
+      "name": "MVAU_hls_0",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 48.488320206000935,
+      "hls": {
+        "LUT": 16348,
+        "FF": 6496,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 427,
+        "DSP": 0,
+        "BRAM_18K": 5,
+        "URAM": 0
+      },
+      "report_sha256": "1a5eb7e5455188134356ee1ffd729b5d647b52c10e47cb94c90aeccb403c60d6"
+    },
+    {
+      "name": "Pool_hls_0",
+      "type": "Pool_hls",
+      "status": "completed",
+      "wall_seconds": 44.458014862997516,
+      "hls": {
+        "LUT": 2772,
+        "FF": 2366,
+        "DSP": 0,
+        "BRAM_18K": 29,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "87f7ec24d3e8ff393c8fe7ba50d2d3858d094ce5bb6fe7f31407591bb417da03"
+    },
+    {
+      "name": "DuplicateStreams_hls_0",
+      "type": "DuplicateStreams_hls",
+      "status": "completed",
+      "wall_seconds": 38.416662985000585,
+      "hls": {
+        "LUT": 72,
+        "FF": 16,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "854adeacc1600221b82f20741df76e8af882ff53cd22fe7e43ca66af7b46be45"
+    },
+    {
+      "name": "MVAU_hls_1",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 47.72905140200601,
+      "hls": {
+        "LUT": 15334,
+        "FF": 5574,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 426,
+        "DSP": 0,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "report_sha256": "5b0ad4d5ff362ec081c3e0adbcc173865a035f7fdbacbba61edfcba90ee072a6"
+    },
+    {
+      "name": "ElementwiseMul_hls_0",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 40.920210525000584,
+      "hls": {
+        "LUT": 675,
+        "FF": 399,
+        "DSP": 3,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "3db5df9cec958aba6aed982a5d37d1b8126b9fc7a76d3d74f6892ca38b0f19e1"
+    },
+    {
+      "name": "ElementwiseAdd_hls_0",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 40.693305413005874,
+      "hls": {
+        "LUT": 726,
+        "FF": 505,
+        "DSP": 2,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "b04acdd3f542fb79ba228d1dae1dba8fb8dbdc4084183bd91f071d75c78b9719"
+    },
+    {
+      "name": "MVAU_hls_2",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 116.64107178699487,
+      "hls": {
+        "LUT": 18265,
+        "FF": 9929,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 427,
+        "DSP": 0,
+        "BRAM_18K": 18,
+        "URAM": 0
+      },
+      "report_sha256": "d00ec67a1f782ab6fe018fc8b444ec03088c941078a3fee5731bffb38d750d15"
+    },
+    {
+      "name": "ElementwiseMul_hls_1",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 40.414157235994935,
+      "hls": {
+        "LUT": 675,
+        "FF": 398,
+        "DSP": 3,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "614fff41331ebab595c05eaade408a55226d5051cb92abe61f064b6104203af1"
+    },
+    {
+      "name": "ElementwiseAdd_hls_1",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 41.15901334999944,
+      "hls": {
+        "LUT": 726,
+        "FF": 505,
+        "DSP": 2,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "3cc6f49d07060740f61a25cdc03c2a9ad07cac9fea318d6084ce4a9d7ed0ef1c"
+    },
+    {
+      "name": "ElementwiseAdd_hls_2",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 41.33008988599613,
+      "hls": {
+        "LUT": 717,
+        "FF": 440,
+        "DSP": 2,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "01614a6e3bc3fa527da50ec3272a6e78e6d665d61f02d3cf0ddf179eacba2151"
+    },
+    {
+      "name": "DuplicateStreams_hls_1",
+      "type": "DuplicateStreams_hls",
+      "status": "completed",
+      "wall_seconds": 38.71200648699596,
+      "hls": {
+        "LUT": 72,
+        "FF": 16,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "138018072bc0d548242557d87e57533bb7f2a74bc1b28df898dc97b2c9c1527d"
+    },
+    {
+      "name": "ElementwiseMul_hls_2",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 41.55578488000174,
+      "hls": {
+        "LUT": 675,
+        "FF": 356,
+        "DSP": 3,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "345d1672910c929c151170c8e9f0a0fc0b70fc2fc5d0631b0da5ac959973c5ff"
+    },
+    {
+      "name": "MVAU_hls_3",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 57.469852422997064,
+      "hls": {
+        "LUT": 16934,
+        "FF": 7367,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 427,
+        "DSP": 0,
+        "BRAM_18K": 8,
+        "URAM": 0
+      },
+      "report_sha256": "d126412b617fcbfcc105b58b71c42b23d9d4330a2b2fd9ae8756c6509518cad1"
+    },
+    {
+      "name": "MVAU_hls_4",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 116.44662193200202,
+      "hls": {
+        "LUT": 18775,
+        "FF": 10183,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 428,
+        "DSP": 0,
+        "BRAM_18K": 18,
+        "URAM": 0
+      },
+      "report_sha256": "1b1c4e171c9a66adcc2b6129f1e05ecfeb84546c25fc47dddc868da27b17a564"
+    },
+    {
+      "name": "ElementwiseMul_hls_3",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 40.6555411570007,
+      "hls": {
+        "LUT": 675,
+        "FF": 399,
+        "DSP": 3,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "f6891b53ae276d0e78e520004f64c82664bf7dc937ebae7b5b0e52e46397fb10"
+    },
+    {
+      "name": "ElementwiseAdd_hls_3",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 40.375813886996184,
+      "hls": {
+        "LUT": 726,
+        "FF": 505,
+        "DSP": 2,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "1f69748e55093be9813f2e1a29708b2486bd4fdff5c2e228e8d569bc78628c40"
+    },
+    {
+      "name": "ElementwiseAdd_hls_4",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 40.35886700500123,
+      "hls": {
+        "LUT": 717,
+        "FF": 440,
+        "DSP": 2,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "fa817309feae38f0a60ed09b500f0eb6ce650c829cd863b02a0d91c2156431f6"
+    },
+    {
+      "name": "DuplicateStreams_hls_2",
+      "type": "DuplicateStreams_hls",
+      "status": "completed",
+      "wall_seconds": 40.30412008699932,
+      "hls": {
+        "LUT": 72,
+        "FF": 16,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "420a9b0ce5381e51b73ed7395d1a0d1240009bb854b9ce5a9ef3f1788d1803d6"
+    },
+    {
+      "name": "ElementwiseMul_hls_4",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 40.6048715989964,
+      "hls": {
+        "LUT": 675,
+        "FF": 356,
+        "DSP": 3,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "ea6d9f49f4def6de574631c7c9c7a45a423d641df3b0ff0cadc35b862a333224"
+    },
+    {
+      "name": "MVAU_hls_5",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 56.71260561700183,
+      "hls": {
+        "LUT": 17445,
+        "FF": 7622,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 428,
+        "DSP": 0,
+        "BRAM_18K": 8,
+        "URAM": 0
+      },
+      "report_sha256": "9d528d8ca80acfef2e3a39f7ab55b4be62275973c5b9834b1a05ebc75d8ee23f"
+    },
+    {
+      "name": "MVAU_hls_6",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 116.40261321700382,
+      "hls": {
+        "LUT": 18776,
+        "FF": 10184,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 428,
+        "DSP": 0,
+        "BRAM_18K": 18,
+        "URAM": 0
+      },
+      "report_sha256": "5d6c35ec9e20f2b3c0fd2ce37e349292d67d29ec6013991ee8dc4be20e10abe5"
+    },
+    {
+      "name": "ElementwiseMul_hls_5",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 40.7916196369988,
+      "hls": {
+        "LUT": 675,
+        "FF": 399,
+        "DSP": 3,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "6d617e9777b477d06c81c5e5cd7bb24f26db6099bc646d3cb6b5a5bc557b2e49"
+    },
+    {
+      "name": "ElementwiseAdd_hls_5",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 40.24342895400332,
+      "hls": {
+        "LUT": 726,
+        "FF": 505,
+        "DSP": 2,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "c8fbead00ce0314a76fb9cb9bc10a468dd3fa84f834a6c90d05106001a02bad2"
+    },
+    {
+      "name": "ElementwiseAdd_hls_6",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 40.70118882400129,
+      "hls": {
+        "LUT": 717,
+        "FF": 440,
+        "DSP": 2,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "36ad53431ad69990bf8d1fb784a05fe28f1f8086b74892e356f98ef5a1e36fbe"
+    },
+    {
+      "name": "DuplicateStreams_hls_3",
+      "type": "DuplicateStreams_hls",
+      "status": "completed",
+      "wall_seconds": 40.377515712003515,
+      "hls": {
+        "LUT": 72,
+        "FF": 16,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "1c11f7a95d63728a6b3754c376bed3a137726bcc15d48f2822a4b132b1145078"
+    },
+    {
+      "name": "MVAU_hls_7",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 63.707446437001636,
+      "hls": {
+        "LUT": 11851,
+        "FF": 2305,
+        "DSP": 0,
+        "BRAM_18K": 142,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 427,
+        "DSP": 0,
+        "BRAM_18K": 16,
+        "URAM": 0
+      },
+      "report_sha256": "6bbd2ec9504a768cb79dc276d7676158f24f60b8ba851185bfd3fb5bf2735e78"
+    },
+    {
+      "name": "ElementwiseMul_hls_6",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 40.67411872700177,
+      "hls": {
+        "LUT": 675,
+        "FF": 367,
+        "DSP": 3,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "41dc01b624489b89ab1be3c87b12a00479ba4f3f9680db12a9442771379b8cb2"
+    },
+    {
+      "name": "MVAU_hls_8",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 122.39626060199953,
+      "hls": {
+        "LUT": 13782,
+        "FF": 9517,
+        "DSP": 0,
+        "BRAM_18K": 156,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 553,
+        "DSP": 0,
+        "BRAM_18K": 72,
+        "URAM": 0
+      },
+      "report_sha256": "a44d1779f9514cc8106c0546fa4252834fb85a2d2043c29dbc6c668d8b438c10"
+    },
+    {
+      "name": "ElementwiseMul_hls_7",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 40.99951921599859,
+      "hls": {
+        "LUT": 647,
+        "FF": 438,
+        "DSP": 3,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "cbc03a8e63bb8a4c2e7edd9a647292c2780d1df3448fa2fe87727e68867cf0f6"
+    },
+    {
+      "name": "ElementwiseAdd_hls_7",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 41.71350040299876,
+      "hls": {
+        "LUT": 726,
+        "FF": 505,
+        "DSP": 2,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "70807fda225f7fcf38dc89ccdba8e51ae7c4468bb8bb4eef878e081c83c0da73"
+    },
+    {
+      "name": "ElementwiseMul_hls_8",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 42.33815241300181,
+      "hls": {
+        "LUT": 675,
+        "FF": 400,
+        "DSP": 3,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "00a44b6ad23b45b0dddd078d8d9db8c81ddf2abd18136d2510e8743f9189d279"
+    },
+    {
+      "name": "ElementwiseAdd_hls_8",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 42.3975056240015,
+      "hls": {
+        "LUT": 726,
+        "FF": 505,
+        "DSP": 2,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "846d5009ffc8a9e47c756b60c74134e186a1760fbc9fedd1a00493474bc3c1fc"
+    },
+    {
+      "name": "ElementwiseAdd_hls_9",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 42.291070387997024,
+      "hls": {
+        "LUT": 717,
+        "FF": 440,
+        "DSP": 2,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "729525d0f642b245de0e332666c96ab6485517956bc598b622e215dd141145f5"
+    },
+    {
+      "name": "DuplicateStreams_hls_4",
+      "type": "DuplicateStreams_hls",
+      "status": "completed",
+      "wall_seconds": 40.43531486799475,
+      "hls": {
+        "LUT": 72,
+        "FF": 16,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "f9bd149ea7a34e71a467226c829dc5f6d24a7ce6e6a518c7dca95e96b12f8ab7"
+    },
+    {
+      "name": "ElementwiseMul_hls_9",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 42.30918045699946,
+      "hls": {
+        "LUT": 675,
+        "FF": 356,
+        "DSP": 3,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "b1a961f54ce3d09872975d1c0775fe758b44676cc95f98f01c712c9232900a6f"
+    },
+    {
+      "name": "MVAU_hls_9",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 123.76337970800523,
+      "hls": {
+        "LUT": 13439,
+        "FF": 4355,
+        "DSP": 0,
+        "BRAM_18K": 149,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 428,
+        "DSP": 0,
+        "BRAM_18K": 32,
+        "URAM": 0
+      },
+      "report_sha256": "6d36c507df1e121afd95c907e4858bcb2e829e3038febc13b7d616792d737937"
+    },
+    {
+      "name": "MVAU_hls_10",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 131.51939060600125,
+      "hls": {
+        "LUT": 13782,
+        "FF": 9517,
+        "DSP": 0,
+        "BRAM_18K": 156,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 553,
+        "DSP": 0,
+        "BRAM_18K": 72,
+        "URAM": 0
+      },
+      "report_sha256": "1662038c61224620c2104319c4403fcc78f33d9915553dc1669bd5e5357b1361"
+    },
+    {
+      "name": "ElementwiseMul_hls_10",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 42.72325108199584,
+      "hls": {
+        "LUT": 675,
+        "FF": 399,
+        "DSP": 3,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "0dcf9a4a267185d7d5dfe7a3e97848657e9816f2c282584459df8f9298df255e"
+    },
+    {
+      "name": "ElementwiseAdd_hls_10",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 42.745442475003074,
+      "hls": {
+        "LUT": 726,
+        "FF": 505,
+        "DSP": 2,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "8385ba37c6a552cbc6cafffc69377854fbeb76f644e4297f8214ffec47b811e5"
+    },
+    {
+      "name": "ElementwiseAdd_hls_11",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 44.81335077500262,
+      "hls": {
+        "LUT": 717,
+        "FF": 440,
+        "DSP": 2,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "831d140886113d965f246bd26ab752634033a4ee2863452f6f4a2cb33b9c37f6"
+    },
+    {
+      "name": "DuplicateStreams_hls_5",
+      "type": "DuplicateStreams_hls",
+      "status": "completed",
+      "wall_seconds": 41.08483143999911,
+      "hls": {
+        "LUT": 72,
+        "FF": 16,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "f6d202c648b07a53f2e0bbb33aae5bef25c127b82164de5014c9b8f518eaca62"
+    },
+    {
+      "name": "ElementwiseMul_hls_11",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 42.96874929500336,
+      "hls": {
+        "LUT": 675,
+        "FF": 356,
+        "DSP": 3,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "7a789f1cc79faa922ea132dc178f69015e1a28c26c2d8fff5079f46372077c02"
+    },
+    {
+      "name": "MVAU_hls_11",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 115.35226261100615,
+      "hls": {
+        "LUT": 13439,
+        "FF": 4355,
+        "DSP": 0,
+        "BRAM_18K": 149,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 428,
+        "DSP": 0,
+        "BRAM_18K": 32,
+        "URAM": 0
+      },
+      "report_sha256": "b08904c1a10b91bb30d2da83e1d787af6759871d1f20d2e2798d118b751be2bd"
+    },
+    {
+      "name": "MVAU_hls_12",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 133.13368901600188,
+      "hls": {
+        "LUT": 13525,
+        "FF": 9516,
+        "DSP": 0,
+        "BRAM_18K": 149,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 551,
+        "DSP": 0,
+        "BRAM_18K": 72,
+        "URAM": 0
+      },
+      "report_sha256": "8dbe54a08474c9130265b9998595b6d567629513f3318ea8008732e72c838975"
+    },
+    {
+      "name": "ElementwiseMul_hls_12",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 45.351925310002116,
+      "hls": {
+        "LUT": 675,
+        "FF": 400,
+        "DSP": 3,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "1c3ad87b84ea3508b92077b0069ac328df2545de259f14db08ccc921fd4d6ce1"
+    },
+    {
+      "name": "ElementwiseAdd_hls_12",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 44.883422152001,
+      "hls": {
+        "LUT": 726,
+        "FF": 505,
+        "DSP": 2,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "0905a781f98cf01fbe424fbba32dea3c4d1ad26f0900ba9e68f4eb20433419c9"
+    },
+    {
+      "name": "ElementwiseAdd_hls_13",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 45.72831576000317,
+      "hls": {
+        "LUT": 717,
+        "FF": 440,
+        "DSP": 2,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "82af0750d04806aca19e0ab66993507104130818470249c9a503074eb2fd74a9"
+    },
+    {
+      "name": "DuplicateStreams_hls_6",
+      "type": "DuplicateStreams_hls",
+      "status": "completed",
+      "wall_seconds": 43.9516896990026,
+      "hls": {
+        "LUT": 72,
+        "FF": 16,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "102d4cbcefcfacad67df84cf2ca217ca7954983de90bec9eff607d5ffc1dd08b"
+    },
+    {
+      "name": "ElementwiseMul_hls_13",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 47.5658407430019,
+      "hls": {
+        "LUT": 675,
+        "FF": 356,
+        "DSP": 3,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "6fc7d6f0cb65fb0c8325cef7a6114e0d2dab32630074672c79258a3624c03761"
+    },
+    {
+      "name": "MVAU_hls_13",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 117.38943807600299,
+      "hls": {
+        "LUT": 13439,
+        "FF": 4355,
+        "DSP": 0,
+        "BRAM_18K": 149,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 428,
+        "DSP": 0,
+        "BRAM_18K": 32,
+        "URAM": 0
+      },
+      "report_sha256": "56ef65fe040557e1aa13428c15f397cf1f8fcdba40959a11abdbc18d5afff516"
+    },
+    {
+      "name": "MVAU_hls_14",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 132.16568913000083,
+      "hls": {
+        "LUT": 13782,
+        "FF": 9517,
+        "DSP": 0,
+        "BRAM_18K": 156,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 553,
+        "DSP": 0,
+        "BRAM_18K": 72,
+        "URAM": 0
+      },
+      "report_sha256": "5ce180d5da1a8f426547d7fd112c88f2fb9d07309d51ceae296ba8d5b2892a70"
+    },
+    {
+      "name": "ElementwiseMul_hls_14",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 44.385855086002266,
+      "hls": {
+        "LUT": 675,
+        "FF": 400,
+        "DSP": 3,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "cdcd646da88913deeb4b87f7f9c763e3dff17c6007adf5f217f8146374088136"
+    },
+    {
+      "name": "ElementwiseAdd_hls_14",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 42.6808099780028,
+      "hls": {
+        "LUT": 726,
+        "FF": 505,
+        "DSP": 2,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "a85705974260fcb88412ba61b75431fa45ef94faf19929e0462cabb7b3c10929"
+    },
+    {
+      "name": "ElementwiseAdd_hls_15",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 42.996684855999774,
+      "hls": {
+        "LUT": 717,
+        "FF": 440,
+        "DSP": 2,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "2ba98a0de36264b973c2eb0ba1feffac5b25e2ca8be3d65b835ebc49fe7c2c76"
+    },
+    {
+      "name": "DuplicateStreams_hls_7",
+      "type": "DuplicateStreams_hls",
+      "status": "completed",
+      "wall_seconds": 41.389015569999174,
+      "hls": {
+        "LUT": 72,
+        "FF": 16,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "490c582018b029c0dc1e8832bb435ac96e1ba86f83ea0a95dbc580849515a295"
+    },
+    {
+      "name": "MVAU_hls_15",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 129.3523420450001,
+      "hls": {
+        "LUT": 13439,
+        "FF": 4357,
+        "DSP": 0,
+        "BRAM_18K": 149,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 428,
+        "DSP": 0,
+        "BRAM_18K": 64,
+        "URAM": 0
+      },
+      "report_sha256": "8228571758a1fc6d21b8ca52bc293d4646e0d53af33506192c0ab808bd686166"
+    },
+    {
+      "name": "ElementwiseMul_hls_15",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 45.100102460004564,
+      "hls": {
+        "LUT": 675,
+        "FF": 368,
+        "DSP": 3,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "a12b456b5f8a33a80eb3aa66458a418c7bf44c0f4d7a9d82a2d2ca29c69c5039"
+    },
+    {
+      "name": "MVAU_hls_16",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 269.49070056300116,
+      "hls": {
+        "LUT": 14117,
+        "FF": 18776,
+        "DSP": 0,
+        "BRAM_18K": 163,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 677,
+        "DSP": 0,
+        "BRAM_18K": 384,
+        "URAM": 0
+      },
+      "report_sha256": "165ceb3ef825c529e5d64940732f9aa9ea54e8c43bcc888af3070e77e5ca6007"
+    },
+    {
+      "name": "ElementwiseMul_hls_16",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 44.81343742199533,
+      "hls": {
+        "LUT": 647,
+        "FF": 438,
+        "DSP": 3,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "report_sha256": "c726a1cc7293f53ab256f39d420a45a4175cc9297b5bf3da5b1121803e4619ea"
+    },
+    {
+      "name": "ElementwiseAdd_hls_16",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 44.978256228001555,
+      "hls": {
+        "LUT": 726,
+        "FF": 505,
+        "DSP": 2,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "report_sha256": "127412087d37e0e9137146bdec674bff0051a83424541ac19e5d738eb34830f7"
+    },
+    {
+      "name": "ElementwiseMul_hls_17",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 45.38074152699846,
+      "hls": {
+        "LUT": 675,
+        "FF": 400,
+        "DSP": 3,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "report_sha256": "279784f6b69f3d1fb1dde77a826dc14b7194bad0fcf9e58183074bac09da90b1"
+    },
+    {
+      "name": "ElementwiseAdd_hls_17",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 44.933719888998894,
+      "hls": {
+        "LUT": 726,
+        "FF": 505,
+        "DSP": 2,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "report_sha256": "f2e92d7591f063a3374ec4a8a999f861577e01bc2a7941306796c24fe4e564b0"
+    },
+    {
+      "name": "ElementwiseAdd_hls_18",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 44.90886774099636,
+      "hls": {
+        "LUT": 717,
+        "FF": 440,
+        "DSP": 2,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "51a13607a872d4328218eee5af404c34a94ae897a6375afd047c2b86aa82a4d1"
+    },
+    {
+      "name": "DuplicateStreams_hls_8",
+      "type": "DuplicateStreams_hls",
+      "status": "completed",
+      "wall_seconds": 43.35501169299823,
+      "hls": {
+        "LUT": 72,
+        "FF": 16,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "476162976631d9243339038f9f17757d788dcf7d5f7bc82a8be1342649c4b786"
+    },
+    {
+      "name": "ElementwiseMul_hls_18",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 45.46078043000307,
+      "hls": {
+        "LUT": 675,
+        "FF": 356,
+        "DSP": 3,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "287d2f44f508c2868deed6960d853a3f668580972257969994831a4e0f877d14"
+    },
+    {
+      "name": "MVAU_hls_17",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 535.4176091199988,
+      "hls": {
+        "LUT": 13439,
+        "FF": 8454,
+        "DSP": 0,
+        "BRAM_18K": 149,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 428,
+        "DSP": 0,
+        "BRAM_18K": 128,
+        "URAM": 0
+      },
+      "report_sha256": "bfffa5df9c4bbc9998d8af32b06310aa82966bb20dbe8b1860525c7e5060a1d3"
+    },
+    {
+      "name": "MVAU_hls_18",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 269.9821094259969,
+      "hls": {
+        "LUT": 13859,
+        "FF": 18775,
+        "DSP": 0,
+        "BRAM_18K": 156,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 676,
+        "DSP": 0,
+        "BRAM_18K": 384,
+        "URAM": 0
+      },
+      "report_sha256": "bf0baafdd3fac4af6ff5dc4322dd2777109b1337b68c572a208e76f17ec1d96a"
+    },
+    {
+      "name": "ElementwiseMul_hls_19",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 45.44692006499827,
+      "hls": {
+        "LUT": 675,
+        "FF": 400,
+        "DSP": 3,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "report_sha256": "32b6ef2d19b86d4a68885775a4bbee40dda53c84d0c39eade7d8fa1f4be56ae2"
+    },
+    {
+      "name": "ElementwiseAdd_hls_19",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 44.5113686850018,
+      "hls": {
+        "LUT": 726,
+        "FF": 505,
+        "DSP": 2,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "report_sha256": "cd3c1555ff03d5c60b16d85af346fea421643373448e7effddaadc9ba395481f"
+    },
+    {
+      "name": "ElementwiseAdd_hls_20",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 43.787485168002604,
+      "hls": {
+        "LUT": 717,
+        "FF": 440,
+        "DSP": 2,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "6e650fc8b89bf1db3208a1a27716f65b35cd46094cdb432c2fff2708d2c2e46e"
+    },
+    {
+      "name": "DuplicateStreams_hls_9",
+      "type": "DuplicateStreams_hls",
+      "status": "completed",
+      "wall_seconds": 41.75498932300252,
+      "hls": {
+        "LUT": 72,
+        "FF": 16,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "6483a8c5b68c24fab51554254fe2e3c02cf0ae09c7bf3fd54b593747401602f9"
+    },
+    {
+      "name": "ElementwiseMul_hls_20",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 43.78845352100325,
+      "hls": {
+        "LUT": 675,
+        "FF": 356,
+        "DSP": 3,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 1,
+        "URAM": 0
+      },
+      "report_sha256": "c62db557996d2d03fc0de72891f2ecdbed868ed8be1d87f8cc44254a8c96b89a"
+    },
+    {
+      "name": "MVAU_hls_19",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 550.4368549880019,
+      "hls": {
+        "LUT": 13439,
+        "FF": 8454,
+        "DSP": 0,
+        "BRAM_18K": 149,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 428,
+        "DSP": 0,
+        "BRAM_18K": 128,
+        "URAM": 0
+      },
+      "report_sha256": "76d1a04b04e61997944481321054ee5b79af339eb0e7bd1642fd23fc4873c4a2"
+    },
+    {
+      "name": "MVAU_hls_20",
+      "type": "MVAU_hls",
+      "status": "completed",
+      "wall_seconds": 283.5712546760042,
+      "hls": {
+        "LUT": 14117,
+        "FF": 18776,
+        "DSP": 0,
+        "BRAM_18K": 163,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 677,
+        "DSP": 0,
+        "BRAM_18K": 384,
+        "URAM": 0
+      },
+      "report_sha256": "7653b1fa1f78691830d91867b5b6a8e2f8023b36b77bcaa007d818f260a800a8"
+    },
+    {
+      "name": "ElementwiseMul_hls_21",
+      "type": "ElementwiseMul_hls",
+      "status": "completed",
+      "wall_seconds": 46.06516624700453,
+      "hls": {
+        "LUT": 675,
+        "FF": 400,
+        "DSP": 3,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "report_sha256": "c0b6c2f193819f4fab23510c3f2b5bf091a579e1adf39cd7a4d18aa26aff3f3a"
+    },
+    {
+      "name": "ElementwiseAdd_hls_21",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 45.25465668099787,
+      "hls": {
+        "LUT": 726,
+        "FF": 505,
+        "DSP": 2,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 2,
+        "URAM": 0
+      },
+      "report_sha256": "3408bea08a8f2169bb0cf6e542430a69cf87143e447403a505d1d20ff6d51aa0"
+    },
+    {
+      "name": "ElementwiseAdd_hls_22",
+      "type": "ElementwiseAdd_hls",
+      "status": "completed",
+      "wall_seconds": 45.25670170599915,
+      "hls": {
+        "LUT": 717,
+        "FF": 440,
+        "DSP": 2,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "0e11b159baead210ed906d92643cc0bf009b9de1252c1cf968cd7e4549d3361c"
+    },
+    {
+      "name": "DuplicateStreams_hls_10",
+      "type": "DuplicateStreams_hls",
+      "status": "completed",
+      "wall_seconds": 43.61743482800375,
+      "hls": {
+        "LUT": 72,
+        "FF": 16,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "finn_estimate": {
+        "LUT": 0,
+        "DSP": 0,
+        "BRAM_18K": 0,
+        "URAM": 0
+      },
+      "report_sha256": "4afe7436682459ea76430a95e8c7d7ec7ec4255dd63ad789cc2fdb50b118ce36"
+    }
+  ],
+  "limits": [
+    "incomplete subset, not total model or stitched FPGA resource use",
+    "HLS per-node reports may omit separate weight streamers, FIFOs, converters and control; FINN estimates can have different accounting boundaries",
+    "standalone HLS resource reports are estimates before Vivado placement/routing, not actual board usage",
+    "per-node elapsed times on shared host with 6 GiB virtual-memory cap; no agent development time",
+    "125 HLS nodes and 75 RTL operators; model was compiled from one-image-calibrated QONNX, not the newer matched-calibration graph"
+  ]
+}
