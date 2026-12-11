@@ -1,0 +1,48 @@
+{
+  "state": "completed",
+  "start_utc": "2026-12-11T13:02:35.003815+00:00",
+  "scope": "One actual ResNet50 intermediate pixel through synthesized MVAU_hls_1 IP in XSim, compared with generic graph",
+  "limits": [
+    "one pixel and one input only, not full layer or model validation",
+    "IP input weights supplied directly as stream, not connected weight streamer or AXI",
+    "one-image-calibrated graph, not matched-calibration build",
+    "analytical cycles and simulated node cycles exclude surrounding operations, transfers and FPGA timing closure",
+    "shared host and 6 GiB virtual-memory cap"
+  ],
+  "input_name": "bus.jpg",
+  "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+  "ip_path": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_codegen_legal_simd_20261211/work/code_gen_ipgen_MVAU_hls_1_f6cozww4/project_MVAU_hls_1/sol1/impl/ip",
+  "reference_graph_seconds": 16.88832962599554,
+  "full_input_shape": [
+    1,
+    56,
+    56,
+    64
+  ],
+  "full_output_shape": [
+    1,
+    56,
+    56,
+    64
+  ],
+  "input_pixel_sha256": "b073abb2e27e4d0de56a8806e91a6b3cf65c769e3bd81df43652845b3cfd7fcf",
+  "analytical_cycles_single_pixel": 4096,
+  "prepare_seconds": 4.320088077001856,
+  "simdir": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_mvau1_single_pixel_rtlsim_20261211/work/rtlsim_MVAU_hls_1_vb0r5_5t",
+  "copied_dat_files": [
+    "MVAU_hls_1_Matrix_Vector_Activate_Stream_Batch_threshs_42_44_ROM_1P_LUTRAM_1R.dat"
+  ],
+  "rtl_wall_seconds": 0.9220279529981781,
+  "output_shape": [
+    1,
+    1,
+    1,
+    64
+  ],
+  "elements": 64,
+  "exact_matches": 64,
+  "max_abs_error": 0.0,
+  "cycles_rtlsim": 4104,
+  "wall_seconds": 23.9497282730008,
+  "finish_utc": "2026-12-11T13:02:58.953560+00:00"
+}
