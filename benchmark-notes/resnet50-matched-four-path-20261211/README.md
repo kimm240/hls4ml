@@ -7,9 +7,9 @@ Snapshot from 2026-12-11. The script checks the evaluation input hashes, FP32 to
 | Vitis AI host fake quant | 32 images | 28/32 |
 | Brevitas host fake quant | 32 images | 25/32 |
 | FINN rewritten QONNX | 32 images | 25/32 |
-| hls4ml fixed32 C simulation | 3 completed images | 3/3 |
+| hls4ml fixed32 C simulation | 4 completed images | 4/4 |
 
-Vitis and FINN agree on 26/32. These COCO images have no ImageNet classification labels, so this is not an accuracy measurement. These are CPU computations, not DPU or FPGA executions. hls4ml changes 57 typedefs, and the Vitis and FINN quantizers differ. The hls4ml run was still executing when the snapshot was taken; regenerate the summary for later results. No latency, physical resources or development-time comparison follows from this table.
+Vitis and FINN agree on 26/32. These COCO images have no ImageNet classification labels, so this is not an accuracy measurement. These are CPU computations, not DPU or FPGA executions. hls4ml changes 57 typedefs, and the Vitis and FINN quantizers differ. The four-image fixed32 hls4ml run has completed. No latency, physical resources or development-time comparison follows from this table.
 
 The result records SHA-256 hashes of the four source JSON files. The script depends on those files and the model and datasets in the experiment PC workspace; they are not all included in this branch, so this branch alone is not a fully reproducible experiment. The script's first run failed on a source field mismatch and a subsequent editing attempt produced a syntax error; the corrected script passed all assertions before this snapshot was recorded. No PR was submitted.
 
@@ -21,4 +21,6 @@ The Vitis AI experiment recorded 63.08 s for calibration, evaluation, export and
 
 The first two hls4ml outputs also match the FP32 top-five class ordering. Max absolute score errors are 0.0056494 and 0.00560034 respectively, evaluated from text files; see hls4ml_score_audit.json for hashes. Two unlabeled images are insufficient for an accuracy conclusion. The remaining cases are running.
 
-The third completed hls4ml Csim image also matches FP32 top-5 order (883, 716, 94, 738, 708); maximum absolute score error 0.00609642. The prebuilt Csim took 1634.91 s on the shared CPU. Three unlabeled examples do not establish accuracy; the fourth image is still running.
+The third completed hls4ml Csim image also matches FP32 top-5 order (883, 716, 94, 738, 708); maximum absolute score error 0.00609642. The prebuilt Csim took 1634.91 s on the shared CPU. Three unlabeled examples do not establish accuracy; the fourth image subsequently completed.
+
+The fourth fixed32 Csim case completed in 1,706.74 s; its FP32 and Csim top-1 were both 340, and the top-5 ordering matched. Across all four cases, top-1 and top-5 order agree, with max absolute per-logit errors 0.00564940, 0.00560034, 0.00609642 and 0.00217551. These four unlabeled examples cannot establish accuracy. The separate fixed24 comparison for the remaining inputs is still in progress.
