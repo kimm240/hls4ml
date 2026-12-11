@@ -64,3 +64,30 @@ def test_onnx_transpose_codegen_and_prediction(tmp_path, backend, use_static):
     a = np.arange(24, dtype=np.float32).reshape(1, 2, 3, 4) - 12
     actual = hls_model.predict(a).reshape(1, 4, 2, 3)
     np.testing.assert_array_equal(actual, a.transpose(0, 3, 1, 2))
+
+
+@pytest.mark.parametrize(
+    'io_type,setting,error',
+    [('io_stream', True, 'requires io_parallel'), ('io_parallel', 'false', 'must be a boolean')],
+)
+def test_onnx_rejects_unsupported_static_transpose_configuration(tmp_path, io_type, setting, error):
+    onnx = pytest.importorskip('onnx')
+    from onnx import TensorProto, helper
+    import hls4ml
+
+    x = helper.make_tensor_value_info('x_input', TensorProto.FLOAT, [1, 2, 3, 4])
+    y = helper.make_tensor_value_info('output', TensorProto.FLOAT, [1, 4, 2, 3])
+    node = helper.make_node('Transpose', ['x_input'], ['output'], name='permute', perm=[0, 3, 1, 2])
+    model = helper.make_model(
+        helper.make_graph([node], 'transpose_test', [x], [y]),
+        opset_imports=[helper.make_opsetid('', 13)],
+    )
+    model.ir_version = 8
+    cfg = hls4ml.utils.config_from_onnx_model(model, granularity='name', backend='Vitis')
+    cfg['LayerName']['permute']['StaticTranspose'] = setting
+    with pytest.raises(ValueError, match=error):
+        hls_model = hls4ml.converters.convert_from_onnx_model(
+            model, output_dir=str(tmp_path), project_name='transpose_test', backend='Vitis',
+            hls_config=cfg, part='xc7z020clg400-1', clock_period=40, io_type=io_type,
+        )
+        hls_model.write()
