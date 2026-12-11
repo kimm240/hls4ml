@@ -1,6 +1,6 @@
 
 from pathlib import Path
-import collections,datetime,hashlib,json,os,shutil,time,traceback
+import collections,datetime,hashlib,json,os,shutil,time,traceback,xml.etree.ElementTree as ET
 import numpy as np
 from qonnx.core.modelwrapper import ModelWrapper
 from qonnx.custom_op.registry import getCustomOp
@@ -32,18 +32,32 @@ try:
    checked+=1
  d['checked_equal_constant_pairs']=checked;assert checked==124
  d['state']='copying_ip';d['copied_nodes']=0;save()
- copies=p/'copies';copies.mkdir(exist_ok=False)
+ copies=p/'copies';copies.mkdir(exist_ok=True);d['recovered_ip_identifiers']=[]
  for n in m.graph.node:
   instance=getCustomOp(n);source=getCustomOp(by[n.name]) if n.op_type.endswith('_hls') else instance
-  src=Path(source.get_nodeattr('ipgen_path')).resolve();ip=Path(source.get_nodeattr('ip_path')).resolve()
-  assert src.is_dir() and ip.is_dir()
-  rel=ip.relative_to(src)
+  src=Path(source.get_nodeattr('code_gen_dir_ipgen')).resolve()
+  gen=Path(source.get_nodeattr('ipgen_path')).resolve();ip=Path(source.get_nodeattr('ip_path')).resolve()
+  assert src.is_dir() and gen.is_dir() and ip.is_dir()
+  gen_rel=gen.relative_to(src);rel=ip.relative_to(src)
+  if n.op_type.startswith('MVAU') and source.get_nodeattr('mem_mode')=='internal_decoupled':
+   assert list(src.glob('*_memstream_wrapper.v')), 'missing source memory streamer wrapper: '+n.name
   if shutil.disk_usage(p).free < 40*1024**3:raise RuntimeError('less than 40 GiB disk free during copy')
-  dst=copies/n.name;shutil.copytree(src,dst,symlinks=False)
-  instance.set_nodeattr('ipgen_path',str(dst));instance.set_nodeattr('ip_path',str(dst/rel))
+  dst=copies/n.name
+  if dst.exists():
+   assert dst.parent==copies and dst.is_dir() and not dst.is_symlink()
+   shutil.rmtree(dst)
+  shutil.copytree(src,dst,symlinks=False)
+  instance.set_nodeattr('ipgen_path',str(dst/gen_rel));instance.set_nodeattr('ip_path',str(dst/rel))
   instance.set_nodeattr('code_gen_dir_ipgen',str(dst))
   if n.op_type.endswith('_hls'):
-   v=source.get_nodeattr('ip_vlnv');assert v;instance.set_nodeattr('ip_vlnv',v)
+   v=source.get_nodeattr('ip_vlnv')
+   component=ET.parse(dst/rel/'component.xml').getroot()
+   fields=[component.findtext('{*}'+key) for key in ('vendor','library','name','version')]
+   assert all(fields)
+   parsed=':'.join(fields)
+   if v: assert v==parsed
+   else: v=parsed;d['recovered_ip_identifiers'].append({'node':n.name,'from_component_xml':v})
+   instance.set_nodeattr('ip_vlnv',v)
   d['copied_nodes']+=1
   if d['copied_nodes']%25==0:save()
  d['state']='ready_to_stitch';m.save(str(p/'isolated_input.onnx'));save()
