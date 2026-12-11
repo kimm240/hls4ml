@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "scope": "8 exploratory real 32x32 cloud images; looped serial/compact host HLS C simulation; not RTL or board",
+  "baseline_exact": true,
+  "baseline_mismatched_scores": 0,
+  "baseline_max_abs": 0.0,
+  "cpu_pixel_agreement": 0.910400390625,
+  "cpu_max_abs": 1.5581183220386505,
+  "per_image_cpu_pixel_agreement": [
+    1.0,
+    1.0,
+    0.8408203125,
+    1.0,
+    0.8662109375,
+    0.919921875,
+    0.74609375,
+    0.91015625
+  ],
+  "exit_code": 0,
+  "wall_seconds": 2067.4643498660007
+}
