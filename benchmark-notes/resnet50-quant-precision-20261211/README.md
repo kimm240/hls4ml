@@ -35,3 +35,7 @@ The three subsequent CPU comparisons after global-accumulator lowering also reta
 The rewritten W4 graph completed FINN hardware-op conversion (202 nodes) and partition/specialization (one CPU input Transpose and a 201-node dataflow partition). The default-folding analytical estimates for W4A4 versus W8A8 are 6,766 versus 20,071 BRAM18 and 51,868 versus 88,732 LUT. An HLS target report lists 624 BRAM18 on the target. These are incomplete analytical estimates, not placed design utilization; the W4 numerical agreement remains 0/32. See `w4_vs_w8_estimate.md` for the same-target settings and all limits.
 
 The first/final W8, internal W4, per-channel variant achieved 6/32 FP32 top-1 agreement on the same unlabeled inputs, versus 5/32 for all-W4 per-channel and 25/32 for W8A8. This does not measure accuracy or prove 4-bit model quality.
+
+## Mixed/per-channel FINN rewrite check
+
+The mixed/per-channel QONNX conversion reached the hardware-op stage. On the three initially checked inputs, rewritten and original Brevitas graphs retained the same top-1 but none of the 1,000 scores were bit-identical in any case; the largest observed score difference was 0.29871. Only three inputs were checked, and hardware conversion was still running at this snapshot. A 32-input CPU rewrite comparison is queued after conversion and the W6 trial. See `mixedpc_conversion_running_snapshot.json` and `mixedpc_rewrite_eval32.py`. This is distinct from FP32 model accuracy and FPGA execution.
