@@ -1,0 +1,5 @@
+# Mixed-W6 FINN generic hardware graph: 32-input CPU check
+
+The mixed W6 internal / W8 endpoint / A8 ResNet-50 was evaluated on 32 unlabeled COCO inputs by CPU execution of its unspecialized FINN hardware-operator graph and the preceding QONNX graph. All 32,000 outputs are bit-identical between those two stages. Their top-1 predictions both match the original Brevitas quantized model on all 32 images, though logits differ; maximum absolute score difference against Brevitas across 32 inputs is 0.1691649.
+
+This uses Python implementations of FINN graph operators and is not generated RTL simulation, AXI transfer, FPGA inference, actual device latency, resource utilization or labeled ImageNet accuracy. A standard input Transpose remains outside the dataflow graph. The first test wrapper failed before inference because the input file contained 64 images, and the corrected retry selected the 32 evaluation images; the first failure log was retained. Per-input results and timings: benchmark PC `resnet50_comparison/finn/mixedpc_32_hardware_cpu_validation_20261211/w6_result.json`. No PR.
