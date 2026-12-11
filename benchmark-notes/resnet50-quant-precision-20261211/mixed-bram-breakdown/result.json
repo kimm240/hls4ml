@@ -1,0 +1,124 @@
+{
+  "created_utc": "2026-12-11T14:46:49.895671+00:00",
+  "scope": "FINN per-layer analytical BRAM18 grouped by operator family",
+  "limitations": [
+    "not synthesized or physically measured utilization",
+    "grouped by FINN node name prefix",
+    "memory modes and folding may change estimated resources",
+    "target xczu7ev has 624 BRAM18"
+  ],
+  "variants": {
+    "w4": {
+      "groups": {
+        "Thresholding": {
+          "nodes": 17,
+          "BRAM18": 7521.0,
+          "LUT": 3072.0
+        },
+        "FMPadding": {
+          "nodes": 17,
+          "BRAM18": 0.0,
+          "LUT": 0.0
+        },
+        "ConvolutionInputGenerator": {
+          "nodes": 20,
+          "BRAM18": 0.0,
+          "LUT": 71520.0
+        },
+        "MVAU": {
+          "nodes": 54,
+          "BRAM18": 6729.0,
+          "LUT": 12372.0
+        },
+        "Pool": {
+          "nodes": 1,
+          "BRAM18": 0.0,
+          "LUT": 0.0
+        },
+        "DuplicateStreams": {
+          "nodes": 16,
+          "BRAM18": 0.0,
+          "LUT": 0.0
+        },
+        "ElementwiseMul": {
+          "nodes": 37,
+          "BRAM18": 57.0,
+          "LUT": 0.0
+        },
+        "ElementwiseAdd": {
+          "nodes": 37,
+          "BRAM18": 41.0,
+          "LUT": 0.0
+        },
+        "GlobalAccPool": {
+          "nodes": 1,
+          "BRAM18": 0.0,
+          "LUT": 0.0
+        }
+      },
+      "total": {
+        "BRAM_18K": 14348.0,
+        "LUT": 86964.0,
+        "URAM": 0.0,
+        "DSP": 21.0
+      },
+      "source_report_sha256": "d719a43d79c200e4229619c81002322f90dcdd39bff303e8dfe8ceb2a186ffcf"
+    },
+    "w6": {
+      "groups": {
+        "Thresholding": {
+          "nodes": 17,
+          "BRAM18": 7521.0,
+          "LUT": 3072.0
+        },
+        "FMPadding": {
+          "nodes": 17,
+          "BRAM18": 0.0,
+          "LUT": 0.0
+        },
+        "ConvolutionInputGenerator": {
+          "nodes": 20,
+          "BRAM18": 0.0,
+          "LUT": 71520.0
+        },
+        "MVAU": {
+          "nodes": 54,
+          "BRAM18": 12453.0,
+          "LUT": 13723.0
+        },
+        "Pool": {
+          "nodes": 1,
+          "BRAM18": 0.0,
+          "LUT": 0.0
+        },
+        "DuplicateStreams": {
+          "nodes": 16,
+          "BRAM18": 0.0,
+          "LUT": 0.0
+        },
+        "ElementwiseMul": {
+          "nodes": 37,
+          "BRAM18": 57.0,
+          "LUT": 0.0
+        },
+        "ElementwiseAdd": {
+          "nodes": 37,
+          "BRAM18": 41.0,
+          "LUT": 0.0
+        },
+        "GlobalAccPool": {
+          "nodes": 1,
+          "BRAM18": 0.0,
+          "LUT": 0.0
+        }
+      },
+      "total": {
+        "BRAM_18K": 20072.0,
+        "LUT": 88315.0,
+        "URAM": 0.0,
+        "DSP": 21.0
+      },
+      "source_report_sha256": "ebdc2641c0696264dfab9d7a4a26aaa8732489152b2af835df83e1f6f1d55b19"
+    }
+  }
+}
