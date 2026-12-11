@@ -8,6 +8,7 @@ save()
 try:
  assert all(hashlib.sha256((proj/n).read_bytes()).hexdigest()==h for n,h in m["source_files"].items())
  old=p/"cap64_lut8192_outputs_one.npz";assert hashlib.sha256(old.read_bytes()).hexdigest()==m["baseline_output_sha256"]
+ assert hashlib.sha256((p/"ort_reference_one.npz").read_bytes()).hexdigest()==m["reference_archive_sha256_at_preflight"]
  ref=np.load(p/"ort_reference_one.npz");baseline=np.load(old);x=np.ascontiguousarray(ref["input"],dtype=np.float32)
  outputs=[np.zeros(baseline[f"head{i}"].shape,dtype=np.float32) for i in range(3)]
  libs=list((proj/"firmware").glob("myproject-*.so"));assert len(libs)==1
