@@ -1,0 +1,66 @@
+{
+  "state": "completed",
+  "scope": "Single real ResNet50 final float multiply node FINN XSim RTL simulation vs generic Python, three actual model intermediate tensors",
+  "node": "ElementwiseMul_hls_35",
+  "limits": [
+    "single operator only; not full model, board or post-route simulation",
+    "three inputs are not general correctness proof",
+    "timing includes only this layer and tool overhead",
+    "4 GiB per-process virtual memory cap may prevent simulation"
+  ],
+  "ip_path": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_codegen_legal_simd_20261211/work/code_gen_ipgen_ElementwiseMul_hls_35_00819mh6/project_ElementwiseMul_hls_35/sol1/impl/ip",
+  "input_names": [
+    "MatMul_53_out0",
+    "Mul_35_param0"
+  ],
+  "output_name": "Mul_35_out0",
+  "prepare_seconds": 5.899530688999221,
+  "rtlsim_so": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_floatmul_rtlsim_20261211/work/rtlsim_ElementwiseMul_hls_35_hv4s85ct/xsim.dir/ElementwiseMul_hls_35/xsimk.so",
+  "cases": [
+    {
+      "name": "bus.jpg",
+      "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+      "elements": 1000,
+      "exact_matches": 1000,
+      "max_abs_error": 0,
+      "mean_abs_error": 0,
+      "allclose_1e_5": true,
+      "rtl_seconds": 0.8884002519989735,
+      "generic_graph_seconds": 5.713604122996912,
+      "input_min": -116285,
+      "input_max": 452341,
+      "cycles_rtlsim": 1012
+    },
+    {
+      "name": "zidane.jpg",
+      "input_sha256": "2606421caa30455d8d6603a7c52229d128043775092cc9bb4eba7e8cdf4a4e7a",
+      "elements": 1000,
+      "exact_matches": 1000,
+      "max_abs_error": 0,
+      "mean_abs_error": 0,
+      "allclose_1e_5": true,
+      "rtl_seconds": 0.21850834399810992,
+      "generic_graph_seconds": 5.737312926998129,
+      "input_min": -124744,
+      "input_max": 490887,
+      "cycles_rtlsim": 1012
+    },
+    {
+      "name": "cloudsen_patch_2_u8_resized",
+      "input_sha256": "556931c98c7a61009213a10d5cc9472bed571816eee3a7111398c44fcd2ff6eb",
+      "elements": 1000,
+      "exact_matches": 1000,
+      "max_abs_error": 0,
+      "mean_abs_error": 0,
+      "allclose_1e_5": true,
+      "rtl_seconds": 0.20728403099928983,
+      "generic_graph_seconds": 5.715199095997377,
+      "input_min": -118312,
+      "input_max": 320605,
+      "cycles_rtlsim": 1012
+    }
+  ],
+  "current_case": "cloudsen_patch_2_u8_resized",
+  "elapsed_seconds": 25.972692262002965,
+  "finish_utc": "2026-12-11T11:30:16.110909+00:00"
+}
