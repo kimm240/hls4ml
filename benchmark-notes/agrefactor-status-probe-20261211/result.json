@@ -1,0 +1,17 @@
+{
+  "state": "completed",
+  "created_utc": "2026-12-11T12:51:43.036363+00:00",
+  "scope": "isolated mock of AgRefactor run_csynth status classification, no external LLM or HLS invocation",
+  "source_commit": "e3cb81b4ed53eec60fbf2cf5092267bda3882e82",
+  "fake_returncode": 1,
+  "report_exists": false,
+  "without_check_log": "csynth_failed",
+  "with_check_log": "succeeded",
+  "elapsed_seconds": 0.0006357140009640716,
+  "limitations": [
+    "mocked failure, not an observed actual Vitis flow failure",
+    "does not establish correctness of other AgRefactor stages",
+    "no agent execution or generated HLS",
+    "repository has no identified license file in clone root"
+  ]
+}
