@@ -1,0 +1,86 @@
+{
+  "state": "completed",
+  "scope": "FINN hardware conversion for same-calibration Brevitas 8-bit ResNet50",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "start_utc": "2026-12-11T12:07:50.524460+00:00",
+  "stages": [
+    {
+      "name": "streamline",
+      "status": "completed",
+      "seconds": 96.22417771099572,
+      "nodes": 243,
+      "sha256": "73f24a4b90286fa7f16f3d601f5659c60ae96a7e7b2f48cc74c411d317608084"
+    },
+    {
+      "name": "fork_rewrite",
+      "status": "completed",
+      "seconds": 37.34838026700163,
+      "nodes": 243,
+      "sha256": "c3c7466b79ddf6f63a29c1c3b82bd1b6d0e26c7e044da7dada05c182965c847e"
+    },
+    {
+      "name": "im2col_rewrite",
+      "status": "completed",
+      "seconds": 36.12292617899948,
+      "nodes": 242,
+      "sha256": "00bf1ca9db0a579e785225e16cfaf3daf8b8a09adaea4ef42ea997675d4021ea"
+    },
+    {
+      "name": "global_pool_rewrite",
+      "status": "completed",
+      "seconds": 2.3606495630010613,
+      "nodes": 245,
+      "sha256": "47eb81bcf7291a7eb1a8bf996c15d39b8f6b4db367cf49cc2a016ac589d68421"
+    }
+  ],
+  "limits": [
+    "new 32-image calibration, differs from earlier FINN hardware graph",
+    "three sample CPU comparisons do not prove accuracy or bit equivalence",
+    "experimental floating point rewrites can change output",
+    "hardware operation conversion is not synthesis, timing or FPGA execution",
+    "shared host with per-process memory limit"
+  ],
+  "source_sha256": "3970936b18f91e5551d347d3af61690efd55a3d268b1effc9762e11cc5caccc4",
+  "starting_from": "tidy_up.onnx after bias type fix",
+  "current_stage": "step_convert_to_hw",
+  "cases": [
+    {
+      "name": "000000000009.jpg",
+      "input_sha256": "c88c5e046000c9a76eae0d75977d89ade5404fd8b7c15b3253a10349ec0535a6",
+      "exact_matches": 0,
+      "max_abs_error": 0.06513333320617676,
+      "mean_abs_error": 0.007562284357845783,
+      "brevitas_top1": 937,
+      "converted_top1": 937,
+      "seconds": 6.934412199996586
+    },
+    {
+      "name": "000000000025.jpg",
+      "input_sha256": "347fd1e554824209c49d3767787619ae8fef31487d291bf93f3805d901570b70",
+      "exact_matches": 0,
+      "max_abs_error": 0.11150503158569336,
+      "mean_abs_error": 0.010403390973806381,
+      "brevitas_top1": 353,
+      "converted_top1": 353,
+      "seconds": 7.266647573000228
+    },
+    {
+      "name": "000000000030.jpg",
+      "input_sha256": "3e97c9e186501521f8ed9c49ee24179432b9beef855ee36c603ce4f4c07b2920",
+      "exact_matches": 0,
+      "max_abs_error": 0.0754319429397583,
+      "mean_abs_error": 0.010097878985106945,
+      "brevitas_top1": 883,
+      "converted_top1": 883,
+      "seconds": 7.395660006994149
+    }
+  ],
+  "current_case": "000000000030.jpg",
+  "hardware_conversion": {
+    "status": "completed",
+    "seconds": 209.69518322699878,
+    "nodes": 201
+  },
+  "wall_seconds": 404.97790433299815,
+  "finish_utc": "2026-12-11T12:14:35.502381+00:00"
+}
