@@ -1,0 +1,23 @@
+{
+  "state": "completed",
+  "start_utc": "2026-12-11T15:01:50.961259+00:00",
+  "scope": "Check FINN InferRequantLayer uniform-threshold eligibility in W4/W6 pre-hardware graphs",
+  "limits": [
+    "static shape and tolerance eligibility only, not numerical equivalence at boundaries",
+    "no hardware generation, synthesis, FPGA resource or latency result"
+  ],
+  "variants": {
+    "w4a8": {
+      "sha256": "e186d08db3eb514865b9c50ba469585f335cdf3ea8d842abbea5058afd4e0b76",
+      "total": 50,
+      "uniform": 50
+    },
+    "w6a8": {
+      "sha256": "83f95740120a0156c1b4d5a2823b31c48e198e27fdfd335bacbc99143c3aef99",
+      "total": 50,
+      "uniform": 50
+    }
+  },
+  "wall_seconds": 1.590224778999982,
+  "finish_utc": "2026-12-11T15:01:52.551503+00:00"
+}
