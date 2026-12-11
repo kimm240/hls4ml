@@ -30,7 +30,7 @@ while True:
 ver=json.loads((p/"channels_last_forkfixed_qonnx_result.json").read_text())
 if ver.get("state")!="completed":
  save({"state":"not_started","reason":"full-graph QONNX output validation is not complete"});raise SystemExit(1)
-threshold=24*1024*1024
+threshold=20*1024*1024
 while mem_available()<threshold:
  save({"state":"waiting_for_memory","available_kib":mem_available(),"threshold_kib":threshold})
  time.sleep(20)
