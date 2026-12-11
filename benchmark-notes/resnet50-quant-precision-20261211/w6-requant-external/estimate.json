@@ -1,0 +1,572 @@
+{
+  "state": "completed",
+  "start_utc": "2026-12-11T15:42:10.151922+00:00",
+  "scope": "analysis-only W6/A8 Requant and external weight attribute scenario",
+  "limits": [
+    "not implemented external memory",
+    "17 Requant nodes have unmodeled resource placeholders",
+    "no DMA, interconnect or buffers",
+    "traffic assumes all weights replayed per input vector with no caching; not general lower bound",
+    "not hardware latency or physical fit"
+  ],
+  "source_sha256": "d6e4a9e689c8e9317905f36f8bf046b9f05d536fb77c1bf8dc2ad8d60a9abbc7",
+  "requant_nodes": 17,
+  "baseline": {
+    "BRAM_18K": 12551.0,
+    "LUT": 85243.0,
+    "URAM": 0.0,
+    "DSP": 21.0
+  },
+  "hypothetical_external": {
+    "BRAM_18K": 98.0,
+    "LUT": 85243.0,
+    "URAM": 0.0,
+    "DSP": 21.0
+  },
+  "nodes": [
+    {
+      "name": "MVAU_hls_0",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 147,
+      "MH": 64,
+      "bits": 8,
+      "vectors": 12544,
+      "stream_bits_no_cache": 944111616
+    },
+    {
+      "name": "MVAU_rtl_0",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 64,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 3136,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_1",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 64,
+      "MH": 64,
+      "bits": 6,
+      "vectors": 3136,
+      "stream_bits_no_cache": 77070336
+    },
+    {
+      "name": "MVAU_hls_2",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 576,
+      "MH": 64,
+      "bits": 6,
+      "vectors": 3136,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_1",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 64,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 3136,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_3",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 64,
+      "bits": 6,
+      "vectors": 3136,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_4",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 576,
+      "MH": 64,
+      "bits": 6,
+      "vectors": 3136,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_2",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 64,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 3136,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_5",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 64,
+      "bits": 6,
+      "vectors": 3136,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_6",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 576,
+      "MH": 64,
+      "bits": 6,
+      "vectors": 3136,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_3",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 64,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 3136,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_7",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 128,
+      "bits": 6,
+      "vectors": 3136,
+      "stream_bits_no_cache": 616562688
+    },
+    {
+      "name": "MVAU_rtl_4",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 512,
+      "bits": 6,
+      "vectors": 784,
+      "stream_bits_no_cache": 616562688
+    },
+    {
+      "name": "MVAU_hls_8",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 1152,
+      "MH": 128,
+      "bits": 6,
+      "vectors": 784,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_5",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 128,
+      "MH": 512,
+      "bits": 6,
+      "vectors": 784,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_9",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 128,
+      "bits": 6,
+      "vectors": 784,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_10",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 1152,
+      "MH": 128,
+      "bits": 6,
+      "vectors": 784,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_6",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 128,
+      "MH": 512,
+      "bits": 6,
+      "vectors": 784,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_11",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 128,
+      "bits": 6,
+      "vectors": 784,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_12",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 1152,
+      "MH": 128,
+      "bits": 6,
+      "vectors": 784,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_7",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 128,
+      "MH": 512,
+      "bits": 6,
+      "vectors": 784,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_13",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 128,
+      "bits": 6,
+      "vectors": 784,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_14",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 1152,
+      "MH": 128,
+      "bits": 6,
+      "vectors": 784,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_8",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 128,
+      "MH": 512,
+      "bits": 6,
+      "vectors": 784,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_15",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 784,
+      "stream_bits_no_cache": 616562688
+    },
+    {
+      "name": "MVAU_rtl_9",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 1024,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 616562688
+    },
+    {
+      "name": "MVAU_hls_16",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 2304,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_10",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 1024,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_17",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_18",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 2304,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_11",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 1024,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_19",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_20",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 2304,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_12",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 1024,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_21",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_22",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 2304,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_13",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 1024,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_23",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_24",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 2304,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_14",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 1024,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_25",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_26",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 2304,
+      "MH": 256,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_15",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 256,
+      "MH": 1024,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_27",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 512,
+      "bits": 6,
+      "vectors": 196,
+      "stream_bits_no_cache": 616562688
+    },
+    {
+      "name": "MVAU_rtl_16",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 1024,
+      "MH": 2048,
+      "bits": 6,
+      "vectors": 49,
+      "stream_bits_no_cache": 616562688
+    },
+    {
+      "name": "MVAU_hls_28",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 4608,
+      "MH": 512,
+      "bits": 6,
+      "vectors": 49,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_17",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 2048,
+      "bits": 6,
+      "vectors": 49,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_29",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 2048,
+      "MH": 512,
+      "bits": 6,
+      "vectors": 49,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_30",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 4608,
+      "MH": 512,
+      "bits": 6,
+      "vectors": 49,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_18",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 2048,
+      "bits": 6,
+      "vectors": 49,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_31",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 2048,
+      "MH": 512,
+      "bits": 6,
+      "vectors": 49,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_hls_32",
+      "type": "MVAU_hls",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 4608,
+      "MH": 512,
+      "bits": 6,
+      "vectors": 49,
+      "stream_bits_no_cache": 693633024
+    },
+    {
+      "name": "MVAU_rtl_19",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 512,
+      "MH": 2048,
+      "bits": 6,
+      "vectors": 49,
+      "stream_bits_no_cache": 308281344
+    },
+    {
+      "name": "MVAU_rtl_20",
+      "type": "MVAU_rtl",
+      "original_mem_mode": "internal_decoupled",
+      "MW": 2048,
+      "MH": 1000,
+      "bits": 8,
+      "vectors": 1,
+      "stream_bits_no_cache": 16384000
+    }
+  ],
+  "changed_mvau_count": 54,
+  "no_cache_weight_bytes_assumption": 3096903680,
+  "wall_seconds": 1.7255589639971731,
+  "finish_utc": "2026-12-11T15:42:11.877493+00:00"
+}
