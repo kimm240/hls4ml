@@ -1,0 +1,28 @@
+{
+  "scope": "Recheck of already-built ScaleHLS guarded native generated C++ executable, whole RF; not RTL or FPGA",
+  "limitations": [
+    "binary was not rebuilt during this recheck",
+    "experimental compiler includes multiple modifications",
+    "passing finite inputs is not proof of correctness"
+  ],
+  "binary_sha256": "913a4bd8d9f591a24f61e3188d483cc9ee6c0ca44bb744ab3d383c041ff916cb",
+  "generated_cpp_sha256": "3007e3c16f6de3bffdac8ea56b5a70b474e6c540cf43c1e736b9d559256b749c",
+  "current_compiler_binary_sha256": "b57262da6ca6c43b0c0c03ffcfb3f90cb098ae09131e027699491a8ed014f38f",
+  "state": "passed",
+  "real220": {
+    "input_sha256": "6cc309dd2f8b9d8d419e34872f76249c83531caab50ac446d2ea45b26871c562",
+    "reference_sha256": "86a3c3c0ade028773b050c09301f59d21043ea79132be1b0767303145cb32665",
+    "matched": 2420,
+    "total": 2420,
+    "max_abs_error": 0,
+    "wall_seconds": 0.7211947739997413
+  },
+  "synthetic32": {
+    "input_sha256": "1120456ad4e7f20dfb4554c951062446599c40dbfff733152fc67434e5f18f91",
+    "reference_sha256": "e873b14c4088535b3dc55262d3b586e2eec404d853e94f9cbafba6b5a9d82d4f",
+    "matched": 352,
+    "total": 352,
+    "max_abs_error": 0,
+    "wall_seconds": 0.10832063200359698
+  }
+}
