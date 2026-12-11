@@ -1,0 +1,70 @@
+{
+  "state": "completed",
+  "scope": "Isolate filesystem setup required to load and reset previously compiled single MVAU XSI snapshot",
+  "source_snapshot": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_mvau1_single_pixel_rtlsim_20261211/work/rtlsim_MVAU_hls_1_vb0r5_5t",
+  "dat_sha256": "57fde60749fe2eebb0693e48f16e1f55d3641c0130d1769088d1d95ec6ed5618",
+  "created_utc": "2026-12-11T13:05:13.380077+00:00",
+  "cases": [
+    {
+      "name": "none_root",
+      "dat_in_simdir": false,
+      "cwd_is_simdir": false,
+      "dat_in_external_cwd": false,
+      "exit_code": 1,
+      "success": false,
+      "seconds": 1.0484638339985395,
+      "stdout_tail": "",
+      "stderr_tail": "al_mvau1_single_pixel_rtlsim_20261211/init_path_isolation/worker.py\", line 3, in <module>\n    sim=xsi.load_sim_obj(sys.argv[1],\"xsim.dir/MVAU_hls_1/xsimk.so\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/xsi/__init__.py\", line 116, in wrapper\n    return getattr(_adapter_module, name)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/finn_xsi/finn_xsi/adapter.py\", line 166, in load_sim_obj\n    sim = SimEngine(\n          ^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/finn_xsi/finn_xsi/sim_engine.py\", line 30, in __init__\n    top = xsi.Design(xsi.Kernel(kernel), design, wdb, xsim_dir)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: basic_string::_M_construct null not valid\n"
+    },
+    {
+      "name": "dat_sim_cwd_root",
+      "dat_in_simdir": true,
+      "cwd_is_simdir": false,
+      "dat_in_external_cwd": false,
+      "exit_code": 0,
+      "success": true,
+      "seconds": 1.0385030369943706,
+      "stdout_tail": "LOADED_AND_RESET\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "dat_sim_cwd_sim",
+      "dat_in_simdir": true,
+      "cwd_is_simdir": true,
+      "dat_in_external_cwd": false,
+      "exit_code": 0,
+      "success": true,
+      "seconds": 1.0361623549979413,
+      "stdout_tail": "LOADED_AND_RESET\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "dat_cwd_root",
+      "dat_in_simdir": false,
+      "cwd_is_simdir": false,
+      "dat_in_external_cwd": true,
+      "exit_code": 0,
+      "success": true,
+      "seconds": 1.0504521570037468,
+      "stdout_tail": "LOADED_AND_RESET\n",
+      "stderr_tail": ""
+    },
+    {
+      "name": "none_sim",
+      "dat_in_simdir": false,
+      "cwd_is_simdir": true,
+      "dat_in_external_cwd": false,
+      "exit_code": 1,
+      "success": false,
+      "seconds": 1.0435277050055447,
+      "stdout_tail": "",
+      "stderr_tail": "al_mvau1_single_pixel_rtlsim_20261211/init_path_isolation/worker.py\", line 3, in <module>\n    sim=xsi.load_sim_obj(sys.argv[1],\"xsim.dir/MVAU_hls_1/xsimk.so\")\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/xsi/__init__.py\", line 116, in wrapper\n    return getattr(_adapter_module, name)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/finn_xsi/finn_xsi/adapter.py\", line 166, in load_sim_obj\n    sim = SimEngine(\n          ^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/finn_xsi/finn_xsi/sim_engine.py\", line 30, in __init__\n    top = xsi.Design(xsi.Kernel(kernel), design, wdb, xsim_dir)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: basic_string::_M_construct null not valid\n"
+    }
+  ],
+  "limits": [
+    "only simulator load and reset, no output comparison",
+    "each case executes in its own process",
+    "single snapshot, one tool version; not general FINN proof",
+    "does not isolate all process environment variables"
+  ]
+}
