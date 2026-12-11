@@ -3,7 +3,7 @@
 The [checker](check_rf_resource_indexing.py) models the index updates in the
 generated project's convolution and dense Resource kernels. It reads the
 generated config and fill-buffer code, verifies the expected dimensions and
-reuse factors, and checks source hashes in its local JSON output.
+reuse factors, and records source hashes in its local JSON output.
 
 | Operation | Generated input-buffer assignments checked | Unique output/input weight pairs checked |
 |---|---:|---:|
