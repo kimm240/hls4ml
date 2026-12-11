@@ -1,0 +1,16 @@
+{
+  "state": "completed",
+  "scope": "Clean isolated source archive + recorded worktree patch; build current experimental ScaleHLS opt and translator in memory-capped container",
+  "limits": "3 GiB container memory and swap total, two CPUs, one build job",
+  "limitations": [
+    "compiled compiler still needs full RF equivalence recheck",
+    "patch bundles several experimental changes"
+  ],
+  "base_commit": "b69f334c9c122fad3759fcf388d3f039689b6fc0",
+  "patch_sha256": "f093c03aa4ca346cc93d6506a5ca85df62111eb2063881c4de9ca4b8bf7ad709",
+  "start_utc": "2026-12-11T08:56:06Z",
+  "build_wall_seconds": 277.6044178480006,
+  "exit_code": 0,
+  "optimizer_sha256": "b57262da6ca6c43b0c0c03ffcfb3f90cb098ae09131e027699491a8ed014f38f",
+  "translator_sha256": "8df1f6cb0f68a1952a1b828ce859eb4f484b5163ade6daf01518709b74f4ba4c"
+}
