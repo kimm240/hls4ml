@@ -1,0 +1,40 @@
+{
+  "state": "failed",
+  "scope": "FINN hardware conversion for same-calibration Brevitas 8-bit ResNet50",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "start_utc": "2026-12-11T12:05:11.999502+00:00",
+  "stages": [
+    {
+      "name": "qonnx_to_finn",
+      "status": "completed",
+      "seconds": 58.19218213799468,
+      "nodes": 282,
+      "sha256": "937ba27fd05314a20821c455b07c8c3c1fcb50a1c9ca8cadeebaceed05ec2a60"
+    },
+    {
+      "name": "tidy_up",
+      "status": "completed",
+      "seconds": 3.095534738000424,
+      "nodes": 282,
+      "sha256": "35d05f5292deb19f49a027258598e603ffbd3dae4bd63b61beb3b609883f7349"
+    },
+    {
+      "name": "streamline",
+      "status": "failed",
+      "seconds": 0.011463941998954397,
+      "error": "TypeError(\"Attribute out_bias expects float, got <class 'numpy.float32'>\")",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/quant8_coco32cal_finn_conversion_20261211/run.py\", line 34, in <module>\n    try:m=fn(m)\n          ^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/quant8_coco32cal_finn_conversion_20261211/run.py\", line 27, in <lambda>\n    ('streamline',lambda z:step_streamline(z,cfg)),\n                           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/builder/build_dataflow_steps.py\", line 492, in step_streamline\n    model = model.transform(absorb.AbsorbScalarBiasIntoMultiThreshold())\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/hls4ml-isolated-py312/lib/python3.12/site-packages/qonnx/core/modelwrapper.py\", line 244, in transform\n    (transformed_model, model_was_changed) = transformation.apply(\n                                             ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/transformation/streamline/absorb.py\", line 201, in apply\n    threshold_op.set_nodeattr(\"out_bias\", out_bias)\n  File \"/home/user/ai-toolchain-benchmark-20261208/hls4ml-isolated-py312/lib/python3.12/site-packages/qonnx/custom_op/base.py\", line 174, in set_nodeattr\n    raise TypeError(\nTypeError: Attribute out_bias expects float, got <class 'numpy.float32'>\n"
+    }
+  ],
+  "limits": [
+    "new 32-image calibration, differs from earlier FINN hardware graph",
+    "three sample CPU comparisons do not prove accuracy or bit equivalence",
+    "experimental floating point rewrites can change output",
+    "hardware operation conversion is not synthesis, timing or FPGA execution",
+    "shared host with per-process memory limit"
+  ],
+  "source_sha256": "3970936b18f91e5551d347d3af61690efd55a3d268b1effc9762e11cc5caccc4",
+  "current_stage": "streamline",
+  "wall_seconds": 62.03829143499752,
+  "finish_utc": "2026-12-11T12:06:14.037808+00:00"
+}
