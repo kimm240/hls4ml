@@ -1,0 +1,94 @@
+{
+  "state": "completed",
+  "scope": "one identical RF integer input; trace 8x128 activations immediately before FC in ScaleHLS-generated C++ versus source reference; native CPU only; not RTL/FPGA",
+  "limitations": [
+    "single frame locates a mismatch but cannot establish general correctness",
+    "instrumentation is excluded from any performance claim",
+    "reference and generated trace names are mapped by source inspection"
+  ],
+  "input_sha256": "cd4326792161f6974a51176df68c89a4e1ab0a68a1c2bd9371e4a5d966e313c7",
+  "reference_compile_wall_seconds": 0.4063986309993197,
+  "reference_compile_exit": 0,
+  "generated_compile_wall_seconds": 81.7556942720039,
+  "generated_compile_exit": 0,
+  "trace_total": 1024,
+  "trace_matched": 453,
+  "trace_mismatched": 571,
+  "max_abs_error": 11,
+  "first_mismatches": [
+    {
+      "channel": 0,
+      "position": 6,
+      "reference": 3,
+      "generated": 4
+    },
+    {
+      "channel": 0,
+      "position": 7,
+      "reference": 2,
+      "generated": 4
+    },
+    {
+      "channel": 0,
+      "position": 8,
+      "reference": 2,
+      "generated": 4
+    },
+    {
+      "channel": 0,
+      "position": 9,
+      "reference": 3,
+      "generated": 5
+    },
+    {
+      "channel": 0,
+      "position": 10,
+      "reference": 3,
+      "generated": 6
+    },
+    {
+      "channel": 0,
+      "position": 11,
+      "reference": 4,
+      "generated": 6
+    },
+    {
+      "channel": 0,
+      "position": 12,
+      "reference": 5,
+      "generated": 7
+    },
+    {
+      "channel": 0,
+      "position": 13,
+      "reference": 6,
+      "generated": 8
+    },
+    {
+      "channel": 0,
+      "position": 14,
+      "reference": 7,
+      "generated": 8
+    },
+    {
+      "channel": 0,
+      "position": 16,
+      "reference": 7,
+      "generated": 5
+    },
+    {
+      "channel": 0,
+      "position": 17,
+      "reference": 6,
+      "generated": 4
+    },
+    {
+      "channel": 0,
+      "position": 18,
+      "reference": 5,
+      "generated": 4
+    }
+  ],
+  "reference_output": "5360 2697 16082 1058 7094 4798 1745 2392 1318 4539 2830",
+  "generated_output": "13662 -26026 -51066 -1071 31193 35108 -29640 -569 6750 21778 -4076"
+}
