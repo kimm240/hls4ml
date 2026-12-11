@@ -1,0 +1,26 @@
+{
+  "state": "completed",
+  "scope": "Re-estimate generated ResNet50 partition after manual legal SIMD adjustments",
+  "limits": [
+    "analytical estimate only; no HLS synthesis or cycle-accurate simulation",
+    "does not include stream-width converters, FIFOs, memory controllers or CPU Transpose",
+    "manual folding and potential connection mismatch not validated",
+    "target does not fit before or after this estimate"
+  ],
+  "start_utc": "2026-12-11T11:17:08.340279+00:00",
+  "seconds": 0.5122797240037471,
+  "resources": {
+    "BRAM_18K": 20647,
+    "LUT": 92805,
+    "URAM": 0,
+    "DSP": 21
+  },
+  "performance": {
+    "critical_path_cycles": 2724290697,
+    "max_cycles": 118013952,
+    "max_cycles_node_name": "MVAU_hls_0",
+    "estimated_throughput_fps": 0.8473574378731085,
+    "estimated_latency_ns": 27242906970
+  },
+  "finish_utc": "2026-12-11T11:17:09.004868+00:00"
+}
