@@ -1,0 +1,22 @@
+{
+  "state": "completed",
+  "scope": "1024 deterministic synthetic INT8 frames; existing HLS C simulation executable versus existing native integer reference; no RTL or FPGA inference",
+  "seed": 20261211,
+  "samples": 1024,
+  "input_sha256": "7c579eb608c49da70083d331428db356a703bcd0df0fb7a5656220e2746d2782",
+  "hls_executable_sha256": "b6f3135716e6ca33f880a9a3348f5ed4aeda1e35c66bbfd9170673d835dd4c32",
+  "native_reference_sha256": "94062ca62281d409b4ecfb904d8af100de2735230e3b3bc38bc2054aa8f47530",
+  "limitations": [
+    "existing reference and HLS C sim do not prove equivalence for all INT8 inputs",
+    "HLS executable is reused; no new compilation or synthesis timing",
+    "synthetic stimuli do not measure model accuracy"
+  ],
+  "reference_wall_seconds": 0.2353985290028504,
+  "hls_csim_wall_seconds": 31.597056287002488,
+  "exit_code": 0,
+  "total": 11264,
+  "matched": 11264,
+  "mismatched_samples": 0,
+  "max_abs_error": 0.0,
+  "reference_output_sha256": "2097215bb53e8343a63bfc130e8b18c5d427e080866010959f930d8d4c6b5732"
+}
