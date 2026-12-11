@@ -1,0 +1,27 @@
+{
+  "state": "mixed_case_completed",
+  "fallback_seen": true,
+  "run_output": "mismatches=0/1024\n",
+  "steps": {
+    "mixed_opt": {
+      "exit_code": 0,
+      "wall_seconds": 0.007346492995566223
+    },
+    "mixed_translate": {
+      "exit_code": 0,
+      "wall_seconds": 0.002955629999632947
+    },
+    "mixed_compile": {
+      "exit_code": 0,
+      "wall_seconds": 4.072094811999705
+    },
+    "mixed_run": {
+      "exit_code": 0,
+      "wall_seconds": 0.0020029439983773045
+    }
+  },
+  "limitations": [
+    "one constructed case, native C++ only",
+    "not comprehensive rollback or full model test"
+  ]
+}
