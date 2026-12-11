@@ -99,10 +99,13 @@ void max_pooling2d_buffered_cl(hls::stream<data_T> &data, hls::stream<res_T> &re
     assert(data_T::size == CONFIG_T::n_filt && res_T::size == CONFIG_T::n_filt);
     assert(CONFIG_T::pad_top < CONFIG_T::pool_height && CONFIG_T::pad_bottom < CONFIG_T::pool_height);
     assert(CONFIG_T::pad_left < CONFIG_T::pool_width && CONFIG_T::pad_right < CONFIG_T::pool_width);
-    data_T image[CONFIG_T::in_height][CONFIG_T::in_width];
+    typename data_T::value_type image[CONFIG_T::in_height][CONFIG_T::in_width][CONFIG_T::n_filt];
     for (unsigned y = 0; y < CONFIG_T::in_height; y++) {
         for (unsigned x = 0; x < CONFIG_T::in_width; x++) {
-            image[y][x] = data.read();
+            data_T pixel = data.read();
+            for (unsigned channel = 0; channel < CONFIG_T::n_filt; channel++) {
+                image[y][x][channel] = pixel[channel];
+            }
         }
     }
     for (unsigned oy = 0; oy < CONFIG_T::out_height; oy++) {
