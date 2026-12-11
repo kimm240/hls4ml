@@ -1,0 +1,17 @@
+# Allo full RF conversion and W6 external-weight trial
+
+## Allo square-pool RF prototype
+
+A previously built PyTorch Conv2D RF rewrite replaced rectangular 1x128 average pooling with 8x8 square pooling and expanded the final dense weights to preserve the real-valued function. On 220 held-out RadioML frames, the square-pool PyTorch model was previously checked against the original rewrite; this is a representation change and remains FP32, unlike the matched integer FPGA paths.
+
+Allo built its LLVM version in 3.90 s and executed 220 cases in 0.327 s on the loaded host. Relative to the PyTorch square-pool model, 220/220 top-1 results matched, maximum absolute difference 5.24521e-6 across 2420 scores. Allo generated 39,314 bytes of HLS C++ in 3.54 s; the image build took 352.86 s, and the entire model wrapper 9.88 s, excluding image build. No independently assigned agent development time was recorded. These durations are shared-host wall times, not FPGA latency.
+
+A self-checking three-input native C++ test against PyTorch passed all 33 scores at absolute tolerance 1e-4. Vitis HLS C simulation and synthesis for xc7z020 at 40 ns are queued; native execution is not an HLS simulation, RTL, resource, or board result. Local evidence: `engines/allo-rf-squarepool-20261212/result.json` and `engines/allo-rf-squarepool-hls-20261212/`.
+
+An experimental rectangular pooling frontend change was separately attempted for the Conv2D rewrite without square-pooling expansion. Initial focused tests found three failures due to a missing kernel schedule registration, and four unsupported-option checks passed. The registration was added and a retry is queued after the active large RTL job. No success is claimed for this patch yet.
+
+## FINN W6 external weights: one node
+
+One actual W6/A8 Requant graph MVAU using a direct external weight stream completed Vitis HLS synthesis in 51.98 s and prepared an XSim library in 3.83 s. Simulation then failed at library load: `libxv_simulator_kernel.so` was not on the runtime library path. The file exists in the Vivado installation; a separate retry was queued with its library directory configured. There is no RTL output verdict, DDR/AXI transfer, full-model latency or physical fit result yet. Local evidence: `resnet50_comparison/finn/w6_requant_external_mvau_rtlsim_20261212/result.json`.
+
+A separate one-input W4 PyTorch/QONNX diagnostic gave top-1 706 vs 791 with MKLDNN either enabled or disabled. First-activation differing elements fell from two to one when disabled, but both backends retained a one-step difference. This does not prove the sole root cause or describe all inputs. Local evidence: `resnet50_comparison/finn/quant4_backend_rounding_probe_20261212/result.json`.
