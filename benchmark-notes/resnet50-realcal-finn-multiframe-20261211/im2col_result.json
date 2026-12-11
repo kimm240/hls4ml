@@ -1,0 +1,65 @@
+{
+  "state": "failed",
+  "start_utc": "2026-12-11T10:36:10.975431+00:00",
+  "scope": "Apply experimental scalar Im2Col rewrite to calibrated 8-bit ResNet50, compare three inputs, attempt FINN HW conversion for ZCU104",
+  "limitations": [
+    "one-image calibration",
+    "three examples are not dataset accuracy",
+    "CPU QONNX reference; hardware conversion is not synthesis",
+    "intermediate rewrite is not bit-exact"
+  ],
+  "before": {
+    "integer": 67,
+    "float32": 7,
+    "total": 74
+  },
+  "rewrite_seconds": 31.122520108998287,
+  "after": {
+    "integer": 73,
+    "float32": 1,
+    "total": 74
+  },
+  "model_sha256": "deb4bf554de366e8e7944d3d6f35afca7019fd6dccc3e64c09fa97c518924621",
+  "cases": [
+    {
+      "name": "bus.jpg",
+      "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+      "exact_matches": 0,
+      "max_abs_error": 0.11791372299194336,
+      "top1_before": 654,
+      "top1_after": 654,
+      "inference_seconds": [
+        6.306113822996849,
+        6.985705770995992
+      ]
+    },
+    {
+      "name": "zidane.jpg",
+      "input_sha256": "2606421caa30455d8d6603a7c52229d128043775092cc9bb4eba7e8cdf4a4e7a",
+      "exact_matches": 0,
+      "max_abs_error": 0.07832884788513184,
+      "top1_before": 834,
+      "top1_after": 834,
+      "inference_seconds": [
+        6.008670795999933,
+        7.223047955005313
+      ]
+    },
+    {
+      "name": "cloudsen_patch_2_u8_resized",
+      "input_sha256": "556931c98c7a61009213a10d5cc9472bed571816eee3a7111398c44fcd2ff6eb",
+      "exact_matches": 0,
+      "max_abs_error": 0.05999398231506348,
+      "top1_before": 80,
+      "top1_after": 80,
+      "inference_seconds": [
+        6.281536054004391,
+        7.244542000000365
+      ]
+    }
+  ],
+  "current_case": "cloudsen_patch_2_u8_resized",
+  "error": "ModuleNotFoundError(\"No module named 'dataclasses_json'\")",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_im2col_hw_20261211/run.py\", line 33, in <module>\n    d['state']='hardware_conversion';save();from finn.builder.build_dataflow_steps import step_convert_to_hw\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/builder/build_dataflow_steps.py\", line 92, in <module>\n    from finn.builder.build_dataflow_config import (\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/builder/build_dataflow_config.py\", line 33, in <module>\n    from dataclasses_json import DataClassJsonMixin\nModuleNotFoundError: No module named 'dataclasses_json'\n",
+  "finish_utc": "2026-12-11T10:37:23.852629+00:00"
+}
