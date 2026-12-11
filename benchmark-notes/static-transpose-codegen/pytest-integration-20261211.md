@@ -1,0 +1,3 @@
+# ONNX transpose integration tests — 2026-12-11
+
+The pytest suite now converts a small ONNX Transpose model with both Vivado and Vitis backends, with the opt-in static implementation both disabled and enabled. It checks generated C++ and, when Xilinx HLS headers are available, compiles it and checks all 24 outputs against NumPy. Four integration cases and nine index/configuration cases passed on the remote host with Vitis 2024.2 settings sourced: **13 passed; wall time 11.635 s**. Timing is for the pytest invocation, not agent development time. The integration tests use a small single-operation model; full RF HLS C simulation is documented separately, and full-model RTL synthesis and cosimulation are still pending.
