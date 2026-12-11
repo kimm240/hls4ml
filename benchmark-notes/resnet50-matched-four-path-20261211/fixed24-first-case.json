@@ -1,0 +1,25 @@
+{
+  "state": "completed",
+  "scope": "Full ResNet50 hls4ml fixed24 Csim on same COCO image as fixed32 experiment",
+  "start_utc": "2026-12-11T12:23:14.604285+00:00",
+  "limits": [
+    "CPU C simulation from prebuilt executable, not FPGA, RTL or cycle latency",
+    "one COCO train image without ImageNet class labels, no accuracy claim",
+    "fixed24 and fixed32 differ only in selected typedefs; executable hashes differ",
+    "shared host and 6 GiB per-process virtual memory cap"
+  ],
+  "input_sha256": "c88c5e046000c9a76eae0d75977d89ade5404fd8b7c15b3253a10349ec0535a6",
+  "name": "000000000009.jpg",
+  "executable_sha256": "d850f1aed2032e67d0c4525744fc131cadc758c7af7c2408072ec2dc2cea4a00",
+  "fixed32_seconds": 1537.1764183359992,
+  "fixed32_top1": 937,
+  "fixed32_max_abs_error": 0.005649400024414497,
+  "csim_seconds": 1657.3353127220034,
+  "exit_code": 0,
+  "fp32_top1": 937,
+  "fixed24_top1": 937,
+  "fixed24_max_abs_error": 0.72815192,
+  "fixed24_mean_abs_error": 0.08145580393306198,
+  "wall_seconds": 1657.3498531769947,
+  "finish_utc": "2026-12-11T12:50:51.954150+00:00"
+}
