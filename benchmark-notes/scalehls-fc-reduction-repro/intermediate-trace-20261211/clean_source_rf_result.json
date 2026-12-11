@@ -1,0 +1,29 @@
+{
+  "status": "finished",
+  "scope": "full RF with guard plus FC loop interchange, same RF model and weights; native correctness must pass before synthesis",
+  "opt_seconds": 121.95440973999939,
+  "opt_exit": 0,
+  "dce_seconds": 0.07341052099945955,
+  "dce_exit": 0,
+  "translate_seconds": 0.06812996799999382,
+  "translate_exit": 0,
+  "verifier_exit": 0,
+  "verification": {
+    "status": "completed",
+    "scope": "ScaleHLS whole RF generated C++, not RTL or FPGA",
+    "compile_exit": 0,
+    "compile_seconds": 24.324496118999377,
+    "real220": {
+      "matched": 2420,
+      "total": 2420,
+      "max_abs_error": 0,
+      "wall_seconds": 0.7413113850052468
+    },
+    "synthetic32": {
+      "matched": 352,
+      "total": 352,
+      "max_abs_error": 0,
+      "wall_seconds": 0.11376083199866116
+    }
+  }
+}
