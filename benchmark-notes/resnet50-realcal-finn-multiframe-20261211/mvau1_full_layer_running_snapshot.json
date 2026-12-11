@@ -1,0 +1,31 @@
+{
+  "state": "executing",
+  "start_utc": "2026-12-11T13:18:23.982419+00:00",
+  "scope": "One full 56x56 ResNet50 intermediate feature map through synthesized MVAU_hls_1 IP in XSim, compared with generic graph",
+  "limits": [
+    "one full layer and one input only, not full model validation",
+    "IP input weights supplied directly as stream, not connected weight streamer or AXI",
+    "one-image-calibrated graph, not matched-calibration build",
+    "analytical cycles and simulated node cycles exclude surrounding operations, transfers and FPGA timing closure",
+    "shared host and 6 GiB virtual-memory cap"
+  ],
+  "input_name": "bus.jpg",
+  "input_sha256": "714b8e8418122a6453c9b24492d45d4014ac75421f3174ef398515c1190c59e5",
+  "ip_path": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_codegen_legal_simd_20261211/work/code_gen_ipgen_MVAU_hls_1_f6cozww4/project_MVAU_hls_1/sol1/impl/ip",
+  "reference_graph_seconds": 16.13736713200342,
+  "full_input_shape": [
+    1,
+    56,
+    56,
+    64
+  ],
+  "full_output_shape": [
+    1,
+    56,
+    56,
+    64
+  ],
+  "full_input_sha256": "77764401074528b94575f3cc7bb9b78e31b500b3553f62a410432a4b99dbfa4a",
+  "analytical_cycles_full_layer": 12845056,
+  "prepare_seconds": 4.337226399999054
+}
