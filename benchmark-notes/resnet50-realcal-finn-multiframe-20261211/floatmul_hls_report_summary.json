@@ -1,0 +1,41 @@
+{
+  "scope": "one synthesized FINN ResNet50 float multiplication operator",
+  "report_sha256": "3fed449b8ed4df20babc6b2d8b86c4d1e7a16ef697f75f71df59301f96312b8d",
+  "target": "xczu7ev-ffvc1156-2-e",
+  "hls_version": "2024.2",
+  "target_clock_ns": "10.00",
+  "estimated_clock_ns": "7.016",
+  "reported_best_latency_cycles": "9",
+  "reported_worst_latency_cycles": "9",
+  "pipeline_ii": "1",
+  "hls_resources": {
+    "BRAM_18K": 0,
+    "DSP": 3,
+    "FF": 311,
+    "LUT": 489,
+    "URAM": 0
+  },
+  "device_resources": {
+    "BRAM_18K": 624,
+    "DSP": 1728,
+    "FF": 460800,
+    "LUT": 230400,
+    "URAM": 96
+  },
+  "finn_prior_analytical_node_resource_estimate": {
+    "BRAM_18K": 1,
+    "BRAM_efficiency": 0.001736111111111111,
+    "LUT": 0,
+    "URAM": 0,
+    "URAM_efficiency": 1,
+    "DSP": 0
+  },
+  "synthesis_wall_seconds": 42.03798375900078,
+  "limitations": [
+    "one operator, not whole model or post-route resource usage",
+    "nine cycles is HLS reported top invocation latency; do not interpret as full model or complete vector latency",
+    "no C/RTL cosimulation or numerical validation",
+    "HLS estimated clock is not post-route timing",
+    "FINN analytical estimate is not synthesis"
+  ]
+}
