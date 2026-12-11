@@ -1,0 +1,25 @@
+{
+  "state": "failed",
+  "scope": "Single real ResNet50 final float multiply node FINN XSim RTL simulation vs generic Python, three actual model intermediate tensors",
+  "node": "ElementwiseMul_hls_35",
+  "limits": [
+    "single operator only; not full model, board or post-route simulation",
+    "three inputs are not general correctness proof",
+    "timing includes only this layer and tool overhead",
+    "4 GiB per-process virtual memory cap may prevent simulation"
+  ],
+  "ip_path": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_codegen_legal_simd_20261211/work/code_gen_ipgen_ElementwiseMul_hls_35_00819mh6/project_ElementwiseMul_hls_35/sol1/impl/ip",
+  "input_names": [
+    "MatMul_53_out0",
+    "Mul_35_param0"
+  ],
+  "output_name": "Mul_35_out0",
+  "prepare_seconds": 6.135868956000195,
+  "rtlsim_so": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_floatmul_rtlsim_20261211/work/rtlsim_ElementwiseMul_hls_35_1vii5ibm/xsim.dir/ElementwiseMul_hls_35/xsimk.so",
+  "cases": [],
+  "current_case": "bus.jpg",
+  "error": "RuntimeError('libxv_simulator_kernel.so: cannot open shared object file: No such file or directory')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_floatmul_rtlsim_20261211/run.py\", line 29, in <module>\n    t=time.monotonic();inst.execute_node(ctx,m.graph);ssec=time.monotonic()-t;got=np.asarray(ctx[node.output[0]])\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/custom_op/fpgadataflow/hls/elementwise_binary_hls.py\", line 846, in execute_node\n    sim = self.get_rtlsim()\n          ^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/custom_op/fpgadataflow/hwcustomop.py\", line 190, in get_rtlsim\n    sim = finnxsi.load_sim_obj(sim_base, sim_rel, tracefile)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/src/finn/xsi/__init__.py\", line 116, in wrapper\n    return getattr(_adapter_module, name)(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/finn_xsi/finn_xsi/adapter.py\", line 166, in load_sim_obj\n    sim = SimEngine(\n          ^^^^^^^^^^\n  File \"/home/user/ai-toolchain-benchmark-20261208/finn/finn_xsi/finn_xsi/sim_engine.py\", line 30, in __init__\n    top = xsi.Design(xsi.Kernel(kernel), design, wdb, xsim_dir)\n                     ^^^^^^^^^^^^^^^^^^\nRuntimeError: libxv_simulator_kernel.so: cannot open shared object file: No such file or directory\n",
+  "elapsed_seconds": 13.397135109000374,
+  "finish_utc": "2026-12-11T11:29:08.500717+00:00"
+}
