@@ -1,0 +1,31 @@
+DSE_DIAG_BAND index=0 applied=1 changed=1
+/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_dse_diagnostic_stronger_20261211/mixed_imperfect.mlir:14:18: remark: guard rejected non-arithmetic or effectful boundary operation
+      %initial = affine.load %out[%c, 0] : memref<8x128xi32>
+                 ^
+/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_dse_diagnostic_stronger_20261211/mixed_imperfect.mlir:14:18: note: see current operation: %0 = affine.load %arg0[%arg1, 0] {partition_indices = [0, 0], timing = #hls.t<0 -> 2, 2, 1>} : memref<8x128xi32>
+DSE_DIAG_BAND index=1 applied=0 changed=0
+/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_dse_diagnostic_stronger_20261211/mixed_imperfect.mlir:2:3: remark: skipping DSE after unsafe loop; restored original function
+  func.func @prefix(%out: memref<8x128xi32>) {
+  ^
+/home/user/ai-toolchain-benchmark-20261208/rf/scalehls_dse_diagnostic_stronger_20261211/mixed_imperfect.mlir:2:3: note: see current operation: 
+func.func @prefix(%arg0: memref<8x128xi32>) attributes {resource = #hls.r<lut=0, dsp=0, bram=0>, timing = #hls.t<0 -> 4150, 4150, 4150>, top_func} {
+  %c100_i32 = arith.constant {timing = #hls.t<0 -> 0, 0, 0>} 100 : i32
+  affine.for %arg1 = 0 to 8 {
+    %0 = arith.index_cast %arg1 {timing = #hls.t<0 -> 0, 0, 0>} : index to i32
+    %1 = arith.muli %0, %c100_i32 {timing = #hls.t<0 -> 0, 0, 0>} : i32
+    affine.for %arg2 = 0 to 128 {
+      %2 = arith.index_cast %arg2 {timing = #hls.t<0 -> 0, 0, 0>} : index to i32
+      %3 = arith.addi %1, %2 {timing = #hls.t<0 -> 0, 0, 0>} : i32
+      affine.store %3, %arg0[%arg1, %arg2] {partition_indices = [0, 0], timing = #hls.t<0 -> 1, 1, 1>} : memref<8x128xi32>
+    } {loop_info = #hls.l<flattenTripCount=128, iterLatency=1, minII=1>, parallel, timing = #hls.t<0 -> 130, 130, 130>}
+  } {loop_info = #hls.l<flattenTripCount=8, iterLatency=130, minII=130>, parallel, timing = #hls.t<0 -> 1042, 1042, 1042>}
+  affine.for %arg1 = 0 to 8 {
+    %0 = affine.load %arg0[%arg1, 0] {partition_indices = [0, 0], timing = #hls.t<0 -> 2, 2, 1>} : memref<8x128xi32>
+    affine.for %arg2 = 0 to 128 {
+      %1 = affine.load %arg0[%arg1, %arg2] {partition_indices = [0, 0], timing = #hls.t<0 -> 2, 2, 1>} : memref<8x128xi32>
+      %2 = arith.addi %1, %0 {timing = #hls.t<2 -> 2, 0, 0>} : i32
+      affine.store %2, %arg0[%arg1, %arg2] {partition_indices = [0, 0], timing = #hls.t<2 -> 3, 1, 1>} : memref<8x128xi32>
+    } {loop_info = #hls.l<flattenTripCount=128, iterLatency=3, minII=3>, parallel, timing = #hls.t<2 -> 388, 386, 386>}
+  } {loop_info = #hls.l<flattenTripCount=8, iterLatency=388, minII=388>, parallel, timing = #hls.t<1042 -> 4148, 3106, 3106>}
+  return {timing = #hls.t<4148 -> 4148, 0, 0>}
+}
