@@ -1,0 +1,149 @@
+diff --git a/allo/frontend/pytorch.py b/allo/frontend/pytorch.py
+index d832d5d..34fecac 100644
+--- a/allo/frontend/pytorch.py
++++ b/allo/frontend/pytorch.py
+@@ -849,7 +849,31 @@ class TorchBuilder:
+         if len(input_shape) == 4:
+             B, C, H, W = input_shape
+             B, C, Oh, Ow = out_shape
+-            K = kernel_size
++            pair = lambda x: (x, x) if isinstance(x, int) else tuple(x)
++            kernel_pair = pair(kernel_size)
++            stride_pair = kernel_pair if stride is None else pair(stride)
++            padding_pair = pair(padding)
++            if any(len(x) != 2 for x in (kernel_pair, stride_pair, padding_pair)):
++                raise NotImplementedError("avgpool2d expects two spatial dimensions")
++            if module.ceil_mode or module.divisor_override is not None:
++                raise NotImplementedError("avgpool2d ceil mode and divisor override are unsupported")
++            if padding_pair == (0, 0):
++                kh, kw = kernel_pair
++                sh, sw = stride_pair
++                name_id = self.get_unique_id("avgpool2d_rect")
++                dtype_name = self._resolve_dtype_name("avgpool2d")
++                dtype_obj = self._resolve_dtype_obj("avgpool2d")
++                self.composition.append(
++                    ("avgpool2d_rect", name_id,
++                     [dtype_obj, B, C, H, W, kh, kw, Oh, Ow, sh, sw])
++                )
++                return f'{node.name} = nn.avgpool2d_rect[{dtype_name}, {B}, {C}, {H}, {W}, {kh}, {kw}, {Oh}, {Ow}, {sh}, {sw}, "{name_id}"]({inp})'
++            if (not module.count_include_pad or kernel_pair[0] != kernel_pair[1]
++                    or stride_pair[0] != stride_pair[1] or padding_pair[0] != padding_pair[1]):
++                raise NotImplementedError("avgpool2d padding configuration is unsupported")
++            K = kernel_pair[0]
++            stride = stride_pair[0]
++            padding = padding_pair[0]
+             name_id = self.get_unique_id("avgpool2d")
+             dtype_name = self._resolve_dtype_name("avgpool2d")
+             dtype_obj = self._resolve_dtype_obj("avgpool2d")
+diff --git a/allo/library/__init__.py b/allo/library/__init__.py
+index 0488e0c..c53cfb9 100644
+--- a/allo/library/__init__.py
++++ b/allo/library/__init__.py
+@@ -36,6 +36,8 @@ from .nn import (
+     schedule_maxpool2d,
+     avgpool2d,
+     schedule_avgpool2d,
++    avgpool2d_rect,
++    schedule_avgpool2d_rect,
+     batchnorm2d,
+     schedule_batchnorm2d,
+     relu3d,
+@@ -76,6 +78,7 @@ KERNEL2SCHEDULE.update(
+         conv2d: schedule_conv2d,
+         maxpool2d: schedule_maxpool2d,
+         avgpool2d: schedule_avgpool2d,
++        avgpool2d_rect: schedule_avgpool2d_rect,
+         batchnorm2d: schedule_batchnorm2d,
+         relu3d: schedule_relu3d,
+         repeat_batch3d: schedule_repeat_batch3d,
+diff --git a/allo/library/nn.py b/allo/library/nn.py
+index f67ecb9..39d05b9 100644
+--- a/allo/library/nn.py
++++ b/allo/library/nn.py
+@@ -353,6 +353,25 @@ def avgpool2d[
+     return Z
+ 
+ 
++def avgpool2d_rect[
++    Ty, B, C, H, W, Kh, Kw, Oh, Ow, Sh, Sw
++](inp: "Ty[B, C, H, W]",) -> "Ty[B, C, Oh, Ow]":
++    # The frontend only selects this implementation for zero padding.
++    Z: Ty[B, C, Oh, Ow]
++    for batch, c, oh, ow in dsl.grid(B, C, Oh, Ow):
++        temp: Ty = 0.0
++        for kh, kw in dsl.grid(Kh, Kw):
++            temp += inp[batch, c, oh * Sh + kh, ow * Sw + kw]
++        Z[batch, c, oh, ow] = temp / (Kh * Kw)
++    return Z
++
++
++def schedule_avgpool2d_rect(s):
++    s.pipeline("avgpool2d_rect:c")
++    s.pipeline("avgpool2d_rect:ow")
++    return s
++
++
+ def schedule_avgpool2d(s):
+     s.pipeline("avgpool2d:c")
+     s.pipeline("avgpool2d:ow")
+diff --git a/tests/pytorch/test_avgpool2d_rect.py b/tests/pytorch/test_avgpool2d_rect.py
+new file mode 100644
+index 0000000..1deb424
+--- /dev/null
++++ b/tests/pytorch/test_avgpool2d_rect.py
+@@ -0,0 +1,55 @@
++import numpy as np
++import pytest
++import torch
++
++import allo
++
++
++@pytest.mark.parametrize(
++    "shape,kernel,stride",
++    [
++        ((1, 8, 1, 128), (1, 128), (1, 128)),
++        ((2, 3, 5, 8), (2, 3), (1, 2)),
++        ((1, 2, 6, 6), 2, 2),
++    ],
++)
++def test_avgpool2d_matches_pytorch(shape, kernel, stride):
++    torch.manual_seed(0)
++    model = torch.nn.Sequential(torch.nn.AvgPool2d(kernel, stride)).eval()
++    x = torch.randn(shape, dtype=torch.float32)
++    compiled = allo.frontend.from_pytorch(model, example_inputs=[x], target="llvm")
++    actual = np.asarray(compiled(x.numpy()))
++    expected = model(x).detach().numpy()
++    np.testing.assert_allclose(actual, expected, rtol=1e-5, atol=1e-6)
++
++
++def test_rejects_ceil_mode():
++    model = torch.nn.Sequential(torch.nn.AvgPool2d((2, 3), ceil_mode=True)).eval()
++    x = torch.randn((1, 1, 5, 8))
++    with pytest.raises(NotImplementedError, match="ceil mode"):
++        allo.frontend.from_pytorch(model, example_inputs=[x], target="llvm")
++
++
++@pytest.mark.parametrize(
++    "pool",
++    [
++        torch.nn.AvgPool2d((2, 3), divisor_override=2),
++        torch.nn.AvgPool2d((2, 3), padding=(1, 1)),
++        torch.nn.AvgPool2d(2, padding=1, count_include_pad=False),
++    ],
++)
++def test_rejects_unsupported_division_and_padding(pool):
++    model = torch.nn.Sequential(pool).eval()
++    x = torch.randn((1, 1, 5, 8))
++    with pytest.raises(NotImplementedError):
++        allo.frontend.from_pytorch(model, example_inputs=[x], target="llvm")
++
++
++def test_existing_square_pool_with_padding():
++    torch.manual_seed(1)
++    model = torch.nn.Sequential(torch.nn.AvgPool2d(2, stride=2, padding=1)).eval()
++    x = torch.randn((1, 2, 6, 6))
++    compiled = allo.frontend.from_pytorch(model, example_inputs=[x], target="llvm")
++    np.testing.assert_allclose(
++        np.asarray(compiled(x.numpy())), model(x).detach().numpy(), rtol=1e-5, atol=1e-6
++    )
