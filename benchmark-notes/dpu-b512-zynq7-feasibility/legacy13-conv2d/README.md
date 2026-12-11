@@ -1,0 +1,11 @@
+# RF ResNet on legacy Vitis AI 1.3 / DPU 3.3 B512
+
+The official `xilinx/vitis-ai-cpu:1.3.411` image was downloaded on 2026-12-11. Importing the Vitis AI 3-generated xmodel with the 1.3 compiler failed on unregistered `conv1d`. The original ONNX FP32 weights were copied into an equivalent PyTorch 2D convolution model (unit-height convolution). On 220 held-out inputs the original ONNX and this FP32 model differed by at most 3.8147e-6 over 2420 scores.
+
+The 1.3 quantizer calibrated the model using the existing calibration inputs and exported its own xmodel; its compiler successfully generated a 97,807 byte xmodel for the Zynq-7 DPUCZDX8G B512 arch.json. A graph inspection found 5 partitions: 19-op DPU partition, one CPU pool op, 6-op DPU partition, CPU output fix, and USER input. This is a heterogeneous partition, not a complete DPU-only implementation.
+
+Host quantizer evaluation, not compiled-DPU inference, on 220 held-out inputs: FP32 top-1 accuracy 63/220 (28.64%), quantized 45/220 (20.45%); FP32 and quantized predicted class agree 119/220 (54.09%), maximum score difference 20.7395. These small-sample metrics demonstrate substantial quantization change, not a general accuracy estimate. Quantization differs from the FINN integer model; scores and accelerator latency are not directly comparable.
+
+Recorded command wall times on the loaded remote PC: ONNX reference preparation 0.286 s, quantization/export including Docker startup 1.830 s, compiler including Docker startup 0.501 s, separate calibration + 220-input evaluation including Docker startup 2.368 s, graph inspection including Docker startup 0.394 s. These exclude agent development and image download; no agent development time is available. An initial evaluation attempt failed before Docker started because sudo authorization was absent; its 0.006 s is excluded from the successful retry.
+
+The DPU IP synthesis remains blocked by the 2024.2 tool's inability to decrypt the official old IP; Vitis AI compile success does not validate the hardware. No DPU inference, cycle-accurate latency, resource utilization or timing closure is claimed. The bundled scripts refer to the existing benchmark workspace under `/home/user/ai-toolchain-benchmark-20261208` and require its model, dataset and calibration files.
