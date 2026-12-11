@@ -1,0 +1,47 @@
+--- a/include/scalehls/Transforms/Explorer.h
++++ b/include/scalehls/Transforms/Explorer.h
+@@ -173,7 +173,8 @@
+ 
+   bool evaluateFuncPipeline(func::FuncOp func);
+   bool simplifyLoopNests(func::FuncOp func);
+-  bool optimizeLoopBands(func::FuncOp func, bool directiveOnly);
++  bool optimizeLoopBands(func::FuncOp func, bool directiveOnly,
++                         bool &unsafeLoop);
+   bool exploreDesignSpace(func::FuncOp func, bool directiveOnly,
+                           StringRef outputRootPath, StringRef csvRootPath);
+ 
+--- a/lib/Transforms/DesignSpaceExplore.cpp
++++ b/lib/Transforms/DesignSpaceExplore.cpp
+@@ -699,7 +699,9 @@
+ /// constraints will be picked as the final solution.
+ /// TODO: better handle variable bound kernels.
+ bool ScaleHLSExplorer::optimizeLoopBands(func::FuncOp func,
+-                                         bool directiveOnly) {
++                                         bool directiveOnly,
++                                         bool &unsafeLoop) {
++  unsafeLoop = false;
+   LLVM_DEBUG(llvm::dbgs() << "----------\nStage2: Apply loop perfection, loop "
+                              "order opt, and remove variable loop bound...\n";);
+ 
+@@ -713,8 +715,7 @@
+     auto &band = targetBands[i];
+     LLVM_DEBUG(llvm::dbgs() << "Loop band " << i << ": ";);
+     if (!applyAffineLoopPerfection(band)) {
+-      func->setAttr("scalehls.experimental_unsafe_band",
+-                    UnitAttr::get(func.getContext()));
++      unsafeLoop = true;
+       return false;
+     }
+ 
+@@ -825,8 +826,9 @@
+ 
+   // Optimize loop bands by loop perfection, loop order permutation, and loop
+   // rectangularization.
+-  if (!optimizeLoopBands(func, directiveOnly)) {
+-    if (!func->hasAttr("scalehls.experimental_unsafe_band"))
++  bool unsafeLoop = false;
++  if (!optimizeLoopBands(func, directiveOnly, unsafeLoop)) {
++    if (!unsafeLoop)
+       return false;
+     func.getBody().takeBody((*snapshot).getBody());
+     func->setAttrs((*snapshot)->getAttrs());
