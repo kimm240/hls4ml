@@ -1,0 +1,13 @@
+{
+  "state": "completed",
+  "scope": "instrumented experimental DSE to record band mutation before rollback",
+  "limitations": [
+    "experimental rollback; unverified semantics and coverage",
+    "clean project source build with prebuilt MLIR dependencies",
+    "semantic verification required"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 289.539136622996,
+  "scalehls-diag-opt_sha256": "5f2991d2655a67c75a5dd824f863d54594ed7995fb2be1f14afc5fffbae92554",
+  "scalehls-diag-translate_sha256": "8df1f6cb0f68a1952a1b828ce859eb4f484b5163ade6daf01518709b74f4ba4c"
+}
