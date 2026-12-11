@@ -26,3 +26,15 @@ The initial conversion failure and resumed intermediate results are in `finn_con
 The matched-calibration FINN-rewritten QONNX graph was evaluated on all 32 inputs: its top-1 matched the original Brevitas fake-quant model on 32/32 and FP32 on 25/32. No full score vector was bit-exact; max absolute score difference vs Brevitas was 0.16801. These are host computations, not hardware accuracy or performance. See `run_matched_finn_rewrite_eval32.py` and `finn_rewrite_eval32_result.json`.
 
 The separate full-model hls4ml Csim run completed its first shared image (`000000000009.jpg`): its top-1 and FP32 both were index 937, max/mean absolute logit error 0.00565/0.000694, using the 57 widened fixed<32,12> typedefs. The prebuilt Csim process took 1,537.18 s on the shared CPU; this is neither FPGA latency nor directly comparable to the FP32 engine's runtime, and excludes prior compilation. Three further images are pending. See `hls4ml_coco4_checkpoint.json` and `run_hls4ml_coco4_fixed32.py`.
+
+For the first shared image only (`000000000009.jpg`, identical input hash), the following results are available. All times are CPU-host timings of different execution engines, not FPGA speed comparisons.
+
+| Path | Precision / execution | Top-1 index | Maximum score difference | Host time |
+|---|---|---:|---:|---:|
+| FP32 ONNX Runtime | FP32 CPU | 937 | reference | 0.069 s |
+| Vitis AI | INT8 host fake-quant | 937 | 0.522 vs FP32 PyTorch | 0.627 s |
+| Brevitas | INT8 host fake-quant | 937 | 0.634 vs FP32 PyTorch | 0.371 s |
+| FINN rewritten graph | INT8 QONNX CPU | 937 | 0.0651 vs Brevitas | 9.339 s |
+| hls4ml | partially widened fixed<32,12> Csim | 937 | 0.00565 vs FP32 ONNX | 1,537.18 s |
+
+This single-input table neither measures classification accuracy nor compares identical arithmetic precision, and it includes no FPGA execution, placement/routing, or agent development time. Quantized score differences use their indicated baselines. Container limits, implementation overhead, host load and one-off setup differ.
