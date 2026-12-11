@@ -1,0 +1,45 @@
+{
+  "state": "completed",
+  "scope": "one resized COCO128 image; HLS C-simulation raw heads vs FP32 ONNX Runtime; CPU ONNX decode and class-aware NMS; no ground-truth accuracy or FPGA performance",
+  "confidence_threshold": 0.25,
+  "nms_iou_threshold": 0.45,
+  "matching_iou_threshold": 0.5,
+  "reference_detections": [
+    {
+      "class": 50,
+      "score": 0.5135433077812195,
+      "xyxy": [
+        259.495849609375,
+        308.4947509765625,
+        589.0789184570312,
+        643.0342407226562
+      ]
+    }
+  ],
+  "hls_detections": [
+    {
+      "class": 50,
+      "score": 0.5127283334732056,
+      "xyxy": [
+        259.4886474609375,
+        308.5640869140625,
+        589.0757446289062,
+        643.0418090820312
+      ]
+    }
+  ],
+  "matched_pairs": [
+    {
+      "reference_index": 0,
+      "hls_index": 0,
+      "iou": 0.9997386546691165,
+      "score_abs_difference": 0.000814974308013916
+    }
+  ],
+  "reference_count": 1,
+  "hls_count": 1,
+  "matched_count": 1,
+  "reference_unmatched": 0,
+  "hls_unmatched": 0,
+  "wall_seconds": 0.04775959000107832
+}
