@@ -1,0 +1,7 @@
+# Queued matched integer RF: fresh 220-input HLS C simulation
+
+A separate copy of the queued `hls4ml_rf_static_integer_retry_20261214` firmware and test fixtures was compiled and executed with Vitis HLS 2024.2 C simulation. All 2,420 integer scores matched the 220 input/reference fixture exactly; process exit was 0. Wall time was 62.68 s including tool startup and C compilation on a shared host. `diff -rq` found no differences between all firmware files of the simulation copy and the still-queued synthesis project after the run. The input and reference SHA-256 values match the previously published identity manifest. This establishes fresh host C simulation for that source snapshot, not FPGA RTL, synthesis, timing, or board execution.
+
+The generated `build_prj.tcl` wraps `config_array_partition -maximum_size 4096` in `catch`. Vitis HLS 2024.2 logged `HLS 200-101` unknown option for that command and continued to successful C simulation. The requested setting was therefore not established by this run; its possible effect on later synthesis must be checked in the full synthesis log and reports. No automatic substitution for the obsolete option was made.
+
+Remote evidence: `rf/hls4ml_rf_static_integer_recheck220_20261214/{csim.log,csim_time.txt,result.json,exit.txt,launch.sh}` and `rf/hls4ml_rf_static_integer_retry_20261214/source_identity.json`. Reference fixture inputs and scores are the existing same-integer RF benchmark, and the run compares all values, not just top-1. The synthesis and conditional RTL co-simulation remain queued.
