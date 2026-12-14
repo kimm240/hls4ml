@@ -1,0 +1,43 @@
+{
+  "scope": "one-image corrected testbench linked to prior scalar host library; printed decimal tolerance; not HLS C simulation, RTL or FPGA",
+  "rtol": 1e-05,
+  "atol": 1e-05,
+  "heads": [
+    {
+      "head": 0,
+      "values": 1632000,
+      "within_tolerance": 1632000,
+      "max_abs": 5.04470825202219e-05
+    },
+    {
+      "head": 1,
+      "values": 408000,
+      "within_tolerance": 408000,
+      "max_abs": 5.015258789065058e-05
+    },
+    {
+      "head": 2,
+      "values": 102000,
+      "within_tolerance": 102000,
+      "max_abs": 4.859313964900025e-05
+    }
+  ],
+  "diagnostic_heads": [
+    {
+      "head": 0,
+      "values": 1632000,
+      "within_tolerance": 1632000
+    },
+    {
+      "head": 1,
+      "values": 408000,
+      "within_tolerance": 408000
+    },
+    {
+      "head": 2,
+      "values": 102000,
+      "within_tolerance": 102000
+    }
+  ],
+  "passed": true
+}
