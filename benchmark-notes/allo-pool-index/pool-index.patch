@@ -1,0 +1,71 @@
+diff --git a/allo/library/nn.py b/allo/library/nn.py
+index f67ecb9..0106eeb 100644
+--- a/allo/library/nn.py
++++ b/allo/library/nn.py
+@@ -3,6 +3,7 @@
+ # pylint: disable=used-before-assignment, unsubscriptable-object, unsupported-assignment-operation, chained-comparison
+ 
+ from .. import dsl
++from ..ir.types import index
+ from .systolic import systolic
+ 
+ 
+@@ -322,8 +323,8 @@ def maxpool2d[
+     for batch, c, oh, ow in dsl.grid(B, C, Oh, Ow):
+         max_val: Ty = -1000000000000.0
+         for kh, kw in dsl.grid(K, K):
+-            h_pos: Ty = oh * S + kh - Pd
+-            w_pos: Ty = ow * S + kw - Pd
++            h_pos: index = oh * S + kh - Pd
++            w_pos: index = ow * S + kw - Pd
+             if h_pos >= 0 and h_pos < H and w_pos >= 0 and w_pos < W:
+                 new_max: Ty = max(max_val, inp[batch, c, h_pos, w_pos])
+                 max_val = new_max
+@@ -345,8 +346,8 @@ def avgpool2d[
+     for batch, c, oh, ow in dsl.grid(B, C, Oh, Ow):
+         temp: Ty = 0.0
+         for kh, kw in dsl.grid(K, K):
+-            h_pos: Ty = oh * S + kh - Pd
+-            w_pos: Ty = ow * S + kw - Pd
++            h_pos: index = oh * S + kh - Pd
++            w_pos: index = ow * S + kw - Pd
+             if h_pos >= 0 and h_pos < H and w_pos >= 0 and w_pos < W:
+                 temp += inp[batch, c, h_pos, w_pos]
+         Z[batch, c, oh, ow] = temp / (K * K)
+diff --git a/tests/test_pool_spatial_index.py b/tests/test_pool_spatial_index.py
+new file mode 100644
+index 0000000..8848771
+--- /dev/null
++++ b/tests/test_pool_spatial_index.py
+@@ -0,0 +1,31 @@
++import numpy as np
++import pytest
++
++import allo
++from allo.ir.types import float16, float32
++from allo.library.nn import avgpool2d, maxpool2d
++
++
++@pytest.mark.parametrize("dtype,numpy_dtype", [(float16, np.float16), (float32, np.float32)])
++@pytest.mark.parametrize("op", [avgpool2d, maxpool2d], ids=["avgpool", "maxpool"])
++@pytest.mark.parametrize("wide", [True, False], ids=["wide", "padded"])
++def test_pool_coordinate_independent_of_data_type(dtype, numpy_dtype, op, wide):
++    h, w, kernel, stride, pad = (1, 2051, 1, 1, 0) if wide else (4, 5, 3, 1, 1)
++    x = np.zeros((1, 1, h, w), dtype=numpy_dtype)
++    if wide:
++        x[0, 0, 0, 2048] = 1
++        x[0, 0, 0, 2049] = 2
++    else:
++        x[0, 0] = np.arange(h * w, dtype=numpy_dtype).reshape(h, w) / 4
++    oh = (h + 2 * pad - kernel) // stride + 1
++    ow = (w + 2 * pad - kernel) // stride + 1
++    sch = allo.customize(op, instantiate=[dtype, 1, 1, h, w, kernel, oh, ow, stride, pad])
++    actual = sch.build(target="llvm")(x)
++    pad_value = 0 if op is avgpool2d else -np.inf
++    xx = np.pad(x, ((0, 0), (0, 0), (pad, pad), (pad, pad)), constant_values=pad_value)
++    expected = np.empty((1, 1, oh, ow), dtype=numpy_dtype)
++    for i in range(oh):
++        for j in range(ow):
++            window = xx[0, 0, i * stride:i * stride + kernel, j * stride:j * stride + kernel]
++            expected[0, 0, i, j] = window.mean() if op is avgpool2d else window.max()
++    np.testing.assert_allclose(actual, expected, rtol=1e-3, atol=1e-3)
