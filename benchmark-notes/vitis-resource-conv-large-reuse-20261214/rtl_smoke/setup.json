@@ -1,0 +1,8 @@
+{
+  "scope": "single RF48 6-input 8-output Vitis resource Conv2D candidate kernel smoke test",
+  "limits": [
+    "small layer case only, not whole RF model",
+    "C/RTL simulation is not board execution or place and route"
+  ],
+  "header_sha256": "a01e82e3112f3a90e4945440ad16a4050b6aa026d47e4e7e7df278b2a19ebcfc"
+}
