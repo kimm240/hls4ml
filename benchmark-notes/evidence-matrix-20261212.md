@@ -177,3 +177,12 @@ An agent-adjusted Allo-generated full FP32 RF model, with five outer convolution
 ### ResNet-50 FINN stitched Verilator: build and runtime retry
 
 A separate Verilator build finished after 22,137.26 s shared-host wall time but its first smoke could not load two floating-point-model dependencies. After selecting the matching Vitis libraries, the original driver failed on a missed timed event. An event-aware replacement passed 200 idle clock cycles with five scheduled events; a one-input full-model run has started after a 266-file memory-manifest check. This wrapper uses floating-point surrogates and the Xilinx C model; the idle smoke does not prove numerical or timing equivalence. No completed full-model inference, resource fit, FPGA timing or board result is established. [Failure details, fixes and running driver](experiments/resnet50-verilator-event-retry-20261214/).
+
+
+### YOLOv5n scalar-buffer host evaluation, 2026-12-14
+
+| Scope | FP32 ONNX CPU mAP50 / mAP50:95 | Scalar-buffer hls4ml host C++ mAP50 / mAP50:95 | Matched decoded output | Limit |
+|---|---:|---:|---:|---|
+| Same 96 COCO128 training-subset images | 0.558725 / 0.362032 | 0.558573 / 0.362324 | 205,632,000 / 205,632,000 values exact | Host execution and CPU decode/NMS; not held-out, RTL or FPGA validation. Fixed-point and FP32 differ. |
+
+Evaluation wall 17,718.63 s under concurrent workloads is host evaluation time, not FPGA latency or build time. Details and hashes: [YOLO scalar-buffer experiment](https://github.com/kimm240/hls4ml/blob/bench/yolo-zcu104-cap32-synth/benchmark-notes/experiments/yolov5n-scalar-same96-completed-20261214.md).
