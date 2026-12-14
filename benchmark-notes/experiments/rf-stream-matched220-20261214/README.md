@@ -1,0 +1,7 @@
+# 220-input matched FP32 RF stream testbench
+
+The [generator](prepare.py) builds a stream-packed hls4ml testbench using the same 220 RF inputs and FP32 reference scores as the agent-adjusted Allo RTL run; it transposes inputs from NCHW to NHWC. The [manifest](manifest.json) records input, reference and testbench hashes. Model weights and inputs are not redistributed. The generated testbench calls the full model 220 times and checks all 2,420 scores with absolute tolerance 1e-4 and top-1 agreement.
+
+The generated testbench was compiled and linked to the existing hls4ml stream shared library on the host. It passed with maximum absolute error 4.529953e-6, 374 exact scores, 220/220 matching top-1 and zero errors; [output](run.log). Compile and host-run wall times were 1.11 s and 0.02 s on a shared host; they are not FPGA latency. The firmware of that library's project and the earlier synthesized stream project had no differences under `diff -qr --exclude='*.so' --exclude='*.o'` at preparation time.
+
+This is testbench preparation and host C++ validation, not a new 220-input RTL run. The earlier three-input stream RTL run is separate; its estimated resources exceeded the selected FPGA and its RTL report did not provide latency. The FP32 model differs from the integer board model. The script uses a run-specific absolute workspace path and requires the original data and generated source.
