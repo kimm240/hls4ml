@@ -19,3 +19,9 @@ A post-stitch file-existence scan found all 1,697 entries in `all_verilog_srcs.t
 ## Whole-design XSim elaboration
 
 XSim elaborated the complete stitched RTL and emitted a 166 MiB `xsimk.so` shared library. This establishes elaboration, not a functional simulation result, device fit, or timing. The initial runtime environment omitted the Vivado shared-library path. While preparing a fix, an active launcher file was edited and inadvertently started duplicate elaboration; that duplicate was stopped, while the original completed library and logs were retained. A separate job is queued with the corrected `LD_LIBRARY_PATH` and the existing compiled library. Whether XSim can initialize and complete a single inference, and whether it agrees with QONNX, remains unverified.
+
+## 2026-12-14: compiled RTL execution and simulator speed probe
+
+After restart, a new process loaded the existing whole-design XSim snapshot and the Vivado simulator kernel and began the single-input RTL run. At the time of this observation it remained running and had not produced a functional result or reported full-model cycles.
+
+A separate session loaded the same snapshot, reset it and advanced 100 idle cycles without input stimulus in 0.786 s, about 127 idle cycles/s under shared load. Snapshot load took 4.64 s. This is simulator execution speed for a short idle interval, not inference latency, active-cycle speed, a whole-run estimate or device timing. Evidence: `resnet50_comparison/finn/realcal_full_rtlsim_idle_probe_20261214/result.json`. The active full simulation uses a separate process and snapshot.
