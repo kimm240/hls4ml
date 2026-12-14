@@ -1,0 +1,7 @@
+{
+  "scope": "same first 3 RF frames and PyTorch reference as Allo RTL test; input transposed to NHWC for hls4ml",
+  "nchw_input_sha256": "79ec72352449ef771ae4046f96be0a517bf4696221dd1573fa981ae1e6356ca8",
+  "nhwc_input_sha256": "5559de538e1282c86d7eaaf72c29d6c849e79f3025a2206a6d299e1816aaa9eb",
+  "reference_sha256": "69d221c18b53890bd9736bc50baea511d8e719ed3267025caf1376e0c6328742",
+  "testbench_sha256": "33a6bd1328dce4aabaf66ac6b43d40a6db811ab27d5e3fc6f64d7b036ff7fe1a"
+}
