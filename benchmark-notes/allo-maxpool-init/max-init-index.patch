@@ -1,0 +1,78 @@
+diff --git a/allo/library/nn.py b/allo/library/nn.py
+index f67ecb9..aa5cc55 100644
+--- a/allo/library/nn.py
++++ b/allo/library/nn.py
+@@ -3,6 +3,7 @@
+ # pylint: disable=used-before-assignment, unsubscriptable-object, unsupported-assignment-operation, chained-comparison
+ 
+ from .. import dsl
++from ..ir.types import int32, index
+ from .systolic import systolic
+ 
+ 
+@@ -320,13 +321,18 @@ def maxpool2d[
+     # https://pytorch.org/docs/stable/generated/torch.nn.MaxPool2d.html
+     Z: Ty[B, C, Oh, Ow]
+     for batch, c, oh, ow in dsl.grid(B, C, Oh, Ow):
+-        max_val: Ty = -1000000000000.0
++        max_val: Ty = 0
++        seen: int32 = 0
+         for kh, kw in dsl.grid(K, K):
+-            h_pos: Ty = oh * S + kh - Pd
+-            w_pos: Ty = ow * S + kw - Pd
++            h_pos: index = oh * S + kh - Pd
++            w_pos: index = ow * S + kw - Pd
+             if h_pos >= 0 and h_pos < H and w_pos >= 0 and w_pos < W:
+-                new_max: Ty = max(max_val, inp[batch, c, h_pos, w_pos])
+-                max_val = new_max
++                value: Ty = inp[batch, c, h_pos, w_pos]
++                if seen == 0:
++                    max_val = value
++                else:
++                    max_val = max(max_val, value)
++                seen = 1
+         Z[batch, c, oh, ow] = max_val
+     return Z
+ 
+diff --git a/tests/test_maxpool_initialization.py b/tests/test_maxpool_initialization.py
+new file mode 100644
+index 0000000..069f98a
+--- /dev/null
++++ b/tests/test_maxpool_initialization.py
+@@ -0,0 +1,36 @@
++import numpy as np
++import pytest
++
++import allo
++from allo.ir.types import float16, float32, int8, uint8
++from allo.library.nn import maxpool2d
++
++
++@pytest.mark.parametrize(
++    "dtype,numpy_dtype",
++    [(int8, np.int8), (uint8, np.uint8), (float16, np.float16), (float32, np.float32)],
++)
++@pytest.mark.parametrize("kernel,pad", [(1, 0), (3, 1)])
++def test_maxpool_type_safe_initialization(dtype, numpy_dtype, kernel, pad):
++    h, w = 4, 5
++    x = (np.arange(h * w).reshape(1, 1, h, w) * 3).astype(numpy_dtype)
++    if numpy_dtype is not np.uint8:
++        x = x - np.asarray(30, dtype=numpy_dtype)
++    if numpy_dtype is np.int8:
++        x[0, 0, 0, 0] = -128
++        x[0, 0, 3, 4] = 127
++    if numpy_dtype is np.uint8:
++        x[0, 0, 0, 0] = 0
++        x[0, 0, 3, 4] = 255
++    oh, ow = h + 2 * pad - kernel + 1, w + 2 * pad - kernel + 1
++    schedule = allo.customize(
++        maxpool2d, instantiate=[dtype, 1, 1, h, w, kernel, oh, ow, 1, pad]
++    )
++    actual = schedule.build(target="llvm")(x)
++    fill = -np.inf if np.issubdtype(numpy_dtype, np.floating) else np.iinfo(numpy_dtype).min
++    padded = np.pad(x, ((0, 0), (0, 0), (pad, pad), (pad, pad)), constant_values=fill)
++    expected = np.empty((1, 1, oh, ow), dtype=numpy_dtype)
++    for i in range(oh):
++        for j in range(ow):
++            expected[0, 0, i, j] = padded[0, 0, i:i+kernel, j:j+kernel].max()
++    np.testing.assert_array_equal(actual, expected)
