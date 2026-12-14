@@ -1,0 +1,59 @@
+{
+  "state": "passed",
+  "start_utc": "2026-12-14T02:56:21.920712+00:00",
+  "scope": "same RF FP32 weights and 220 inputs; batch 1 host CPU only",
+  "limits": [
+    "ORT Python API includes output allocation; ctypes includes Python to C transition and hls4ml bridge conversions",
+    "NCHW to NHWC transpose is precomputed and excluded",
+    "shared host was running other FPGA jobs; latency is not an isolated CPU benchmark",
+    "hls4ml generated C++ is software simulation, not FPGA latency",
+    "FP32 model differs from integer board model",
+    "not agent development time"
+  ],
+  "model_sha256": "3fe26cb226c1f7c1bfac3a161d1850ca84e61cc4c8f9e07ccd2a454f21323b9a",
+  "input_sha256": "211a964c7561d9ec0b2e369954396ec8ff0ab04a59c439cef0371b5966cddce4",
+  "shared_objects_sha256": {
+    "hls4ml_parallel": "b8a5f8160f5be167105539d696195294d91068ea2dd59fd0c939cddcc758ed0b",
+    "hls4ml_stream": "b51071a8f6e0f32f5475276a7d4fa814a085f6b1fdc72222f19caeefa55bec18"
+  },
+  "hostname": "user-A300AM4-TI5",
+  "processor": "x86_64",
+  "loadavg": [
+    6.0078125,
+    6.03955078125,
+    6.03173828125
+  ],
+  "thread_count": 1,
+  "samples": 220,
+  "warmup_per_backend": 10,
+  "backends": {
+    "onnxruntime": {
+      "median_ms": 0.027342,
+      "p05_ms": 0.024966,
+      "p95_ms": 0.034627549999999986,
+      "min_ms": 0.024496,
+      "max_ms": 0.216358,
+      "top1_vs_onnx": 220,
+      "max_abs_vs_onnx": 0.0
+    },
+    "hls4ml_parallel": {
+      "median_ms": 0.066896,
+      "p05_ms": 0.0623055,
+      "p95_ms": 0.07521595,
+      "min_ms": 0.061677,
+      "max_ms": 1.053456,
+      "top1_vs_onnx": 220,
+      "max_abs_vs_onnx": 5.7220458984375e-06
+    },
+    "hls4ml_stream": {
+      "median_ms": 0.1061855,
+      "p05_ms": 0.1016225,
+      "p95_ms": 0.11513349999999999,
+      "min_ms": 0.10047,
+      "max_ms": 0.124835,
+      "top1_vs_onnx": 220,
+      "max_abs_vs_onnx": 3.814697265625e-06
+    }
+  },
+  "finish_utc": "2026-12-14T02:56:21.996698+00:00"
+}
