@@ -25,3 +25,7 @@ A FINN ResNet-50 stitched-partition Verilator lint completed with exit code 0 in
 A matching default-configuration DSP48E2 test passed 1,024 cycles with 973 known P outputs and 874 output changes; the DSP58 test was strengthened to require activity and obtained the same counts. Both tests compare P, PCOUT and CARRYOUT. They exercise fixed controls and only one parameter configuration per primitive; they do not establish correctness for the full network or X/Z inputs.
 
 For DSP48E2, run the commands above with `make_dsp48e2_probe.py`, input `$VIVADO_ROOT/data/verilog/src/unisims/DSP48E2.v`, output `DSP48E2_probe.v`, and testbench `tb_dsp48e2.sv`. The expected marker is `TEST_PASS cycles=1024 known=973 changes=874`.
+
+## FINN-inspired parameter subset
+
+`tb_dsp58_finnparam.sv` and `tb_dsp48e2_finnparam.sv` additionally exercise configurations including `AMULTSEL=AD`, `AREG=1`, `BREG=2`, and a registered pre-adder, inspired by FINN's MVAU implementation. Each passed 1,024 cycles with 973 known outputs and 869 output changes. Run the same commands as above, choosing the appropriate FINN-inspired testbench. These are not a complete replica of every instantiated parameter, control trace or X/Z case in the network, so they do not establish full-design equivalence.
