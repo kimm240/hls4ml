@@ -13,3 +13,9 @@ Apply against the base commit with `git apply conv2d-index.patch`; patch SHA-256
 The written task specification-to-focused-verification interval was 154.21 s; it includes waiting and excludes earlier investigation. This agent had prior context, so it is not a fresh independent-agent development time. Host was shared with other experiments.
 
 Raw remote artifacts: `engines/allo-fp16-index-probe-20261214/result.json`, `engines/allo-index-fix-task-20261214/{result.json,pytest.log,pytest_baseline.log,verification.json,events.jsonl}`, and `engines/allo-index-fix-rf-20261214/result.json`. Before upstream contribution, extend shapes, strides, dilation, input types and backend coverage, verify the backend's index-width behavior and execute synthesis/RTL tests.
+
+## Native generated C++ and FPGA HLS validation in progress
+
+The original and fixed generic FP16 convolution C++ were each emitted by Allo and compiled with the Vitis floating-point model library. On 2,051 test outputs, the original produced one mismatch at position 2049 while the fixed version passed all values. Separate average-pool and max-pool generated C++ showed the same one baseline mismatch and all-pass results with their respective fixes. These are native C++ executions, not RTL or board results.
+
+Six matching HLS projects were prepared for xc7z020 at a requested 40 ns (convolution, average pool and max pool, each baseline and fixed). A guarded sequential job runs C simulation and synthesis for each, followed by fixed-version C/RTL co-simulation where synthesis succeeds. Baseline C simulation is expected to fail the functional test; this is tracked explicitly, not treated as a pass. No result from this HLS job is yet claimed. Remote artifacts: `engines/allo-index-rtl-validation-20261214/`.
