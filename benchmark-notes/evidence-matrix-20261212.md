@@ -186,3 +186,7 @@ A separate Verilator build finished after 22,137.26 s shared-host wall time but 
 | Same 96 COCO128 training-subset images | 0.558725 / 0.362032 | 0.558573 / 0.362324 | 205,632,000 / 205,632,000 values exact | Host execution and CPU decode/NMS; not held-out, RTL or FPGA validation. Fixed-point and FP32 differ. |
 
 Evaluation wall 17,718.63 s under concurrent workloads is host evaluation time, not FPGA latency or build time. Details and hashes: [YOLO scalar-buffer experiment](https://github.com/kimm240/hls4ml/blob/bench/yolo-zcu104-cap32-synth/benchmark-notes/experiments/yolov5n-scalar-same96-completed-20261214.md).
+
+### Integer RF hls4ml synthesis retry, 2026-12-14
+
+The full matched model on xc7z020, 40 ns, failed during RTL generation after 10,984.53 s wall with an HLS out-of-memory exception under a 32 GiB process address-space cap. No complete synthesis resource or latency result is available. A separate same-source 44 GiB retry and a port-reshape candidate are queued; neither is a completed result. [Failure evidence and retry](experiments/rf-hls4ml-integer-32g-oom-20261214.md).
