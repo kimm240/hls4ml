@@ -1,0 +1,11 @@
+# Allo narrow-integer max pooling initialization
+
+At Allo commit `cd4522690c49caea31ca34b6e1776768470902bb`, generic `maxpool2d` initializes its maximum with a very negative floating-point constant cast to tensor type. In an actual LLVM run using 8-bit signed and unsigned tensors, that conversion produced 127 and 255 respectively, so even a width-260, kernel-1 test returned the maximum representable value for all 260 outputs. A separate spatial-coordinate overflow issue also exists; fixing the coordinates alone did not fix this initialization error.
+
+The experimental [max-init.patch](max-init.patch) initializes from the first valid input element instead. In eight small LLVM tests covering signed/unsigned 8-bit and FP16/FP32, kernel 1 without padding and kernel 3 with padding, the baseline had 5 failures and 3 passes. The initialization-only candidate had 7 passes and one FP16 padded test failed with an LLVM JIT missing `__floattihf` symbol. This remaining failure is not a numerical mismatch result.
+
+The separate [max-init-index.patch](max-init-index.patch) combines initialization with index-typed spatial coordinates; all 8 tests passed. This is a combined candidate and must not be described as evidence that the initialization-only patch passed every test. Cases cover finite values and valid pooling windows; additional tests are needed for NaNs, infinities, unsupported empty windows, more shapes, precision types, and backends. No HLS synthesis, RTL, FPGA or full-model performance claim is made.
+
+Both patches apply to Allo commit `cd4522690c49caea31ca34b6e1776768470902bb`; SHA-256 of initialization-only patch is `9c9c157f70e7e4525d380ee9498e0c4e0566d999cf687b3af9c0636cf382a9bb`, and combined patch `8a15f57978f61530e8675d0cf05a8f5f1c09ea89743c5954f1e69e878269029b`. This archive is in the existing hls4ml benchmark fork because no Allo fork is connected; these are Allo patches and no PR was opened.
+
+The recorded specification-to-combined-test interval was 187.09 seconds, including waiting and after previous investigation. It is not a fresh independently assigned agent's full development time. Remote evidence: `engines/allo-int8-index-probe-20261214/{baseline,convfix,poolfix}.json` and `engines/allo-max-init-task-20261214/{baseline.log,candidate.log,combined.log,verification.json,events.jsonl}`.
