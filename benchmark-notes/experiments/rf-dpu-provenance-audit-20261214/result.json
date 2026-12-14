@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "xmodel_md5_matches_compiler_output": true,
+    "compiler_reports_two_dpu_subgraphs": true,
+    "compiler_reports_pool_on_cpu": true,
+    "newer_dpu_synthesis_unresolved_dsp48e2": true,
+    "older_dpu_vivado_decryption_failure": true,
+    "newer_compiler_rejects_isa0": true
+  },
+  "all_checks_passed": true,
+  "xmodel_md5": "5689726d16d9537a021523d2eecd43be",
+  "xmodel_sha256": "81d70cc5be0086e92f4121133838c22a0a2a277ceeedd5fa3d100b92f03e53ee",
+  "target": "DPUCZDX8G_CUSTOMIZED",
+  "dpu_kernel_names": [
+    "subgraph_SmallRFResNet__SmallRFResNet_Conv2d_head__22",
+    "subgraph_SmallRFResNet__SmallRFResNet_Linear_fc__79(TransferMatMulToConv2d)"
+  ],
+  "interpretation": "Compiler artifacts and failures only; no DPU runtime, FPGA fit, numerical equivalence, or latency established.",
+  "limitations": "DPU binaries and sources belong to different tool generations; independent fake-quant runs are not proof of compiled-xmodel accuracy."
+}
