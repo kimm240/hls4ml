@@ -25,3 +25,9 @@ XSim elaborated the complete stitched RTL and emitted a 166 MiB `xsimk.so` share
 After restart, a new process loaded the existing whole-design XSim snapshot and the Vivado simulator kernel and began the single-input RTL run. At the time of this observation it remained running and had not produced a functional result or reported full-model cycles.
 
 A separate session loaded the same snapshot, reset it and advanced 100 idle cycles without input stimulus in 0.786 s, about 127 idle cycles/s under shared load. Snapshot load took 4.64 s. This is simulator execution speed for a short idle interval, not inference latency, active-cycle speed, a whole-run estimate or device timing. Evidence: `resnet50_comparison/finn/realcal_full_rtlsim_idle_probe_20261214/result.json`. The active full simulation uses a separate process and snapshot.
+
+## Verilator portability preflight
+
+An independent Verilator 4.038 lint-only attempt on all 1697 stitched RTL sources failed before simulation: its parser reported unsupported parameterized classes in FINN's thresholding package and unsupported queue-related constructs in FIFO instrumentation, among subsequent syntax errors. This version cannot be used for this unmodified source set as attempted; it does not establish whether a current Verilator can simulate the design. No performance comparison or RTL correctness result follows from lint failure.
+
+A newer OSS CAD Suite download is staged in the project workspace, pinned to release 2026-12-13 and SHA-256 `801cfa9a4b8c506c978dd8d719d001bcf6255685eb883cd13ca13903eea90925`. Installation and a lint-only retry are queued; success is not yet known. The existing XSim run remains active. Remote evidence: `realcal_verilator_preflight_20261214/`, `realcal_verilator5_preflight_20261214/` and `engines/oss-cad-suite-20261213/`.
