@@ -1,0 +1,15 @@
+# Experimental ResNet-50 simulation stream driver
+
+This directory records an experiment, not a completed FPGA or full-network result. The whole-network Verilator build and the separate XSim run are still in progress. The prospective Verilator model uses restricted floating-point and DSP simulations whose whole-network equivalence is not established.
+
+`prepare.py` calls FINN's `prep_rtlsim_io_dict` on the same one-image input and stitched model used in the XSim attempt. It transposes NCHW to NHWC on CPU, writes 150,528 32-bit FLOAT32 words and verifies unpacking back to the input tensor. Expected output is 1,000 FLOAT32 words. The CPU QONNX reference and input artifacts live on the experiment machine; the script assumes the workspace layout under `/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/`. It does not itself run RTL.
+
+`driver.cpp` sends words using AXI-stream valid/ready, reads output while asserting ready, records simulation cycle count and has an idle-cycle watchdog. It assumes a 32-bit interface and uses a 40-cycle reset. It has not yet run against the full design. A five-word mock model injects input backpressure; data and order matched in a 9-cycle driver test. Reproduce this small test with Verilator:
+
+```sh
+verilator --cc --exe --build --top-module lint_top --timing -Wno-fatal mock.sv driver.cpp
+./obj_dir/Vlint_top input.hex output.hex 5 1000
+python3 -c 'from pathlib import Path; a=[int(x,16) for x in Path("input.hex").read_text().split()]; b=[int(x,16) for x in Path("output.hex").read_text().split()]; assert b==[x^0x5a5aa5a5 for x in a]; print("MOCK_PASS")'
+```
+
+`compare.py` unpacks the output via FINN, reports exact matches, maximum absolute error and top-1 versus the saved CPU reference. Self-tests using the reference encoded as output passed 1,000/1,000; a deliberately changed bit was detected (999/1,000). These are comparator tests, not RTL inference. A mismatch is recorded in the JSON `state`; the caller must inspect it rather than relying only on the exit code. Output throughput, resource utilization, physical timing, end-to-end latency and model accuracy cannot be inferred from these tests.
