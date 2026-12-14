@@ -5,7 +5,7 @@ wire [57:0] p_ref,p_new,pcout_ref,pcout_new;wire [3:0] carryout_ref,carryout_new
 always #5 clk=~clk;
 DSP58 reference(.A(a),.ACIN('0),.ALUMODE('0),.ASYNC_RST(rst),.B(b),.BCIN('0),.C(c),.CARRYCASCIN('0),.CARRYIN('0),.CARRYINSEL('0),.CEA1(ce),.CEA2(ce),.CEAD(ce),.CEALUMODE(ce),.CEB1(ce),.CEB2(ce),.CEC(ce),.CECARRYIN(ce),.CECTRL(ce),.CED(ce),.CEINMODE(ce),.CEM(ce),.CEP(ce),.CLK(clk),.D(d),.INMODE('0),.MULTSIGNIN('0),.NEGATE('0),.OPMODE(9'b000000101),.PCIN('0),.RSTA(rst),.RSTALLCARRYIN(rst),.RSTALUMODE(rst),.RSTB(rst),.RSTC(rst),.RSTCTRL(rst),.RSTD(rst),.RSTINMODE(rst),.RSTM(rst),.RSTP(rst),.ACOUT(),.BCOUT(),.CARRYCASCOUT(),.CARRYOUT(carryout_ref),.MULTSIGNOUT(),.OVERFLOW(),.P(p_ref),.PATTERNBDETECT(),.PATTERNDETECT(),.PCOUT(pcout_ref),.UNDERFLOW(),.XOROUT());
 DSP58_probe candidate(.A(a),.ACIN('0),.ALUMODE('0),.ASYNC_RST(rst),.B(b),.BCIN('0),.C(c),.CARRYCASCIN('0),.CARRYIN('0),.CARRYINSEL('0),.CEA1(ce),.CEA2(ce),.CEAD(ce),.CEALUMODE(ce),.CEB1(ce),.CEB2(ce),.CEC(ce),.CECARRYIN(ce),.CECTRL(ce),.CED(ce),.CEINMODE(ce),.CEM(ce),.CEP(ce),.CLK(clk),.D(d),.INMODE('0),.MULTSIGNIN('0),.NEGATE('0),.OPMODE(9'b000000101),.PCIN('0),.RSTA(rst),.RSTALLCARRYIN(rst),.RSTALUMODE(rst),.RSTB(rst),.RSTC(rst),.RSTCTRL(rst),.RSTD(rst),.RSTINMODE(rst),.RSTM(rst),.RSTP(rst),.ACOUT(),.BCOUT(),.CARRYCASCOUT(),.CARRYOUT(carryout_new),.MULTSIGNOUT(),.OVERFLOW(),.P(p_new),.PATTERNBDETECT(),.PATTERNDETECT(),.PCOUT(pcout_new),.UNDERFLOW(),.XOROUT());
-integer i,errors=0,known=0;reg [31:0] seed=32'h12345678;
+integer i,errors=0,known=0,changes=0;reg [57:0] lastp=0;reg [31:0] seed=32'h12345678;
 initial begin
  for(i=0;i<1024;i=i+1) begin
   @(negedge clk); rst=(i<16 || (i%179==0));ce=(i%11!=0);
@@ -15,13 +15,13 @@ initial begin
   seed=seed*32'd1664525+32'd1013904223;d=seed;
   @(posedge clk);#1;
   if(i>50) begin
-   if ((^p_ref)!==1'bx) known=known+1;
+   if ((^p_ref)!==1'bx) begin known=known+1; if (p_ref != lastp) changes=changes+1; lastp=p_ref; end
    if(p_ref !== p_new || pcout_ref !== pcout_new || carryout_ref !== carryout_new) begin
     $display("FAIL cycle=%0d ref=%h candidate=%h",i,p_ref,p_new);errors=errors+1;
    end
   end
  end
- if(errors!=0 || known<500) $fatal(1,"TEST_FAIL errors=%0d known=%0d",errors,known);
- $display("TEST_PASS cycles=1024 known=%0d",known);$finish;
+ if(errors!=0 || known<500 || changes<10) $fatal(1,"TEST_FAIL errors=%0d known=%0d",errors,known);
+ $display("TEST_PASS cycles=1024 known=%0d changes=%0d",known,changes);$finish;
 end
 endmodule
