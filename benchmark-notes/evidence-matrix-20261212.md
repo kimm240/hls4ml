@@ -116,3 +116,15 @@ On xc7z020-clg400-1 at requested 40 ns, stream HLS synthesis took 296.72 s wall 
 ### SmallCloudNet / BeaverCube cloud segmentation: eight exploratory labeled patches
 
 Same eight 32×32 CloudSEN12-derived ROIs and model weights, 8,192 labeled pixels. FP32 CPU: 79.49% pixel accuracy / 41.03% mean IoU; hls4ml fixed<16,6> host C simulation: 76.83% / 39.12%; hls4ml manually partially widened fixed<24,6> host C simulation: 79.47% / 40.93%; FINN synthetic-calibrated fake-quant CPU graph: 79.83% / 40.93%. These are host-only results, not FPGA execution. Different precisions and calibration, approximate preprocessing, unknown training overlap, only eight patches and 6,407/8,192 pixels from one class limit interpretation. Mean IoU includes classes with nonzero union. [Per-path comparison and limitations](https://github.com/kimm240/hls4ml/blob/bench/smallcloud-memory-architecture/benchmark-notes/smallcloud-zynq25/real8-allprecisions-labeled.md). The older whole-model SmallCloudNet HLS job has no terminal report and its process is missing; a guarded separate synthesis retry is queued, not completed. [Retry details](https://github.com/kimm240/hls4ml/blob/bench/smallcloud-memory-architecture/benchmark-notes/experiments/smallcloud-zynq25-retry-20261214.md).
+
+### Same integer RF board systems: build times and measurement scope
+
+These are the existing three whole routed PS/AXI/accelerator systems for the same integer RF model on Arty Z7-20, with 220 matched board inputs in the timing/source snapshot. Later runs compared 4,400 board inputs across the three systems; do not treat the 220-run build times as repeated or independently controlled measurements.
+
+| Path | Vivado synthesis wall time | Implementation through bitstream wall time | Agent development time |
+|---|---:|---:|---|
+| FINN | 212.103 s | 146.431 s | not recorded |
+| Direct Vitis HLS | 266.722 s | 113.448 s | not recorded |
+| Direct RTL | 277.574 s | 120.051 s | not recorded |
+
+Synthesis and implementation were separate commands on a shared host under different loads, and exclude model creation and previous HLS/RTL generation. Implementation time includes bitstream generation; these are not development times or comprehensive build totals. Whole-system LUT/FF/DSP/BRAM include infrastructure; architectures and buffering differ. Board nominal CPU/AXI timings include transfers and polling, exclude JTAG and pre/postprocessing; 650 MHz CPU and 25 MHz FPGA clocks and PMU were not independently calibrated, and caches/MMU were off. Remote source: `rf/same_board_three_path_system_summary_20261211.json`; see also [board comparison](https://github.com/kimm240/finn/blob/bench/finn-axi-stream-bridge/benchmark-notes/finn-axi-stream-bridge/real-integration/fresh4400/arm-cpu/final-4400-results.md). None of these times establishes hls4ml or DPU FPGA performance.
