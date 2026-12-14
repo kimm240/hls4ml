@@ -24,3 +24,6 @@ An HLS implementation run is queued behind a successful C/RTL co-simulation and 
 
 
 The co-simulation setup's C testbench phase also passed those 33 checks and XSim started; this marker alone is not the final RTL co-simulation result. The implementation run remains gated on the entire co-simulation passing.
+
+
+A separate 220-input C simulation is running using the saved PyTorch FP32 outputs from the earlier square-pool experiment. The input and reference-output hashes were checked against the earlier run before execution; testbench and preparation code are `tb220.cpp` and `prepare220.py`. This is host C simulation, not 220 RTL or board inferences. The scripts use local absolute paths and the data are not included in this branch.
