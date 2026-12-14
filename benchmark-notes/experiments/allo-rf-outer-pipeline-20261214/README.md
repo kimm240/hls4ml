@@ -6,7 +6,7 @@ This is an agent-guided change to generated HLS C++, not an Allo upstream fix or
 
 The original run remains active. In its completed first convolution loop, Vitis HLS 2024.2 logged memory-port-limited stores to array `v3` at `kernel.cpp:91` (HLS 200-885), followed by target II 1 / final II 64 for `l_cout`. That loop's scheduling alone took 837.73 s. The report is partial; the complete original design is not yet synthesized.
 
-The agent-generated alternative leaves computations and data unchanged at C++ level. Its C simulation passed 33 output-score checks at tolerance 1e-4 (16.93 s wall time on a shared host; original C simulation 15.20 s). This is not RTL validation. Its partial synthesis report for the first transformed loop reports II 3, but the loop structure changed, so these II values do not alone establish end-to-end speedup.
+The agent-generated alternative leaves computations and data unchanged at C++ level. Its C simulation passed 33 output-score checks across three inputs at tolerance 1e-4 (16.93 s wall time on a shared host; original C simulation 15.20 s). This is not RTL validation. Its partial synthesis report for the first transformed loop reports II 3, but the loop structure changed, so these II values do not alone establish end-to-end speedup.
 
 The alternative completed HLS synthesis and IP packaging in 85.00 s wall time on the shared host. The **pre-route HLS estimates** were latency 19,094 cycles (0.764 ms at the requested 40 ns), 42,227 LUT, 80,817 FF, 68 DSP and 133 BRAM18. They are estimates, not post-route use, timing closure, board execution, or C/RTL co-simulation results. The estimate is close enough to device capacity that physical implementation remains an open question. C/RTL co-simulation is running; RTL correctness and latency remain pending.
 
@@ -21,3 +21,6 @@ The original version was still running after more than 78 minutes when the alter
 
 
 An HLS implementation run is queued behind a successful C/RTL co-simulation and checks for the co-simulation output directory before starting. It has not run yet; no post-route resource or timing result is available.
+
+
+The co-simulation setup's C testbench phase also passed those 33 checks and XSim started; this marker alone is not the final RTL co-simulation result. The implementation run remains gated on the entire co-simulation passing.
