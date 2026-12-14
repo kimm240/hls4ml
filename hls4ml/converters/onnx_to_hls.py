@@ -72,6 +72,13 @@ def get_input_shape(graph, node):
             # then try global input.
             vals = [x for x in graph.input if x.name == inp]
         if not vals:
+            # ONNX initializers may legitimately be absent from graph inputs
+            # and value_info. Their TensorProto already contains their shape.
+            initializer = next((x for x in graph.initializer if x.name == inp), None)
+            if initializer is not None:
+                if initializer.dims:
+                    rv.append(list(initializer.dims))
+                continue
             raise RuntimeError(f'Could not find the shape for input {inp}')
         dim = list(d.dim_value for d in vals[0].type.tensor_type.shape.dim)
         if dim:
