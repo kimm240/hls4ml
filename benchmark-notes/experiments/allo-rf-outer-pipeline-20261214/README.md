@@ -49,7 +49,7 @@ On the remote AMD Ryzen 7 5700G, PyTorch 2.14.1 CPU, one pinned thread, 20 warmu
 This is a different x86 processor from the Zynq CPU. The FPGA number above is simulated core latency at an unverified requested clock and excludes transfers. Their boundaries and devices differ; do not present their ratio as a controlled CPU–FPGA speedup. Run code is `cpu_benchmark.py`; detailed results and individual call timings are on the remote PC in `engines/allo-rf-squarepool-fp32-cpu-benchmark-20261214/`.
 
 
-The separate 220-input HLS synthesis and IP packaging invocation took 92.30 s wall time under concurrent load. The subsequent C/RTL run has begun its testbench instrumentation and is not yet a passing result. The earlier 3-input version's implementation has reached global placement but has no final utilization or timing report yet.
+The separate 220-input HLS synthesis and IP packaging invocation took 92.30 s wall time under concurrent load. The subsequent C/RTL run has begun its testbench instrumentation and is not yet a passing result. The earlier 3-input version's implementation subsequently completed; see the post-route result below.
 
 ## Completed out-of-context implementation
 
