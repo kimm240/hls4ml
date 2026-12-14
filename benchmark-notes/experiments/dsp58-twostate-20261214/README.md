@@ -15,3 +15,7 @@ xsim dsp_probe --runall
 ```
 
 Expected marker for this specific probe: `TEST_PASS cycles=1024 known=973`. Logs and full-design lint trials are on the experiment machine under `/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/`. The separate full-network XSim run has not completed.
+
+## Whole-design preflight
+
+A FINN ResNet-50 stitched-partition Verilator lint completed with exit code 0 in 166.901 seconds using the floating-point surrogate and experimental locally transformed DSP58 and DSP48E2 device models. This was lint only: it does not demonstrate that a simulator compiles, runs, matches XSim, or yields valid latency. DSP48E2 and the actual network configurations have not yet been validated; X/Z behavior is deliberately not preserved. A separate simulator-build and idle-clock smoke test was launched afterward.
