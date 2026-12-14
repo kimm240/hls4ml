@@ -1,0 +1,59 @@
+{
+  "state": "passed",
+  "start_utc": "2026-12-14T02:35:25.643446+00:00",
+  "scope": "single scripted raw RF ONNX -> QONNX -> patched hls4ml -> host C simulation",
+  "stages": [
+    {
+      "name": "qonnx_transform",
+      "status": "passed",
+      "seconds": 0.4340810909998254
+    },
+    {
+      "name": "hls_config",
+      "status": "passed",
+      "seconds": 0.0016767090000939788
+    },
+    {
+      "name": "hls_convert",
+      "status": "passed",
+      "seconds": 0.037811731001056614
+    },
+    {
+      "name": "hls_write",
+      "status": "passed",
+      "seconds": 0.028244813000128488
+    },
+    {
+      "name": "host_compile",
+      "status": "passed",
+      "seconds": 16.773397011998895
+    },
+    {
+      "name": "host_csim_220",
+      "status": "passed",
+      "seconds": 0.01659796200146957
+    }
+  ],
+  "limits": [
+    "experimental three hls4ml changes and QONNX AveragePool patch",
+    "graph inputs/outputs limited to this single fixed-shape model",
+    "channels-last transform and Gemm lowering are compiler steps, not unmodified hls4ml",
+    "host C simulation is not RTL or FPGA execution",
+    "agent development time not independently measured"
+  ],
+  "raw_onnx_sha256": "3fe26cb226c1f7c1bfac3a161d1850ca84e61cc4c8f9e07ccd2a454f21323b9a",
+  "raw_initializers": 12,
+  "raw_value_info": 0,
+  "transformed_sha256": "4ae675f4ce56ecf9de5e04321c86f9a62567f4f14047670959c0b545027f1158",
+  "comparison": {
+    "samples": 220,
+    "scores": 2420,
+    "top1_agreement": 220,
+    "exact_scores": 434,
+    "max_abs_error": 5.7220458984375e-06,
+    "mean_abs_error": 3.0393559313779406e-07
+  },
+  "generated_cpp_sha256": "a84457e80bcaad2b1272ee8bee0a46fde4c1ae1289d3e95ba44f6cb99000a13c",
+  "wall_seconds": 17.303412582999954,
+  "finish_utc": "2026-12-14T02:35:42.947100+00:00"
+}
