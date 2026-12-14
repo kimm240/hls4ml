@@ -1,0 +1,47 @@
+--- a/kernel.cpp
++++ b/kernel.cpp
+@@ -34,7 +34,7 @@
+ ) {	// L14
+   l_S_batch_cout_oh_ow_0_batch: for (int batch = 0; batch < 1; batch++) {	// L16
+     l_cout: for (int cout = 0; cout < 8; cout++) {	// L17
+-    #pragma HLS pipeline II=1
++    #pragma HLS pipeline off
+       l_oh: for (int oh = 0; oh < 1; oh++) {	// L18
+         l_ow: for (int ow = 0; ow < 128; ow++) {	// L19
+         #pragma HLS pipeline II=1
+@@ -121,7 +121,7 @@
+ ) {	// L105
+   l_S_batch_cout_oh_ow_0_batch1: for (int batch1 = 0; batch1 < 1; batch1++) {	// L107
+     l_cout1: for (int cout1 = 0; cout1 < 8; cout1++) {	// L108
+-    #pragma HLS pipeline II=1
++    #pragma HLS pipeline off
+       l_oh1: for (int oh1 = 0; oh1 < 1; oh1++) {	// L109
+         l_ow1: for (int ow1 = 0; ow1 < 128; ow1++) {	// L110
+         #pragma HLS pipeline II=1
+@@ -208,7 +208,7 @@
+ ) {	// L196
+   l_S_batch_cout_oh_ow_0_batch2: for (int batch2 = 0; batch2 < 1; batch2++) {	// L198
+     l_cout2: for (int cout2 = 0; cout2 < 8; cout2++) {	// L199
+-    #pragma HLS pipeline II=1
++    #pragma HLS pipeline off
+       l_oh2: for (int oh2 = 0; oh2 < 1; oh2++) {	// L200
+         l_ow2: for (int ow2 = 0; ow2 < 128; ow2++) {	// L201
+         #pragma HLS pipeline II=1
+@@ -295,7 +295,7 @@
+ ) {	// L287
+   l_S_batch_cout_oh_ow_0_batch3: for (int batch3 = 0; batch3 < 1; batch3++) {	// L289
+     l_cout3: for (int cout3 = 0; cout3 < 8; cout3++) {	// L290
+-    #pragma HLS pipeline II=1
++    #pragma HLS pipeline off
+       l_oh3: for (int oh3 = 0; oh3 < 1; oh3++) {	// L291
+         l_ow3: for (int ow3 = 0; ow3 < 128; ow3++) {	// L292
+         #pragma HLS pipeline II=1
+@@ -382,7 +382,7 @@
+ ) {	// L378
+   l_S_batch_cout_oh_ow_0_batch4: for (int batch4 = 0; batch4 < 1; batch4++) {	// L380
+     l_cout4: for (int cout4 = 0; cout4 < 8; cout4++) {	// L381
+-    #pragma HLS pipeline II=1
++    #pragma HLS pipeline off
+       l_oh4: for (int oh4 = 0; oh4 < 1; oh4++) {	// L382
+         l_ow4: for (int ow4 = 0; ow4 < 128; ow4++) {	// L383
+         #pragma HLS pipeline II=1
