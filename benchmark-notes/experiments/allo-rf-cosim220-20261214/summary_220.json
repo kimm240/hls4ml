@@ -1,0 +1,17 @@
+{
+  "state": "completed",
+  "scope": "same 220 RF inputs; whole-model FP32 HLS RTL co-simulation; not board or physical timing",
+  "samples": 220,
+  "scores": 2420,
+  "rtl_exact_scores": 125,
+  "rtl_top1_matches_reference": 220,
+  "max_abs_error": 7.62939453e-06,
+  "mean_abs_error": 6.78954073e-07,
+  "reference_and_rtl_correct": 63,
+  "label_evidence": "Same top1 on every input; labels from heldout220; not over-the-air or independent training-test evaluation.",
+  "input_sha256": "211a964c7561d9ec0b2e369954396ec8ff0ab04a59c439cef0371b5966cddce4",
+  "reference_sha256": "da35a5ab0161bae0236996853a405c7b3aba8f700df451ab99e67445d8259e08",
+  "cosim_log_sha256": "7c6b5770f100f8975643899b4aa4a87fde86a0f090c8f58e108ee62ec1b0a49b",
+  "cosim_time": "real 19483.40\nuser 19525.50\nsys 10.29\n",
+  "updated_utc": "2026-12-14T07:24:38.204914+00:00"
+}
