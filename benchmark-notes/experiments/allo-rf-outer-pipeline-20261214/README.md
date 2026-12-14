@@ -8,7 +8,7 @@ The original run remains active. In its completed first convolution loop, Vitis 
 
 The agent-generated alternative leaves computations and data unchanged at C++ level. Its C simulation passed 33 output-score checks across three inputs at tolerance 1e-4 (16.93 s wall time on a shared host; original C simulation 15.20 s). This is not RTL validation. Its partial synthesis report for the first transformed loop reports II 3, but the loop structure changed, so these II values do not alone establish end-to-end speedup.
 
-The alternative completed HLS synthesis and IP packaging in 85.00 s wall time on the shared host. The **pre-route HLS estimates** were latency 19,094 cycles (0.764 ms at the requested 40 ns), 42,227 LUT, 80,817 FF, 68 DSP and 133 BRAM18. They are estimates, not post-route use, timing closure, board execution, or C/RTL co-simulation results. The estimate is close enough to device capacity that physical implementation remains an open question. C/RTL co-simulation is running; RTL correctness and latency remain pending.
+The alternative completed HLS synthesis and IP packaging in 85.00 s wall time on the shared host. The **pre-route HLS estimates** were latency 19,094 cycles (0.764 ms at the requested 40 ns), 42,227 LUT, 80,817 FF, 68 DSP and 133 BRAM18. They are estimates, not post-route use, timing closure, board execution, or C/RTL co-simulation results. The estimate is close enough to device capacity that physical implementation remains an open question. C/RTL co-simulation passed for the three test inputs; routed timing remains pending.
 
 ## Reproducibility
 
@@ -23,10 +23,15 @@ The original version was still running after more than 78 minutes when the alter
 An HLS implementation run is queued behind a successful C/RTL co-simulation and checks for the co-simulation output directory before starting. It has not run yet; no post-route resource or timing result is available.
 
 
-The co-simulation setup's C testbench phase also passed those 33 checks and XSim started; this marker alone is not the final RTL co-simulation result. The implementation run remains gated on the entire co-simulation passing.
+The complete C/RTL co-simulation passed, including the RTL simulation and C post-check; the implementation run started afterward.
 
 
 A separate 220-input C simulation completed using the saved PyTorch FP32 outputs from the earlier square-pool experiment. The input and reference-output hashes were checked against the earlier run before execution; testbench and preparation code are `tb220.cpp` and `prepare220.py`. This is host C simulation, not 220 RTL or board inferences. The scripts use local absolute paths and the data are not included in this branch.
 
 
 The 220-input C simulation passed: top-1 agreement with PyTorch was 220/220; 125/2,420 scores were exactly equal, maximum absolute error was 7.62939453e-6, mean absolute error was 6.78954073e-7, and no score exceeded 1e-4. Build plus C simulation took 58.27 s wall time under shared load. These are not FPGA inference times and do not extend the three-input RTL co-simulation to 220 samples.
+
+
+## Completed C/RTL co-simulation
+
+Vitis HLS 2024.2 XSim co-simulation passed all 33 output checks for three input frames at absolute tolerance 1e-4. The report gives Verilog transaction latency min/avg/max **19,064 cycles**, interval **19,065 cycles**, and total three-transaction execution **57,194 cycles**. At the requested 40 ns period, 19,064 cycles correspond nominally to **0.76256 ms per transaction**. This is RTL core simulation, not on-board end-to-end latency; the target clock has not yet been confirmed by routing. The complete co-simulation invocation took **315.04 s wall time** on the shared host, distinct from simulated inference latency. Artifacts: `forward/hls/sim/report/forward_cosim.rpt`, `cosim.log`, `cosim_time.txt` and `cosim_status.txt`. Implementation is running, with no routed result yet.
