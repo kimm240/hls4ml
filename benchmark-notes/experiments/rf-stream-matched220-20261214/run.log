@@ -1,0 +1,2 @@
+RESULT samples=220 scores=2420 exact=374 top1=220 max_abs=4.529953e-06 mean_abs=3.55620522e-07 errors=0
+TEST_PASS samples=220 scores=2420 tolerance=1e-4
