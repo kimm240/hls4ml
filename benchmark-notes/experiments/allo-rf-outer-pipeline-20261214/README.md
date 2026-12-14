@@ -8,7 +8,7 @@ The original run remains active. In its completed first convolution loop, Vitis 
 
 The agent-generated alternative leaves computations and data unchanged at C++ level. Its C simulation passed 33 output-score checks across three inputs at tolerance 1e-4 (16.93 s wall time on a shared host; original C simulation 15.20 s). This is not RTL validation. Its partial synthesis report for the first transformed loop reports II 3, but the loop structure changed, so these II values do not alone establish end-to-end speedup.
 
-The alternative completed HLS synthesis and IP packaging in 85.00 s wall time on the shared host. The **pre-route HLS estimates** were latency 19,094 cycles (0.764 ms at the requested 40 ns), 42,227 LUT, 80,817 FF, 68 DSP and 133 BRAM18. They are estimates, not post-route use, timing closure, board execution, or C/RTL co-simulation results. The estimate is close enough to device capacity that physical implementation remains an open question. C/RTL co-simulation passed for the three test inputs; routed timing remains pending.
+The alternative completed HLS synthesis and IP packaging in 85.00 s wall time on the shared host. The **pre-route HLS estimates** were latency 19,094 cycles (0.764 ms at the requested 40 ns), 42,227 LUT, 80,817 FF, 68 DSP and 133 BRAM18. They are estimates, not post-route use, timing closure, board execution, or C/RTL co-simulation results. The estimate is close enough to device capacity that physical implementation remains an open question. C/RTL co-simulation passed for the three test inputs; the out-of-context implementation has since completed.
 
 ## Reproducibility
 
@@ -20,7 +20,7 @@ No independent agent development duration was measured for this modification; se
 The original version was still running after more than 78 minutes when the alternative finished; it had not produced a complete report, so no final baseline build-time or resource comparison is available. This comparison concerns different scheduling directives for a related FP32 model and is not an independent-agent development-time measurement.
 
 
-An HLS implementation run is queued behind a successful C/RTL co-simulation and checks for the co-simulation output directory before starting. It has not run yet; no post-route resource or timing result is available.
+The HLS implementation run completed after successful C/RTL co-simulation.
 
 
 The complete C/RTL co-simulation passed, including the RTL simulation and C post-check; the implementation run started afterward.
@@ -34,7 +34,7 @@ The 220-input C simulation passed: top-1 agreement with PyTorch was 220/220; 125
 
 ## Completed C/RTL co-simulation
 
-Vitis HLS 2024.2 XSim co-simulation passed all 33 output checks for three input frames at absolute tolerance 1e-4. The report gives Verilog transaction latency min/avg/max **19,064 cycles**, interval **19,065 cycles**, and total three-transaction execution **57,194 cycles**. At the requested 40 ns period, 19,064 cycles correspond nominally to **0.76256 ms per transaction**. This is RTL core simulation, not on-board end-to-end latency; the target clock has not yet been confirmed by routing. The complete co-simulation invocation took **315.04 s wall time** on the shared host, distinct from simulated inference latency. Artifacts: `forward/hls/sim/report/forward_cosim.rpt`, `cosim.log`, `cosim_time.txt` and `cosim_status.txt`. Implementation is running, with no routed result yet.
+Vitis HLS 2024.2 XSim co-simulation passed all 33 output checks for three input frames at absolute tolerance 1e-4. The report gives Verilog transaction latency min/avg/max **19,064 cycles**, interval **19,065 cycles**, and total three-transaction execution **57,194 cycles**. At the requested 40 ns period, 19,064 cycles correspond nominally to **0.76256 ms per transaction**. This is RTL core simulation, not on-board end-to-end latency; the target clock has not yet been confirmed by routing. The complete co-simulation invocation took **315.04 s wall time** on the shared host, distinct from simulated inference latency. Artifacts: `forward/hls/sim/report/forward_cosim.rpt`, `cosim.log`, `cosim_time.txt` and `cosim_status.txt`. Implementation subsequently completed; see the post-route result below.
 
 ## 220-input RTL expansion in progress
 
@@ -50,3 +50,11 @@ This is a different x86 processor from the Zynq CPU. The FPGA number above is si
 
 
 The separate 220-input HLS synthesis and IP packaging invocation took 92.30 s wall time under concurrent load. The subsequent C/RTL run has begun its testbench instrumentation and is not yet a passing result. The earlier 3-input version's implementation has reached global placement but has no final utilization or timing report yet.
+
+## Completed out-of-context implementation
+
+Vivado 2024.2 routed the HLS IP for `xc7z020-clg400-1`. The implementation invocation took **616.33 s wall time** on the shared host, separate from 85.00 s HLS synthesis and 315.04 s C/RTL co-simulation. The completed HLS implementation report gives **24,798 LUT, 26,832 FF, 68 DSP and 133 BRAM18 equivalents**; the Vivado utilization report shows 66 RAMB36 plus 1 RAMB18, or **66.5 block RAM tiles**.
+
+The requested period was 40 ns, post-route critical period 26.631 ns, internal setup WNS **+13.369 ns**, hold WHS **+0.035657 ns** and 0 unrouted nets. At the requested 40 ns, the previously measured 19,064 cycles are nominally 0.76256 ms for the IP transaction. This is an out-of-context implementation with interface port placement/timing limitations: it does not include CPU, AXI infrastructure, board constraints, transfer, system timing closure or hardware execution. The separate 220-input RTL co-simulation remains in progress.
+
+Artifacts: `forward/hls/impl/report/verilog/export_impl.rpt`, `forward/hls/impl/verilog/project.runs/impl_1/bd_0_wrapper_timing_summary_routed.rpt`, `bd_0_wrapper_route_status.rpt`, `bd_0_wrapper_utilization_placed.rpt`, `impl.log`, `impl_time.txt` and `impl_status.txt`. Placement utilization and the HLS export resource summary agree on the totals reported here.
