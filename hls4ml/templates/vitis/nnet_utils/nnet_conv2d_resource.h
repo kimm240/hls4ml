@@ -54,6 +54,29 @@ PartitionLoop:
             }
         }
 
+        // RF > mult_n_in requires mapping each linearized weight to both
+        // its input and output, rather than indexing data_buf by i_rf.
+        if (CONFIG_T::reuse_factor > mult_n_in) {
+        ReuseLoopLargeRF:
+            for (unsigned i_rf = 0; i_rf < CONFIG_T::reuse_factor; i_rf++) {
+                #pragma HLS PIPELINE II=1 rewind
+            MultLoopLargeRF:
+                for (unsigned i_blk = 0; i_blk < block_factor; i_blk++) {
+                    #pragma HLS UNROLL
+                    unsigned widx = i_blk * CONFIG_T::reuse_factor + i_rf;
+                    if (widx < mult_n_in * mult_n_out) {
+                    PixelMultLoopLargeRF:
+                        for (unsigned i_pxl = 0; i_pxl < CONFIG_T::n_pixels; i_pxl++) {
+                            #pragma HLS UNROLL
+                            acc[i_pxl][widx / mult_n_in] +=
+                                static_cast<typename CONFIG_T::accum_t>(
+                                    product_after_init<data_T, typename CONFIG_T::mult_config>(
+                                        data_buf[i_pxl][widx % mult_n_in], weights_2d[i_blk][i_rf]));
+                        }
+                    }
+                }
+            }
+        } else {
     ReuseLoop:
         for (unsigned i_rf = 0; i_rf < CONFIG_T::reuse_factor; i_rf++) {
             #pragma HLS PIPELINE II=1 rewind
@@ -88,6 +111,8 @@ PartitionLoop:
                     i_acc++;
                 }
             }
+        }
+
         }
 
     PixelResultLoop:
