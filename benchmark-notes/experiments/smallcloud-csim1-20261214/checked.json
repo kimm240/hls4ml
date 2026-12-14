@@ -1,0 +1,12 @@
+{
+  "scope": "one exploratory image HLS C simulation; not RTL, board or accuracy evaluation",
+  "samples": 1,
+  "scores": 4096,
+  "max_abs_error_to_prior_host": 0.0,
+  "scores_within_1e-5": 4096,
+  "firmware_identical_to_queued": true,
+  "firmware_files": 215,
+  "unsupported_option_error_in_log": false,
+  "tcl_sha256": "fd094feb91af020dddaee2093dc07d4b57fbd4b108240490bd9a22d7977db5cf",
+  "passed": true
+}
