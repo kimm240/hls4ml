@@ -1,0 +1,129 @@
+{
+  "state": "passed",
+  "start_utc": "2026-12-14T03:03:47.135360+00:00",
+  "scope": "same FP32 ONNX model into hls4ml Vitis resource strategy backend on xc7z020; experimental lowered graph; CPU equivalence passed for pre-rename graph",
+  "stages": [
+    {
+      "name": "configure",
+      "status": "passed",
+      "seconds": 0.0016153950000443729
+    },
+    {
+      "name": "convert",
+      "status": "passed",
+      "seconds": 0.03869909999957599
+    },
+    {
+      "name": "write",
+      "status": "passed",
+      "seconds": 0.028396604999215924
+    },
+    {
+      "name": "compile",
+      "status": "passed",
+      "seconds": 15.855809557000612
+    },
+    {
+      "name": "predict220",
+      "status": "passed",
+      "seconds": 0.04835541400098009
+    }
+  ],
+  "limits": [
+    "ONNX graph required shape metadata, channel layout and Gemm adaptations",
+    "host C simulation is not RTL or board execution",
+    "agent development time not independently measured"
+  ],
+  "layers": [
+    {
+      "name": "rf_iq",
+      "type": "Input"
+    },
+    {
+      "name": "Conv2D_Conv_0",
+      "type": "Conv2D"
+    },
+    {
+      "name": "Relu_0",
+      "type": "Activation"
+    },
+    {
+      "name": "Conv2D_Conv_1",
+      "type": "Conv2D"
+    },
+    {
+      "name": "Relu_1",
+      "type": "Activation"
+    },
+    {
+      "name": "Conv2D_Conv_2",
+      "type": "Conv2D"
+    },
+    {
+      "name": "Add_0",
+      "type": "Merge"
+    },
+    {
+      "name": "Relu_2",
+      "type": "Activation"
+    },
+    {
+      "name": "Conv2D_Conv_3",
+      "type": "Conv2D"
+    },
+    {
+      "name": "Relu_3",
+      "type": "Activation"
+    },
+    {
+      "name": "Conv2D_Conv_4",
+      "type": "Conv2D"
+    },
+    {
+      "name": "Add_1",
+      "type": "Merge"
+    },
+    {
+      "name": "Relu_4",
+      "type": "Activation"
+    },
+    {
+      "name": "Transpose_0",
+      "type": "Transpose"
+    },
+    {
+      "name": "Reshape_0",
+      "type": "Reshape"
+    },
+    {
+      "name": "Transpose_1",
+      "type": "Transpose"
+    },
+    {
+      "name": "AveragePool_0",
+      "type": "Pooling2D"
+    },
+    {
+      "name": "Reshape_1",
+      "type": "Reshape"
+    },
+    {
+      "name": "Dense_MatMul_0",
+      "type": "Dense"
+    },
+    {
+      "name": "bn_Add_2",
+      "type": "ApplyAlpha"
+    }
+  ],
+  "csim": {
+    "samples": 220,
+    "scores": 2420,
+    "top1_agreement": 220,
+    "exact_scores": 434,
+    "max_abs_error": 5.7220458984375e-06,
+    "mean_abs_error": 3.0393559313779406e-07
+  },
+  "wall_seconds": 15.983746448000602,
+  "finish_utc": "2026-12-14T03:04:03.119106+00:00"
+}
