@@ -16,3 +16,7 @@ The original generated vendor wrappers and vendor C model are not included. On t
 4. Compile and run: `xvlog --sv add.v mul.v conv.v surrogate.sv tb.sv`; `xelab --timescale 1ns/1ps --sv_lib ./libcmodel_probe tb -L floating_point_v7_1_19 -L unisims_ver -s fp_probe`; `xsim fp_probe --runall`. Check for `TEST_PASS cycles=2048`.
 
 The full ResNet stitched design additionally uses device primitives. Verilator preflight and XSim whole-network execution are separate, unfinished experiments; passing this test must not be used to claim equivalence or latency for that design.
+
+## Full-design preflight status
+
+The first whole-design Verilator lint attempt exposed a missing AMD `glbl` reference. An experimental wrapper including the official `glbl.v` and wiring the actual top-level ports resolved that particular issue, but the next lint attempt failed with `Unsupported: tristate in top-level IO` at connections to an AMD DSP primitive. This is a simulator/device-library compatibility failure; it is not a successful full-model simulation and no performance result follows from it. The original XSim run remains active separately.
