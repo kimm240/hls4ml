@@ -25,3 +25,14 @@ The Allo square-pool HLS launcher initially failed before launching the tool bec
 After the remote PC restarted, a separate retry with the Vivado runtime library path set completed. For one position of `MVAU_hls_1` from the W6/A8 Requant graph, RTL XSim matched the generic behavioral reference on **64/64** output values and reported **4,104 cycles**; the analytical node estimate was 4,096 cycles. This uses direct weight streaming and does not include DDR, AXI, DMA, arbitration, host transfer, the rest of the graph, physical timing or device fit. Only one position of one input was tested.
 
 Vitis HLS 2024.2 reported 15,334 LUT, 5,570 FF, 0 DSP and 0 BRAM18 for that standalone external-stream IP on xczu7ev at requested 10 ns. These are standalone pre-route HLS estimates without external memory infrastructure, not whole-model physical resources. Code generation took 0.143 s, HLS synthesis 52.35 s, RTL preparation 3.89 s and the RTL execution wrapper 0.756 s; shared-host wall time is not device latency or agent development time. Raw evidence on the experiment PC: `resnet50_comparison/finn/w6_requant_external_mvau_rtlsim_20261214/result.json` and the generated `MVAU_hls_1_csynth.rpt`.
+
+## Same W6 node: embedded versus external weights
+
+Using the same input, weights, target xczu7ev and requested 10 ns, the same `MVAU_hls_1` was synthesized and simulated in `internal_embedded` and `external` modes. The two saved input, expected and actual arrays are pairwise identical; both versions matched 64/64 generic reference outputs for one spatial position and took 4104 RTL cycles.
+
+| Weight mode | HLS estimate LUT | FF | DSP | BRAM18 | HLS synthesis wrapper |
+|---|---:|---:|---:|---:|---:|
+| Internal embedded | 15,338 | 5,562 | 0 | 2 | 57.04 s |
+| External direct stream | 15,334 | 5,570 | 0 | 0 | 52.35 s |
+
+Standalone pre-route HLS estimates, not routed resources. External data was directly driven in RTL; no DDR, AXI, DMA, buffering, arbitration or host transfer is included. Embedded mode is not FINN's separate internal-decoupled streamer implementation. One node/position cannot determine full-model fit, bandwidth, throughput or latency. The embedded retry launcher used a 12 GiB per-process address cap even though a copied limitation string in its result says 6 GiB. Raw evidence: `resnet50_comparison/finn/w6_requant_{embedded,external}_mvau_rtlsim_20261214/`.
