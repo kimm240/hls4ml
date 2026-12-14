@@ -1,0 +1,12 @@
+float NI=6 NO=8 RF=3 pixels_per_partition=3 PASS max_error=0
+float NI=6 NO=8 RF=6 pixels_per_partition=3 PASS max_error=0
+float NI=6 NO=8 RF=7 pixels_per_partition=3 PASS max_error=0
+float NI=6 NO=8 RF=12 pixels_per_partition=3 PASS max_error=0
+float NI=6 NO=8 RF=48 pixels_per_partition=3 PASS max_error=0
+float NI=6 NO=8 RF=64 pixels_per_partition=3 PASS max_error=0
+float NI=24 NO=8 RF=48 pixels_per_partition=2 PASS max_error=0
+float NI=3 NO=5 RF=15 pixels_per_partition=2 PASS max_error=0
+fixed NI=6 NO=8 RF=6 pixels_per_partition=2 PASS max_error=0
+fixed NI=6 NO=8 RF=12 pixels_per_partition=2 PASS max_error=0
+fixed NI=6 NO=8 RF=48 pixels_per_partition=2 PASS max_error=0
+fixed NI=24 NO=8 RF=48 pixels_per_partition=2 PASS max_error=0
