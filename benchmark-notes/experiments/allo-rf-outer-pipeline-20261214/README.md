@@ -18,3 +18,6 @@ No independent agent development duration was measured for this modification; se
 
 
 The original version was still running after more than 78 minutes when the alternative finished; it had not produced a complete report, so no final baseline build-time or resource comparison is available. This comparison concerns different scheduling directives for a related FP32 model and is not an independent-agent development-time measurement.
+
+
+An HLS implementation run is queued behind a successful C/RTL co-simulation and checks for the co-simulation output directory before starting. It has not run yet; no post-route resource or timing result is available.
