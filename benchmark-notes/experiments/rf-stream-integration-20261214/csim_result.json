@@ -1,0 +1,161 @@
+{
+  "state": "passed",
+  "start_utc": "2026-12-14T02:46:32.727681+00:00",
+  "scope": "same FP32 ONNX model into hls4ml Vitis io_stream backend on xc7z020; experimental lowered graph; CPU equivalence passed for pre-rename graph",
+  "stages": [
+    {
+      "name": "configure",
+      "status": "passed",
+      "seconds": 0.0014827359991613775
+    },
+    {
+      "name": "convert",
+      "status": "passed",
+      "seconds": 0.02727216700077406
+    },
+    {
+      "name": "write",
+      "status": "passed",
+      "seconds": 0.03038543599905097
+    },
+    {
+      "name": "compile",
+      "status": "passed",
+      "seconds": 4.855470082999091
+    },
+    {
+      "name": "predict220",
+      "status": "passed",
+      "seconds": 0.027962293999735266
+    }
+  ],
+  "limits": [
+    "ONNX graph required shape metadata, channel layout and Gemm adaptations",
+    "host C simulation is not RTL or board execution",
+    "agent development time not independently measured"
+  ],
+  "layers": [
+    {
+      "name": "rf_iq",
+      "type": "Input"
+    },
+    {
+      "name": "zp2d_Conv2D_Conv_0",
+      "type": "ZeroPadding2D"
+    },
+    {
+      "name": "Conv2D_Conv_0",
+      "type": "Conv2D"
+    },
+    {
+      "name": "Relu_0",
+      "type": "Activation"
+    },
+    {
+      "name": "clone_Relu_0",
+      "type": "Clone"
+    },
+    {
+      "name": "zp2d_Conv2D_Conv_1",
+      "type": "ZeroPadding2D"
+    },
+    {
+      "name": "Conv2D_Conv_1",
+      "type": "Conv2D"
+    },
+    {
+      "name": "Relu_1",
+      "type": "Activation"
+    },
+    {
+      "name": "zp2d_Conv2D_Conv_2",
+      "type": "ZeroPadding2D"
+    },
+    {
+      "name": "Conv2D_Conv_2",
+      "type": "Conv2D"
+    },
+    {
+      "name": "Add_0",
+      "type": "Merge"
+    },
+    {
+      "name": "Relu_2",
+      "type": "Activation"
+    },
+    {
+      "name": "clone_Relu_2",
+      "type": "Clone"
+    },
+    {
+      "name": "zp2d_Conv2D_Conv_3",
+      "type": "ZeroPadding2D"
+    },
+    {
+      "name": "Conv2D_Conv_3",
+      "type": "Conv2D"
+    },
+    {
+      "name": "Relu_3",
+      "type": "Activation"
+    },
+    {
+      "name": "zp2d_Conv2D_Conv_4",
+      "type": "ZeroPadding2D"
+    },
+    {
+      "name": "Conv2D_Conv_4",
+      "type": "Conv2D"
+    },
+    {
+      "name": "Add_1",
+      "type": "Merge"
+    },
+    {
+      "name": "Relu_4",
+      "type": "Activation"
+    },
+    {
+      "name": "Transpose_0",
+      "type": "Transpose"
+    },
+    {
+      "name": "repack_Reshape_0",
+      "type": "Repack"
+    },
+    {
+      "name": "Transpose_1",
+      "type": "Transpose"
+    },
+    {
+      "name": "AveragePool_0",
+      "type": "Pooling2D"
+    },
+    {
+      "name": "Transpose_2",
+      "type": "Transpose"
+    },
+    {
+      "name": "Reshape_1",
+      "type": "Reshape"
+    },
+    {
+      "name": "Dense_MatMul_0",
+      "type": "Dense"
+    },
+    {
+      "name": "bn_Add_2",
+      "type": "ApplyAlpha"
+    }
+  ],
+  "csim": {
+    "samples": 220,
+    "scores": 2420,
+    "top1_agreement": 220,
+    "exact_scores": 341,
+    "max_abs_error": 3.814697265625e-06,
+    "mean_abs_error": 3.551436975612887e-07
+  },
+  "wall_seconds": 4.951917693000723,
+  "finish_utc": "2026-12-14T02:46:37.679599+00:00"
+}
