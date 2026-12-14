@@ -42,26 +42,21 @@ template <typename T, int N, Pool_Op op, typename accum_t> accum_t pool_op(T (&x
     return pool_op<T, N, op, accum_t>(x, N);
 }
 
-template <typename T, Pool_Op op> T pad_val() {
-    /*---
-     *- In Tensorflow, pooling ignores the value in the padded cells
-     *- For Avg pooling, return 0 (the divisor is modified to the
-     *- area overlapping the unpadded image.
-     *- For max pooling, return the most negative value for the type.
-     *- TODO this is not really generic, it assumes fixed point or integer T
-    ---*/
-    switch (op) {
-    case Max: {
-        // The smallest value: the sign bit alone, or 0 for an unsigned type (in binary data, 0 stands for -1)
+// Keep max-padding's bit-level implementation out of Average instantiations:
+// built-in float types do not have an ap_fixed-style width or bit indexing.
+template <typename T, Pool_Op op> struct pool_pad_value {
+    static T get() {
         T x = 0;
         x[x.width - 1] = 1;
         return x > 0 ? T(0) : x;
-        break;
     }
-    case Average:
-        return 0;
-    }
-}
+};
+
+template <typename T> struct pool_pad_value<T, Average> {
+    static T get() { return T(0); }
+};
+
+template <typename T, Pool_Op op> T pad_val() { return pool_pad_value<T, op>::get(); }
 
 struct pooling1d_config {
     // IO size
