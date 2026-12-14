@@ -36,9 +36,9 @@ The 220-input C simulation passed: top-1 agreement with PyTorch was 220/220; 125
 
 Vitis HLS 2024.2 XSim co-simulation passed all 33 output checks for three input frames at absolute tolerance 1e-4. The report gives Verilog transaction latency min/avg/max **19,064 cycles**, interval **19,065 cycles**, and total three-transaction execution **57,194 cycles**. At the requested 40 ns period, 19,064 cycles correspond nominally to **0.76256 ms per transaction**. This is RTL core simulation, not on-board end-to-end latency; the target clock has not yet been confirmed by routing. The complete co-simulation invocation took **315.04 s wall time** on the shared host, distinct from simulated inference latency. Artifacts: `forward/hls/sim/report/forward_cosim.rpt`, `cosim.log`, `cosim_time.txt` and `cosim_status.txt`. Implementation is running, with no routed result yet.
 
-## 220-input RTL expansion queued
+## 220-input RTL expansion in progress
 
-A separate C/RTL co-simulation for all 220 inputs has been prepared in remote `allo-rf-squarepool-outerpipeoff-cosim220-20261214/`. The input and expected-output hashes match the earlier FP32 reference. It waits until at least 40 GiB memory is available before C simulation and synthesis, and checks memory again before RTL co-simulation. The environment-specific launcher is `launch_cosim220.sh`; this is queued work, not a completed RTL result.
+A separate C/RTL co-simulation for all 220 inputs has been prepared in remote `allo-rf-squarepool-outerpipeoff-cosim220-20261214/`. The input and expected-output hashes match the earlier FP32 reference. Its resource guard allowed execution; C simulation and HLS synthesis completed, and C/RTL co-simulation is running. The environment-specific launcher is `launch_cosim220.sh`; this is active work, not a completed RTL result.
 
 For the 220-sample subset, PyTorch FP32 accuracy against the provided labels was 63/220. The C-sim predictions match its top-1 on all 220 samples, so their accuracy on those same labels is also 63/220. The subset and original model must not be treated as a generalization result; the 220-input RTL run has not completed.
 
@@ -47,3 +47,6 @@ For the 220-sample subset, PyTorch FP32 accuracy against the provided labels was
 On the remote AMD Ryzen 7 5700G, PyTorch 2.14.1 CPU, one pinned thread, 20 warmups and 1,100 measured forward calls (220 inputs × five repeats) produced median **0.132985 ms**, p05 0.1224895 ms, p95 0.1482695 ms. The saved weights and input hashes match the prior FP32 experiment and outputs matched its saved PyTorch reference exactly for the 220 inputs. Timings cover the model forward call and Python/PyTorch dispatch; they exclude data loading, tensor creation and preprocessing. The host was shared with FPGA tool jobs.
 
 This is a different x86 processor from the Zynq CPU. The FPGA number above is simulated core latency at an unverified requested clock and excludes transfers. Their boundaries and devices differ; do not present their ratio as a controlled CPU–FPGA speedup. Run code is `cpu_benchmark.py`; detailed results and individual call timings are on the remote PC in `engines/allo-rf-squarepool-fp32-cpu-benchmark-20261214/`.
+
+
+The separate 220-input HLS synthesis and IP packaging invocation took 92.30 s wall time under concurrent load. The subsequent C/RTL run has begun its testbench instrumentation and is not yet a passing result. The earlier 3-input version's implementation has reached global placement but has no final utilization or timing report yet.
