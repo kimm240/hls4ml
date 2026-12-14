@@ -17,3 +17,6 @@ The complete hls4ml Vitis-backend code generated and its host C++ simulation ran
 A separate Vitis HLS synthesis of the hls4ml project is running for `xc7z020clg400-1` at requested 40 ns. **No hls4ml RTL co-simulation, routed resource result or FPGA execution has been established yet.** The Allo 3-input RTL and routed IP results are separate; equal host top-1 does not establish bitwise or cycle-level equality between implementations.
 
 Scripts here use the remote workspace paths and require installed PyTorch, QONNX, ONNX Runtime, hls4ml and Vitis. They record explicit manual graph rewrites and local code fixes: this is an agent-assisted integration result, not evidence that unmodified compiler tools convert the original ONNX end to end without intervention. No PR has been opened.
+
+
+A separate [initializer-shape lookup candidate](https://github.com/kimm240/hls4ml/tree/fix/onnx-initializer-shape-20261214) reads shapes directly from TensorProto initializers: its focused tests passed 3/3 versus 2 failures on the baseline, and the raw RF model advanced to the independent channels-last requirement. It was developed after the integration run and was not included in that run; the integration run used explicit metadata adaptation instead.
