@@ -1,0 +1,9 @@
+# Serial ReLU full-model candidate
+
+In the FP32 RF parallel HLS model, each generated `ReLU_config` specifies reuse 64, but the `nnet::relu` template places `#pragma HLS PIPELINE` on the function rather than its loop. For the 1,024-element activation, the failed HLS synthesis log reported 1,024 floating comparators. This evidence motivates a model-specific experiment; it does not establish a general hls4ml bug or guarantee the final design fits.
+
+A copy of the generated project moves the ReLU pragma into the element loop as `#pragma HLS PIPELINE II=1`; the computation is otherwise unchanged. Top-level source SHA-256 remains `4b8e9cb105a403bb29a72f3682ec098abc52e1efe3dcf478ba4b33b290e7de1a`; modified activation header SHA-256 is `85b6457ee15858d39dc751783175c8a9f347d8fed6047955bbbeb89417b2f519`. Native compilation took 16.22 s on a shared host. For the same 220 inputs all 2,420 host C++ output scores matched the prior resource-strategy model bitwise; class predictions matched ONNX 220/220, maximum absolute score error 5.7220458984375e-6. Since HLS pragmas do not change host C++ semantics, this is a regression check, not evidence of RTL correctness or reduced resources.
+
+A full-model Vitis HLS synthesis is queued behind the guarded SmallCloudNet synthesis. It uses the same xc7z020 target and requested 40 ns, with a 24 GiB virtual-memory limit; both earlier jobs must finish and memory/disk thresholds must be met. The queue stops if its predecessor disappears without a terminal result. No synthesis, RTL, physical timing or resource result is yet available. Serializing may increase latency, and the dataflow/array interfaces and RTL must be validated before deployment.
+
+Remote workspace: `rf/hls4ml_squarepool_fp32_20261214/hls4ml_resource_rf_serial_relu_20261214/`; `check_220.py`, `result.json`, `compile_time.txt`, `launch.sh` and eventual reports preserve evidence. Weights and graph are the adapted FP32 RF model, not the integer board model.
