@@ -13,3 +13,9 @@ python3 -c 'from pathlib import Path; a=[int(x,16) for x in Path("input.hex").re
 ```
 
 `compare.py` unpacks the output via FINN, reports exact matches, maximum absolute error and top-1 versus the saved CPU reference. Self-tests using the reference encoded as output passed 1,000/1,000; a deliberately changed bit was detected (999/1,000). These are comparator tests, not RTL inference. A mismatch is recorded in the JSON `state`; the caller must inspect it rather than relying only on the exit code. Output throughput, resource utilization, physical timing, end-to-end latency and model accuracy cannot be inferred from these tests.
+
+## Memory-file provenance
+
+A local scan of the generated Verilator C++ found 266 distinct literal `VL_READMEM_N` paths across 1,106 C++ sources; all were absolute paths and all 266 existed. Their SHA-256 hashes and paths were saved in the remote `realcal_verilator_memory_manifest2_20261214/manifest.json`, whose SHA-256 was `c0b662d77eb7326d920885e269a3e7653cc379d0bedde7b0f37a9f7da569bf10`. The recorded scanner and verifier assume this remote workspace layout; the environment-specific manifest and weight contents are not in this branch. A recheck found no changed files. The queued full-inference launcher will verify them before and after its run.
+
+This only covers literal `VL_READMEM_N` calls found by the scanner. It does not establish that every model weight is covered, that the values match the separately compiled XSim model, or that the experimental simulator is equivalent to hardware.
