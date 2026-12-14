@@ -1,13 +1,15 @@
-# Allo convolution coordinate precision: hypothesis, not a confirmed compiler bug
+# Allo Conv2D coordinate precision: reproduced and candidate fix
 
-At Allo commit `cd4522690c49caea31ca34b6e1776768470902bb`, [the Conv2D library](https://github.com/cornell-zhang/allo/blob/cd4522690c49caea31ca34b6e1776768470902bb/allo/library/nn.py#L271-L289) declares spatial coordinates using the input data type `Ty`. The earlier generated FP32 RF HLS C++ also contains conversion of coordinates to float and then to an integer for indexing. This source observation does not establish an HLS area, cycle or correctness impact.
+At Allo commit `cd4522690c49caea31ca34b6e1776768470902bb`, the [Conv2D library](https://github.com/cornell-zhang/allo/blob/cd4522690c49caea31ca34b6e1776768470902bb/allo/library/nn.py#L271-L289) uses tensor type `Ty` for spatial coordinates. This can round coordinates when the tensor type is FP16.
 
-Potential case to test: if the selected Allo lowering actually converts a width coordinate to IEEE binary16 before converting it to an index, 2049 rounds to 2048. In a width-2051 1x1 convolution this could select the wrong element. Run `python3 fp16_index_hypothesis.py` for a standalone demonstration of the numerical premise using Python's binary16 encoding.
+An actual Allo LLVM run of a 1x1, stride-1, unpadded convolution of width 2051 demonstrated the issue: output position 2049 should be 2.0, but returned 1.0 from position 2048. The corresponding FP32 control matched every output. The independent `fp16_index_hypothesis.py` remains a numerical explanation and is not the compiler test.
 
-**This is not an execution of Allo, its MLIR lowering, C++, RTL or PyTorch.** It does not establish that a particular Allo backend supports FP16 for this kernel or performs these casts. It does not establish that the RF model, whose width is 128, is affected. Further work after the experiment PC returns:
+The experimental [conv2d-index.patch](conv2d-index.patch) changes the two spatial coordinate declarations to Allo's `index` type and adds four regression tests. With the candidate, FP16 and FP32 cases with padding 0 and 1 matched their NumPy references elementwise, including position 2049; candidate pytest passed 4/4. In a separate baseline pytest run the two FP16 cases failed while two FP32 passed, but the immediate baseline failure was an LLVM JIT missing `__floattihf` symbol. Therefore this pytest run itself does not prove numerical mismatch; the separate completed Allo probe above does.
 
-1. Compile a specific FP16 1x1 convolution with input width 2051, compare every output to PyTorch and inspect emitted MLIR/C++ coordinate types.
-2. Repeat for representative narrow integer/fixed types and both padded and unpadded cases; distinguish arithmetic rounding from index wrapping.
-3. If an actual mismatch is confirmed, try an index-typed coordinate, test negative padding coordinates and existing Conv2D behavior, and compare actual HLS reports only after successful synthesis.
+The candidate also compiled an existing FP32 RF square-pool model through Allo LLVM and generated HLS C++. Across 220 RF inputs top-1 matched PyTorch 220/220, max logit error `5.24521e-6`. This is an FP32 rewrite, not the matched integer board implementation. There is no C/RTL co-simulation, FPGA synthesis, area, latency or hardware proof for this patch. This does not establish that the width-128 RF model was affected by the original issue.
 
-Do not interpret the existing HLS memory-port warning as caused by these conversions: that warning identified a separate output-array access conflict, and synthesis had not completed when the remote host became unreachable. No code change, upstream PR, or verified performance claim is made.
+Apply against the base commit with `git apply conv2d-index.patch`; patch SHA-256 `a24eaa95f55df1e9fd96d1601f131d4ae24a34ba39e880ac9c542240db3e97ae`. The patch is stored in this hls4ml benchmark fork because an Allo fork is not connected; it is not an hls4ml change or an upstream PR.
+
+The written task specification-to-focused-verification interval was 154.21 s; it includes waiting and excludes earlier investigation. This agent had prior context, so it is not a fresh independent-agent development time. Host was shared with other experiments.
+
+Raw remote artifacts: `engines/allo-fp16-index-probe-20261214/result.json`, `engines/allo-index-fix-task-20261214/{result.json,pytest.log,pytest_baseline.log,verification.json,events.jsonl}`, and `engines/allo-index-fix-rf-20261214/result.json`. Before upstream contribution, extend shapes, strides, dilation, input types and backend coverage, verify the backend's index-width behavior and execute synthesis/RTL tests.
