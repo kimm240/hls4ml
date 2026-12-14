@@ -1,0 +1,35 @@
+{
+  "xsa_sha256": "4b1a389835bd5d73be189fba0993201d4e31f5e02cb99712f73b4d334098aa32",
+  "part": "xczu9eg-ffvb1156-2-i",
+  "generated_version": "2022.2",
+  "has_bitstream": true,
+  "module": {
+    "COREREVISION": "0",
+    "FULLNAME": "/hier_dpu/dpu",
+    "HWVERSION": "4.1",
+    "INSTANCE": "hier_dpu_dpu",
+    "IPTYPE": "PERIPHERAL",
+    "IS_ENABLE": "1",
+    "MODCLASS": "PERIPHERAL",
+    "MODTYPE": "dpuczdx8g",
+    "VLNV": "xilinx.com:ip:dpuczdx8g:4.1"
+  },
+  "parameters": {
+    "VER_DPU_NUM": "3",
+    "VER_TARGET": "0x141",
+    "ARCH_PP": "8",
+    "ARCH_ICP": "16",
+    "ARCH_OCP": "16",
+    "RAM_DEPTH_MEAN": "1",
+    "RAM_DEPTH_BIAS": "3",
+    "RAM_DEPTH_WGT": "3",
+    "RAM_DEPTH_IMG": "3",
+    "LOAD_AUGM": "1",
+    "CONV_LEAKYRELU": "1",
+    "CONV_RELU6": "1",
+    "POOL_AVERAGE": "1",
+    "ELEW_MULT_EN": "1",
+    "DNNDK_PRINT": "Number of DPU Cores:3;Arch of DPU:B4096;RAM Usage:Low;Channel Augmentation:Enabled;DepthWiseConv:Enabled;AveragePool:Enabled;Conv ReLU Type:ReLU + LeakyReLU + ReLU6;Number of SFM cores:1;S-AXI Clock Mode:Independent;dpu_2x Clock Gating:Enabled;DSP48 Maximal Cascade Length:4;DSP48 Usage:High;Ultra-RAM Use per DPU:0;Enable timestamp auto-update:Enabled;Target Version:1.4.1;AXI Protocol:AXI4;S-AXI Data Width:32;M-AXI GP Data Width:32;M-AXI HP Data Width (DPU):128;M-AXI HP Data Width (SFM):128;M-AXI ID Width:2;DSP Slice Count:2144;Ultra-RAM Count:0.0;Block-RAM Count:769.0"
+  },
+  "scope": "archive metadata only; no board execution, actual fingerprint match, compiler compatibility or timing proof"
+}
