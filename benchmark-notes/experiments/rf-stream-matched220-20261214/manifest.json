@@ -1,0 +1,7 @@
+{
+  "scope": "same 220 FP32 RF inputs and reference as Allo RTL, hls4ml input transposed NHWC; testbench preparation only",
+  "nchw_input_sha256": "211a964c7561d9ec0b2e369954396ec8ff0ab04a59c439cef0371b5966cddce4",
+  "nhwc_input_sha256": "5a07465c6bb80e427982b0d4e4513ca0e93f970d0214ddecb8df5bbe99a811d6",
+  "reference_sha256": "da35a5ab0161bae0236996853a405c7b3aba8f700df451ab99e67445d8259e08",
+  "testbench_sha256": "39d114d22e3c8c9110c8609f863d3118eb8ad7d9e7ff6b51deb4e7b1b309dd94"
+}
