@@ -14,8 +14,14 @@ xelab tb glbl -L unisims_ver -s dsp_probe
 xsim dsp_probe --runall
 ```
 
-Expected marker for this specific probe: `TEST_PASS cycles=1024 known=973`. Logs and full-design lint trials are on the experiment machine under `/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/`. The separate full-network XSim run has not completed.
+Expected marker for this specific probe: `TEST_PASS cycles=1024 known=973 changes=874`. Logs and full-design lint trials are on the experiment machine under `/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/`. The separate full-network XSim run has not completed.
 
 ## Whole-design preflight
 
-A FINN ResNet-50 stitched-partition Verilator lint completed with exit code 0 in 166.901 seconds using the floating-point surrogate and experimental locally transformed DSP58 and DSP48E2 device models. This was lint only: it does not demonstrate that a simulator compiles, runs, matches XSim, or yields valid latency. DSP48E2 and the actual network configurations have not yet been validated; X/Z behavior is deliberately not preserved. A separate simulator-build and idle-clock smoke test was launched afterward.
+A FINN ResNet-50 stitched-partition Verilator lint completed with exit code 0 in 166.901 seconds using the floating-point surrogate and experimental locally transformed DSP58 and DSP48E2 device models. This was lint only: it does not demonstrate that a simulator compiles, runs, matches XSim, or yields valid latency. The actual network configurations have not yet been validated; X/Z behavior is deliberately not preserved. A separate simulator-build and idle-clock smoke test was launched afterward.
+
+## DSP48E2 and output activity
+
+A matching default-configuration DSP48E2 test passed 1,024 cycles with 973 known P outputs and 874 output changes; the DSP58 test was strengthened to require activity and obtained the same counts. Both tests compare P, PCOUT and CARRYOUT. They exercise fixed controls and only one parameter configuration per primitive; they do not establish correctness for the full network or X/Z inputs.
+
+For DSP48E2, run the commands above with `make_dsp48e2_probe.py`, input `$VIVADO_ROOT/data/verilog/src/unisims/DSP48E2.v`, output `DSP48E2_probe.v`, and testbench `tb_dsp48e2.sv`. The expected marker is `TEST_PASS cycles=1024 known=973 changes=874`.
