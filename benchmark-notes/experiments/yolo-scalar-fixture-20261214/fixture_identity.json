@@ -1,0 +1,15 @@
+{
+  "scope": "one real image, host scalar-candidate raw-head reference, fixture only; not RTL, accuracy or FPGA",
+  "samples": 1,
+  "input_values": 1228800,
+  "head_sizes": [
+    1632000,
+    408000,
+    102000
+  ],
+  "input_archive_sha256": "f776f6d03390922dceb91d23bd0f8939c1753e602f8fd347f9bf98a510e13529",
+  "host_output_archive_sha256": "6b79ddbbaf7b4bbd4e33710a24f9dc746a96bab53004bb4b5066e5a4873fe0cc",
+  "input_text_sha256": "ded17252791973ffba348ae8d6625f7691b5c2a0b4069ec15b216c0a376952fd",
+  "expected_text_sha256": "14d8f7f2e940b2ebb29afb730609c8df6f9d048dc0a72b43c35da5be5fab02fb",
+  "float32_roundtrip_exact": true
+}
