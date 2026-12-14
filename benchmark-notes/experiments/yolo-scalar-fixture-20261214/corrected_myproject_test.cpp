@@ -41,7 +41,14 @@ int main(int argc, char **argv) {
     int e = 0;
 
     if (fin.is_open() && fpr.is_open()) {
-        while (std::getline(fin, iline) && std::getline(fpr, pline)) {
+        while (true) {
+            const bool have_input = bool(std::getline(fin, iline));
+            const bool have_reference = bool(std::getline(fpr, pline));
+            if (!have_input && !have_reference) break;
+            if (have_input != have_reference) {
+                std::cerr << "Fixture row counts differ" << std::endl;
+                return 4;
+            }
             if (e % CHECKPOINT == 0)
                 std::cout << "Processing input " << e << std::endl;
             char *cstr = const_cast<char *>(iline.c_str());
@@ -102,6 +109,10 @@ int main(int argc, char **argv) {
             nnet::print_result<layer322_t, 255*80*80>(layer322_out, fout);
             nnet::print_result<layer350_t, 255*40*40>(layer350_out, fout);
             nnet::print_result<layer377_t, 255*20*20>(layer377_out, fout);
+        }
+        if (e == 0) {
+            std::cerr << "Empty fixture" << std::endl;
+            return 5;
         }
         fin.close();
         fpr.close();
