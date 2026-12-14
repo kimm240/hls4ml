@@ -35,3 +35,9 @@ The 220-input C simulation passed: top-1 agreement with PyTorch was 220/220; 125
 ## Completed C/RTL co-simulation
 
 Vitis HLS 2024.2 XSim co-simulation passed all 33 output checks for three input frames at absolute tolerance 1e-4. The report gives Verilog transaction latency min/avg/max **19,064 cycles**, interval **19,065 cycles**, and total three-transaction execution **57,194 cycles**. At the requested 40 ns period, 19,064 cycles correspond nominally to **0.76256 ms per transaction**. This is RTL core simulation, not on-board end-to-end latency; the target clock has not yet been confirmed by routing. The complete co-simulation invocation took **315.04 s wall time** on the shared host, distinct from simulated inference latency. Artifacts: `forward/hls/sim/report/forward_cosim.rpt`, `cosim.log`, `cosim_time.txt` and `cosim_status.txt`. Implementation is running, with no routed result yet.
+
+## 220-input RTL expansion queued
+
+A separate C/RTL co-simulation for all 220 inputs has been prepared in remote `allo-rf-squarepool-outerpipeoff-cosim220-20261214/`. The input and expected-output hashes match the earlier FP32 reference. It waits until at least 40 GiB memory is available before C simulation and synthesis, and checks memory again before RTL co-simulation. The environment-specific launcher is `launch_cosim220.sh`; this is queued work, not a completed RTL result.
+
+For the 220-sample subset, PyTorch FP32 accuracy against the provided labels was 63/220. The C-sim predictions match its top-1 on all 220 samples, so their accuracy on those same labels is also 63/220. The subset and original model must not be treated as a generalization result; the 220-input RTL run has not completed.
