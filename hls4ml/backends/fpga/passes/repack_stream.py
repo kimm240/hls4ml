@@ -61,7 +61,9 @@ class ReshapeStream(OptimizerPass):
         # Insert new Repack node instead of Reshape
         repack_layer = model.make_node(Repack, 'repack_' + node.name, attrs, node.inputs.copy())
         # As result_t attribute is not honored by type conversion, set it manually here
-        repack_layer.attributes[repack_layer.name].type = node.attributes[node.name].type
+        # The output tensor name need not equal its layer name (e.g. ONNX).
+        # Look up the registered output variables rather than attributes by name.
+        repack_layer.get_output_variable().type = node.get_output_variable().type
         model.replace_node(node, repack_layer)
 
         return True
