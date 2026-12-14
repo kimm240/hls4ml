@@ -157,5 +157,6 @@
     "mean_abs_error": 3.551436975612887e-07
   },
   "wall_seconds": 4.951917693000723,
-  "finish_utc": "2026-12-14T02:46:37.679599+00:00"
+  "finish_utc": "2026-12-14T02:46:37.679599+00:00",
+  "metadata_correction": "Corrected inherited limits description; measured results unchanged."
 }
