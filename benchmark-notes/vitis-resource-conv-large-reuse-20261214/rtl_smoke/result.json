@@ -1,0 +1,36 @@
+{
+  "scope": "standalone single-pixel 6-input 8-output float resource Conv2D, reuse 48, patched Vitis header",
+  "device": "xc7z020clg400-1",
+  "vitis": "2024.2",
+  "requested_period_ns": 40,
+  "hls_estimated_period_ns": 50.698,
+  "hls_estimated_latency_cycles": 67,
+  "hls_estimated_resources": {
+    "lut": 1579,
+    "ff": 1667,
+    "dsp": 5,
+    "bram18": 0
+  },
+  "rtl_cosim": {
+    "simulator": "xsim",
+    "status": "pass",
+    "test_cases": 3,
+    "scores_checked": 24,
+    "latency_cycles_min": 82,
+    "latency_cycles_max": 83,
+    "interval_cycles_min": 82,
+    "interval_cycles_max": 83
+  },
+  "wall_seconds": {
+    "csim": 13.17,
+    "synthesis_and_ip_export": 46.8,
+    "cosim": 57.51
+  },
+  "limits": [
+    "not full RF model",
+    "not place and route or board run",
+    "HLS estimated period exceeds requested period",
+    "shared host",
+    "not independent agent development time"
+  ]
+}
