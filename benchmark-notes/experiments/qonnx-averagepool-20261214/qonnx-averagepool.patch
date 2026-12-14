@@ -1,0 +1,192 @@
+diff --git a/src/qonnx/custom_op/channels_last/__init__.py b/src/qonnx/custom_op/channels_last/__init__.py
+index 390b003..e8df7de 100644
+--- a/src/qonnx/custom_op/channels_last/__init__.py
++++ b/src/qonnx/custom_op/channels_last/__init__.py
+@@ -4,10 +4,16 @@ from qonnx.custom_op.channels_last.batch_normalization import (
+     BatchNormalization_v9,
+     BatchNormalization_v14,
+ )
++from qonnx.custom_op.channels_last.average_pool import AveragePool_v1, AveragePool_v7, AveragePool_v10, AveragePool_v11, AveragePool_v19
+ from qonnx.custom_op.channels_last.conv import Conv_v1
+ from qonnx.custom_op.channels_last.max_pool import MaxPool_v1, MaxPool_v10
+ 
+ __all__ = [
++    "AveragePool_v1",
++    "AveragePool_v7",
++    "AveragePool_v10",
++    "AveragePool_v11",
++    "AveragePool_v19",
+     "Conv_v1",
+     "MaxPool_v1",
+     "MaxPool_v10",
+diff --git a/src/qonnx/custom_op/channels_last/average_pool.py b/src/qonnx/custom_op/channels_last/average_pool.py
+new file mode 100644
+index 0000000..b96bcba
+--- /dev/null
++++ b/src/qonnx/custom_op/channels_last/average_pool.py
+@@ -0,0 +1,74 @@
++"""Experimental ONNX AveragePool wrapper for channels-last tensors."""
++from copy import deepcopy
++
++import numpy as np
++import onnx
++from onnx import TensorProto, helper
++
++from qonnx.custom_op.channels_last.base_wrapped_op import ChannelsLastWrappedOp
++
++
++class AveragePool_v1(ChannelsLastWrappedOp):
++    def get_nodeattr_types(self):
++        return {
++            "auto_pad": ("s", False, "NOTSET"),
++            "ceil_mode": ("i", False, 0),
++            "count_include_pad": ("i", False, 0),
++            "dilations": ("ints", False, []),
++            "kernel_shape": ("ints", True, []),
++            "pads": ("ints", False, []),
++            "strides": ("ints", False, []),
++        }
++
++    def make_shape_compatible_op(self, model):
++        node = self.onnx_node
++        input_shape = model.get_tensor_shape(node.input[0])
++        if input_shape is None or len(input_shape) not in (3, 4):
++            raise ValueError("Channels-last AveragePool requires a known 3D or 4D input shape")
++        cf_shape = [input_shape[0], input_shape[-1], *input_shape[1:-1]]
++        onnx_node = deepcopy(node)
++        onnx_node.domain = ""
++        graph = helper.make_graph(
++            [onnx_node],
++            "average_pool_shape",
++            [helper.make_tensor_value_info(node.input[0], TensorProto.FLOAT, cf_shape)],
++            [helper.make_tensor_value_info(node.output[0], TensorProto.FLOAT, None)],
++        )
++        shape_model = helper.make_model(
++            graph, opset_imports=[helper.make_opsetid("", self.onnx_opset_version)]
++        )
++        inferred = onnx.shape_inference.infer_shapes(shape_model, strict_mode=True)
++        dims = inferred.graph.output[0].type.tensor_type.shape.dim
++        if any(not dim.HasField("dim_value") for dim in dims):
++            raise ValueError("AveragePool output shape is not fully known")
++        cf_out = [dim.dim_value for dim in dims]
++        cl_out = [cf_out[0], *cf_out[2:], cf_out[1]]
++        values = np.zeros(cl_out, dtype=np.float32)
++        return helper.make_node(
++            "Constant",
++            inputs=[],
++            outputs=[node.output[0]],
++            value=helper.make_tensor(
++                name="average_pool_shape",
++                data_type=TensorProto.FLOAT,
++                dims=values.shape,
++                vals=values.flatten(),
++            ),
++            name=node.name,
++        )
++
++
++class AveragePool_v7(AveragePool_v1):
++    pass
++
++
++class AveragePool_v10(AveragePool_v7):
++    pass
++
++
++class AveragePool_v11(AveragePool_v10):
++    pass
++
++
++class AveragePool_v19(AveragePool_v11):
++    pass
+diff --git a/src/qonnx/custom_op/channels_last/base_wrapped_op.py b/src/qonnx/custom_op/channels_last/base_wrapped_op.py
+index 23f7b72..cfec177 100644
+--- a/src/qonnx/custom_op/channels_last/base_wrapped_op.py
++++ b/src/qonnx/custom_op/channels_last/base_wrapped_op.py
+@@ -61,7 +61,7 @@ def to_channels_first_args(ndim):
+ class ChannelsLastWrappedOp(CustomOp):
+     # ToDo: _channelsLast_node_types should be loaded / inferred from this file or the registry.
+     # Standard ONNX nodes which require a ChannelsLast data format to function properly
+-    _channelsLast_node_types = ["Conv", "MaxPool", "BatchNormalization"]
++    _channelsLast_node_types = ["Conv", "MaxPool", "AveragePool", "BatchNormalization"]
+ 
+     def infer_node_datatype(self, model):
+         # data type stays the same for all supported nodes
+diff --git a/tests/transformation/test_averagepool_channels_last.py b/tests/transformation/test_averagepool_channels_last.py
+new file mode 100644
+index 0000000..6b2c0d4
+--- /dev/null
++++ b/tests/transformation/test_averagepool_channels_last.py
+@@ -0,0 +1,72 @@
++import numpy as np
++import onnx
++import onnxruntime as ort
++import pytest
++from onnx import TensorProto, helper
++
++from qonnx.core.modelwrapper import ModelWrapper
++from qonnx.core.onnx_exec import execute_onnx
++from qonnx.transformation.channels_last import ConvertToChannelsLastAndClean
++from qonnx.transformation.infer_shapes import InferShapes
++
++
++@pytest.mark.parametrize(
++    "shape,kernel,strides,pads,ceil_mode,count_include_pad",
++    [
++        ([1, 2, 8], [3], [2], [1, 0], 0, 0),
++        ([1, 2, 7, 8], [2, 3], [2, 2], [1, 0, 0, 1], 0, 1),
++        ([2, 3, 6, 7], [3, 2], [2, 2], [0, 1, 1, 0], 1, 0),
++    ],
++)
++def test_averagepool_channels_last_preserves_onnx(shape, kernel, strides, pads, ceil_mode, count_include_pad):
++    node = helper.make_node(
++        "AveragePool", ["x"], ["y"], name="pool",
++        kernel_shape=kernel, strides=strides, pads=pads,
++        ceil_mode=ceil_mode, count_include_pad=count_include_pad,
++    )
++    graph = helper.make_graph(
++        [node], "pool",
++        [helper.make_tensor_value_info("x", TensorProto.FLOAT, shape)],
++        [helper.make_tensor_value_info("y", TensorProto.FLOAT, None)],
++    )
++    model = helper.make_model(graph, opset_imports=[helper.make_opsetid("", 13)])
++    model.ir_version = 10
++    model = onnx.shape_inference.infer_shapes(model)
++    x = np.linspace(-2, 3, num=np.prod(shape), dtype=np.float32).reshape(shape)
++    opts = ort.SessionOptions()
++    opts.intra_op_num_threads = 1
++    opts.inter_op_num_threads = 1
++    want = ort.InferenceSession(model.SerializeToString(), opts, providers=["CPUExecutionProvider"]).run(None, {"x": x})[0]
++    wrapped = ModelWrapper(model).transform(InferShapes()).transform(
++        ConvertToChannelsLastAndClean(make_input_channels_last=True)
++    )
++    pools = [n for n in wrapped.graph.node if n.op_type == "AveragePool"]
++    assert len(pools) == 1 and pools[0].domain == "qonnx.custom_op.channels_last"
++    axes = [0, *range(2, len(shape)), 1]
++    got = execute_onnx(wrapped, {wrapped.graph.input[0].name: x.transpose(axes).copy()})[wrapped.graph.output[0].name]
++    # ConvertToChannelsLastAndClean leaves the public output in original ONNX layout.
++    np.testing.assert_allclose(got, want, rtol=1e-6, atol=1e-6)
++
++
++@pytest.mark.parametrize("opset", [11, 13, 19])
++def test_averagepool_default_attributes(opset):
++    shape = [1, 2, 5, 6]
++    node = helper.make_node("AveragePool", ["x"], ["y"], name="pool", kernel_shape=[2, 3])
++    graph = helper.make_graph(
++        [node], "pool_defaults",
++        [helper.make_tensor_value_info("x", TensorProto.FLOAT, shape)],
++        [helper.make_tensor_value_info("y", TensorProto.FLOAT, None)],
++    )
++    model = helper.make_model(graph, opset_imports=[helper.make_opsetid("", opset)])
++    model.ir_version = 10
++    model = onnx.shape_inference.infer_shapes(model)
++    x = np.arange(np.prod(shape), dtype=np.float32).reshape(shape)
++    opts = ort.SessionOptions()
++    opts.intra_op_num_threads = 1
++    opts.inter_op_num_threads = 1
++    want = ort.InferenceSession(model.SerializeToString(), opts, providers=["CPUExecutionProvider"]).run(None, {"x": x})[0]
++    wrapped = ModelWrapper(model).transform(InferShapes()).transform(
++        ConvertToChannelsLastAndClean(make_input_channels_last=True)
++    )
++    got = execute_onnx(wrapped, {wrapped.graph.input[0].name: x.transpose(0, 2, 3, 1).copy()})[wrapped.graph.output[0].name]
++    np.testing.assert_allclose(got, want, rtol=1e-6, atol=1e-6)
