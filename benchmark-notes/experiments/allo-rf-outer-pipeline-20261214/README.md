@@ -1,0 +1,17 @@
+# RF Allo-generated HLS: outer-loop scheduling experiment
+
+This is an agent-guided change to generated HLS C++, not an Allo upstream fix or a purely compiler-generated result. It uses the related FP32 square-pooling / expanded-dense RF model; it is not bit-identical to the integer RF model previously run on the board. The patch changes only five outer `l_cout*` pipeline directives from `II=1` to `off`; inner directives are retained.
+
+## Reason and evidence
+
+The original run remains active. In its completed first convolution loop, Vitis HLS 2024.2 logged memory-port-limited stores to array `v3` at `kernel.cpp:91` (HLS 200-885), followed by target II 1 / final II 64 for `l_cout`. That loop's scheduling alone took 837.73 s. The report is partial; the complete original design is not yet synthesized.
+
+The agent-generated alternative leaves computations and data unchanged at C++ level. Its C simulation passed 33 output-score checks at tolerance 1e-4 (16.93 s wall time on a shared host; original C simulation 15.20 s). This is not RTL validation. Its partial synthesis report for the first transformed loop reports II 3, but the loop structure changed, so these II values do not alone establish end-to-end speedup.
+
+At the time of this note the alternative had produced `forward_csynth.rpt`, while IP packaging was still running. The **pre-route HLS estimates** were latency 19,094 cycles (0.764 ms at the requested 40 ns), 42,227 LUT, 80,817 FF, 68 DSP and 133 BRAM18. They are estimates, not post-route use, timing closure, board execution, or C/RTL co-simulation results. The estimate is close enough to device capacity that physical implementation remains an open question. Both synthesis completion and C/RTL co-simulation are pending.
+
+## Reproducibility
+
+Workspace: `/home/user/ai-toolchain-benchmark-20261208/engines/`. Baseline folder `allo-rf-squarepool-hls-20261214/`; separate alternative `allo-rf-squarepool-outerpipeoff-20261214/`. Apply `outer-pipeline-off.patch` only to the matching generated `kernel.cpp`; input kernel SHA-256 `a2301a614b1de8d170ca95ce1bd8340a9802fc2604433f6d6f01281758271b14`, patched SHA-256 `c8d73a91596247d3895f80fb9ce7eb0f92c7ab223ac67d1662139770c45d7f06`. The testbench and generated model/weights remain in the workspace. Target `xc7z020clg400-1`, requested clock 40 ns, Vitis HLS 2024.2. Inspect `setup.json`, `csim.log`, `csim_time.txt`, `status.txt`, `forward/hls/syn/report/forward_csynth.rpt` and `cosim_status.txt` for subsequent results.
+
+No independent agent development duration was measured for this modification; setup script execution time is not a substitute.
