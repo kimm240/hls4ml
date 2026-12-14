@@ -1,0 +1,19 @@
+{
+  "state": "queued",
+  "created_utc": "2026-12-14T02:48:30.032064+00:00",
+  "scope": "same FP32 RF model, agent-assisted graph adaptations and candidate fixes, hls4ml io_stream Vitis HLS targeting xc7z020 at 40ns",
+  "limits": [
+    "220-input host C simulation passed, RTL not yet verified",
+    "not integer-board model",
+    "agent development time not independently measured"
+  ],
+  "source_sha256": "b658c4ab51de626bac5dcd09d071a9a2f9efbabf3f62caf3d94b450ba28a9a39",
+  "hls4ml_csim_result": {
+    "samples": 220,
+    "scores": 2420,
+    "top1_agreement": 220,
+    "exact_scores": 341,
+    "max_abs_error": 3.814697265625e-06,
+    "mean_abs_error": 3.551436975612887e-07
+  }
+}
