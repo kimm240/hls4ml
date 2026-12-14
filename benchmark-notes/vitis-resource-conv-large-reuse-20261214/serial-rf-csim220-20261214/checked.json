@@ -1,0 +1,13 @@
+{
+  "scope": "fresh HLS C simulation; printed decimal outputs; not RTL or FPGA",
+  "samples": 220,
+  "scores": 2420,
+  "max_abs_error_to_host_scores": 4.9699999999930355e-05,
+  "scores_within_1e-4": 2420,
+  "top1_matches_onnx": 220,
+  "firmware_identical_to_queued": true,
+  "firmware_files": 110,
+  "unsupported_option_error_in_log": false,
+  "tcl_sha256": "fd094feb91af020dddaee2093dc07d4b57fbd4b108240490bd9a22d7977db5cf",
+  "passed": true
+}
