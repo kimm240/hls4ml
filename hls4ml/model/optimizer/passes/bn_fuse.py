@@ -30,6 +30,17 @@ class FuseBatchNormalization(OptimizerPass):
             weight_t = prev_node.get_attr('weight_t')
             if weight_t and isinstance(weight_t.precision, XnorPrecisionType):
                 return False
+            # Some ONNX paths construct WeightVariable objects directly and do not
+            # preserve the original unquantized data.  Skipping this optional
+            # fusion is safer than inferring it from potentially quantized data.
+            weights = (
+                prev_node.weights['weight'],
+                prev_node.weights['bias'],
+                node.weights['scale'],
+                node.weights['bias'],
+            )
+            if any(not hasattr(weight, 'data_unquantized') for weight in weights):
+                return False
             s0 = prev_node.weights['weight'].data_unquantized
             b0 = prev_node.weights['bias'].data_unquantized
             s1 = node.weights['scale'].data_unquantized
