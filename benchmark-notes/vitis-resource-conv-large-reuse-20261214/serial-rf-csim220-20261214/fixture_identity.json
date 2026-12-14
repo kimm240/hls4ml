@@ -1,0 +1,11 @@
+{
+  "scope": "fixture only; reference outputs are host C++ serial candidate, not RTL or FPGA; compare ONNX separately",
+  "samples": 220,
+  "input_values_per_sample": 256,
+  "scores_per_sample": 11,
+  "source_archive_sha256": "2d99ea0305f94018a36c895002d67d6af1b09b9968d93b0c2b6958a89767b65f",
+  "candidate_outputs_sha256": "585b52ee649aa41aea2bb568140fbe872979ca818ef0253f1153b5fa223f6ea9",
+  "input_text_sha256": "97f42c31a4d572fbd30baddd08a65aff4e1924bb6da8443e990182b491844b60",
+  "expected_text_sha256": "a9a1a027fc1fe39d27de20bd460807dd32adc29692fd93b048837949e59c2d95",
+  "float32_roundtrip_exact": true
+}
