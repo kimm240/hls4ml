@@ -41,3 +41,9 @@ Vitis HLS 2024.2 XSim co-simulation passed all 33 output checks for three input 
 A separate C/RTL co-simulation for all 220 inputs has been prepared in remote `allo-rf-squarepool-outerpipeoff-cosim220-20261214/`. The input and expected-output hashes match the earlier FP32 reference. It waits until at least 40 GiB memory is available before C simulation and synthesis, and checks memory again before RTL co-simulation. The environment-specific launcher is `launch_cosim220.sh`; this is queued work, not a completed RTL result.
 
 For the 220-sample subset, PyTorch FP32 accuracy against the provided labels was 63/220. The C-sim predictions match its top-1 on all 220 samples, so their accuracy on those same labels is also 63/220. The subset and original model must not be treated as a generalization result; the 220-input RTL run has not completed.
+
+## Same FP32 model on remote x86 CPU
+
+On the remote AMD Ryzen 7 5700G, PyTorch 2.14.1 CPU, one pinned thread, 20 warmups and 1,100 measured forward calls (220 inputs × five repeats) produced median **0.132985 ms**, p05 0.1224895 ms, p95 0.1482695 ms. The saved weights and input hashes match the prior FP32 experiment and outputs matched its saved PyTorch reference exactly for the 220 inputs. Timings cover the model forward call and Python/PyTorch dispatch; they exclude data loading, tensor creation and preprocessing. The host was shared with FPGA tool jobs.
+
+This is a different x86 processor from the Zynq CPU. The FPGA number above is simulated core latency at an unverified requested clock and excludes transfers. Their boundaries and devices differ; do not present their ratio as a controlled CPU–FPGA speedup. Run code is `cpu_benchmark.py`; detailed results and individual call timings are on the remote PC in `engines/allo-rf-squarepool-fp32-cpu-benchmark-20261214/`.
