@@ -1,0 +1,58 @@
+diff --git a/allo/library/nn.py b/allo/library/nn.py
+index f67ecb9..88a8142 100644
+--- a/allo/library/nn.py
++++ b/allo/library/nn.py
+@@ -3,6 +3,7 @@
+ # pylint: disable=used-before-assignment, unsubscriptable-object, unsupported-assignment-operation, chained-comparison
+ 
+ from .. import dsl
++from ..ir.types import index
+ from .systolic import systolic
+ 
+ 
+@@ -299,8 +300,8 @@ def conv2d[
+         temp: Ty = bias[cout]
+ 
+         for cin, kh, kw in dsl.grid(Cin, Kh, Kw):
+-            h_pos: Ty = oh * Sh + kh - Pd0
+-            w_pos: Ty = ow * Sw + kw - Pd1
++            h_pos: index = oh * Sh + kh - Pd0
++            w_pos: index = ow * Sw + kw - Pd1
+             if h_pos >= 0 and h_pos < H and w_pos >= 0 and w_pos < W:
+                 temp += inp[batch, cin, h_pos, w_pos] * kernel[cout, cin, kh, kw]
+ 
+diff --git a/tests/test_conv2d_spatial_index.py b/tests/test_conv2d_spatial_index.py
+new file mode 100644
+index 0000000..1736017
+--- /dev/null
++++ b/tests/test_conv2d_spatial_index.py
+@@ -0,0 +1,29 @@
++import numpy as np
++import pytest
++
++import allo
++from allo.ir.types import float16, float32
++from allo.library.nn import conv2d
++
++
++@pytest.mark.parametrize(
++    "dtype,numpy_dtype", [(float16, np.float16), (float32, np.float32)]
++)
++@pytest.mark.parametrize("padding", [0, 1])
++def test_conv2d_coordinate_does_not_round_with_data_type(dtype, numpy_dtype, padding):
++    width = 2051
++    x = np.zeros((1, 1, 1, width), dtype=numpy_dtype)
++    x[0, 0, 0, 2048] = 1
++    x[0, 0, 0, 2049] = 2
++    weights = np.ones((1, 1, 1, 1), dtype=numpy_dtype)
++    bias = np.zeros((1,), dtype=numpy_dtype)
++    schedule = allo.customize(
++        conv2d,
++        instantiate=[
++            dtype, 1, 1, 1, 1, width, 1, 1,
++            1 + 2 * padding, width + 2 * padding, 1, 1, padding, padding,
++        ],
++    )
++    actual = schedule.build(target="llvm")(x, weights, bias)
++    expected = np.pad(x, ((0, 0), (0, 0), (padding, padding), (padding, padding)))
++    np.testing.assert_array_equal(actual, expected)
