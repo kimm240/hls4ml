@@ -96,3 +96,7 @@ The flow requires three candidate hls4ml fixes, an experimental QONNX AveragePoo
 ### FP32 RF stream integration (2026-12-14)
 
 Agent-adapted ONNX and three candidate hls4ml fixes generated io_stream C++ matching ONNX top-1 for 220/220 inputs (maximum score error 3.814697265625e-6); matched-three stream testbench passed 33 host output checks against the Allo inputs and reference. Host simulation only: stream FPGA synthesis was queued behind the parallel build and matched-three RTL co-simulation behind synthesis when recorded. The generated AXI-stream interfaces are not a complete CPU/FPGA system. FP32 weights/model differ from the integer board model. [Scripts and limitations](https://github.com/kimm240/hls4ml/tree/bench/rf-stream-integration-20261214/benchmark-notes/experiments/rf-stream-integration-20261214).
+
+### Matched FP32 RF CPU host timing (2026-12-14)
+
+Same weights and 220 inputs, batch 1 and single-thread, 10 warmups, on a shared x86 host: ONNX Runtime median 0.027342 ms (p95 0.034628), hls4ml parallel C++ 0.066896 ms (p95 0.075216), hls4ml stream C++ 0.106186 ms (p95 0.115133); top-1 matches 220/220. Python/API and bridge overhead differ, preprocessing/layout conversion excluded, concurrent FPGA work affects scheduling. These are CPU host results, not FPGA latency; FP32 model differs from integer board model. [Code and data](https://github.com/kimm240/hls4ml/tree/bench/rf-stream-integration-20261214/benchmark-notes/experiments/rf-stream-integration-20261214).
