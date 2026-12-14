@@ -1,0 +1,14 @@
+--- a/firmware/nnet_utils/nnet_activation.h
++++ b/firmware/nnet_utils/nnet_activation.h
+@@ -37,10 +37,9 @@
+ //       RELU Activation
+ // *************************************************
+ template <class data_T, class res_T, typename CONFIG_T> void relu(data_T data[CONFIG_T::n_in], res_T res[CONFIG_T::n_in]) {
+-    #pragma HLS PIPELINE
+-
+     data_T datareg;
+     for (int ii = 0; ii < CONFIG_T::n_in; ii++) {
++        #pragma HLS PIPELINE II=1
+         datareg = data[ii];
+         if (datareg > 0)
+             res[ii] = datareg;
