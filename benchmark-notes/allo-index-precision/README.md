@@ -32,3 +32,7 @@ The candidate's full 2051-output FP16 convolution C/RTL co-simulation passed on 
 | Index fix | passes 2051 values; RTL co-sim passes | 2056 cycles | 279 / 368 / 4 / 0 | 51.07 s |
 
 These are pre-route HLS estimates for one synthetic 1x1 kernel, exclude surrounding memory/interface infrastructure and are not full AI-model results. Baseline computes an incorrect result, so these numbers are not a fair comparison of two correct implementations. HLS estimated cycles and RTL co-simulation cycles are distinct measurements. The AMD ROSS synthesis-report parser was also tried on staged report copies, but could not recognize this version's report marker; the numbers above were read from the completed original `conv2d_csynth.rpt` and `conv2d_cosim.rpt` directly.
+
+## Signed and unsigned 8-bit LLVM probe
+
+In a separate synthetic 1x1 convolution of width 260, Allo LLVM baseline output mismatched at all three nonzero positions 130, 200 and 256 for signed INT8, and at position 256 for UINT8. With the Conv2D index candidate, both types matched all 260 reference outputs. These particular weights and values avoid arithmetic overflow. This is a focused CPU compiler test, not RTL or model accuracy. Pooling was probed separately; max pooling also exhibited an independent initialization issue documented on branch `bench/allo-maxpool-init-fix`. Raw artifacts: `engines/allo-int8-index-probe-20261214/{baseline,convfix,poolfix}.json`.
