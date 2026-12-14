@@ -20,3 +20,9 @@ Scripts here use the remote workspace paths and require installed PyTorch, QONNX
 
 
 A separate [initializer-shape lookup candidate](https://github.com/kimm240/hls4ml/tree/fix/onnx-initializer-shape-20261214) reads shapes directly from TensorProto initializers: its focused tests passed 3/3 versus 2 failures on the baseline, and the raw RF model advanced to the independent channels-last requirement. It was developed after the integration run and was not included in that run; the integration run used explicit metadata adaptation instead.
+
+## Matched-input RTL test preparation
+
+The first three input frames and PyTorch reference scores were checked to be bitwise identical to those in the earlier Allo RTL testbench. `prepare_matched3.py` generates an hls4ml testbench using those frames, transposed to the hls4ml NHWC interface, with a 1e-4 absolute score check; `matched3_manifest.json` records input/reference/testbench hashes. Linked against the existing generated host library, this testbench passed all 33 scores.
+
+`launch_cosim_matched3.sh` waits for successful synthesis, then installs the validated testbench in the dedicated build workspace and runs C/RTL co-simulation with a reported Verilog PASS gate. The host test has passed, but **the hls4ml RTL simulation has not started or passed yet**. The paths are specific to the experiment machine and datasets are not included.
