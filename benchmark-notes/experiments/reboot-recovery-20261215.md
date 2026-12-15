@@ -8,3 +8,7 @@ The remote host booted at 14:05 local time. Earlier running processes and PID-ba
 - RF: `rf/reboot_synthesis_queue_20261215/` waits for SmallCloud synthesis to finish, then runs fixed-port and unchanged-source 44-GiB synthesis retries serially, gated on available RAM and disk and source identity. A second queue attempts three-input C/RTL co-simulation only when each synthesis succeeds. Scripts passed shell syntax checks; queue transitions and results remain unverified.
 
 These are ongoing attempts, not completed synthesis, accuracy, latency or hardware measurements. Other interrupted jobs and their former queues still need recovery or explicit disposition.
+
+## Further queued attempts
+
+A third queue waits for the RF co-simulation attempts to reach terminal state, then attempts one-input SmallCloudNet C/RTL co-simulation if its synthesis succeeded, followed by full-model RF FP32 and YOLOv5n scalar-buffer HLS synthesis. The RF FP32 firmware copy matches the original directory; all 323 YOLO firmware files match by path and SHA-256. Scripts pass shell syntax checks and the queue is currently waiting. The conditional transitions and all resulting synthesis and co-simulation outcomes remain untested.
