@@ -12,3 +12,5 @@ These are ongoing attempts, not completed synthesis, accuracy, latency or hardwa
 ## Further queued attempts
 
 A third queue waits for the RF co-simulation attempts to reach terminal state, then attempts one-input SmallCloudNet C/RTL co-simulation if its synthesis succeeded, followed by full-model RF FP32 and YOLOv5n scalar-buffer HLS synthesis. The RF FP32 firmware copy matches the original directory; all 323 YOLO firmware files match by path and SHA-256. Scripts pass shell syntax checks and the queue is currently waiting. The conditional transitions and all resulting synthesis and co-simulation outcomes remain untested.
+
+The final restored queue waits for the extra attempts, then conditionally runs three-input RF FP32 C/RTL co-simulation after successful synthesis, followed by the 220-input stream C/RTL co-simulation using the previously synthesized project and verified embedded fixture. The scripts passed shell syntax checks and their watcher was observed waiting; execution and outcomes remain unverified.
