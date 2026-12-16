@@ -118,3 +118,8 @@ Each of the three parallel EuroSAT C-simulation shards has emitted its first pre
 ### FINN surrogate-IP diagnostic: 26 million cycles (2026-12-16)
 
 At 26,000,000 cycles the live diagnostic reported input 13,530/150,528, output 0/1,000, and shared-host wall time 32,428.741 s. All 522 sampled ready/valid bits matched the 25M snapshot. [Raw 25M and 26M snapshots](finn-fifo-diagnostic-20261216/infer_26000000_tail.log) are archived; `fifo_index.json` maps the 261 pairs. These instantaneous sparse samples do not prove continuous inactivity or deadlock, and surrogate-IP simulation does not establish actual IP behavior. No accuracy or hardware latency has been measured.
+
+
+### Conditional YOLOv5n raw-head RTL co-simulation (2026-12-16)
+
+The [watcher/launcher](yolo-cosim1-wait-and-run-20261216.sh) was syntax-checked and observed waiting for the ongoing ZCU104 synthesis. Only if synthesis completes with its report does it wait for the existing queue and RF retry, check available RAM/disk, verify the existing one-real-image input and host-reference hashes, copy the synthesized project in isolation, and attempt Vitis HLS RTL co-simulation with all three full raw heads. It uses a 32 GiB virtual-memory limit. Failure, a missing process, or a missing report is recorded rather than counted as a pass. Even an eventual tool-level pass is marked `output_comparison_pending`: the guarded testbench checks fixture shape but does not numerically compare its outputs, so the RTL scores must still be compared against host results before claiming functional equivalence. Decode and NMS are outside this raw-head test. The long-running job and watcher do not survive reboot; no RTL result exists yet.
