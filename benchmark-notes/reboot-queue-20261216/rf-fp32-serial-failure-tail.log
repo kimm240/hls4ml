@@ -1,0 +1,50 @@
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'relu_float_float_ReLU_config17_s' pipeline 'VITIS_LOOP_41_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'relu_float_float_ReLU_config17_s' is 65536 from HDL expression: ((ap_loop_exit_ready_pp0_iter1_reg == 1'b1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))
+INFO: [RTGEN 206-100] Generating core module 'fcmp_32ns_32ns_1_1_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_2049_10_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'relu_float_float_ReLU_config17_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 113.16 seconds. CPU system time: 2.76 seconds. Elapsed time: 115.95 seconds; current allocated memory: 13.795 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv_2d_cl_float_float_config39_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-104] Estimated max fanout for 'conv_2d_cl_float_float_config39_s' is 66567 from HDL expression: ((1'b1 == ap_CS_fsm_state1) & (1'b0 == ap_block_state1))
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_2_full_dsp_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_49_5_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_2d_cl_float_float_config39_s'.
+INFO: [HLS 200-2168] Implementing memory 'rf_square_conv_2d_cl_float_float_config39_s_w39_ROM_AUTO_1R' using auto ROMs with 4 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 100.19 seconds. CPU system time: 2.1 seconds. Elapsed time: 102.33 seconds; current allocated memory: 16.129 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'relu_float_float_ReLU_config19_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'relu_float_float_ReLU_config19_s' pipeline 'VITIS_LOOP_41_1' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-104] Estimated max fanout for 'relu_float_float_ReLU_config19_s' is 65536 from HDL expression: ((ap_loop_exit_ready_pp0_iter1_reg == 1'b1) & (1'b0 == ap_block_pp0_stage0_11001) & (1'b1 == ap_CS_fsm_pp0_stage0))
+INFO: [RTGEN 206-100] Generating core module 'fcmp_32ns_32ns_1_1_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_2049_10_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'relu_float_float_ReLU_config19_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 116.25 seconds. CPU system time: 2.75 seconds. Elapsed time: 119.05 seconds; current allocated memory: 19.049 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'conv_2d_cl_float_float_config40_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-104] Estimated max fanout for 'conv_2d_cl_float_float_config40_s' is 33283 from HDL expression: ((ap_predicate_pred5268_state8 == 1'b1) & (1'b1 == ap_CS_fsm_state8))
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_2_full_dsp_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 4 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_49_5_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'conv_2d_cl_float_float_config40_s'.
+INFO: [HLS 200-2168] Implementing memory 'rf_square_conv_2d_cl_float_float_config40_s_w40_ROM_AUTO_1R' using auto ROMs with 4 copies to ensure enough ports to satisfy II or latency constraints.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 90.79 seconds. CPU system time: 2.09 seconds. Elapsed time: 92.9 seconds; current allocated memory: 21.330 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'add_float_float_float_config21_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'add_float_float_float_config21_s' pipeline 'add<float, float, float, config21>' pipeline type 'function pipeline'
+ERROR: [HLS 200-103] Unexpected exception occurred: Out of Memory.
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 02:04:11; Allocated memory: 22.930 GB.
+Synthesis failed.
+    while executing
+"source build_prj.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel \#0 [list source $tclfile] "
+
+INFO: [HLS 200-112] Total CPU user time: 7432.65 seconds. Total CPU system time: 29.35 seconds. Total elapsed time: 7464.41 seconds; peak allocated memory: 21.415 GB.
