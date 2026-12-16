@@ -1,0 +1,13 @@
+import tempfile,pathlib,json,hashlib,subprocess,sys,shutil
+import numpy as np
+source=pathlib.Path('models/eurosat_resnet18/hls4ml_pool_compiler24/heldout200_shards_20261216/merge.py').resolve()
+def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
+with tempfile.TemporaryDirectory(prefix='eurosat_merge_test_') as td:
+ r=pathlib.Path(td)/'model'; root=r/'hls4ml_pool_compiler24'; p=root/'heldout200_shards_20261216'; orig=root/'heldout200_precision32_reboot_20261216'; base=root/'precision32_sample16_20261210/eurosat_resnet18_prj/solution1/csim/build'; p.mkdir(parents=True); (orig/'tb_data').mkdir(parents=True); base.mkdir(parents=True); binary=base/'csim.exe'; binary.write_bytes(b'test binary'); shutil.copy(source,p/'merge.py')
+ ids=np.arange(200); labels=ids%10; logits=np.eye(10)[labels]; np.savez(r/'test_subset.npz',row_ids=ids,labels=labels); np.savez(r/'test_cpu_outputs.npz',row_ids=ids,labels=labels,logits=logits); rec={'test_sha256':sha(r/'test_subset.npz'),'cpu_outputs_sha256':sha(r/'test_cpu_outputs.npz'),'csim_binary_sha256':sha(binary)}; (orig/'result.json').write_text(json.dumps(rec)); (orig/'partial_flushed_prefix_20261216.json').write_text(json.dumps({'samples':44,'run_metadata':rec,'hls_logits':logits[:44].tolist(),'row_ids':ids[:44].tolist(),'labels':labels[:44].tolist()})); np.savetxt(orig/'tb_data/csim_results.log',logits[:50]);
+ for a,b in [(44,96),(96,148),(148,200)]:
+  q=p/f'rows_{a:03d}_{b:03d}'; (q/'tb_data').mkdir(parents=True); (q/'status.txt').write_text('completed'); (q/'exit_code.txt').write_text('0'); (q/'tb_data/tb_input_features.dat').write_text('input'); (q/'tb_data/tb_output_predictions.dat').write_text('ref'); np.savetxt(q/'tb_data/csim_results.log',logits[a:b]); (q/'manifest.json').write_text(json.dumps({'start_inclusive':a,'end_exclusive':b,'binary_sha256':sha(binary),'input_sha256':sha(q/'tb_data/tb_input_features.dat'),'cpu_predictions_sha256':sha(q/'tb_data/tb_output_predictions.dat')}))
+ run=lambda:subprocess.run([sys.executable,str(p/'merge.py')],capture_output=True,text=True)
+ z=run(); assert z.returncode==0,z.stderr; result=json.loads((p/'combined_result.json').read_text()); assert result['samples']==200 and result['hls_correct']==200 and result['top1_agrees_with_cpu']==200 and result['overlap_original_rows_compared']==6
+ (p/'combined_result.json').unlink(); (p/'combined_outputs.npz').unlink(); q=p/'rows_044_096/tb_data/csim_results.log'; y=np.loadtxt(q); y[0,0]+=0.5; np.savetxt(q,y); z=run(); assert z.returncode!=0 and 'overlap mismatch' in z.stderr and not (p/'combined_result.json').exists(),z.stderr
+ print('PASS: 200 rows merged, ordered accuracy correct, 6 overlap rows checked; corrupted overlap rejected without output')
