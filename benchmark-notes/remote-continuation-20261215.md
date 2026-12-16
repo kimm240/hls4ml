@@ -110,3 +110,6 @@ A detached [merge watcher](eurosat-heldout200-wait-merge-20261216.sh) now waits 
 
 
 The [merger fixture test](eurosat-heldout200-merge-test-20261216.py), run from the remote benchmark root with `./hls4ml-isolated-py312/bin/python`, passed: synthetic ordered 200-row outputs merged with the expected accuracy and six overlapping rows, and a deliberately corrupted overlap was rejected without a combined result. This exercises merge logic only; it is not a model inference result.
+
+
+Each of the three parallel EuroSAT C-simulation shards has emitted its first prediction. For zero-based rows 44, 96 and 148, both CPU and hls4ml predictions matched their labels (classes 1, 8, 1 respectively). [Raw logs, logits, row IDs, and manifests](eurosat-shard-first-outputs-20261216.json) are preserved. These three selected rows are a partial observation, not the final 200-image accuracy; all shards were still running when observed.
