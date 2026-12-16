@@ -107,3 +107,6 @@ A third identical-executable shard for [44,96) was subsequently launched after c
 
 
 A detached [merge watcher](eurosat-heldout200-wait-merge-20261216.sh) now waits for all three shard launchers to report completion and invokes the guarded merger. On a failed or missing launcher it stops without creating a final result; a timing race at process exit can also conservatively stop it, requiring inspection and a manual rerun of `merge.py`. The watcher was observed running with status `waiting`. It does not survive a remote reboot and does not upload results automatically.
+
+
+The [merger fixture test](eurosat-heldout200-merge-test-20261216.py), run from the remote benchmark root with `./hls4ml-isolated-py312/bin/python`, passed: synthetic ordered 200-row outputs merged with the expected accuracy and six overlapping rows, and a deliberately corrupted overlap was rejected without a combined result. This exercises merge logic only; it is not a model inference result.
