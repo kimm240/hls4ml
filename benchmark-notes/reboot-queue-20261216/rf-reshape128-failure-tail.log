@@ -1,0 +1,35 @@
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 5.36 seconds. CPU system time: 0.2 seconds. Elapsed time: 5.58 seconds; current allocated memory: 34.468 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'multithreshold_ap_fixed_70_70_5_3_0_ap_int_32_config29_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-104] Estimated max fanout for 'multithreshold_ap_fixed_70_70_5_3_0_ap_int_32_config29_s' is 71684 from HDL expression: ((1'b0 == ap_block_state1) & (1'b1 == ap_CS_fsm_state1))
+INFO: [RTGEN 206-100] Finished creating RTL model for 'multithreshold_ap_fixed_70_70_5_3_0_ap_int_32_config29_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 82.18 seconds. CPU system time: 2.28 seconds. Elapsed time: 84.46 seconds; current allocated memory: 37.173 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'add_ap_int_32_ap_int_32_ap_fixed_33_33_5_3_0_config30_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [RTGEN 206-104] Estimated max fanout for 'add_ap_int_32_ap_int_32_ap_fixed_33_33_5_3_0_config30_s' is 67587 from HDL expression: ((1'b0 == ap_block_state1) & (1'b1 == ap_CS_fsm_state1) & (1'b1 == ap_ce))
+INFO: [RTGEN 206-100] Finished creating RTL model for 'add_ap_int_32_ap_int_32_ap_fixed_33_33_5_3_0_config30_s'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 82.88 seconds. CPU system time: 2.3 seconds. Elapsed time: 85.18 seconds; current allocated memory: 39.745 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'multithreshold_ap_fixed_ap_int_32_config31_Pipeline_VITIS_LOOP_17_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SYN 201-210] Renamed object name 'multithreshold_ap_fixed_ap_int_32_config31_Pipeline_VITIS_LOOP_17_3_th31_ROM_AUTO_1R' to 'multithreshold_ap_fixed_ap_int_32_config31_Pipeline_VITIS_LOOP_17_3_th31_ROM_fYi' due to the length limit 80
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'multithreshold_ap_fixed_ap_int_32_config31_Pipeline_VITIS_LOOP_17_3' pipeline 'VITIS_LOOP_17_3' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'sparsemux_2049_10_33_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'multithreshold_ap_fixed_ap_int_32_config31_Pipeline_VITIS_LOOP_17_3'.
+INFO: [RTMG 210-279] Implementing memory 'rfint_multithreshold_ap_fixed_ap_int_32_config31_Pipeline_VITIS_LOOP_17_3_th31_ROM_fYi' using auto ROMs.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 6.76 seconds. CPU system time: 0.18 seconds. Elapsed time: 6.95 seconds; current allocated memory: 39.683 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'multithreshold_ap_fixed_33_33_5_3_0_ap_int_32_config31_s' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+ERROR: [HLS 200-103] Unexpected exception occurred: Out of Memory.
+INFO: [HLS 200-2161] Finished Command csynth_design Elapsed time: 02:34:16; Allocated memory: 42.916 GB.
+Synthesis failed.
+    while executing
+"source build_prj.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel \#0 [list source $tclfile] "
+
+INFO: [HLS 200-112] Total CPU user time: 9224.52 seconds. Total CPU system time: 50.22 seconds. Total elapsed time: 9279.56 seconds; peak allocated memory: 39.745 GB.
