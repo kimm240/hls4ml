@@ -156,3 +156,8 @@ A separate simulation has been compiled and started while the original 30M+ run 
 ### FINN surrogate-IP diagnostic: 31 million cycles (2026-12-16)
 
 At 31,000,000 cycles the live diagnostic reported input 13,530/150,528, output 0/1,000, and shared-host wall time 39,692.248 s. All 522 sampled ready/valid bits matched the 30M snapshot. [Raw 30M and 31M snapshots](finn-fifo-diagnostic-20261216/infer_31000000_tail.log) are archived; `fifo_index.json` maps the 261 pairs. Sparse instantaneous samples do not prove continuous inactivity or deadlock, and surrogate-IP simulation does not establish actual IP behavior. The separately running per-cycle transition diagnostic may strengthen evidence for its selected window; no inference accuracy or hardware latency is inferred.
+
+
+### FINN surrogate-IP diagnostic: 32 million cycles (2026-12-16)
+
+At 32,000,000 cycles the live diagnostic reported input 13,530/150,528, output 0/1,000, and shared-host wall time 41,666.868 s. All 522 sampled ready/valid bits matched the 31M snapshot. The [raw 32M snapshot](finn-fifo-diagnostic-20261216/infer_32000000_tail.log) is archived; `fifo_index.json` maps the 261 pairs. Sparse instantaneous samples do not establish continuous inactivity or deadlock, and surrogate-IP simulation does not establish actual IP behavior. The separate per-cycle transition diagnostic remains running; no inference accuracy or hardware latency is inferred.
