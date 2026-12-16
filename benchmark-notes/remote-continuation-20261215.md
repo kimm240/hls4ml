@@ -96,3 +96,8 @@ At 25,000,000 cycles the live Verilator diagnostic reported input 13,530/150,528
 ### EuroSAT ResNet18 held-out C simulation: partial prefix (2026-12-16)
 
 The still-running 200-image x86 hls4ml C simulation had flushed 44 complete output rows. For this ordered prefix only, hls4ml and CPU each classified 42/44 correctly and agreed on top-1 for 44/44; maximum absolute logit difference was 0.029571716. [Partial raw logits, labels, row IDs, CPU logits, and run hashes](eurosat-heldout200-partial-20261216.json) are preserved. This prefix is not the final 200-image accuracy, and buffering may mean additional samples have been processed but not flushed. These are host C-simulation observations, not RTL or FPGA measurements.
+
+
+### EuroSAT parallel continuation (2026-12-16)
+
+To reduce the 200-sample wall time while preserving the original run, launched two additional host C-simulation processes for zero-based input ranges [96,148) and [148,200); the original continues from the start and will cover [0,96). Each uses the identical executable and weight path. Both slices of input and reference prediction files were checked byte-for-byte against the original; [manifests, hashes, and launchers](eurosat-heldout200-shards-20261216.json) record provenance. Each separate process reports its own exit status, elapsed wall time and output row count. The original continues past 96, so overlapping results should be compared when available; a combined 200-row result requires exactly ordered coverage, successful shard exit and identity verification. At launch neither shard had completed. Parallel shared-host wall time is not FPGA latency; retain individual run timing and distinguish this from the original serial run.
