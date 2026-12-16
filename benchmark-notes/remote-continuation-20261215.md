@@ -86,3 +86,8 @@ A 48 GiB virtual-memory retry of the same RF FP32 serial synthesis was prepared 
 At 23,000,000 cycles, input remained 13,530/150,528 and output 0/1,000; shared-host wall time was 26,253.773 s. External counters are unchanged over 9M–23M cycles. The [twenty-third snapshot](finn-fifo-diagnostic-20261216/infer_23000000.log) matches the preceding snapshot in all sampled pairs. Periodic snapshots do not exclude intervening transitions or prove internal deadlock; surrogate IP limits apply. Simulation continues.
 
 At 24,000,000 cycles, input remained 13,530/150,528 and output 0/1,000; shared-host wall time was 27,813.856 s. External counters are unchanged over 9M–24M cycles. The [24M and preceding snapshots](finn-fifo-diagnostic-20261216/infer_24000000_tail.log) match in all sampled pairs. Periodic snapshots do not exclude intervening transitions or prove internal deadlock; surrogate IP limits apply. Simulation continues.
+
+
+### FINN surrogate-IP FIFO diagnostic: 25 million cycles (2026-12-16)
+
+At 25,000,000 cycles the live Verilator diagnostic reported input 13,530/150,528 and output 0/1,000; shared-host wall time was 30,125.932 s. The 522 sampled ready/valid bits (261 pairs) match the 24M snapshot. The raw observations are archived in [infer_25000000_tail.log](finn-fifo-diagnostic-20261216/infer_25000000_tail.log); `fifo_index.json` maps the pairs. These sparse instantaneous samples do not establish continuous inactivity or a deadlock, and the surrogate-IP stitched simulation is not proof of actual IP behavior. The diagnostic was still running at observation time; no inference accuracy or FPGA latency is inferred.
