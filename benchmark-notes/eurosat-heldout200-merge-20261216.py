@@ -12,6 +12,7 @@ def check(cond,msg):
  if not cond: raise ValueError(msg)
 try:
  check(sha(dataset)==rec['test_sha256'] and sha(cpufile)==rec['cpu_outputs_sha256'],'dataset identity mismatch')
+ binary=root/'precision32_sample16_20261210/eurosat_resnet18_prj/solution1/csim/build/csim.exe'; check(sha(binary)==rec['csim_binary_sha256'],'binary identity mismatch')
  check(prefix['samples']==44 and prefix['run_metadata']['csim_binary_sha256']==rec['csim_binary_sha256'],'prefix identity mismatch')
  original=np.loadtxt(orig/'tb_data/csim_results.log',ndmin=2); first=np.array(prefix['hls_logits']); check(first.shape==(44,10) and np.array_equal(first,original[:44]),'prefix mismatch')
  blocks=[first]
