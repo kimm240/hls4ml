@@ -113,3 +113,8 @@ The [merger fixture test](eurosat-heldout200-merge-test-20261216.py), run from t
 
 
 Each of the three parallel EuroSAT C-simulation shards has emitted its first prediction. For zero-based rows 44, 96 and 148, both CPU and hls4ml predictions matched their labels (classes 1, 8, 1 respectively). [Raw logs, logits, row IDs, and manifests](eurosat-shard-first-outputs-20261216.json) are preserved. These three selected rows are a partial observation, not the final 200-image accuracy; all shards were still running when observed.
+
+
+### FINN surrogate-IP diagnostic: 26 million cycles (2026-12-16)
+
+At 26,000,000 cycles the live diagnostic reported input 13,530/150,528, output 0/1,000, and shared-host wall time 32,428.741 s. All 522 sampled ready/valid bits matched the 25M snapshot. [Raw 25M and 26M snapshots](finn-fifo-diagnostic-20261216/infer_26000000_tail.log) are archived; `fifo_index.json` maps the 261 pairs. These instantaneous sparse samples do not prove continuous inactivity or deadlock, and surrogate-IP simulation does not establish actual IP behavior. No accuracy or hardware latency has been measured.
