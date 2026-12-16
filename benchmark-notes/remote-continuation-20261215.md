@@ -91,3 +91,8 @@ At 24,000,000 cycles, input remained 13,530/150,528 and output 0/1,000; shared-h
 ### FINN surrogate-IP FIFO diagnostic: 25 million cycles (2026-12-16)
 
 At 25,000,000 cycles the live Verilator diagnostic reported input 13,530/150,528 and output 0/1,000; shared-host wall time was 30,125.932 s. The 522 sampled ready/valid bits (261 pairs) match the 24M snapshot. The raw observations are archived in [infer_25000000_tail.log](finn-fifo-diagnostic-20261216/infer_25000000_tail.log); `fifo_index.json` maps the pairs. These sparse instantaneous samples do not establish continuous inactivity or a deadlock, and the surrogate-IP stitched simulation is not proof of actual IP behavior. The diagnostic was still running at observation time; no inference accuracy or FPGA latency is inferred.
+
+
+### EuroSAT ResNet18 held-out C simulation: partial prefix (2026-12-16)
+
+The still-running 200-image x86 hls4ml C simulation had flushed 44 complete output rows. For this ordered prefix only, hls4ml and CPU each classified 42/44 correctly and agreed on top-1 for 44/44; maximum absolute logit difference was 0.029571716. [Partial raw logits, labels, row IDs, CPU logits, and run hashes](eurosat-heldout200-partial-20261216.json) are preserved. This prefix is not the final 200-image accuracy, and buffering may mean additional samples have been processed but not flushed. These are host C-simulation observations, not RTL or FPGA measurements.
