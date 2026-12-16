@@ -126,3 +126,8 @@ The [watcher/launcher](yolo-cosim1-wait-and-run-20261216.sh) was syntax-checked 
 
 
 A [raw-head comparison script](yolo-compare-raw-heads-20261216.py) is prepared for a future RTL dump: it verifies the host-reference hash, requires all 2,142,000 finite scores, and reports per-head max/mean absolute error and RMSE. A synthetic full-size test placed an error at the second-head boundary and confirmed its detection; a truncated dump was rejected. No tolerance or numerical equivalence is claimed, and text formatting limits precision. Run the comparator only after obtaining and identifying the actual RTL dump; no RTL result exists at preparation time.
+
+
+### FINN surrogate-IP diagnostic: 27 million cycles (2026-12-16)
+
+At 27,000,000 cycles the live diagnostic reported input 13,530/150,528, output 0/1,000, and shared-host wall time 33,991.814 s. All 522 sampled ready/valid bits matched the 26M snapshot. [Raw 26M and 27M snapshots](finn-fifo-diagnostic-20261216/infer_27000000_tail.log) are archived; `fifo_index.json` maps the 261 pairs. These sparse instantaneous samples do not prove continuous inactivity or deadlock, and surrogate-IP simulation does not establish actual IP behavior. No inference accuracy or hardware latency is inferred.
