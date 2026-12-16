@@ -1,4 +1,25 @@
 {
+  "rows_044_096": {
+    "manifest": {
+      "start_inclusive": 44,
+      "end_exclusive": 96,
+      "binary_sha256": "8e973aece2b93effcd360b03c488ff1cda650c94388ae209225f5342fc5f8f5d",
+      "input_sha256": "d85bdab5dd93a975f24be1125a7a7f1b42037dbaa1531d34500882728af1dedb",
+      "cpu_predictions_sha256": "94e9c9a811db89b643343cb4e6bf604d5d41d75b5fd510dce226cb20b0537af3",
+      "source_run_metadata": {
+        "status": "running",
+        "scope": "200 held-out class-balanced EuroSAT images, full-model hls4ml C simulation on x86; not RTL, hardware inference, or independent dataset accuracy",
+        "precision": "25 selected typedefs fixed<32,12>; others unchanged",
+        "start_utc": "2026-12-16T00:39:35Z",
+        "pid": 3000,
+        "test_sha256": "81fa3daded30a404e24788c3d9bc57679b3abaadd1ab4aeada24296a50e817c5",
+        "cpu_outputs_sha256": "11f81003b0ca0a21ea6a1463914be20dea059ba6f4fe21b79286cb71c66bc51f",
+        "csim_binary_sha256": "8e973aece2b93effcd360b03c488ff1cda650c94388ae209225f5342fc5f8f5d",
+        "samples": 200
+      }
+    },
+    "launcher": "#!/bin/bash\nset -u\ncd \"$(dirname \"$0\")\"\necho running > status.txt\ndate -u +%FT%TZ > started_utc.txt\nstart=$(date +%s)\nulimit -s unlimited\nnice -n 10 \"/home/user/ai-toolchain-benchmark-20261208/models/eurosat_resnet18/hls4ml_pool_compiler24/precision32_sample16_20261210/eurosat_resnet18_prj/solution1/csim/build/csim.exe\" > csim.log 2>&1\nrc=$?\necho \"$rc\" > exit_code.txt\necho $(( $(date +%s) - start )) > wall_seconds.txt\ndate -u +%FT%TZ > ended_utc.txt\nif [ \"$rc\" -eq 0 ] && [ \"$(wc -l < tb_data/csim_results.log)\" -eq 52 ]; then echo completed > status.txt; else echo failed > status.txt; fi\n"
+  },
   "rows_096_148": {
     "manifest": {
       "start_inclusive": 96,
