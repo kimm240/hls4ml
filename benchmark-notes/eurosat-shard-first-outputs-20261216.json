@@ -1,0 +1,156 @@
+{
+  "scope": "first output from each still-running 52-row shard; host C simulation; no final accuracy",
+  "observed_utc": "2026-12-16T09:31:40.753238+00:00",
+  "rows": [
+    {
+      "index": 44,
+      "row_id": 712,
+      "label": 1,
+      "hls_logits": [
+        -4.55647,
+        6.06303,
+        0.9684,
+        -0.7358,
+        -2.04317,
+        -3.22208,
+        -1.77542,
+        -3.85937,
+        -2.93594,
+        -2.4424
+      ],
+      "cpu_logits": [
+        -4.557461738586426,
+        6.067478179931641,
+        0.9716956615447998,
+        -0.7371460199356079,
+        -2.0425875186920166,
+        -3.2232565879821777,
+        -1.7739713191986084,
+        -3.8619649410247803,
+        -2.935051918029785,
+        -2.443105697631836
+      ],
+      "hls_class": 1,
+      "cpu_class": 1,
+      "raw_log": "Processing input 0\nPredictions\n-4.55746 6.06748 0.971696 -0.737146 -2.04259 -3.22326 -1.77397 -3.86196 -2.93505 -2.44311 \nQuantized predictions\n-4.55647 6.06303 0.9684 -0.7358 -2.04317 -3.22208 -1.77542 -3.85937 -2.93594 -2.4424 \n",
+      "manifest": {
+        "start_inclusive": 44,
+        "end_exclusive": 96,
+        "binary_sha256": "8e973aece2b93effcd360b03c488ff1cda650c94388ae209225f5342fc5f8f5d",
+        "input_sha256": "d85bdab5dd93a975f24be1125a7a7f1b42037dbaa1531d34500882728af1dedb",
+        "cpu_predictions_sha256": "94e9c9a811db89b643343cb4e6bf604d5d41d75b5fd510dce226cb20b0537af3",
+        "source_run_metadata": {
+          "status": "running",
+          "scope": "200 held-out class-balanced EuroSAT images, full-model hls4ml C simulation on x86; not RTL, hardware inference, or independent dataset accuracy",
+          "precision": "25 selected typedefs fixed<32,12>; others unchanged",
+          "start_utc": "2026-12-16T00:39:35Z",
+          "pid": 3000,
+          "test_sha256": "81fa3daded30a404e24788c3d9bc57679b3abaadd1ab4aeada24296a50e817c5",
+          "cpu_outputs_sha256": "11f81003b0ca0a21ea6a1463914be20dea059ba6f4fe21b79286cb71c66bc51f",
+          "csim_binary_sha256": "8e973aece2b93effcd360b03c488ff1cda650c94388ae209225f5342fc5f8f5d",
+          "samples": 200
+        }
+      }
+    },
+    {
+      "index": 96,
+      "row_id": 1323,
+      "label": 8,
+      "hls_logits": [
+        -4.22037,
+        -3.18268,
+        -2.35119,
+        -0.657159,
+        -4.24924,
+        -1.92121,
+        -0.756359,
+        -3.80849,
+        8.82476,
+        -1.28455
+      ],
+      "cpu_logits": [
+        -4.221092224121094,
+        -3.1835110187530518,
+        -2.3481059074401855,
+        -0.6587728261947632,
+        -4.251341819763184,
+        -1.9224004745483398,
+        -0.7533590793609619,
+        -3.809113025665283,
+        8.83061408996582,
+        -1.2915191650390625
+      ],
+      "hls_class": 8,
+      "cpu_class": 8,
+      "raw_log": "Processing input 0\nPredictions\n-4.22109 -3.18351 -2.34811 -0.658773 -4.25134 -1.9224 -0.753359 -3.80911 8.83061 -1.29152 \nQuantized predictions\n-4.22037 -3.18268 -2.35119 -0.657159 -4.24924 -1.92121 -0.756359 -3.80849 8.82476 -1.28455 \n",
+      "manifest": {
+        "start_inclusive": 96,
+        "end_exclusive": 148,
+        "binary_sha256": "8e973aece2b93effcd360b03c488ff1cda650c94388ae209225f5342fc5f8f5d",
+        "input_sha256": "d5e75c68ac85f0db403e24228304d4992a54184703618b6c3aa99adafd7baf5c",
+        "cpu_predictions_sha256": "1d4973caa1828e77eb518cbde26be0ce4ed86391ed2392fd0ff385cfc3ab7729",
+        "source_run_metadata": {
+          "status": "running",
+          "scope": "200 held-out class-balanced EuroSAT images, full-model hls4ml C simulation on x86; not RTL, hardware inference, or independent dataset accuracy",
+          "precision": "25 selected typedefs fixed<32,12>; others unchanged",
+          "start_utc": "2026-12-16T00:39:35Z",
+          "pid": 3000,
+          "test_sha256": "81fa3daded30a404e24788c3d9bc57679b3abaadd1ab4aeada24296a50e817c5",
+          "cpu_outputs_sha256": "11f81003b0ca0a21ea6a1463914be20dea059ba6f4fe21b79286cb71c66bc51f",
+          "csim_binary_sha256": "8e973aece2b93effcd360b03c488ff1cda650c94388ae209225f5342fc5f8f5d",
+          "samples": 200
+        }
+      }
+    },
+    {
+      "index": 148,
+      "row_id": 2053,
+      "label": 1,
+      "hls_logits": [
+        -5.74735,
+        10.8185,
+        -1.95573,
+        -2.63772,
+        -2.42566,
+        -4.97746,
+        -2.77406,
+        -2.83628,
+        -6.24188,
+        -4.46247
+      ],
+      "cpu_logits": [
+        -5.757140636444092,
+        10.83336353302002,
+        -1.951073408126831,
+        -2.644089937210083,
+        -2.428802013397217,
+        -4.982629776000977,
+        -2.7771878242492676,
+        -2.837641477584839,
+        -6.249094486236572,
+        -4.4695024490356445
+      ],
+      "hls_class": 1,
+      "cpu_class": 1,
+      "raw_log": "Processing input 0\nPredictions\n-5.75714 10.8334 -1.95107 -2.64409 -2.4288 -4.98263 -2.77719 -2.83764 -6.24909 -4.4695 \nQuantized predictions\n-5.74735 10.8185 -1.95573 -2.63772 -2.42566 -4.97746 -2.77406 -2.83628 -6.24188 -4.46247 \n",
+      "manifest": {
+        "start_inclusive": 148,
+        "end_exclusive": 200,
+        "binary_sha256": "8e973aece2b93effcd360b03c488ff1cda650c94388ae209225f5342fc5f8f5d",
+        "input_sha256": "e12c484f02e5ca179ca5ed3c1b98083bafd56c834b5d44dda1173ed634102dde",
+        "cpu_predictions_sha256": "7a900fd8b274c23b040f5ab819cbfd9f75de0752e5dca9c6261068d7bdeb6540",
+        "source_run_metadata": {
+          "status": "running",
+          "scope": "200 held-out class-balanced EuroSAT images, full-model hls4ml C simulation on x86; not RTL, hardware inference, or independent dataset accuracy",
+          "precision": "25 selected typedefs fixed<32,12>; others unchanged",
+          "start_utc": "2026-12-16T00:39:35Z",
+          "pid": 3000,
+          "test_sha256": "81fa3daded30a404e24788c3d9bc57679b3abaadd1ab4aeada24296a50e817c5",
+          "cpu_outputs_sha256": "11f81003b0ca0a21ea6a1463914be20dea059ba6f4fe21b79286cb71c66bc51f",
+          "csim_binary_sha256": "8e973aece2b93effcd360b03c488ff1cda650c94388ae209225f5342fc5f8f5d",
+          "samples": 200
+        }
+      }
+    }
+  ]
+}
