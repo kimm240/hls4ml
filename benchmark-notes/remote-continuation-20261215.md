@@ -104,3 +104,6 @@ To reduce the 200-sample wall time while preserving the original run, launched t
 
 
 A third identical-executable shard for [44,96) was subsequently launched after checking its input slices against the original. The planned combined result now uses the archived [0,44) prefix and shards [44,96), [96,148), and [148,200); the original serial run remains active and provides overlap checks. The [merge script](eurosat-heldout200-merge-20261216.py) checks dataset and binary hashes, shard success and input hashes, row alignment, finite 200×10 outputs, and any available original-run overlap before computing metrics. Its initial test correctly rejected the still-running shard. It must be rerun once all shards complete; no combined accuracy is claimed yet.
+
+
+A detached [merge watcher](eurosat-heldout200-wait-merge-20261216.sh) now waits for all three shard launchers to report completion and invokes the guarded merger. On a failed or missing launcher it stops without creating a final result; a timing race at process exit can also conservatively stop it, requiring inspection and a manual rerun of `merge.py`. The watcher was observed running with status `waiting`. It does not survive a remote reboot and does not upload results automatically.
