@@ -11,3 +11,12 @@ Workspace: `/home/user/ai-toolchain-benchmark-20261208` on the experiment PC. Lo
 | ResNet50, FINN stitched Verilator | At 21 million simulated cycles, 13,530/150,528 input and 0/1,000 output handshakes in `resnet50_comparison/finn/realcal_verilator_full_inference5_reboot_20261215`. | Long external-interface stall observed, not proven internal deadlock. Simulation uses surrogate IP models; no full-model inference or equivalence established. Graph audit found all 261 inserted FIFOs at depth 2, a candidate to investigate, not a diagnosed cause. |
 
 These are shared-host build/simulation observations, not FPGA board measurements. Agent development time is not reliably recorded for these attempts. Current status and command details are retained in `ACTIVE_GOAL_CHECKPOINT.md` on the experiment PC; queued runs and process IDs do not survive a reboot.
+
+
+## 2026-12-16 reboot recovery
+
+The experiment PC rebooted; the previously running RF synthesis, EuroSAT host simulation, FINN simulation and detached queues were interrupted. Their prior `running` status files are stale. The old FINN log reached 22 million cycles with input 13,530/150,528 and zero outputs; this is an observed external stall, not proof of internal deadlock.
+
+At 09:39 KST a fresh RF reshape full-model synthesis began in `rf/hls4ml_rf_input_reshape128_synth_reboot_20261216`; a separate sequential queue runs the remaining RF and YOLO attempts, conditional cosimulations, and the 48 GiB SmallCloud retry. A fresh EuroSAT held-out-200 C simulation started in `models/eurosat_resnet18/hls4ml_pool_compiler24/heldout200_precision32_reboot_20261216` using the same recorded input, CPU-output and C-simulation-binary SHA-256 values as the interrupted attempt. Both restarts begin from the start; no uninterrupted combined build time, new accuracy, resource or RTL result is implied. Queue transitions remain untested and detached jobs do not survive reboot.
+
+A new FINN simulation `resnet50_comparison/finn/realcal_verilator_full_fifo_sample_20261216` linked the existing model and began at 09:41 KST. Its driver samples ready/valid signals for 261 FIFO instances every million cycles; `fifo_index.json` maps each signal pair to a FIFO, and `summarize_snapshots.py` validates and summarizes samples. Synthetic two-snapshot and malformed-length checks passed. Samples are instantaneous and cannot prove absence of transitions, occupancy, deadlock, FPGA performance, or inference correctness. No sample was available at last check. Surrogate IP limits remain.
