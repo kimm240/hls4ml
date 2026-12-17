@@ -20,7 +20,7 @@ def main():
  heads=[]; start=0
  for i,n in enumerate(SIZES):
   x=ref[start:start+n]; y=got[start:start+n]; err=np.abs(x-y); heads.append({'head':i,'values':n,'max_abs_error':float(err.max()),'mean_abs_error':float(err.mean()),'rmse':float(np.sqrt(np.mean((x-y)**2))),'exact_decimal_equal':int(np.count_nonzero(x==y))}); start+=n
- result={'scope':'one real image, all three raw heads; Vitis RTL dump compared against scalar hls4ml host reference, text output precision applies; decode/NMS and held-out accuracy excluded','reference_sha256':actual_hash,'rtl_sha256':sha(args.rtl),'fixture_identity_sha256':sha(args.fixture_identity),'values':sum(SIZES),'heads':heads,'tolerance_pass':None,'note':'No numerical tolerance is predeclared; inspect error and output text precision before drawing an equivalence conclusion.'}; args.output.write_text(json.dumps(result,indent=2)+'\n'); print(json.dumps(result))
+ result={'scope':'one real image, all three raw heads; candidate co-simulation dump compared against scalar hls4ml host reference, text output precision applies; decode/NMS and held-out accuracy excluded','dump_provenance':'unverified; inspect generated co-simulation execution and output paths','reference_sha256':actual_hash,'rtl_sha256':sha(args.rtl),'fixture_identity_sha256':sha(args.fixture_identity),'values':sum(SIZES),'heads':heads,'tolerance_pass':None,'note':'No numerical tolerance is predeclared; inspect error and output text precision before drawing an equivalence conclusion.'}; args.output.write_text(json.dumps(result,indent=2)+'\n'); print(json.dumps(result))
 if __name__=='__main__':
  try: main()
  except (OSError,ValueError,KeyError) as e: print(f'comparison failed: {e}',file=sys.stderr); sys.exit(1)
