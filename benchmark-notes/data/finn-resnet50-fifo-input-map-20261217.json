@@ -1,0 +1,78 @@
+{
+  "source": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/work/vivado_stitch_proj_bc5yr3zg/finn_vivado_stitch_proj.gen/sources_1/bd/resnet50_finn/synth/resnet50_finn.v",
+  "cycle": 10000000,
+  "state_encoding": "internal Rdy/Vld; 01",
+  "caveat": "Net names only; internal Rdy and Vld are not necessarily opposite ends of one handshake; no root cause inferred.",
+  "rows": [
+    {
+      "fifo": 0,
+      "input_data_net": "s_axis_0_tdata",
+      "output_data_net": "StreamingFIFO_rtl_0_out0_V_TDATA"
+    },
+    {
+      "fifo": 1,
+      "input_data_net": "Thresholding_rtl_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_1_out0_V_TDATA"
+    },
+    {
+      "fifo": 2,
+      "input_data_net": "StreamingDataWidthConverter_rtl_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_2_out0_V_TDATA"
+    },
+    {
+      "fifo": 3,
+      "input_data_net": "FMPadding_rtl_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_3_out0_V_TDATA"
+    },
+    {
+      "fifo": 4,
+      "input_data_net": "ConvolutionInputGenerator_rtl_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_4_out0_V_TDATA"
+    },
+    {
+      "fifo": 5,
+      "input_data_net": "StreamingDataWidthConverter_rtl_1_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_5_out0_V_TDATA"
+    },
+    {
+      "fifo": 6,
+      "input_data_net": "MVAU_hls_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_6_out0_V_TDATA"
+    },
+    {
+      "fifo": 7,
+      "input_data_net": "StreamingDataWidthConverter_rtl_2_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_7_out0_V_TDATA"
+    },
+    {
+      "fifo": 8,
+      "input_data_net": "Pool_hls_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_8_out0_V_TDATA"
+    },
+    {
+      "fifo": 9,
+      "input_data_net": "StreamingDataWidthConverter_rtl_3_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_9_out0_V_TDATA"
+    },
+    {
+      "fifo": 11,
+      "input_data_net": "DuplicateStreams_hls_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_11_out0_V_TDATA"
+    },
+    {
+      "fifo": 12,
+      "input_data_net": "MVAU_rtl_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_12_out0_V_TDATA"
+    },
+    {
+      "fifo": 15,
+      "input_data_net": "ElementwiseMul_hls_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_15_out0_V_TDATA"
+    },
+    {
+      "fifo": 17,
+      "input_data_net": "ElementwiseAdd_hls_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_17_out0_V_TDATA"
+    }
+  ]
+}
