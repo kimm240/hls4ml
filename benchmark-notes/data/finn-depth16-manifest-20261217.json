@@ -1,0 +1,131 @@
+{
+  "scope": "surrogate simulation candidate, selected 14 FIFOs only; no FPGA synthesis or equivalence claim",
+  "rows": [
+    {
+      "fifo": 0,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_0/StreamingFIFO_rtl_0.v",
+      "original_sha256": "62c17bfcedf875971bfdaebc4adad37c9667fd044e433f75300e62b0c7797ce4",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_0.v",
+      "candidate_sha256": "b72411e4d27ac87b5bf7f9bacb8b989dd1772905f7ed3f79fe9308b2dcf2fd87",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    },
+    {
+      "fifo": 1,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_1/StreamingFIFO_rtl_1.v",
+      "original_sha256": "ffdcf2dc77b268e071c8fcfc477f09a92b2be239545dfd42ff63f64867856e86",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_1.v",
+      "candidate_sha256": "b9b699db56619dc8234cf48747bb0642b78ae0942ed7d7a5c6fd150e0453070c",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    },
+    {
+      "fifo": 2,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_2/StreamingFIFO_rtl_2.v",
+      "original_sha256": "66a42fd18b28b551efc7c86b8b7e55ed528029b3deb75ce9bf650316e3d54a02",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_2.v",
+      "candidate_sha256": "9407f93dda746c1a57257d5c2d1f735c2e0a661cb459e0dce277a3c0bfebd6b3",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    },
+    {
+      "fifo": 3,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_3/StreamingFIFO_rtl_3.v",
+      "original_sha256": "6bd190af9ebe6b25bca2991dad8f282a0d5fb3fa66e33f37ad42bc9a34db1372",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_3.v",
+      "candidate_sha256": "4ebc1ac60d5d83ae6c2a6e5ee115c721a600d5385801b94ade75c752edeec5bc",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    },
+    {
+      "fifo": 4,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_4/StreamingFIFO_rtl_4.v",
+      "original_sha256": "cecbb85ecb4190ea7b9c63ef2269cb9f56b9287a766e8ceef04204cf4c6953c8",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_4.v",
+      "candidate_sha256": "7c5f484c026e3088990c967485da96ebd09f3c3d0ced9e4ec5b2b0ffc1eb26d7",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    },
+    {
+      "fifo": 5,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_5/StreamingFIFO_rtl_5.v",
+      "original_sha256": "3c67b4588018925a589fb07149642bef10d11b2a2367d905246af09a39fe2eac",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_5.v",
+      "candidate_sha256": "ca2e040ba415c293a7ac9c1e225521b42096760970f62d5a9d64fa7b07f3ea5a",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    },
+    {
+      "fifo": 6,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_6/StreamingFIFO_rtl_6.v",
+      "original_sha256": "37f5155bb38ac8efacfc8f8a1c71f6bfd031a230ccaa4b2d17ff5d8d3f261140",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_6.v",
+      "candidate_sha256": "9837b3e082e6d822367105e2c4f89d9d17b375e322a9e10350dd01b1e85dc9f6",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    },
+    {
+      "fifo": 7,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_7/StreamingFIFO_rtl_7.v",
+      "original_sha256": "04be375db5a72ed1c86905f28160ef628a45e927737aad551d8450c954516cee",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_7.v",
+      "candidate_sha256": "c86e8a3c2ba2b456b3ff332728e5e4d7c2cf836ee044e6296430edbee9d255bd",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    },
+    {
+      "fifo": 8,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_8/StreamingFIFO_rtl_8.v",
+      "original_sha256": "b842a4bcee4f7c1d6bcc73c59dd5a4f211e38fbf1b4772a3f0c795a078b4ea80",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_8.v",
+      "candidate_sha256": "343ce897f023cd68f29cc3107a5aa41e1923e856242b2b540b9c1633cefdc31a",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    },
+    {
+      "fifo": 9,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_9/StreamingFIFO_rtl_9.v",
+      "original_sha256": "659510968771a4ccf551ccff2ccc18447877eb09e251a138b7d3daaa924513bd",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_9.v",
+      "candidate_sha256": "c557594e692858cf1ebf08fa0b47af13006f5756a567ba6c5aedaadfa446d7d4",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    },
+    {
+      "fifo": 11,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_11/StreamingFIFO_rtl_11.v",
+      "original_sha256": "6e0404a990e229f8ae403a15ae4d9d4301e42b08dad3d9826d1f879b488c51a3",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_11.v",
+      "candidate_sha256": "04b9adf9938676807453f80e1c5f67da0d5e1ab8d8993f6a2e837baf0c23a5e8",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    },
+    {
+      "fifo": 12,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_12/StreamingFIFO_rtl_12.v",
+      "original_sha256": "6c30326648259c249c38449ffe6797c3bb88cca62c424d56758fb288887e4eb8",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_12.v",
+      "candidate_sha256": "86df6909e7b3cc3b2d143976fd80b767dd512bca58dae92d98ded62ff2c8b6ca",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    },
+    {
+      "fifo": 15,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_15/StreamingFIFO_rtl_15.v",
+      "original_sha256": "d39acbd9be4c97ca5ee73d31d1ef91e6fcd71f123de0f2914e742fb46e9a0f37",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_15.v",
+      "candidate_sha256": "b598d098e84b9454b00e0dd14f6abb7e179c5830b143a77992a56b33f40e156c",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    },
+    {
+      "fifo": 17,
+      "original": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/copies/StreamingFIFO_rtl_17/StreamingFIFO_rtl_17.v",
+      "original_sha256": "1a857c8240db47856752eb365c8a2944a7f38e2c6b5e19e9a2aa8e2f9ac2644d",
+      "candidate": "/home/user/ai-toolchain-benchmark-20261208/resnet50_comparison/finn/realcal_verilator_fifo_depth16_candidate_20261217/wrappers/StreamingFIFO_rtl_17.v",
+      "candidate_sha256": "10766ef08be46657f15c04fe80ebf3a1d3ecc2292d1c297954c8330d1440b8c3",
+      "requested_depth_before": 2,
+      "requested_depth_after": 16
+    }
+  ]
+}
