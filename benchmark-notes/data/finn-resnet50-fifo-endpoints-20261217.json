@@ -1,0 +1,190 @@
+{
+  "source": "resnet50_comparison/finn/realcal_full_stitch_attempt_20261212/work/vivado_stitch_proj_bc5yr3zg/finn_vivado_stitch_proj.gen/sources_1/bd/resnet50_finn/synth/resnet50_finn.v",
+  "source_sha256": "70476c4d00254274e6261474c3b8ef2e89e8b3210ab5d18f635da03ab7ed9f73",
+  "selection": "FIFO IDs from previous_map; original sample at cycle 10000000",
+  "caveat": "Data-net endpoint names do not establish direction, handshake state, or root cause.",
+  "rows": [
+    {
+      "fifo": 0,
+      "type": "resnet50_finn_StreamingFIFO_rtl_0_0",
+      "input_data_net": "s_axis_0_tdata",
+      "output_data_net": "StreamingFIFO_rtl_0_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "Thresholding_rtl_0",
+          "type": "resnet50_finn_Thresholding_rtl_0_0",
+          "port": "in0_V_TDATA"
+        }
+      ]
+    },
+    {
+      "fifo": 1,
+      "type": "resnet50_finn_StreamingFIFO_rtl_1_0",
+      "input_data_net": "Thresholding_rtl_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_1_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "StreamingDataWidthConverter_rtl_0",
+          "type": "resnet50_finn_StreamingDataWidthConverter_rtl_0_0",
+          "port": "in0_V_TDATA"
+        }
+      ]
+    },
+    {
+      "fifo": 2,
+      "type": "resnet50_finn_StreamingFIFO_rtl_2_0",
+      "input_data_net": "StreamingDataWidthConverter_rtl_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_2_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "FMPadding_rtl_0",
+          "type": "resnet50_finn_FMPadding_rtl_0_0",
+          "port": "in0_V_TDATA"
+        }
+      ]
+    },
+    {
+      "fifo": 3,
+      "type": "resnet50_finn_StreamingFIFO_rtl_3_0",
+      "input_data_net": "FMPadding_rtl_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_3_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "ConvolutionInputGenerator_rtl_0",
+          "type": "resnet50_finn_ConvolutionInputGenerator_rtl_0_0",
+          "port": "in0_V_TDATA"
+        }
+      ]
+    },
+    {
+      "fifo": 4,
+      "type": "resnet50_finn_StreamingFIFO_rtl_4_0",
+      "input_data_net": "ConvolutionInputGenerator_rtl_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_4_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "StreamingDataWidthConverter_rtl_1",
+          "type": "resnet50_finn_StreamingDataWidthConverter_rtl_1_0",
+          "port": "in0_V_TDATA"
+        }
+      ]
+    },
+    {
+      "fifo": 5,
+      "type": "resnet50_finn_StreamingFIFO_rtl_5_0",
+      "input_data_net": "StreamingDataWidthConverter_rtl_1_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_5_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "MVAU_hls_0",
+          "type": "MVAU_hls_0_imp_1691A63",
+          "port": "in0_V_tdata"
+        }
+      ]
+    },
+    {
+      "fifo": 6,
+      "type": "resnet50_finn_StreamingFIFO_rtl_6_0",
+      "input_data_net": "MVAU_hls_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_6_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "StreamingDataWidthConverter_rtl_2",
+          "type": "resnet50_finn_StreamingDataWidthConverter_rtl_2_0",
+          "port": "in0_V_TDATA"
+        }
+      ]
+    },
+    {
+      "fifo": 7,
+      "type": "resnet50_finn_StreamingFIFO_rtl_7_0",
+      "input_data_net": "StreamingDataWidthConverter_rtl_2_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_7_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "Pool_hls_0",
+          "type": "resnet50_finn_Pool_hls_0_0",
+          "port": "in0_V_TDATA"
+        }
+      ]
+    },
+    {
+      "fifo": 8,
+      "type": "resnet50_finn_StreamingFIFO_rtl_8_0",
+      "input_data_net": "Pool_hls_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_8_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "StreamingDataWidthConverter_rtl_3",
+          "type": "resnet50_finn_StreamingDataWidthConverter_rtl_3_0",
+          "port": "in0_V_TDATA"
+        }
+      ]
+    },
+    {
+      "fifo": 9,
+      "type": "resnet50_finn_StreamingFIFO_rtl_9_0",
+      "input_data_net": "StreamingDataWidthConverter_rtl_3_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_9_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "DuplicateStreams_hls_0",
+          "type": "resnet50_finn_DuplicateStreams_hls_0_0",
+          "port": "in0_V_TDATA"
+        }
+      ]
+    },
+    {
+      "fifo": 11,
+      "type": "resnet50_finn_StreamingFIFO_rtl_11_0",
+      "input_data_net": "DuplicateStreams_hls_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_11_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "MVAU_rtl_0",
+          "type": "MVAU_rtl_0_imp_H6JBSB",
+          "port": "in0_V_tdata"
+        }
+      ]
+    },
+    {
+      "fifo": 12,
+      "type": "resnet50_finn_StreamingFIFO_rtl_12_0",
+      "input_data_net": "MVAU_rtl_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_12_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "ElementwiseMul_hls_0",
+          "type": "resnet50_finn_ElementwiseMul_hls_0_0",
+          "port": "in0_V_TDATA"
+        }
+      ]
+    },
+    {
+      "fifo": 15,
+      "type": "resnet50_finn_StreamingFIFO_rtl_15_0",
+      "input_data_net": "ElementwiseMul_hls_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_15_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "ElementwiseAdd_hls_0",
+          "type": "resnet50_finn_ElementwiseAdd_hls_0_0",
+          "port": "in0_V_TDATA"
+        }
+      ]
+    },
+    {
+      "fifo": 17,
+      "type": "resnet50_finn_StreamingFIFO_rtl_17_0",
+      "input_data_net": "ElementwiseAdd_hls_0_out0_V_TDATA",
+      "output_data_net": "StreamingFIFO_rtl_17_out0_V_TDATA",
+      "output_net_endpoints": [
+        {
+          "instance": "ElementwiseAdd_hls_2",
+          "type": "resnet50_finn_ElementwiseAdd_hls_2_0",
+          "port": "in1_V_TDATA"
+        }
+      ]
+    }
+  ]
+}
